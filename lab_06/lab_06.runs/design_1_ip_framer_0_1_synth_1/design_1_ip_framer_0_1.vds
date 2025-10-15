@@ -1,0 +1,309 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Wed Oct 15 19:02:07 2025
+# Process ID         : 2315728
+# Current directory  : /home/twagner5/lab_06/lab_06.runs/design_1_ip_framer_0_1_synth_1
+# Command line       : vivado -log design_1_ip_framer_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_ip_framer_0_1.tcl
+# Log file           : /home/twagner5/lab_06/lab_06.runs/design_1_ip_framer_0_1_synth_1/design_1_ip_framer_0_1.vds
+# Journal file       : /home/twagner5/lab_06/lab_06.runs/design_1_ip_framer_0_1_synth_1/vivado.jou
+# Running On         : eecs-digital-40
+# Platform           : Ubuntu
+# Operating System   : Ubuntu 24.04.3 LTS
+# Processor Detail   : AMD Ryzen 7 5825U with Radeon Graphics
+# CPU Frequency      : 3516.166 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 29342 MB
+# Swap memory        : 8589 MB
+# Total Virtual      : 37932 MB
+# Available Virtual  : 15199 MB
+#-----------------------------------------------------------
+source design_1_ip_framer_0_1.tcl -notrace
+create_project: Time (s): cpu = 00:00:13 ; elapsed = 00:00:07 . Memory (MB): peak = 1544.457 ; gain = 114.059 ; free physical = 645 ; free virtual = 11222
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/twagner5/ip_repo/ip_framer_1_0'.
+WARNING: [IP_Flow 19-2207] Repository '/home/twagner5/ip_repo/ip_framer_1_0' already exists; ignoring attempt to add it again.
+INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/twagner5/ip_repo/ip_framer_1_0'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository '/tools/Xilinx/2025.1/Vivado/data/ip'.
+Command: synth_design -top design_1_ip_framer_0_1 -part xczu48dr-ffvg1517-2-e -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Synthesis' and/or device 'xczu48dr'
+INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu48dr'
+INFO: [Device 21-403] Loading part xczu48dr-ffvg1517-2-e
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 2316154
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:39 ; elapsed = 00:08:04 . Memory (MB): peak = 2799.871 ; gain = 335.773 ; free physical = 487 ; free virtual = 3308
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'design_1_ip_framer_0_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/synth/design_1_ip_framer_0_1.v:53]
+INFO: [Synth 8-6157] synthesizing module 'ip_framer' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'ip_framer' (0#1) [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:4]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_ip_framer_0_1' (0#1) [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/synth/design_1_ip_framer_0_1.v:53]
+WARNING: [Synth 8-7129] Port s00_axis_tstrb[3] in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axis_tstrb[2] in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axis_tlast in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_aclk in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_aresetn in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tstrb[3] in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tstrb[2] in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tlast in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m00_axis_aclk in module ip_framer is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m00_axis_aresetn in module ip_framer is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:41 ; elapsed = 00:08:06 . Memory (MB): peak = 2874.840 ; gain = 410.742 ; free physical = 213 ; free virtual = 2673
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:41 ; elapsed = 00:08:06 . Memory (MB): peak = 2886.715 ; gain = 422.617 ; free physical = 213 ; free virtual = 2653
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:41 ; elapsed = 00:08:06 . Memory (MB): peak = 2886.715 ; gain = 422.617 ; free physical = 213 ; free virtual = 2653
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2886.715 ; gain = 0.000 ; free physical = 218 ; free virtual = 2649
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2984.582 ; gain = 0.000 ; free physical = 205 ; free virtual = 2376
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.03 . Memory (MB): peak = 3006.395 ; gain = 21.777 ; free physical = 233 ; free virtual = 2361
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:48 ; elapsed = 00:08:13 . Memory (MB): peak = 3006.395 ; gain = 542.297 ; free physical = 581 ; free virtual = 2140
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xczu48dr-ffvg1517-2-e
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:48 ; elapsed = 00:08:13 . Memory (MB): peak = 3014.398 ; gain = 550.301 ; free physical = 581 ; free virtual = 2140
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:48 ; elapsed = 00:08:13 . Memory (MB): peak = 3014.398 ; gain = 550.301 ; free physical = 581 ; free virtual = 2140
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:48 ; elapsed = 00:08:13 . Memory (MB): peak = 3014.398 ; gain = 550.301 ; free physical = 576 ; free virtual = 2141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   16 Bit       Adders := 1     
++---Registers : 
+	               32 Bit    Registers := 1     
+	               16 Bit    Registers := 1     
+	                4 Bit    Registers := 1     
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   3 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 4272 (col length:192)
+BRAMs: 2160 (col length: RAMB18 192 RAMB36 96)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
+WARNING: [Synth 8-7129] Port s00_axis_tstrb[3] in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axis_tstrb[2] in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s00_axis_tlast in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_aclk in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_aresetn in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tstrb[3] in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tstrb[2] in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port s01_axis_tlast in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m00_axis_aclk in module design_1_ip_framer_0_1 is either unconnected or has no load
+WARNING: [Synth 8-7129] Port m00_axis_aresetn in module design_1_ip_framer_0_1 is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:50 ; elapsed = 00:08:14 . Memory (MB): peak = 3014.398 ; gain = 550.301 ; free physical = 549 ; free virtual = 2141
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:55 ; elapsed = 00:08:20 . Memory (MB): peak = 3466.684 ; gain = 1002.586 ; free physical = 266 ; free virtual = 1525
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:56 ; elapsed = 00:08:20 . Memory (MB): peak = 3466.684 ; gain = 1002.586 ; free physical = 266 ; free virtual = 1525
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:56 ; elapsed = 00:08:20 . Memory (MB): peak = 3476.699 ; gain = 1012.602 ; free physical = 214 ; free virtual = 1474
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 181 ; free virtual = 462
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 184 ; free virtual = 461
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[31] with 1st driver pin 'm00_axis_tdata[31]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[31] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[31]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[30] with 1st driver pin 'm00_axis_tdata[30]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[30] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[30]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[29] with 1st driver pin 'm00_axis_tdata[29]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[29] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[29]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[28] with 1st driver pin 'm00_axis_tdata[28]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[28] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[28]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[27] with 1st driver pin 'm00_axis_tdata[27]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[27] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[27]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[26] with 1st driver pin 'm00_axis_tdata[26]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[26] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[26]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[25] with 1st driver pin 'm00_axis_tdata[25]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[25] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[25]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[24] with 1st driver pin 'm00_axis_tdata[24]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[24] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[24]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[23] with 1st driver pin 'm00_axis_tdata[23]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[23] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[23]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[22] with 1st driver pin 'm00_axis_tdata[22]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[22] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[22]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[21] with 1st driver pin 'm00_axis_tdata[21]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[21] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[21]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[20] with 1st driver pin 'm00_axis_tdata[20]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[20] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[20]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[19] with 1st driver pin 'm00_axis_tdata[19]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[19] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[19]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[18] with 1st driver pin 'm00_axis_tdata[18]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[18] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[18]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[17] with 1st driver pin 'm00_axis_tdata[17]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[17] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[17]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[16] with 1st driver pin 'm00_axis_tdata[16]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[16] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[16]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[15] with 1st driver pin 'm00_axis_tdata[15]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[15] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[15]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[14] with 1st driver pin 'm00_axis_tdata[14]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[14] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[14]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[13] with 1st driver pin 'm00_axis_tdata[13]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[13] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[13]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[12] with 1st driver pin 'm00_axis_tdata[12]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[12] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[12]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[11] with 1st driver pin 'm00_axis_tdata[11]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[11] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[11]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[10] with 1st driver pin 'm00_axis_tdata[10]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[10] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[10]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[9] with 1st driver pin 'm00_axis_tdata[9]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[9] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[9]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[8] with 1st driver pin 'm00_axis_tdata[8]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[8] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[8]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[7] with 1st driver pin 'm00_axis_tdata[7]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[7] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[7]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[6] with 1st driver pin 'm00_axis_tdata[6]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[6] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[6]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[5] with 1st driver pin 'm00_axis_tdata[5]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[5] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[5]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[4] with 1st driver pin 'm00_axis_tdata[4]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[4] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[4]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[3] with 1st driver pin 'm00_axis_tdata[3]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[3] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[3]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[2] with 1st driver pin 'm00_axis_tdata[2]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[2] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[2]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[1] with 1st driver pin 'm00_axis_tdata[1]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[1] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[1]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[0] with 1st driver pin 'm00_axis_tdata[0]_INST_0/O' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:70]
+CRITICAL WARNING: [Synth 8-6859] multi-driven net on pin m00_axis_tdata[0] with 2nd driver pin 'inst/m00_axis_tdata_reg_reg[0]/Q' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ipshared/c5d6/hdl/ip_framer.v:68]
+
+Report Check Netlist: 
++------+------------------+-------+---------+-------+------------------+
+|      |Item              |Errors |Warnings |Status |Description       |
++------+------------------+-------+---------+-------+------------------+
+|1     |multi_driven_nets |      0|       32|Failed |Multi driven nets |
++------+------------------+-------+---------+-------+------------------+
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 184 ; free virtual = 461
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 183 ; free virtual = 459
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 182 ; free virtual = 455
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 183 ; free virtual = 455
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |     5|
+|2     |LUT1   |     3|
+|3     |LUT2   |     1|
+|4     |LUT3   |     1|
+|5     |LUT4   |     2|
+|6     |LUT5   |    33|
+|7     |LUT6   |    39|
+|8     |FDRE   |    71|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1174.414 ; free physical = 181 ; free virtual = 451
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 64 critical warnings and 11 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:58 ; elapsed = 00:08:23 . Memory (MB): peak = 3638.512 ; gain = 1054.734 ; free physical = 175 ; free virtual = 358
