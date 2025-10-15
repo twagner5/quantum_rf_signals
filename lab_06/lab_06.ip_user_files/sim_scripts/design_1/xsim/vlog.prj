@@ -1,6 +1,4 @@
 verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
-"../../../bd/design_1/ipshared/c5d6/hdl/ip_framer.v" \
-"../../../bd/design_1/ip/design_1_ip_framer_0_1/sim/design_1_ip_framer_0_1.v" \
 "../../../bd/design_1/ip/design_1_zynq_ultra_ps_e_0_0/sim/design_1_zynq_ultra_ps_e_0_0_vip_wrapper.v" \
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0_block.v" \
 
@@ -40,7 +38,10 @@ verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/bus
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_clk_wiz.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.v" \
+"../../../bd/design_1/ipshared/6636/hdl/ip_framer.v" \
+"../../../bd/design_1/ip/design_1_ip_framer_0_1/sim/design_1_ip_framer_0_1.v" \
 "../../../bd/design_1/ip/design_1_axis_data_fifo_0_0/sim/design_1_axis_data_fifo_0_0.v" \
+"../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/sim/bd_afc3.v" \
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_0/sim/bd_afc3_one_0.v" \
 
 sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
@@ -91,14 +92,10 @@ sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" 
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_46/sim/bd_afc3_m01wn_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_47/sim/bd_afc3_m01bn_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_48/sim/bd_afc3_m01e_0.sv" \
-
-verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
-"../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/sim/bd_afc3.v" \
-
-sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
 "../../../bd/design_1/ip/design_1_axi_smc_0/sim/design_1_axi_smc_0.sv" \
 
 verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
+"../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/sim/bd_a878.v" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_0/sim/bd_a878_one_0.v" \
 
 sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
@@ -111,11 +108,6 @@ sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" 
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_8/sim/bd_a878_sbn_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_9/sim/bd_a878_m00s2a_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_10/sim/bd_a878_m00e_0.sv" \
-
-verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
-"../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/sim/bd_a878.v" \
-
-sv xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/sim/design_1_axi_smc_1_0.sv" \
 
 verilog xil_defaultlib -i "../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" --include "/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" --include "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" \

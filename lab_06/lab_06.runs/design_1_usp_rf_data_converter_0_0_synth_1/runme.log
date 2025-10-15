@@ -617,3 +617,127 @@ Finished Applying XDC Timing Constraints : Time (s): cpu = 00:02:53 ; elapsed = 
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:03:06 ; elapsed = 00:15:51 . Memory (MB): peak = 3811.496 ; gain = 1344.734 ; free physical = 8475 ; free virtual = 10517
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:03:10 ; elapsed = 00:15:55 . Memory (MB): peak = 3821.504 ; gain = 1354.742 ; free physical = 11035 ; free virtual = 13079
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc0_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc0_obs_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc1_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc1_obs_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc2_obs_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc3_done_i_inferred:in0 to constant 0
+INFO: [Synth 8-3295] tying undriven pin design_1_usp_rf_data_converter_0_0_rf_wrapper_i/adc3_obs_done_i_inferred:in0 to constant 0
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:03:12 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11029 ; free virtual = 13078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:03:12 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11029 ; free virtual = 13078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:03:13 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11029 ; free virtual = 13078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:03:13 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11029 ; free virtual = 13078
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:03:13 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11030 ; free virtual = 13079
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:03:13 ; elapsed = 00:15:57 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11030 ; free virtual = 13079
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+--------+------+
+|      |Cell    |Count |
++------+--------+------+
+|1     |BUFG_GT |     1|
+|2     |CARRY8  |    32|
+|3     |LUT1    |   177|
+|4     |LUT2    |   587|
+|5     |LUT3    |   641|
+|6     |LUT4    |  1051|
+|7     |LUT5    |   924|
+|8     |LUT6    |  2597|
+|9     |MUXF7   |    47|
+|10    |RFADC   |     4|
+|11    |RFDAC   |     4|
+|12    |FDRE    |  3553|
+|13    |FDSE    |   455|
++------+--------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:03:13 ; elapsed = 00:15:58 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11030 ; free virtual = 13079
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 11 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:03:02 ; elapsed = 00:15:48 . Memory (MB): peak = 3833.379 ; gain = 1236.691 ; free physical = 11017 ; free virtual = 13079
+Synthesis Optimization Complete : Time (s): cpu = 00:03:13 ; elapsed = 00:15:58 . Memory (MB): peak = 3833.379 ; gain = 1366.617 ; free physical = 11017 ; free virtual = 13080
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.08 . Memory (MB): peak = 3833.379 ; gain = 0.000 ; free physical = 11187 ; free virtual = 13251
+INFO: [Netlist 29-17] Analyzing 79 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Opt 31-441] Inserted BUFG_GT_SYNC inst/design_1_usp_rf_data_converter_0_0_rf_wrapper_i/BUFG_GT_SYNC for BUFG_GT inst/i_design_1_usp_rf_data_converter_0_0_bufg_gt_ctrl/adc2_bufg_gt
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3843.090 ; gain = 0.000 ; free physical = 11191 ; free virtual = 13257
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 3eaff862
+INFO: [Common 17-83] Releasing license: Synthesis
+149 Infos, 205 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:03:35 ; elapsed = 00:16:10 . Memory (MB): peak = 3843.125 ; gain = 2273.598 ; free physical = 11190 ; free virtual = 13258
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2593.775; main = 2506.319; forked = 267.891
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4769.504; main = 3843.094; forked = 1096.211
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3867.102 ; gain = 0.000 ; free physical = 11190 ; free virtual = 13259
+INFO: [Common 17-1381] The checkpoint '/home/twagner5/lab_06/lab_06.runs/design_1_usp_rf_data_converter_0_0_synth_1/design_1_usp_rf_data_converter_0_0.dcp' has been generated.
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_usp_rf_data_converter_0_0, cache-ID = 9de34eeb34a77d06
+INFO: [Coretcl 2-1174] Renamed 149 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3867.102 ; gain = 0.000 ; free physical = 11161 ; free virtual = 13244
+INFO: [Common 17-1381] The checkpoint '/home/twagner5/lab_06/lab_06.runs/design_1_usp_rf_data_converter_0_0_synth_1/design_1_usp_rf_data_converter_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_usp_rf_data_converter_0_0_utilization_synth.rpt -pb design_1_usp_rf_data_converter_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Oct 15 19:18:32 2025...

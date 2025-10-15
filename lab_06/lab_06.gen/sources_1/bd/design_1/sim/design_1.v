@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Wed Oct 15 18:58:40 2025
+//Date        : Wed Oct 15 19:39:42 2025
 //Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -14,7 +14,7 @@
 module design_1
    (adc2_clk_0_clk_n,
     adc2_clk_0_clk_p,
-    leds,
+    led,
     sw,
     sysref_in_0_diff_n,
     sysref_in_0_diff_p,
@@ -22,7 +22,7 @@ module design_1
     vin2_01_0_v_p);
   (* X_INTERFACE_INFO = "xilinx.com:interface:diff_clock:1.0 adc2_clk_0 CLK_N" *) (* X_INTERFACE_MODE = "Slave" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME adc2_clk_0, CAN_DEBUG false, FREQ_HZ 100000000" *) input adc2_clk_0_clk_n;
   (* X_INTERFACE_INFO = "xilinx.com:interface:diff_clock:1.0 adc2_clk_0 CLK_P" *) input adc2_clk_0_clk_p;
-  output [3:0]leds;
+  output [3:0]led;
   input [3:0]sw;
   (* X_INTERFACE_INFO = "xilinx.com:display_usp_rf_data_converter:diff_pins:1.0 sysref_in_0 diff_n" *) (* X_INTERFACE_MODE = "Slave" *) input sysref_in_0_diff_n;
   (* X_INTERFACE_INFO = "xilinx.com:display_usp_rf_data_converter:diff_pins:1.0 sysref_in_0 diff_p" *) input sysref_in_0_diff_p;
@@ -108,7 +108,7 @@ module design_1
   wire ip_framer_0_M00_AXIS_TREADY;
   wire [3:0]ip_framer_0_M00_AXIS_TSTRB;
   wire ip_framer_0_M00_AXIS_TVALID;
-  wire [3:0]leds;
+  wire [3:0]led;
   wire [0:0]proc_sys_reset_0_peripheral_aresetn;
   wire [0:0]proc_sys_reset_1_peripheral_aresetn;
   wire [3:0]sw;
@@ -423,7 +423,7 @@ module design_1
         .m00_axis_tready(ip_framer_0_M00_AXIS_TREADY),
         .m00_axis_tstrb(ip_framer_0_M00_AXIS_TSTRB),
         .m00_axis_tvalid(ip_framer_0_M00_AXIS_TVALID),
-        .probe(leds),
+        .probe(led),
         .s00_axis_aclk(clk_wiz_0_clk_out1),
         .s00_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
         .s00_axis_tdata(usp_rf_data_converter_0_m20_axis_TDATA),

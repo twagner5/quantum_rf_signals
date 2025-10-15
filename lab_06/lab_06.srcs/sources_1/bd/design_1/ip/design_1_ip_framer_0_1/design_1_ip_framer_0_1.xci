@@ -4,7 +4,7 @@
     "xci_name": "design_1_ip_framer_0_1",
     "cell_name": "ip_framer_0",
     "component_reference": "user.org:user:ip_framer:1.0",
-    "ip_revision": "3",
+    "ip_revision": "4",
     "gen_directory": "../../../../../../lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1",
     "parameters": {
       "component_parameters": {
@@ -35,7 +35,7 @@
       },
       "runtime_parameters": {
         "IPCONTEXT": [ { "value": "IP_Integrator" } ],
-        "IPREVISION": [ { "value": "3" } ],
+        "IPREVISION": [ { "value": "4" } ],
         "MANAGED": [ { "value": "TRUE" } ],
         "OUTPUTDIR": [ { "value": "../../../../../../lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1" } ],
         "SELECTEDSIMMODEL": [ { "value": "" } ],

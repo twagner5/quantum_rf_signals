@@ -3,10 +3,10 @@ vlib questa_lib/msim
 
 vlib questa_lib/msim/xilinx_vip
 vlib questa_lib/msim/xpm
-vlib questa_lib/msim/xil_defaultlib
 vlib questa_lib/msim/axi_infrastructure_v1_1_0
 vlib questa_lib/msim/axi_vip_v1_1_21
 vlib questa_lib/msim/zynq_ultra_ps_e_vip_v1_0_21
+vlib questa_lib/msim/xil_defaultlib
 vlib questa_lib/msim/axi_datamover_v5_1_37
 vlib questa_lib/msim/axi_sg_v4_1_21
 vlib questa_lib/msim/axi_dma_v7_1_36
@@ -19,10 +19,10 @@ vlib questa_lib/msim/axi_register_slice_v2_1_35
 
 vmap xilinx_vip questa_lib/msim/xilinx_vip
 vmap xpm questa_lib/msim/xpm
-vmap xil_defaultlib questa_lib/msim/xil_defaultlib
 vmap axi_infrastructure_v1_1_0 questa_lib/msim/axi_infrastructure_v1_1_0
 vmap axi_vip_v1_1_21 questa_lib/msim/axi_vip_v1_1_21
 vmap zynq_ultra_ps_e_vip_v1_0_21 questa_lib/msim/zynq_ultra_ps_e_vip_v1_0_21
+vmap xil_defaultlib questa_lib/msim/xil_defaultlib
 vmap axi_datamover_v5_1_37 questa_lib/msim/axi_datamover_v5_1_37
 vmap axi_sg_v4_1_21 questa_lib/msim/axi_sg_v4_1_21
 vmap axi_dma_v7_1_36 questa_lib/msim/axi_dma_v7_1_36
@@ -51,10 +51,6 @@ vlog -work xpm -64 -incr -mfcu  -sv -L axi_vip_v1_1_21 -L smartconnect_v1_0 -L z
 
 vcom -work xpm -64 -93  \
 "/tools/Xilinx/2025.1/data/ip/xpm/xpm_VCOMP.vhd" \
-
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
-"../../../bd/design_1/ipshared/c5d6/hdl/ip_framer.v" \
-"../../../bd/design_1/ip/design_1_ip_framer_0_1/sim/design_1_ip_framer_0_1.v" \
 
 vlog -work axi_infrastructure_v1_1_0 -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
 "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl/axi_infrastructure_v1_1_vl_rfs.v" \
@@ -119,6 +115,8 @@ vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sourc
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_clk_wiz.v" \
 "../../../bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.v" \
+"../../../bd/design_1/ipshared/6636/hdl/ip_framer.v" \
+"../../../bd/design_1/ip/design_1_ip_framer_0_1/sim/design_1_ip_framer_0_1.v" \
 
 vlog -work axis_infrastructure_v1_1_1 -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
 "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl/axis_infrastructure_v1_1_vl_rfs.v" \
@@ -135,6 +133,9 @@ vcom -work proc_sys_reset_v5_0_17 -64 -93  \
 vcom -work xil_defaultlib -64 -93  \
 "../../../bd/design_1/ip/design_1_proc_sys_reset_0_0/sim/design_1_proc_sys_reset_0_0.vhd" \
 "../../../bd/design_1/ip/design_1_proc_sys_reset_1_0/sim/design_1_proc_sys_reset_1_0.vhd" \
+
+vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
+"../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/sim/bd_afc3.v" \
 
 vlog -work xlconstant_v1_1_10 -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
 "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a165/hdl/xlconstant_v1_1_vl_rfs.v" \
@@ -233,9 +234,6 @@ vlog -work xil_defaultlib -64 -incr -mfcu  -sv -L axi_vip_v1_1_21 -L smartconnec
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_47/sim/bd_afc3_m01bn_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/ip/ip_48/sim/bd_afc3_m01e_0.sv" \
 
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
-"../../../bd/design_1/ip/design_1_axi_smc_0/bd_0/sim/bd_afc3.v" \
-
 vlog -work axi_register_slice_v2_1_35 -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
 "../../../../lab_06.gen/sources_1/bd/design_1/ipshared/c5b7/hdl/axi_register_slice_v2_1_vl_rfs.v" \
 
@@ -243,6 +241,7 @@ vlog -work xil_defaultlib -64 -incr -mfcu  -sv -L axi_vip_v1_1_21 -L smartconnec
 "../../../bd/design_1/ip/design_1_axi_smc_0/sim/design_1_axi_smc_0.sv" \
 
 vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
+"../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/sim/bd_a878.v" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_0/sim/bd_a878_one_0.v" \
 
 vcom -work xil_defaultlib -64 -93  \
@@ -258,11 +257,6 @@ vlog -work xil_defaultlib -64 -incr -mfcu  -sv -L axi_vip_v1_1_21 -L smartconnec
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_8/sim/bd_a878_sbn_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_9/sim/bd_a878_m00s2a_0.sv" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_10/sim/bd_a878_m00e_0.sv" \
-
-vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
-"../../../bd/design_1/ip/design_1_axi_smc_1_0/bd_0/sim/bd_a878.v" \
-
-vlog -work xil_defaultlib -64 -incr -mfcu  -sv -L axi_vip_v1_1_21 -L smartconnect_v1_0 -L zynq_ultra_ps_e_vip_v1_0_21 -L xilinx_vip "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \
 "../../../bd/design_1/ip/design_1_axi_smc_1_0/sim/design_1_axi_smc_1_0.sv" \
 
 vlog -work xil_defaultlib -64 -incr -mfcu  "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a9be" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" \

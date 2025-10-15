@@ -7,12 +7,11 @@
   **** SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
   **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
   **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-  **** Start of session at: Wed Oct 15 19:02:07 2025
+  **** Start of session at: Wed Oct 15 19:28:30 2025
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 
 source design_1_axi_dma_0_0.tcl -notrace
-create_project: Time (s): cpu = 00:00:12 ; elapsed = 00:00:07 . Memory (MB): peak = 1554.695 ; gain = 64.059 ; free physical = 615 ; free virtual = 11192
 INFO: [IP_Flow 19-234] Refreshing IP repositories
 INFO: [IP_Flow 19-1700] Loaded user IP repository '/home/twagner5/ip_repo/ip_framer_1_0'.
 WARNING: [IP_Flow 19-2207] Repository '/home/twagner5/ip_repo/ip_framer_1_0' already exists; ignoring attempt to add it again.
@@ -25,10 +24,9 @@ INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xczu48d
 INFO: [Device 21-403] Loading part xczu48dr-ffvg1517-2-e
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2316180
-rdi::get_data_dir: Time (s): cpu = 00:00:10 ; elapsed = 00:03:54 . Memory (MB): peak = 2797.570 ; gain = 0.000 ; free physical = 790 ; free virtual = 3095
+INFO: [Synth 8-7075] Helper process launched with PID 2323119
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:40 ; elapsed = 00:08:04 . Memory (MB): peak = 2801.539 ; gain = 343.859 ; free physical = 524 ; free virtual = 3393
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2800.691 ; gain = 342.859 ; free physical = 7700 ; free virtual = 11074
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-638] synthesizing module 'design_1_axi_dma_0_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/synth/design_1_axi_dma_0_0.vhd:107]
 	Parameter C_S_AXI_LITE_ADDR_WIDTH bound to: 10 - type: integer 
@@ -390,24 +388,23 @@ WARNING: [Synth 8-7129] Port cache_data[6] in module axi_datamover_cmd_status is
 WARNING: [Synth 8-7129] Port cache_data[5] in module axi_datamover_cmd_status is either unconnected or has no load
 INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:44 ; elapsed = 00:08:08 . Memory (MB): peak = 2932.508 ; gain = 474.828 ; free physical = 270 ; free virtual = 2314
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2932.629 ; gain = 474.797 ; free physical = 7297 ; free virtual = 10674
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:44 ; elapsed = 00:08:08 . Memory (MB): peak = 2944.383 ; gain = 486.703 ; free physical = 350 ; free virtual = 2332
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2947.473 ; gain = 489.641 ; free physical = 7297 ; free virtual = 10674
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:44 ; elapsed = 00:08:08 . Memory (MB): peak = 2944.383 ; gain = 486.703 ; free physical = 350 ; free virtual = 2332
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 2947.473 ; gain = 489.641 ; free physical = 7297 ; free virtual = 10674
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.09 ; elapsed = 00:00:00.09 . Memory (MB): peak = 2958.320 ; gain = 0.000 ; free physical = 220 ; free virtual = 2267
+Netlist sorting complete. Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.04 . Memory (MB): peak = 2961.410 ; gain = 0.000 ; free physical = 7292 ; free virtual = 10669
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_ooc.xdc] for cell 'U0'
-create_clock: Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3066.125 ; gain = 22.812 ; free physical = 342 ; free virtual = 2055
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_ooc.xdc] for cell 'U0'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'U0'
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0.xdc] for cell 'U0'
@@ -420,14 +417,14 @@ Resolution: To avoid this warning, move constraints listed in [.Xil/design_1_axi
 INFO: [Project 1-1714] 4 XPM XDC files have been applied to the design.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3066.125 ; gain = 0.000 ; free physical = 320 ; free virtual = 2018
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3074.480 ; gain = 0.000 ; free physical = 7318 ; free virtual = 10695
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.06 ; elapsed = 00:00:00.04 . Memory (MB): peak = 3066.160 ; gain = 0.000 ; free physical = 302 ; free virtual = 2004
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3074.516 ; gain = 0.000 ; free physical = 7302 ; free virtual = 10680
 INFO: [Designutils 20-5008] Incremental synthesis strategy off
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:57 ; elapsed = 00:08:21 . Memory (MB): peak = 3066.160 ; gain = 608.480 ; free physical = 212 ; free virtual = 1276
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 3074.516 ; gain = 616.684 ; free physical = 7029 ; free virtual = 10408
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -435,13 +432,13 @@ Start Loading Part and Timing Information
 Loading part: xczu48dr-ffvg1517-2-e
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:57 ; elapsed = 00:08:21 . Memory (MB): peak = 3074.129 ; gain = 616.449 ; free physical = 226 ; free virtual = 1276
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 3082.484 ; gain = 624.652 ; free physical = 7029 ; free virtual = 10408
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:57 ; elapsed = 00:08:21 . Memory (MB): peak = 3074.129 ; gain = 616.449 ; free physical = 226 ; free virtual = 1246
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 3082.484 ; gain = 624.652 ; free physical = 7029 ; free virtual = 10408
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-802] inferred FSM for state register 'smpl_cs_reg' in module 'axi_dma_smple_sm'
 INFO: [Synth 8-802] inferred FSM for state register 'sig_psm_state_reg' in module 'axi_datamover_ibttcc'
@@ -512,7 +509,7 @@ INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM 
 ---------------------------------------------------------------------------------------------------
 INFO: [Synth 8-3354] encoded FSM with state register 'gen_fwft.curr_fwft_state_reg' using encoding 'sequential' in module 'xpm_fifo_base__parameterized0'
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:59 ; elapsed = 00:08:23 . Memory (MB): peak = 3074.129 ; gain = 616.449 ; free physical = 202 ; free virtual = 572
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 3082.484 ; gain = 624.652 ; free physical = 6819 ; free virtual = 10199
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -615,7 +612,7 @@ INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM 
 INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM gen_wr_a.gen_word_narrow.mem_reg. Setting write mode to NO_CHANGE 
 INFO: [Synth 8-3332] Sequential element (I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC/FSM_onehot_sig_csm_state_reg[3]) is unused and will be removed from module axi_dma.
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:01:43 ; elapsed = 00:14:16 . Memory (MB): peak = 3074.129 ; gain = 616.449 ; free physical = 2733 ; free virtual = 3539
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:20 . Memory (MB): peak = 3082.484 ; gain = 624.652 ; free physical = 5910 ; free virtual = 9289
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM gen_wr_a.gen_word_narrow.mem_reg. Setting write mode to NO_CHANGE 
 INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM gen_wr_a.gen_word_narrow.mem_reg. Setting write mode to NO_CHANGE 
@@ -649,7 +646,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:01:50 ; elapsed = 00:14:23 . Memory (MB): peak = 3493.305 ; gain = 1035.625 ; free physical = 1073 ; free virtual = 2793
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:23 ; elapsed = 00:00:24 . Memory (MB): peak = 3493.660 ; gain = 1035.828 ; free physical = 5253 ; free virtual = 8634
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
@@ -658,7 +655,7 @@ INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM 
 INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM gen_wr_a.gen_word_narrow.mem_reg. Setting write mode to NO_CHANGE 
 INFO: [Synth 8-5775] Found 'rw_addr_collision' attribute set to 'no' on SDP RAM gen_wr_a.gen_word_narrow.mem_reg. Setting write mode to NO_CHANGE 
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:01:52 ; elapsed = 00:14:24 . Memory (MB): peak = 3547.906 ; gain = 1090.227 ; free physical = 525 ; free virtual = 2302
+Finished Timing Optimization : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3548.262 ; gain = 1090.430 ; free physical = 5204 ; free virtual = 8585
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -686,7 +683,7 @@ Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:01:52 ; elapsed = 00:14:25 . Memory (MB): peak = 3563.922 ; gain = 1106.242 ; free physical = 208 ; free virtual = 1773
+Finished Technology Mapping : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3565.285 ; gain = 1107.453 ; free physical = 5179 ; free virtual = 8560
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -706,37 +703,37 @@ Finished Final Netlist Cleanup
 INFO: [Synth 8-3295] tying undriven pin I_AXI_DMA_REG_MODULE/strm_valid_int2_inferred:in0 to constant 0
 INFO: [Synth 8-3295] tying undriven pin I_AXI_DMA_REG_MODULE/strm_valid_int_cdc_to_inferred:in0 to constant 0
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 252 ; free virtual = 982
+Finished IO Insertion : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 252 ; free virtual = 981
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 243 ; free virtual = 979
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 244 ; free virtual = 979
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 241 ; free virtual = 977
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 241 ; free virtual = 977
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start ROM, RAM, DSP, Shift Register and Retiming Reporting
@@ -785,18 +782,18 @@ Report Cell Usage:
 |12    |FDSE     |    54|
 +------+---------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 241 ; free virtual = 977
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5086 ; free virtual = 8468
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 748 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:01:47 ; elapsed = 00:14:20 . Memory (MB): peak = 3691.734 ; gain = 1112.277 ; free physical = 207 ; free virtual = 969
-Synthesis Optimization Complete : Time (s): cpu = 00:01:55 ; elapsed = 00:14:28 . Memory (MB): peak = 3691.734 ; gain = 1234.055 ; free physical = 207 ; free virtual = 969
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 3691.098 ; gain = 1106.223 ; free physical = 5090 ; free virtual = 8472
+Synthesis Optimization Complete : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 3691.098 ; gain = 1233.266 ; free physical = 5090 ; free virtual = 8472
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00.03 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3691.734 ; gain = 0.000 ; free physical = 389 ; free virtual = 1140
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 3691.098 ; gain = 0.000 ; free physical = 5265 ; free virtual = 8646
 INFO: [Netlist 29-17] Analyzing 17 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3701.445 ; gain = 0.000 ; free physical = 201 ; free virtual = 895
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3700.809 ; gain = 0.000 ; free physical = 5266 ; free virtual = 8648
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 1 instances were transformed.
   RAM32M16 => RAM32M16 (RAMD32(x14), RAMS32(x2)): 1 instance 
@@ -805,9 +802,14 @@ Synth Design complete | Checksum: 99c661dc
 INFO: [Common 17-83] Releasing license: Synthesis
 204 Infos, 144 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:02:09 ; elapsed = 00:14:39 . Memory (MB): peak = 3701.480 ; gain = 2135.348 ; free physical = 218 ; free virtual = 817
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2398.924; main = 2366.493; forked = 287.214
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4508.777; main = 3701.449; forked = 1094.062
-Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3725.457 ; gain = 0.000 ; free physical = 238 ; free virtual = 776
+synth_design: Time (s): cpu = 00:00:34 ; elapsed = 00:00:34 . Memory (MB): peak = 3700.844 ; gain = 2134.559 ; free physical = 5266 ; free virtual = 8647
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2670.803; main = 2670.803; forked = 219.235
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4046.355; main = 3700.812; forked = 963.867
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3724.820 ; gain = 0.000 ; free physical = 5266 ; free virtual = 8647
 INFO: [Common 17-1381] The checkpoint '/home/twagner5/lab_06/lab_06.runs/design_1_axi_dma_0_0_synth_1/design_1_axi_dma_0_0.dcp' has been generated.
-/tools/Xilinx/2025.1/Vivado/bin/rdiArgs.sh: line 454: 2315732 Killed                  "$RDI_PROG" "$@"
+INFO: [Coretcl 2-1648] Added synthesis output to IP cache for IP design_1_axi_dma_0_0, cache-ID = b904527e0512ec4b
+INFO: [Coretcl 2-1174] Renamed 64 cell refs.
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3724.820 ; gain = 0.000 ; free physical = 5264 ; free virtual = 8649
+INFO: [Common 17-1381] The checkpoint '/home/twagner5/lab_06/lab_06.runs/design_1_axi_dma_0_0_synth_1/design_1_axi_dma_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_axi_dma_0_0_utilization_synth.rpt -pb design_1_axi_dma_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Wed Oct 15 19:29:11 2025...

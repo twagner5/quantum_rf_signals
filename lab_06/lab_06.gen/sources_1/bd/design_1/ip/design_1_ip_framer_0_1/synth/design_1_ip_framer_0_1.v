@@ -48,7 +48,7 @@
 
 
 // IP VLNV: user.org:user:ip_framer:1.0
-// IP Revision: 3
+// IP Revision: 4
 
 (* X_CORE_INFO = "ip_framer,Vivado 2025.1" *)
 (* CHECK_LICENSE_TYPE = "design_1_ip_framer_0_1,ip_framer,{}" *)

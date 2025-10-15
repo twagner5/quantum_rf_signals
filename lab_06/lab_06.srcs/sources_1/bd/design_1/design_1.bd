@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0xDF03FF36C61D18F2",
+      "boundary_crc": "0xA564F01ED7B54588",
       "device": "xczu48dr-ffvg1517-2-e",
       "gen_directory": "../../../../lab_06.gen/sources_1/bd/design_1",
       "name": "design_1",
@@ -80,13 +80,13 @@
       }
     },
     "ports": {
-      "leds": {
-        "direction": "O",
+      "sw": {
+        "direction": "I",
         "left": "3",
         "right": "0"
       },
-      "sw": {
-        "direction": "I",
+      "led": {
+        "direction": "O",
         "left": "3",
         "right": "0"
       }
@@ -512,7 +512,7 @@
       },
       "ip_framer_0": {
         "vlnv": "user.org:user:ip_framer:1.0",
-        "ip_revision": "3",
+        "ip_revision": "4",
         "xci_name": "design_1_ip_framer_0_1",
         "xci_path": "ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1.xci",
         "inst_hier_path": "ip_framer_0",
@@ -891,7 +891,7 @@
       "ip_framer_0_probe": {
         "ports": [
           "ip_framer_0/probe",
-          "leds"
+          "led"
         ]
       },
       "proc_sys_reset_0_peripheral_aresetn": {
