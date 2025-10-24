@@ -133,6 +133,11 @@ class zynq_ultra_ps_e_tlm : public sc_core::sc_module   {
     sc_core::sc_in<bool> maxihpm0_fpd_aclk;
     sc_core::sc_in<bool> maxihpm1_fpd_aclk;
     sc_core::sc_in<bool> saxihp0_fpd_aclk;
+    sc_core::sc_in<sc_dt::sc_bv<41> >  emio_gpio_i;
+    sc_core::sc_out<sc_dt::sc_bv<41> >  emio_gpio_o;
+    sc_core::sc_out<sc_dt::sc_bv<41> >  emio_gpio_t;
+    sc_core::sc_in<sc_dt::sc_bv<1> >  pl_ps_irq0;
+    sc_core::sc_in<sc_dt::sc_bv<1> >  pl_ps_irq1;
     sc_core::sc_out<bool> pl_resetn0;
     sc_core::sc_out<bool> pl_clk0;
      
@@ -193,6 +198,8 @@ class zynq_ultra_ps_e_tlm : public sc_core::sc_module   {
     //pl_clk0 pin written based on pl_clk0_clk clock value 
     void trigger_pl_clk0_pin();
 
+    void pl_ps_irq0_method();
+    void pl_ps_irq1_method();
     //pl_resetn0 output reset pin get toggle when emio bank 2's 31th signal gets toggled
     //EMIO[2] bank 31th(GPIO[95] signal)acts as reset signal to the PL(refer Zynq UltraScale+ TRM, page no:761)
     void pl_resetn0_trigger();

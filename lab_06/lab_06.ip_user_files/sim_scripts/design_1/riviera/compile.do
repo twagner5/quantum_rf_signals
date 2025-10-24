@@ -122,7 +122,7 @@ vlog -work xil_defaultlib  -incr -v2k5 "+incdir+../../../../lab_06.gen/sources_1
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0_rst_cnt.v" \
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0_clk_detection.v" \
 "../../../bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0.v" \
-"../../../bd/design_1/ipshared/ac97/hdl/ip_framer.v" \
+"../../../bd/design_1/ipshared/71cb/hdl/ip_framer.v" \
 "../../../bd/design_1/ip/design_1_ip_framer_0_1/sim/design_1_ip_framer_0_1.v" \
 
 vlog -work axis_infrastructure_v1_1_1  -incr -v2k5 "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/ec67/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/7711/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/434f/hdl" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/f0b6/hdl/verilog" "+incdir+../../../../lab_06.gen/sources_1/bd/design_1/ipshared/a8e4/hdl/verilog" "+incdir+../../../../../../../tools/Xilinx/2025.1/data/rsb/busdef" "+incdir+/tools/Xilinx/2025.1/Vivado/data/xilinx_vip/include" -l xilinx_vip -l xpm -l axi_infrastructure_v1_1_0 -l axi_vip_v1_1_21 -l zynq_ultra_ps_e_vip_v1_0_21 -l xil_defaultlib -l axi_datamover_v5_1_37 -l axi_sg_v4_1_21 -l axi_dma_v7_1_36 -l axis_infrastructure_v1_1_1 -l axis_data_fifo_v2_0_17 -l proc_sys_reset_v5_0_17 -l xlconstant_v1_1_10 -l smartconnect_v1_0 -l axi_register_slice_v2_1_35 -l xbip_utils_v3_0_14 -l axi_utils_v2_0_10 -l cic_compiler_v4_0_21 \

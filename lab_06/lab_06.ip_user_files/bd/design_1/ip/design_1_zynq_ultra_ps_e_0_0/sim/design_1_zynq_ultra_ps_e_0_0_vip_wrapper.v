@@ -178,6 +178,11 @@ saxigp2_rvalid,
 saxigp2_rready, 
 saxigp2_awqos, 
 saxigp2_arqos, 
+emio_gpio_i, 
+emio_gpio_o, 
+emio_gpio_t, 
+pl_ps_irq0, 
+pl_ps_irq1, 
 pl_resetn0, 
 pl_clk0 
 );
@@ -301,6 +306,11 @@ output saxigp2_rvalid;
 input saxigp2_rready;
 input [3 : 0] saxigp2_awqos;
 input [3 : 0] saxigp2_arqos;
+input [40 : 0] emio_gpio_i;
+output [40 : 0] emio_gpio_o;
+output [40 : 0] emio_gpio_t;
+input [0 : 0] pl_ps_irq0;
+input [0 : 0] pl_ps_irq1;
 output pl_resetn0;
 output pl_clk0;
 wire pl_clk_t[3:0] ;
@@ -365,7 +375,7 @@ assign pl_clk0 = pl_clk_t[0] ;
     .C_S_AXI_GP4_DATA_WIDTH(128),
     .C_S_AXI_GP5_DATA_WIDTH(128),
     .C_S_AXI_GP6_DATA_WIDTH(128),
-    .C_FCLK_CLK0_FREQ(149.998505),
+    .C_FCLK_CLK0_FREQ(99.999985),
     .C_FCLK_CLK1_FREQ(100),
     .C_FCLK_CLK2_FREQ(100),
     .C_FCLK_CLK3_FREQ(100)
@@ -911,6 +921,8 @@ assign pl_clk0 = pl_clk_t[0] ;
 .SACEFPDBID(),
 .SACEFPDRID(),
 
+.PLPSIRQ0(pl_ps_irq0),
+.PLPSIRQ1(pl_ps_irq1), 
 
 .PL_RESETN0(pl_resetn0),
 .PLCLK({pl_clk_t[3],pl_clk_t[2],pl_clk_t[1],pl_clk_t[0]})

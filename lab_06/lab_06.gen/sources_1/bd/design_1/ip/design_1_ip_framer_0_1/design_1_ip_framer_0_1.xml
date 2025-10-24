@@ -871,7 +871,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3eca2509</spirit:value>
+            <spirit:value>9:51069c7b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -885,11 +885,11 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Oct 23 23:56:24 UTC 2025</spirit:value>
+            <spirit:value>Fri Oct 24 16:55:05 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3eca2509</spirit:value>
+            <spirit:value>9:51069c7b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -900,7 +900,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3eca2509</spirit:value>
+            <spirit:value>9:51069c7b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -916,11 +916,11 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Oct 23 23:55:51 UTC 2025</spirit:value>
+            <spirit:value>Fri Oct 24 16:54:31 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:2b36c318</spirit:value>
+            <spirit:value>9:44fa7a6a</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -936,11 +936,11 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Oct 23 23:55:51 UTC 2025</spirit:value>
+            <spirit:value>Fri Oct 24 16:54:31 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:2b36c318</spirit:value>
+            <spirit:value>9:44fa7a6a</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -956,11 +956,11 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Oct 23 23:55:51 UTC 2025</spirit:value>
+            <spirit:value>Fri Oct 24 16:54:31 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3eca2509</spirit:value>
+            <spirit:value>9:51069c7b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -976,11 +976,11 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Thu Oct 23 23:55:51 UTC 2025</spirit:value>
+            <spirit:value>Fri Oct 24 16:54:31 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:3eca2509</spirit:value>
+            <spirit:value>9:51069c7b</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -1396,7 +1396,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
     <spirit:fileSet>
       <spirit:name>xilinx_verilogbehavioralsimulation_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/ac97/hdl/ip_framer.v</spirit:name>
+        <spirit:name>../../ipshared/71cb/hdl/ip_framer.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -1411,7 +1411,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
     <spirit:fileSet>
       <spirit:name>xilinx_verilogsynthesis_view_fileset</spirit:name>
       <spirit:file>
-        <spirit:name>../../ipshared/ac97/hdl/ip_framer.v</spirit:name>
+        <spirit:name>../../ipshared/71cb/hdl/ip_framer.v</spirit:name>
         <spirit:fileType>verilogSource</spirit:fileType>
       </spirit:file>
     </spirit:fileSet>
@@ -1479,7 +1479,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
   <spirit:vendorExtensions>
     <xilinx:coreExtensions>
       <xilinx:displayName>ip_framer_v1.0</xilinx:displayName>
-      <xilinx:coreRevision>6</xilinx:coreRevision>
+      <xilinx:coreRevision>8</xilinx:coreRevision>
       <xilinx:configElementInfos>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M00_AXIS.CLK_DOMAIN" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M00_AXIS.FREQ_HZ" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
@@ -1549,7 +1549,7 @@ _type immediate dependency {} format string minimum {} maximum {}} value {}} bit
     <xilinx:packagingInfo>
       <xilinx:xilinxVersion>2025.1</xilinx:xilinxVersion>
       <xilinx:checksum xilinx:scope="busInterfaces" xilinx:value="0a5cde4a"/>
-      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="e2c96bf0"/>
+      <xilinx:checksum xilinx:scope="fileGroups" xilinx:value="7dee3d3f"/>
       <xilinx:checksum xilinx:scope="ports" xilinx:value="aaef8b2f"/>
       <xilinx:checksum xilinx:scope="hdlParameters" xilinx:value="3fe29c47"/>
       <xilinx:checksum xilinx:scope="parameters" xilinx:value="9681ff42"/>
