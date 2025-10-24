@@ -3,8 +3,8 @@
 # SW Build 6140274 on Wed May 21 22:58:25 MDT 2025
 # IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
 # SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
-# Start of session at: Wed Oct 15 19:39:51 2025
-# Process ID         : 2386755
+# Start of session at: Thu Oct 23 20:13:32 2025
+# Process ID         : 2000173
 # Current directory  : /home/twagner5/lab_06/lab_06.runs/synth_1
 # Command line       : vivado -log design_1_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source design_1_wrapper.tcl
 # Log file           : /home/twagner5/lab_06/lab_06.runs/synth_1/design_1_wrapper.vds
@@ -13,13 +13,13 @@
 # Platform           : Ubuntu
 # Operating System   : Ubuntu 24.04.3 LTS
 # Processor Detail   : AMD Ryzen 7 5825U with Radeon Graphics
-# CPU Frequency      : 1915.476 MHz
+# CPU Frequency      : 3996.646 MHz
 # CPU Physical cores : 8
 # CPU Logical cores  : 16
 # Host memory        : 29342 MB
 # Swap memory        : 8589 MB
 # Total Virtual      : 37932 MB
-# Available Virtual  : 17828 MB
+# Available Virtual  : 21782 MB
 #-----------------------------------------------------------
 source design_1_wrapper.tcl -notrace
 INFO: [IP_Flow 19-234] Refreshing IP repositories
@@ -39,79 +39,86 @@ INFO: [Designutils 20-5440] No compile time benefit to using incremental synthes
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2386856
+INFO: [Synth 8-7075] Helper process launched with PID 2000265
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2862.652 ; gain = 341.859 ; free physical = 10728 ; free virtual = 14987
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:03 . Memory (MB): peak = 2861.305 ; gain = 334.773 ; free physical = 14489 ; free virtual = 18643
 ---------------------------------------------------------------------------------
 INFO: [Synth 8-6157] synthesizing module 'design_1_wrapper' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
 INFO: [Synth 8-6157] synthesizing module 'design_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:13]
-INFO: [Synth 8-6157] synthesizing module 'design_1_axi_dma_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_dma_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_dma_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_dma_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 's2mm_prmry_reset_out_n' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:207]
-WARNING: [Synth 8-7071] port 's2mm_introut' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:207]
-WARNING: [Synth 8-7071] port 'axi_dma_tstvec' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:207]
-WARNING: [Synth 8-7023] instance 'axi_dma_0' of module 'design_1_axi_dma_0_0' has 43 connections declared, but only 40 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:207]
-INFO: [Synth 8-6157] synthesizing module 'design_1_axi_smc_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_smc_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_smc_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_smc_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'M00_AXI_awprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-WARNING: [Synth 8-7071] port 'M00_AXI_wstrb' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-WARNING: [Synth 8-7071] port 'M00_AXI_arprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-WARNING: [Synth 8-7071] port 'M01_AXI_awprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-WARNING: [Synth 8-7071] port 'M01_AXI_arprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-WARNING: [Synth 8-7023] instance 'axi_smc' of module 'design_1_axi_smc_0' has 118 connections declared, but only 113 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:248]
-INFO: [Synth 8-6157] synthesizing module 'design_1_axi_smc_1_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_smc_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_smc_1_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axi_smc_1_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_axis_data_fifo_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axis_data_fifo_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_axis_data_fifo_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_axis_data_fifo_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'm_axis_tstrb' of module 'design_1_axis_data_fifo_0_0' is unconnected for instance 'axis_data_fifo_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:401]
-WARNING: [Synth 8-7023] instance 'axis_data_fifo_0' of module 'design_1_axis_data_fifo_0_0' has 13 connections declared, but only 12 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:401]
-INFO: [Synth 8-6157] synthesizing module 'design_1_clk_wiz_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_clk_wiz_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_clk_wiz_0_0_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_ip_framer_0_1' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_ip_framer_0_1_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_ip_framer_0_1' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_ip_framer_0_1_stub.v:6]
-INFO: [Synth 8-6157] synthesizing module 'design_1_proc_sys_reset_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_proc_sys_reset_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_proc_sys_reset_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_proc_sys_reset_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:441]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:441]
-WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:441]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:441]
-WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'design_1_proc_sys_reset_0_0' has 10 connections declared, but only 6 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:441]
-INFO: [Synth 8-6157] synthesizing module 'design_1_proc_sys_reset_1_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_proc_sys_reset_1_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_proc_sys_reset_1_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_proc_sys_reset_1_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'mb_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:448]
-WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:448]
-WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:448]
-WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:448]
-WARNING: [Synth 8-7023] instance 'proc_sys_reset_1' of module 'design_1_proc_sys_reset_1_0' has 10 connections declared, but only 6 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:448]
-INFO: [Synth 8-6157] synthesizing module 'design_1_usp_rf_data_converter_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_usp_rf_data_converter_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_usp_rf_data_converter_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_usp_rf_data_converter_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'irq' of module 'design_1_usp_rf_data_converter_0_0' is unconnected for instance 'usp_rf_data_converter_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:455]
-WARNING: [Synth 8-7023] instance 'usp_rf_data_converter_0' of module 'design_1_usp_rf_data_converter_0_0' has 35 connections declared, but only 34 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:455]
-INFO: [Synth 8-6157] synthesizing module 'design_1_zynq_ultra_ps_e_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_zynq_ultra_ps_e_0_0_stub.v:6]
-INFO: [Synth 8-6155] done synthesizing module 'design_1_zynq_ultra_ps_e_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2386755-eecs-digital-40/realtime/design_1_zynq_ultra_ps_e_0_0_stub.v:6]
-WARNING: [Synth 8-7071] port 'saxigp2_bid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_arready' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_rid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_rdata' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_rresp' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_rlast' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7071] port 'saxigp2_rvalid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
-WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'design_1_zynq_ultra_ps_e_0_0' has 122 connections declared, but only 115 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:490]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axi_dma_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_dma_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_dma_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_dma_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 's2mm_prmry_reset_out_n' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:210]
+WARNING: [Synth 8-7071] port 's2mm_introut' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:210]
+WARNING: [Synth 8-7071] port 'axi_dma_tstvec' of module 'design_1_axi_dma_0_0' is unconnected for instance 'axi_dma_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:210]
+WARNING: [Synth 8-7023] instance 'axi_dma_0' of module 'design_1_axi_dma_0_0' has 43 connections declared, but only 40 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:210]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axi_smc_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_smc_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_smc_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_smc_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'M00_AXI_awprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+WARNING: [Synth 8-7071] port 'M00_AXI_wstrb' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+WARNING: [Synth 8-7071] port 'M00_AXI_arprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+WARNING: [Synth 8-7071] port 'M01_AXI_awprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+WARNING: [Synth 8-7071] port 'M01_AXI_arprot' of module 'design_1_axi_smc_0' is unconnected for instance 'axi_smc' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+WARNING: [Synth 8-7023] instance 'axi_smc' of module 'design_1_axi_smc_0' has 118 connections declared, but only 113 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:251]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axi_smc_1_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_smc_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axi_smc_1_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axi_smc_1_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_axis_data_fifo_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axis_data_fifo_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_axis_data_fifo_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_axis_data_fifo_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'm_axis_tstrb' of module 'design_1_axis_data_fifo_0_0' is unconnected for instance 'axis_data_fifo_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:404]
+WARNING: [Synth 8-7023] instance 'axis_data_fifo_0' of module 'design_1_axis_data_fifo_0_0' has 13 connections declared, but only 12 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:404]
+INFO: [Synth 8-6157] synthesizing module 'design_1_cic_compiler_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_cic_compiler_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_cic_compiler_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_cic_compiler_0_0_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_cic_compiler_0_1' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_cic_compiler_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_cic_compiler_0_1' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_cic_compiler_0_1_stub.v:6]
+INFO: [Synth 8-6157] synthesizing module 'design_1_ip_framer_0_1' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_ip_framer_0_1_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_ip_framer_0_1' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_ip_framer_0_1_stub.v:6]
+WARNING: [Synth 8-7071] port 's00_axis_tready' of module 'design_1_ip_framer_0_1' is unconnected for instance 'ip_framer_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:431]
+WARNING: [Synth 8-7071] port 's01_axis_tready' of module 'design_1_ip_framer_0_1' is unconnected for instance 'ip_framer_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:431]
+WARNING: [Synth 8-7023] instance 'ip_framer_0' of module 'design_1_ip_framer_0_1' has 23 connections declared, but only 21 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:431]
+INFO: [Synth 8-6157] synthesizing module 'design_1_proc_sys_reset_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_proc_sys_reset_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_proc_sys_reset_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_proc_sys_reset_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:453]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:453]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:453]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'design_1_proc_sys_reset_0_0' is unconnected for instance 'proc_sys_reset_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:453]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_0' of module 'design_1_proc_sys_reset_0_0' has 10 connections declared, but only 6 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:453]
+INFO: [Synth 8-6157] synthesizing module 'design_1_proc_sys_reset_1_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_proc_sys_reset_1_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_proc_sys_reset_1_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_proc_sys_reset_1_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'mb_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:460]
+WARNING: [Synth 8-7071] port 'bus_struct_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:460]
+WARNING: [Synth 8-7071] port 'peripheral_reset' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:460]
+WARNING: [Synth 8-7071] port 'interconnect_aresetn' of module 'design_1_proc_sys_reset_1_0' is unconnected for instance 'proc_sys_reset_1' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:460]
+WARNING: [Synth 8-7023] instance 'proc_sys_reset_1' of module 'design_1_proc_sys_reset_1_0' has 10 connections declared, but only 6 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:460]
+INFO: [Synth 8-6157] synthesizing module 'design_1_usp_rf_data_converter_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_usp_rf_data_converter_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_usp_rf_data_converter_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_usp_rf_data_converter_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'irq' of module 'design_1_usp_rf_data_converter_0_0' is unconnected for instance 'usp_rf_data_converter_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:467]
+WARNING: [Synth 8-7023] instance 'usp_rf_data_converter_0' of module 'design_1_usp_rf_data_converter_0_0' has 35 connections declared, but only 34 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:467]
+INFO: [Synth 8-6157] synthesizing module 'design_1_zynq_ultra_ps_e_0_0' [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_zynq_ultra_ps_e_0_0_stub.v:6]
+INFO: [Synth 8-6155] done synthesizing module 'design_1_zynq_ultra_ps_e_0_0' (0#1) [/home/twagner5/lab_06/lab_06.runs/synth_1/.Xil/Vivado-2000173-eecs-digital-40/realtime/design_1_zynq_ultra_ps_e_0_0_stub.v:6]
+WARNING: [Synth 8-7071] port 'saxigp2_bid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_arready' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_rid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_rdata' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_rresp' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_rlast' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'saxigp2_rvalid' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'emio_gpio_o' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7071] port 'emio_gpio_t' of module 'design_1_zynq_ultra_ps_e_0_0' is unconnected for instance 'zynq_ultra_ps_e_0' [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
+WARNING: [Synth 8-7023] instance 'zynq_ultra_ps_e_0' of module 'design_1_zynq_ultra_ps_e_0_0' has 127 connections declared, but only 118 given [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:502]
 INFO: [Synth 8-6155] done synthesizing module 'design_1' (0#1) [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/synth/design_1.v:13]
 INFO: [Synth 8-6155] done synthesizing module 'design_1_wrapper' (0#1) [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/hdl/design_1_wrapper.v:13]
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2941.621 ; gain = 420.828 ; free physical = 10626 ; free virtual = 14887
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2940.242 ; gain = 413.711 ; free physical = 14388 ; free virtual = 18543
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2956.465 ; gain = 435.672 ; free physical = 10626 ; free virtual = 14887
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2955.086 ; gain = 428.555 ; free physical = 14388 ; free virtual = 18543
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2956.465 ; gain = 435.672 ; free physical = 10626 ; free virtual = 14887
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 2955.086 ; gain = 428.555 ; free physical = 14388 ; free virtual = 18543
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 2956.465 ; gain = 0.000 ; free physical = 10626 ; free virtual = 14886
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 2955.086 ; gain = 0.000 ; free physical = 14388 ; free virtual = 18543
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
@@ -122,8 +129,6 @@ Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/desi
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0/design_1_axi_dma_0_0_in_context.xdc] for cell 'design_1_i/axi_dma_0'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/design_1_usp_rf_data_converter_0_0/design_1_usp_rf_data_converter_0_0_in_context.xdc] for cell 'design_1_i/usp_rf_data_converter_0'
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/design_1_usp_rf_data_converter_0_0/design_1_usp_rf_data_converter_0_0_in_context.xdc] for cell 'design_1_i/usp_rf_data_converter_0'
-Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_in_context.xdc] for cell 'design_1_i/clk_wiz_0'
-Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_in_context.xdc] for cell 'design_1_i/clk_wiz_0'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1/design_1_ip_framer_0_1_in_context.xdc] for cell 'design_1_i/ip_framer_0'
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1/design_1_ip_framer_0_1_in_context.xdc] for cell 'design_1_i/ip_framer_0'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axis_data_fifo_0_0/design_1_axis_data_fifo_0_0/design_1_axis_data_fifo_0_0_in_context.xdc] for cell 'design_1_i/axis_data_fifo_0'
@@ -136,6 +141,10 @@ Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/desi
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_0/design_1_axi_smc_0/design_1_axi_smc_0_in_context.xdc] for cell 'design_1_i/axi_smc'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/design_1_axi_smc_1_0/design_1_axi_smc_1_0_in_context.xdc] for cell 'design_1_i/axi_smc_1'
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/design_1_axi_smc_1_0/design_1_axi_smc_1_0_in_context.xdc] for cell 'design_1_i/axi_smc_1'
+Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0_in_context.xdc] for cell 'design_1_i/cic_compiler_0'
+Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0_in_context.xdc] for cell 'design_1_i/cic_compiler_0'
+Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_1/design_1_cic_compiler_0_1/design_1_cic_compiler_0_0_in_context.xdc] for cell 'design_1_i/cic_compiler_1'
+Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_1/design_1_cic_compiler_0_1/design_1_cic_compiler_0_0_in_context.xdc] for cell 'design_1_i/cic_compiler_1'
 Parsing XDC File [/home/twagner5/lab_06/lab_06.srcs/constrs_1/new/base.xdc]
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.srcs/constrs_1/new/base.xdc]
 INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [/home/twagner5/lab_06/lab_06.srcs/constrs_1/new/base.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/design_1_wrapper_propImpl.xdc].
@@ -144,15 +153,15 @@ Parsing XDC File [/home/twagner5/lab_06/lab_06.runs/synth_1/dont_touch.xdc]
 Finished Parsing XDC File [/home/twagner5/lab_06/lab_06.runs/synth_1/dont_touch.xdc]
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3005.391 ; gain = 0.000 ; free physical = 10653 ; free virtual = 14914
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3010.098 ; gain = 0.000 ; free physical = 14409 ; free virtual = 18564
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3005.426 ; gain = 0.000 ; free physical = 10653 ; free virtual = 14914
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3010.133 ; gain = 0.000 ; free physical = 14410 ; free virtual = 18565
 INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
 INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3005.426 ; gain = 484.633 ; free physical = 10678 ; free virtual = 14939
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3010.133 ; gain = 483.602 ; free physical = 14466 ; free virtual = 18622
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
@@ -160,16 +169,16 @@ Start Loading Part and Timing Information
 Loading part: xczu48dr-ffvg1517-2-e
 INFO: [Synth 8-6742] Reading net delay rules and data
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 3013.395 ; gain = 492.602 ; free physical = 10678 ; free virtual = 14939
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3018.102 ; gain = 491.570 ; free physical = 14466 ; free virtual = 18622
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3013.395 ; gain = 492.602 ; free physical = 10678 ; free virtual = 14939
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3018.102 ; gain = 491.570 ; free physical = 14466 ; free virtual = 18622
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3013.395 ; gain = 492.602 ; free physical = 10679 ; free virtual = 14941
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 3018.102 ; gain = 491.570 ; free physical = 14466 ; free virtual = 18623
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
@@ -192,25 +201,25 @@ Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3013.395 ; gain = 492.602 ; free physical = 10687 ; free virtual = 14953
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3018.102 ; gain = 491.570 ; free physical = 14489 ; free virtual = 18651
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3507.273 ; gain = 986.480 ; free physical = 10265 ; free virtual = 14542
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3514.137 ; gain = 987.605 ; free physical = 14106 ; free virtual = 18267
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3507.273 ; gain = 986.480 ; free physical = 10265 ; free virtual = 14542
+Finished Timing Optimization : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3514.137 ; gain = 987.605 ; free physical = 14098 ; free virtual = 18259
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3518.289 ; gain = 997.496 ; free physical = 10257 ; free virtual = 14534
+Finished Technology Mapping : Time (s): cpu = 00:00:16 ; elapsed = 00:00:17 . Memory (MB): peak = 3525.152 ; gain = 998.621 ; free physical = 14090 ; free virtual = 18251
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -228,37 +237,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -272,12 +281,13 @@ Report BlackBoxes:
 |2     |design_1_axi_smc_0                 |         1|
 |3     |design_1_axi_smc_1_0               |         1|
 |4     |design_1_axis_data_fifo_0_0        |         1|
-|5     |design_1_clk_wiz_0_0               |         1|
-|6     |design_1_ip_framer_0_1             |         1|
-|7     |design_1_proc_sys_reset_0_0        |         1|
-|8     |design_1_proc_sys_reset_1_0        |         1|
-|9     |design_1_usp_rf_data_converter_0_0 |         1|
-|10    |design_1_zynq_ultra_ps_e_0_0       |         1|
+|5     |design_1_cic_compiler_0_0          |         1|
+|6     |design_1_cic_compiler_0_1          |         1|
+|7     |design_1_ip_framer_0_1             |         1|
+|8     |design_1_proc_sys_reset_0_0        |         1|
+|9     |design_1_proc_sys_reset_1_0        |         1|
+|10    |design_1_usp_rf_data_converter_0_0 |         1|
+|11    |design_1_zynq_ultra_ps_e_0_0       |         1|
 +------+-----------------------------------+----------+
 
 Report Cell Usage: 
@@ -288,40 +298,40 @@ Report Cell Usage:
 |2     |design_1_axi_smc                 |     1|
 |3     |design_1_axi_smc_1               |     1|
 |4     |design_1_axis_data_fifo_0        |     1|
-|5     |design_1_clk_wiz_0               |     1|
-|6     |design_1_ip_framer_0             |     1|
-|7     |design_1_proc_sys_reset_0        |     1|
-|8     |design_1_proc_sys_reset_1        |     1|
-|9     |design_1_usp_rf_data_converter_0 |     1|
-|10    |design_1_zynq_ultra_ps_e_0       |     1|
-|11    |IBUF                             |     4|
-|12    |OBUF                             |     4|
+|5     |design_1_cic_compiler_0          |     2|
+|7     |design_1_ip_framer_0             |     1|
+|8     |design_1_proc_sys_reset_0        |     1|
+|9     |design_1_proc_sys_reset_1        |     1|
+|10    |design_1_usp_rf_data_converter_0 |     1|
+|11    |design_1_zynq_ultra_ps_e_0       |     1|
+|12    |IBUF                             |     4|
+|13    |OBUF                             |     4|
 +------+---------------------------------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10114 ; free virtual = 14391
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:18 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 ---------------------------------------------------------------------------------
 Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 3680.102 ; gain = 1110.348 ; free physical = 10113 ; free virtual = 14391
-Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 3680.102 ; gain = 1159.309 ; free physical = 10113 ; free virtual = 14391
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 3686.965 ; gain = 1105.387 ; free physical = 13961 ; free virtual = 18122
+Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:19 . Memory (MB): peak = 3686.965 ; gain = 1160.434 ; free physical = 13961 ; free virtual = 18122
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3680.102 ; gain = 0.000 ; free physical = 10264 ; free virtual = 14541
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3686.965 ; gain = 0.000 ; free physical = 14129 ; free virtual = 18290
 INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
 INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3680.102 ; gain = 0.000 ; free physical = 10269 ; free virtual = 14546
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3686.965 ; gain = 0.000 ; free physical = 14132 ; free virtual = 18293
 INFO: [Project 1-111] Unisim Transformation Summary:
   A total of 4 instances were transformed.
   IBUF => IBUF (IBUFCTRL, INBUF): 4 instances
 
-Synth Design complete | Checksum: aa2ac483
+Synth Design complete | Checksum: 1808d260
 INFO: [Common 17-83] Releasing license: Synthesis
-50 Infos, 34 Warnings, 0 Critical Warnings and 0 Errors encountered.
+52 Infos, 39 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 3680.102 ; gain = 2097.945 ; free physical = 10271 ; free virtual = 14549
-INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2806.729; main = 2806.729; forked = 275.063
-INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3969.262; main = 3633.789; forked = 963.867
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3680.102 ; gain = 0.000 ; free physical = 10276 ; free virtual = 14553
+synth_design: Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 3686.965 ; gain = 2105.945 ; free physical = 14132 ; free virtual = 18293
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2763.233; main = 2763.233; forked = 260.754
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3973.973; main = 3640.652; forked = 963.871
+Write ShapeDB Complete: Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 3686.965 ; gain = 0.000 ; free physical = 14132 ; free virtual = 18293
 INFO: [Common 17-1381] The checkpoint '/home/twagner5/lab_06/lab_06.runs/synth_1/design_1_wrapper.dcp' has been generated.
 INFO: [Vivado 12-24828] Executing command : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Wed Oct 15 19:40:23 2025...
+INFO: [Common 17-206] Exiting Vivado at Thu Oct 23 20:14:04 2025...

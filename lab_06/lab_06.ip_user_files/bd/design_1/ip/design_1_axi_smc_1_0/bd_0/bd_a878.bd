@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x372AD4F57E91E5C6",
+      "boundary_crc": "0x372AD4F5F4CD4667",
       "design_src": "SBD",
       "device": "xczu48dr-ffvg1517-2-e",
       "name": "bd_a878",
@@ -111,7 +111,7 @@
             "value_src": "default"
           },
           "MAX_BURST_LENGTH": {
-            "value": "16",
+            "value": "32",
             "value_src": "user_prop"
           },
           "NUM_READ_OUTSTANDING": {
@@ -252,7 +252,7 @@
             "value_src": "default"
           },
           "MAX_BURST_LENGTH": {
-            "value": "4"
+            "value": "8"
           },
           "NUM_READ_OUTSTANDING": {
             "value": "2"
@@ -1733,7 +1733,7 @@
                 "value": "0"
               },
               "M_MAX_BURST_LENGTH": {
-                "value": "4"
+                "value": "8"
               },
               "M_PROTOCOL": {
                 "value": "AXI4"

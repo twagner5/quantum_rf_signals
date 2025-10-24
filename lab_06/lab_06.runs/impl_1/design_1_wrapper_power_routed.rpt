@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ----------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date             : Wed Oct 15 19:43:31 2025
+| Date             : Thu Oct 23 20:17:14 2025
 | Host             : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 | Command          : report_power -file design_1_wrapper_power_routed.rpt -pb design_1_wrapper_power_summary_routed.pb -rpx design_1_wrapper_power_routed.rpx
 | Design           : design_1_wrapper
@@ -30,14 +30,14 @@ Table of Contents
 ----------
 
 +--------------------------+--------------+
-| Total On-Chip Power (W)  | 4.806        |
+| Total On-Chip Power (W)  | 5.304        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 3.522        |
-| Device Static (W)        | 1.283        |
+| Dynamic (W)              | 4.018        |
+| Device Static (W)        | 1.286        |
 | Effective TJA (C/W)      | 0.8          |
-| Max Ambient (C)          | 96.0         |
-| Junction Temperature (C) | 29.0         |
+| Max Ambient (C)          | 95.5         |
+| Junction Temperature (C) | 29.5         |
 | Confidence Level         | Low          |
 | Setting File             | ---          |
 | Simulation Activity File | ---          |
@@ -52,27 +52,27 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.066 |       13 |       --- |             --- |
-| CLB Logic                |     0.030 |    23077 |       --- |             --- |
-|   LUT as Logic           |     0.018 |     8980 |    425280 |            2.11 |
-|   LUT as Distributed RAM |     0.008 |      156 |    213600 |            0.07 |
-|   LUT as Shift Register  |     0.003 |      628 |    213600 |            0.29 |
-|   Register               |     0.001 |     9760 |    850560 |            1.15 |
-|   CARRY8                 |    <0.001 |       55 |     53160 |            0.10 |
-|   Others                 |     0.000 |      905 |       --- |             --- |
-|   F7/F8 Muxes            |     0.000 |       50 |    425280 |            0.01 |
-| Signals                  |     0.037 |    18570 |       --- |             --- |
-| Block RAM                |     0.003 |      3.5 |      1080 |            0.32 |
-| RFAMS                    |     1.599 |        8 |       --- |             --- |
+| Clocks                   |     0.041 |       11 |       --- |             --- |
+| CLB Logic                |     0.021 |    24130 |       --- |             --- |
+|   LUT as Logic           |     0.012 |     8933 |    425280 |            2.10 |
+|   LUT as Distributed RAM |     0.005 |      156 |    213600 |            0.07 |
+|   LUT as Shift Register  |     0.003 |      771 |    213600 |            0.36 |
+|   Register               |    <0.001 |    10353 |    850560 |            1.22 |
+|   CARRY8                 |    <0.001 |       57 |     53160 |            0.11 |
+|   Others                 |     0.000 |     1091 |       --- |             --- |
+|   F7/F8 Muxes            |     0.000 |       61 |    425280 |            0.01 |
+| Signals                  |     0.028 |    19629 |       --- |             --- |
+| Block RAM                |     0.001 |      3.5 |      1080 |            0.32 |
+| RFAMS                    |     1.539 |        8 |       --- |             --- |
 |   RFDAC                  |     1.018 |        4 |         4 |          100.00 |
-|   RFADC                  |     0.581 |        4 |         4 |          100.00 |
-| MMCM                     |     0.000 |        0 |       --- |             --- |
-| I/O                      |     0.004 |        8 |       347 |            2.31 |
-| PS8                      |     1.784 |        1 |       --- |             --- |
-| Static Power             |     1.283 |          |           |                 |
-|   PS Static              |     0.101 |          |           |                 |
-|   PL Static              |     1.182 |          |           |                 |
-| Total                    |     4.806 |          |           |                 |
+|   RFADC                  |     0.521 |        4 |         4 |          100.00 |
+| DSPs                     |     0.003 |       16 |      4272 |            0.37 |
+| I/O                      |     0.002 |        8 |       347 |            2.31 |
+| PS8                      |     2.382 |        1 |       --- |             --- |
+| Static Power             |     1.286 |          |           |                 |
+|   PS Static              |     0.099 |          |           |                 |
+|   PL Static              |     1.188 |          |           |                 |
+| Total                    |     5.304 |          |           |                 |
 +--------------------------+-----------+----------+-----------+-----------------+
 
 
@@ -82,41 +82,41 @@ Table of Contents
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source           | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +------------------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint           |       0.850 |     0.471 |       0.160 |      0.311 |       NA    | Unspecified | NA         |
+| Vccint           |       0.850 |     0.428 |       0.111 |      0.317 |       NA    | Unspecified | NA         |
 | Vccint_io        |       0.850 |     0.071 |       0.000 |      0.071 |       NA    | Unspecified | NA         |
-| Vccbram          |       0.850 |     0.005 |       0.000 |      0.004 |       NA    | Unspecified | NA         |
+| Vccbram          |       0.850 |     0.005 |       0.000 |      0.005 |       NA    | Unspecified | NA         |
 | Vccaux           |       1.800 |     0.279 |       0.000 |      0.279 |       NA    | Unspecified | NA         |
-| Vccaux_io        |       1.800 |     0.059 |       0.001 |      0.058 |       NA    | Unspecified | NA         |
+| Vccaux_io        |       1.800 |     0.058 |       0.001 |      0.058 |       NA    | Unspecified | NA         |
 | Vcco33           |       3.300 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco25           |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
-| Vcco18           |       1.800 |     0.001 |       0.001 |      0.000 |       NA    | Unspecified | NA         |
+| Vcco18           |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15           |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco135          |       1.350 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco12           |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco10           |       1.000 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vccadc           |       1.800 |     0.008 |       0.000 |      0.008 |       NA    | Unspecified | NA         |
-| VCC_PSINTFP      |       0.850 |     0.580 |       0.546 |      0.034 |       NA    | Unspecified | NA         |
-| VCC_PSINTLP      |       0.850 |     0.228 |       0.221 |      0.007 |       NA    | Unspecified | NA         |
-| VPS_MGTRAVCC     |       0.850 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCC_PSINTFP_DDR  |       0.850 |     0.549 |       0.544 |      0.004 |       NA    | Unspecified | NA         |
-| VCC_PSPLL        |       1.200 |     0.069 |       0.067 |      0.002 |       NA    | Unspecified | NA         |
-| VPS_MGTRAVTT     |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCCO_PSDDR_504   |       1.200 |     0.525 |       0.491 |      0.034 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP      |       0.850 |     0.515 |       0.480 |      0.034 |       NA    | Unspecified | NA         |
+| VCC_PSINTLP      |       0.850 |     0.271 |       0.264 |      0.007 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVCC     |       0.850 |     0.135 |       0.134 |      0.001 |       NA    | Unspecified | NA         |
+| VCC_PSINTFP_DDR  |       0.850 |     0.821 |       0.816 |      0.004 |       NA    | Unspecified | NA         |
+| VCC_PSPLL        |       1.200 |     0.073 |       0.071 |      0.002 |       NA    | Unspecified | NA         |
+| VPS_MGTRAVTT     |       1.800 |     0.034 |       0.033 |      0.001 |       NA    | Unspecified | NA         |
+| VCCO_PSDDR_504   |       1.200 |     0.677 |       0.643 |      0.034 |       NA    | Unspecified | NA         |
 | VCC_PSAUX        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
 | VCC_PSBATT       |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | VCC_PSDDR_PLL    |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCCO_PSIO0_500   |       3.300 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCCO_PSIO1_501   |       3.300 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCCO_PSIO2_502   |       3.300 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
-| VCCO_PSIO3_503   |       3.300 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
+| VCCO_PSIO0_500   |       3.300 |     0.008 |       0.007 |      0.001 |       NA    | Unspecified | NA         |
+| VCCO_PSIO1_501   |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
+| VCCO_PSIO2_502   |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
+| VCCO_PSIO3_503   |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | VCC_PSADC        |       1.800 |     0.002 |       0.000 |      0.002 |       NA    | Unspecified | NA         |
-| VCCINT_AMS       |       0.850 |     1.350 |       1.326 |      0.024 |       NA    | Unspecified | NA         |
+| VCCINT_AMS       |       0.850 |     1.297 |       1.272 |      0.024 |       NA    | Unspecified | NA         |
 | DACAVCC          |       0.925 |     0.011 |       0.000 |      0.011 |       NA    | Unspecified | NA         |
 | DACAVCCAUX       |       1.800 |     0.001 |       0.000 |      0.001 |       NA    | Unspecified | NA         |
 | DACAVTT          |       2.500 |     0.010 |       0.000 |      0.010 |       NA    | Unspecified | NA         |
-| ADCAVCC          |       0.925 |     0.285 |       0.173 |      0.111 |       NA    | Unspecified | NA         |
-| ADCAVCCAUX       |       1.800 |     0.200 |       0.173 |      0.027 |       NA    | Unspecified | NA         |
-| VCCSDFEC         |       0.850 |     0.030 |       0.000 |      0.030 |       NA    | Unspecified | NA         |
+| ADCAVCC          |       0.925 |     0.275 |       0.163 |      0.112 |       NA    | Unspecified | NA         |
+| ADCAVCCAUX       |       1.800 |     0.197 |       0.170 |      0.027 |       NA    | Unspecified | NA         |
+| VCCSDFEC         |       0.850 |     0.031 |       0.000 |      0.031 |       NA    | Unspecified | NA         |
 | VMGTAVCC (GTY)   |       0.900 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | VMGTAVTT (GTY)   |       1.200 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | VMGTVCCAUX (GTY) |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -160,13 +160,12 @@ Table of Contents
 2.2 Clock Constraints
 ---------------------
 
-+---------------------------------+----------------------------------------------------------------------------------------------------+-----------------+
-| Clock                           | Domain                                                                                             | Constraint (ns) |
-+---------------------------------+----------------------------------------------------------------------------------------------------+-----------------+
-| RFADC2_CLK                      | design_1_i/usp_rf_data_converter_0/inst/i_design_1_usp_rf_data_converter_0_0_bufg_gt_ctrl/clk_adc2 |            86.8 |
-| clk_out1_design_1_clk_wiz_0_0_1 | design_1_i/clk_wiz_0/inst/clk_out1_design_1_clk_wiz_0_0                                            |             6.8 |
-| clk_pl_0                        | design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]                                             |             6.7 |
-+---------------------------------+----------------------------------------------------------------------------------------------------+-----------------+
++------------+----------------------------------------------------------------------------------------------------+-----------------+
+| Clock      | Domain                                                                                             | Constraint (ns) |
++------------+----------------------------------------------------------------------------------------------------+-----------------+
+| RFADC2_CLK | design_1_i/usp_rf_data_converter_0/inst/design_1_usp_rf_data_converter_0_0_rf_wrapper_i/clk_adc2_i |            15.6 |
+| clk_pl_0   | design_1_i/zynq_ultra_ps_e_0/inst/pl_clk_unbuffered[0]                                             |            10.0 |
++------------+----------------------------------------------------------------------------------------------------+-----------------+
 
 
 3. Detailed Reports
@@ -178,22 +177,24 @@ Table of Contents
 +-----------------------------+-----------+
 | Name                        | Power (W) |
 +-----------------------------+-----------+
-| design_1_wrapper            |     3.522 |
-|   design_1_i                |     3.519 |
-|     axi_dma_0               |     0.010 |
-|       U0                    |     0.010 |
-|     axi_smc                 |     0.052 |
-|       inst                  |     0.052 |
-|     axi_smc_1               |     0.015 |
-|       inst                  |     0.015 |
-|     axis_data_fifo_0        |     0.007 |
-|       inst                  |     0.007 |
-|     ip_framer_0             |     0.002 |
+| design_1_wrapper            |     4.018 |
+|   design_1_i                |     4.015 |
+|     axi_dma_0               |     0.007 |
+|       U0                    |     0.007 |
+|     axi_smc                 |     0.034 |
+|       inst                  |     0.034 |
+|     axi_smc_1               |     0.010 |
+|       inst                  |     0.010 |
+|     axis_data_fifo_0        |     0.002 |
 |       inst                  |     0.002 |
-|     usp_rf_data_converter_0 |     1.646 |
-|       inst                  |     1.646 |
-|     zynq_ultra_ps_e_0       |     1.786 |
-|       inst                  |     1.786 |
+|     cic_compiler_0          |     0.004 |
+|       U0                    |     0.004 |
+|     cic_compiler_1          |     0.004 |
+|       U0                    |     0.004 |
+|     usp_rf_data_converter_0 |     1.570 |
+|       inst                  |     1.570 |
+|     zynq_ultra_ps_e_0       |     2.383 |
+|       inst                  |     2.383 |
 +-----------------------------+-----------+
 
 

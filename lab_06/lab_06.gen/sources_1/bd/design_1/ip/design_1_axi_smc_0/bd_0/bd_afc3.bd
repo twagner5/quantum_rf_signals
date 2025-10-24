@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x90636D533E27DA03",
+      "boundary_crc": "0x90636D537618001E",
       "design_src": "SBD",
       "device": "xczu48dr-ffvg1517-2-e",
       "name": "bd_afc3",
@@ -115,7 +115,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "149998505",
+            "value": "99999985",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -256,7 +256,7 @@
             "value_src": "auto_prop"
           },
           "FREQ_HZ": {
-            "value": "149998505",
+            "value": "99999985",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -397,7 +397,7 @@
             "value_src": "default"
           },
           "FREQ_HZ": {
-            "value": "149998505",
+            "value": "99999985",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -523,7 +523,7 @@
             "value_src": "default"
           },
           "FREQ_HZ": {
-            "value": "149998505",
+            "value": "99999985",
             "value_src": "user_prop"
           },
           "HAS_BRESP": {
@@ -637,7 +637,7 @@
             "value_src": "default_prop"
           },
           "FREQ_HZ": {
-            "value": "149998505",
+            "value": "99999985",
             "value_src": "user_prop"
           },
           "FREQ_TOLERANCE_HZ": {

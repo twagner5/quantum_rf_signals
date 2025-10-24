@@ -172,7 +172,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S_AXI.FREQ_HZ">149998505</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S_AXI.FREQ_HZ">99999985</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -460,7 +460,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S_AXI_ACLK.FREQ_HZ">149998505</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.S_AXI_ACLK.FREQ_HZ">99999985</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -3679,7 +3679,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M2_AXIS_ACLK.FREQ_HZ">147456000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M2_AXIS_ACLK.FREQ_HZ">64000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -3706,7 +3706,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>CLK_DOMAIN</spirit:name>
-          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M2_AXIS_ACLK.CLK_DOMAIN">design_1_clk_wiz_0_0_clk_out1</spirit:value>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M2_AXIS_ACLK.CLK_DOMAIN">design_1_usp_rf_data_converter_0_0_clk_adc2</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -3847,7 +3847,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M20_AXIS.FREQ_HZ">147456000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M20_AXIS.FREQ_HZ">64000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -3865,7 +3865,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>CLK_DOMAIN</spirit:name>
-          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M20_AXIS.CLK_DOMAIN">design_1_clk_wiz_0_0_clk_out1</spirit:value>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M20_AXIS.CLK_DOMAIN">design_1_usp_rf_data_converter_0_0_clk_adc2</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4006,7 +4006,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M21_AXIS.FREQ_HZ">147456000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M21_AXIS.FREQ_HZ">64000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -4024,7 +4024,7 @@
         </spirit:parameter>
         <spirit:parameter>
           <spirit:name>CLK_DOMAIN</spirit:name>
-          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M21_AXIS.CLK_DOMAIN">design_1_clk_wiz_0_0_clk_out1</spirit:value>
+          <spirit:value spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.M21_AXIS.CLK_DOMAIN">design_1_usp_rf_data_converter_0_0_clk_adc2</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -10144,7 +10144,7 @@
       <spirit:parameters>
         <spirit:parameter>
           <spirit:name>FREQ_HZ</spirit:name>
-          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.CLK_ADC2.FREQ_HZ">11520000</spirit:value>
+          <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="BUSIFPARAM_VALUE.CLK_ADC2.FREQ_HZ">64000000</spirit:value>
           <spirit:vendorExtensions>
             <xilinx:parameterInfo>
               <xilinx:parameterUsage>none</xilinx:parameterUsage>
@@ -19202,11 +19202,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Oct 15 22:56:28 UTC 2025</spirit:value>
+            <spirit:value>Thu Oct 23 23:18:20 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:b1618fe2</spirit:value>
+            <spirit:value>9:ebeb9ede</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19221,11 +19221,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Oct 15 22:56:28 UTC 2025</spirit:value>
+            <spirit:value>Thu Oct 23 23:18:19 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:38a74ae2</spirit:value>
+            <spirit:value>9:d8b342ac</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19236,7 +19236,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:38a74ae2</spirit:value>
+            <spirit:value>9:d8b342ac</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19249,8 +19249,12 @@
         </spirit:fileSetRef>
         <spirit:parameters>
           <spirit:parameter>
+            <spirit:name>GENtimestamp</spirit:name>
+            <spirit:value>Thu Oct 23 23:20:15 UTC 2025</spirit:value>
+          </spirit:parameter>
+          <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:38a74ae2</spirit:value>
+            <spirit:value>9:d8b342ac</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19261,7 +19265,7 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:38a74ae2</spirit:value>
+            <spirit:value>9:d8b342ac</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19277,11 +19281,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Oct 15 22:56:28 UTC 2025</spirit:value>
+            <spirit:value>Thu Oct 23 23:18:19 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:b1618fe2</spirit:value>
+            <spirit:value>9:ebeb9ede</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -19297,11 +19301,11 @@
         <spirit:parameters>
           <spirit:parameter>
             <spirit:name>GENtimestamp</spirit:name>
-            <spirit:value>Wed Oct 15 22:56:28 UTC 2025</spirit:value>
+            <spirit:value>Thu Oct 23 23:18:19 UTC 2025</spirit:value>
           </spirit:parameter>
           <spirit:parameter>
             <spirit:name>outputProductCRC</spirit:name>
-            <spirit:value>9:38a74ae2</spirit:value>
+            <spirit:value>9:d8b342ac</spirit:value>
           </spirit:parameter>
         </spirit:parameters>
       </spirit:view>
@@ -47498,7 +47502,7 @@
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_Sampling_Rate</spirit:name>
-        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Sampling_Rate">1.47456</spirit:value>
+        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Sampling_Rate">1.024</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_Fs_Max</spirit:name>
@@ -47510,23 +47514,23 @@
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_Outclk_Freq</spirit:name>
-        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Outclk_Freq">11.520</spirit:value>
+        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Outclk_Freq">64.000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="long">
         <spirit:name>C_ADC2_FBDIV</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_FBDIV">24</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_FBDIV">25</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="long">
         <spirit:name>C_ADC2_OutDiv</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_OutDiv">8</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_OutDiv">12</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_Vco</spirit:name>
-        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Vco">11796.480000000001</spirit:value>
+        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Vco">12288.0</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_Fabric_Freq</spirit:name>
-        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Fabric_Freq">147.456</spirit:value>
+        <spirit:value spirit:format="float" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Fabric_Freq">64.000</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="float">
         <spirit:name>C_ADC2_OBS_Fabric_Freq</spirit:name>
@@ -47554,7 +47558,7 @@
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC2_Decimation</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Decimation">10</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC2_Decimation">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC2_Clock_Source</spirit:name>
@@ -47582,11 +47586,11 @@
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_Decimation_Mode20</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_Decimation_Mode20">10</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_Decimation_Mode20">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_OBS_Decimation_Mode20</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_OBS_Decimation_Mode20">10</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_OBS_Decimation_Mode20">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_CalOpt_Mode20</spirit:name>
@@ -47662,11 +47666,11 @@
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_Decimation_Mode21</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_Decimation_Mode21">10</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_Decimation_Mode21">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_OBS_Decimation_Mode21</spirit:name>
-        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_OBS_Decimation_Mode21">10</spirit:value>
+        <spirit:value spirit:format="long" spirit:resolve="generated" spirit:id="MODELPARAM_VALUE.C_ADC_OBS_Decimation_Mode21">16</spirit:value>
       </spirit:modelParameter>
       <spirit:modelParameter spirit:dataType="integer">
         <spirit:name>C_ADC_CalOpt_Mode21</spirit:name>
@@ -49688,15 +49692,28 @@
   </spirit:model>
   <spirit:choices>
     <spirit:choice>
-      <spirit:name>choice_list_231d7f81</spirit:name>
-      <spirit:enumeration>11.520</spirit:enumeration>
-      <spirit:enumeration>23.040</spirit:enumeration>
-      <spirit:enumeration>46.080</spirit:enumeration>
-      <spirit:enumeration>92.160</spirit:enumeration>
+      <spirit:name>choice_list_1e7e6c43</spirit:name>
+      <spirit:enumeration>16.000</spirit:enumeration>
+      <spirit:enumeration>32.000</spirit:enumeration>
+      <spirit:enumeration>64.000</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
       <spirit:name>choice_list_43b6ede9</spirit:name>
       <spirit:enumeration>2000.000</spirit:enumeration>
+    </spirit:choice>
+    <spirit:choice>
+      <spirit:name>choice_list_4f6477d0</spirit:name>
+      <spirit:enumeration>2</spirit:enumeration>
+      <spirit:enumeration>3</spirit:enumeration>
+      <spirit:enumeration>4</spirit:enumeration>
+      <spirit:enumeration>5</spirit:enumeration>
+      <spirit:enumeration>6</spirit:enumeration>
+      <spirit:enumeration>7</spirit:enumeration>
+      <spirit:enumeration>8</spirit:enumeration>
+      <spirit:enumeration>9</spirit:enumeration>
+      <spirit:enumeration>10</spirit:enumeration>
+      <spirit:enumeration>11</spirit:enumeration>
+      <spirit:enumeration>12</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
       <spirit:name>choice_list_5b37c775</spirit:name>
@@ -49714,188 +49731,201 @@
       <spirit:enumeration>12</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
-      <spirit:name>choice_list_6e6ffc89</spirit:name>
-      <spirit:enumeration>102.578</spirit:enumeration>
-      <spirit:enumeration>102.876</spirit:enumeration>
-      <spirit:enumeration>103.478</spirit:enumeration>
-      <spirit:enumeration>104.087</spirit:enumeration>
-      <spirit:enumeration>104.394</spirit:enumeration>
-      <spirit:enumeration>105.326</spirit:enumeration>
-      <spirit:enumeration>105.326</spirit:enumeration>
-      <spirit:enumeration>106.275</spirit:enumeration>
-      <spirit:enumeration>106.595</spirit:enumeration>
-      <spirit:enumeration>107.241</spirit:enumeration>
-      <spirit:enumeration>107.895</spirit:enumeration>
-      <spirit:enumeration>108.225</spirit:enumeration>
-      <spirit:enumeration>109.227</spirit:enumeration>
-      <spirit:enumeration>109.227</spirit:enumeration>
-      <spirit:enumeration>110.248</spirit:enumeration>
-      <spirit:enumeration>110.592</spirit:enumeration>
-      <spirit:enumeration>111.288</spirit:enumeration>
-      <spirit:enumeration>111.992</spirit:enumeration>
-      <spirit:enumeration>112.347</spirit:enumeration>
-      <spirit:enumeration>113.428</spirit:enumeration>
-      <spirit:enumeration>113.428</spirit:enumeration>
-      <spirit:enumeration>114.529</spirit:enumeration>
-      <spirit:enumeration>114.901</spirit:enumeration>
-      <spirit:enumeration>115.652</spirit:enumeration>
-      <spirit:enumeration>116.413</spirit:enumeration>
-      <spirit:enumeration>116.797</spirit:enumeration>
-      <spirit:enumeration>117.965</spirit:enumeration>
-      <spirit:enumeration>117.965</spirit:enumeration>
-      <spirit:enumeration>119.156</spirit:enumeration>
-      <spirit:enumeration>119.559</spirit:enumeration>
-      <spirit:enumeration>120.372</spirit:enumeration>
-      <spirit:enumeration>121.197</spirit:enumeration>
-      <spirit:enumeration>121.613</spirit:enumeration>
+      <spirit:name>choice_list_685b67f3</spirit:name>
+      <spirit:enumeration>103.261</spirit:enumeration>
+      <spirit:enumeration>103.434</spirit:enumeration>
+      <spirit:enumeration>104.136</spirit:enumeration>
+      <spirit:enumeration>104.490</spirit:enumeration>
+      <spirit:enumeration>105.026</spirit:enumeration>
+      <spirit:enumeration>105.567</spirit:enumeration>
+      <spirit:enumeration>105.931</spirit:enumeration>
+      <spirit:enumeration>106.667</spirit:enumeration>
+      <spirit:enumeration>106.852</spirit:enumeration>
+      <spirit:enumeration>107.790</spirit:enumeration>
+      <spirit:enumeration>107.790</spirit:enumeration>
+      <spirit:enumeration>108.743</spirit:enumeration>
+      <spirit:enumeration>108.936</spirit:enumeration>
+      <spirit:enumeration>109.714</spirit:enumeration>
+      <spirit:enumeration>110.108</spirit:enumeration>
+      <spirit:enumeration>110.703</spirit:enumeration>
+      <spirit:enumeration>111.304</spirit:enumeration>
+      <spirit:enumeration>111.709</spirit:enumeration>
+      <spirit:enumeration>112.528</spirit:enumeration>
+      <spirit:enumeration>112.734</spirit:enumeration>
+      <spirit:enumeration>113.778</spirit:enumeration>
+      <spirit:enumeration>113.778</spirit:enumeration>
+      <spirit:enumeration>114.841</spirit:enumeration>
+      <spirit:enumeration>115.056</spirit:enumeration>
+      <spirit:enumeration>115.925</spirit:enumeration>
+      <spirit:enumeration>116.364</spirit:enumeration>
+      <spirit:enumeration>117.029</spirit:enumeration>
+      <spirit:enumeration>117.701</spirit:enumeration>
+      <spirit:enumeration>118.154</spirit:enumeration>
+      <spirit:enumeration>119.070</spirit:enumeration>
+      <spirit:enumeration>119.301</spirit:enumeration>
+      <spirit:enumeration>120.471</spirit:enumeration>
+      <spirit:enumeration>120.471</spirit:enumeration>
+      <spirit:enumeration>121.663</spirit:enumeration>
+      <spirit:enumeration>121.905</spirit:enumeration>
       <spirit:enumeration>122.880</spirit:enumeration>
-      <spirit:enumeration>122.880</spirit:enumeration>
-      <spirit:enumeration>124.174</spirit:enumeration>
-      <spirit:enumeration>124.611</spirit:enumeration>
-      <spirit:enumeration>125.495</spirit:enumeration>
-      <spirit:enumeration>126.391</spirit:enumeration>
-      <spirit:enumeration>126.844</spirit:enumeration>
-      <spirit:enumeration>128.223</spirit:enumeration>
-      <spirit:enumeration>128.223</spirit:enumeration>
-      <spirit:enumeration>129.632</spirit:enumeration>
-      <spirit:enumeration>130.108</spirit:enumeration>
-      <spirit:enumeration>131.072</spirit:enumeration>
-      <spirit:enumeration>132.050</spirit:enumeration>
-      <spirit:enumeration>132.545</spirit:enumeration>
-      <spirit:enumeration>134.051</spirit:enumeration>
-      <spirit:enumeration>134.051</spirit:enumeration>
-      <spirit:enumeration>135.592</spirit:enumeration>
-      <spirit:enumeration>136.113</spirit:enumeration>
-      <spirit:enumeration>137.168</spirit:enumeration>
-      <spirit:enumeration>138.240</spirit:enumeration>
-      <spirit:enumeration>138.782</spirit:enumeration>
-      <spirit:enumeration>140.434</spirit:enumeration>
-      <spirit:enumeration>140.434</spirit:enumeration>
-      <spirit:enumeration>142.126</spirit:enumeration>
-      <spirit:enumeration>142.699</spirit:enumeration>
-      <spirit:enumeration>143.860</spirit:enumeration>
-      <spirit:enumeration>145.039</spirit:enumeration>
-      <spirit:enumeration>145.636</spirit:enumeration>
-      <spirit:enumeration>147.456</spirit:enumeration>
-      <spirit:enumeration>147.456</spirit:enumeration>
-      <spirit:enumeration>149.323</spirit:enumeration>
-      <spirit:enumeration>149.955</spirit:enumeration>
-      <spirit:enumeration>151.237</spirit:enumeration>
-      <spirit:enumeration>152.541</spirit:enumeration>
-      <spirit:enumeration>153.201</spirit:enumeration>
-      <spirit:enumeration>155.217</spirit:enumeration>
-      <spirit:enumeration>155.217</spirit:enumeration>
-      <spirit:enumeration>157.286</spirit:enumeration>
-      <spirit:enumeration>157.989</spirit:enumeration>
-      <spirit:enumeration>159.412</spirit:enumeration>
-      <spirit:enumeration>160.861</spirit:enumeration>
-      <spirit:enumeration>161.596</spirit:enumeration>
+      <spirit:enumeration>123.374</spirit:enumeration>
+      <spirit:enumeration>124.121</spirit:enumeration>
+      <spirit:enumeration>124.878</spirit:enumeration>
+      <spirit:enumeration>125.388</spirit:enumeration>
+      <spirit:enumeration>126.420</spirit:enumeration>
+      <spirit:enumeration>126.680</spirit:enumeration>
+      <spirit:enumeration>128.000</spirit:enumeration>
+      <spirit:enumeration>128.000</spirit:enumeration>
+      <spirit:enumeration>129.347</spirit:enumeration>
+      <spirit:enumeration>129.620</spirit:enumeration>
+      <spirit:enumeration>130.723</spirit:enumeration>
+      <spirit:enumeration>131.282</spirit:enumeration>
+      <spirit:enumeration>132.129</spirit:enumeration>
+      <spirit:enumeration>132.987</spirit:enumeration>
+      <spirit:enumeration>133.565</spirit:enumeration>
+      <spirit:enumeration>134.737</spirit:enumeration>
+      <spirit:enumeration>135.033</spirit:enumeration>
+      <spirit:enumeration>136.533</spirit:enumeration>
+      <spirit:enumeration>136.533</spirit:enumeration>
+      <spirit:enumeration>138.067</spirit:enumeration>
+      <spirit:enumeration>138.378</spirit:enumeration>
+      <spirit:enumeration>139.636</spirit:enumeration>
+      <spirit:enumeration>140.274</spirit:enumeration>
+      <spirit:enumeration>141.241</spirit:enumeration>
+      <spirit:enumeration>142.222</spirit:enumeration>
+      <spirit:enumeration>142.884</spirit:enumeration>
+      <spirit:enumeration>144.225</spirit:enumeration>
+      <spirit:enumeration>144.565</spirit:enumeration>
+      <spirit:enumeration>146.286</spirit:enumeration>
+      <spirit:enumeration>146.286</spirit:enumeration>
+      <spirit:enumeration>148.048</spirit:enumeration>
+      <spirit:enumeration>148.406</spirit:enumeration>
+      <spirit:enumeration>149.854</spirit:enumeration>
+      <spirit:enumeration>150.588</spirit:enumeration>
+      <spirit:enumeration>151.704</spirit:enumeration>
+      <spirit:enumeration>152.836</spirit:enumeration>
+      <spirit:enumeration>153.600</spirit:enumeration>
+      <spirit:enumeration>155.152</spirit:enumeration>
+      <spirit:enumeration>155.544</spirit:enumeration>
+      <spirit:enumeration>157.539</spirit:enumeration>
+      <spirit:enumeration>157.539</spirit:enumeration>
+      <spirit:enumeration>159.584</spirit:enumeration>
+      <spirit:enumeration>160.000</spirit:enumeration>
+      <spirit:enumeration>161.684</spirit:enumeration>
+      <spirit:enumeration>162.540</spirit:enumeration>
       <spirit:enumeration>163.840</spirit:enumeration>
-      <spirit:enumeration>163.840</spirit:enumeration>
-      <spirit:enumeration>166.148</spirit:enumeration>
-      <spirit:enumeration>166.931</spirit:enumeration>
-      <spirit:enumeration>168.521</spirit:enumeration>
-      <spirit:enumeration>170.142</spirit:enumeration>
-      <spirit:enumeration>170.964</spirit:enumeration>
-      <spirit:enumeration>173.478</spirit:enumeration>
-      <spirit:enumeration>173.478</spirit:enumeration>
-      <spirit:enumeration>176.067</spirit:enumeration>
-      <spirit:enumeration>176.947</spirit:enumeration>
-      <spirit:enumeration>178.735</spirit:enumeration>
-      <spirit:enumeration>180.558</spirit:enumeration>
-      <spirit:enumeration>181.484</spirit:enumeration>
-      <spirit:enumeration>184.320</spirit:enumeration>
-      <spirit:enumeration>184.320</spirit:enumeration>
-      <spirit:enumeration>187.246</spirit:enumeration>
-      <spirit:enumeration>188.242</spirit:enumeration>
-      <spirit:enumeration>190.266</spirit:enumeration>
-      <spirit:enumeration>192.334</spirit:enumeration>
-      <spirit:enumeration>193.385</spirit:enumeration>
-      <spirit:enumeration>196.608</spirit:enumeration>
-      <spirit:enumeration>196.608</spirit:enumeration>
-      <spirit:enumeration>199.940</spirit:enumeration>
-      <spirit:enumeration>201.076</spirit:enumeration>
-      <spirit:enumeration>203.388</spirit:enumeration>
-      <spirit:enumeration>205.753</spirit:enumeration>
-      <spirit:enumeration>206.956</spirit:enumeration>
-      <spirit:enumeration>210.651</spirit:enumeration>
-      <spirit:enumeration>210.651</spirit:enumeration>
-      <spirit:enumeration>214.482</spirit:enumeration>
-      <spirit:enumeration>215.789</spirit:enumeration>
-      <spirit:enumeration>218.453</spirit:enumeration>
-      <spirit:enumeration>221.184</spirit:enumeration>
-      <spirit:enumeration>222.575</spirit:enumeration>
-      <spirit:enumeration>226.855</spirit:enumeration>
-      <spirit:enumeration>226.855</spirit:enumeration>
-      <spirit:enumeration>231.304</spirit:enumeration>
-      <spirit:enumeration>232.825</spirit:enumeration>
-      <spirit:enumeration>235.930</spirit:enumeration>
-      <spirit:enumeration>239.118</spirit:enumeration>
-      <spirit:enumeration>240.745</spirit:enumeration>
+      <spirit:enumeration>165.161</spirit:enumeration>
+      <spirit:enumeration>166.054</spirit:enumeration>
+      <spirit:enumeration>167.869</spirit:enumeration>
+      <spirit:enumeration>168.329</spirit:enumeration>
+      <spirit:enumeration>170.667</spirit:enumeration>
+      <spirit:enumeration>170.667</spirit:enumeration>
+      <spirit:enumeration>173.070</spirit:enumeration>
+      <spirit:enumeration>173.559</spirit:enumeration>
+      <spirit:enumeration>175.543</spirit:enumeration>
+      <spirit:enumeration>176.552</spirit:enumeration>
+      <spirit:enumeration>178.087</spirit:enumeration>
+      <spirit:enumeration>179.649</spirit:enumeration>
+      <spirit:enumeration>180.706</spirit:enumeration>
+      <spirit:enumeration>182.857</spirit:enumeration>
+      <spirit:enumeration>183.403</spirit:enumeration>
+      <spirit:enumeration>186.182</spirit:enumeration>
+      <spirit:enumeration>186.182</spirit:enumeration>
+      <spirit:enumeration>189.046</spirit:enumeration>
+      <spirit:enumeration>189.630</spirit:enumeration>
+      <spirit:enumeration>192.000</spirit:enumeration>
+      <spirit:enumeration>193.208</spirit:enumeration>
+      <spirit:enumeration>195.048</spirit:enumeration>
+      <spirit:enumeration>196.923</spirit:enumeration>
+      <spirit:enumeration>198.194</spirit:enumeration>
+      <spirit:enumeration>200.784</spirit:enumeration>
+      <spirit:enumeration>201.443</spirit:enumeration>
+      <spirit:enumeration>204.800</spirit:enumeration>
+      <spirit:enumeration>204.800</spirit:enumeration>
+      <spirit:enumeration>208.271</spirit:enumeration>
+      <spirit:enumeration>208.980</spirit:enumeration>
+      <spirit:enumeration>211.862</spirit:enumeration>
+      <spirit:enumeration>213.333</spirit:enumeration>
+      <spirit:enumeration>215.579</spirit:enumeration>
+      <spirit:enumeration>217.872</spirit:enumeration>
+      <spirit:enumeration>219.429</spirit:enumeration>
+      <spirit:enumeration>222.609</spirit:enumeration>
+      <spirit:enumeration>223.418</spirit:enumeration>
+      <spirit:enumeration>227.556</spirit:enumeration>
+      <spirit:enumeration>227.556</spirit:enumeration>
+      <spirit:enumeration>231.849</spirit:enumeration>
+      <spirit:enumeration>232.727</spirit:enumeration>
+      <spirit:enumeration>236.308</spirit:enumeration>
+      <spirit:enumeration>238.140</spirit:enumeration>
+      <spirit:enumeration>240.941</spirit:enumeration>
+      <spirit:enumeration>243.810</spirit:enumeration>
       <spirit:enumeration>245.760</spirit:enumeration>
-      <spirit:enumeration>245.760</spirit:enumeration>
-      <spirit:enumeration>250.989</spirit:enumeration>
-      <spirit:enumeration>252.782</spirit:enumeration>
-      <spirit:enumeration>256.445</spirit:enumeration>
-      <spirit:enumeration>260.217</spirit:enumeration>
-      <spirit:enumeration>262.144</spirit:enumeration>
-      <spirit:enumeration>268.102</spirit:enumeration>
-      <spirit:enumeration>268.102</spirit:enumeration>
-      <spirit:enumeration>274.337</spirit:enumeration>
-      <spirit:enumeration>276.480</spirit:enumeration>
-      <spirit:enumeration>280.869</spirit:enumeration>
-      <spirit:enumeration>285.399</spirit:enumeration>
-      <spirit:enumeration>287.719</spirit:enumeration>
-      <spirit:enumeration>294.912</spirit:enumeration>
-      <spirit:enumeration>294.912</spirit:enumeration>
-      <spirit:enumeration>302.474</spirit:enumeration>
-      <spirit:enumeration>305.081</spirit:enumeration>
-      <spirit:enumeration>310.434</spirit:enumeration>
-      <spirit:enumeration>315.977</spirit:enumeration>
-      <spirit:enumeration>318.824</spirit:enumeration>
-      <spirit:enumeration>327.680</spirit:enumeration>
-      <spirit:enumeration>327.680</spirit:enumeration>
-      <spirit:enumeration>337.042</spirit:enumeration>
-      <spirit:enumeration>340.283</spirit:enumeration>
-      <spirit:enumeration>346.955</spirit:enumeration>
-      <spirit:enumeration>353.894</spirit:enumeration>
-      <spirit:enumeration>357.469</spirit:enumeration>
-      <spirit:enumeration>368.640</spirit:enumeration>
-      <spirit:enumeration>368.640</spirit:enumeration>
-      <spirit:enumeration>380.532</spirit:enumeration>
-      <spirit:enumeration>384.668</spirit:enumeration>
-      <spirit:enumeration>393.216</spirit:enumeration>
-      <spirit:enumeration>402.153</spirit:enumeration>
-      <spirit:enumeration>406.775</spirit:enumeration>
-      <spirit:enumeration>421.303</spirit:enumeration>
-      <spirit:enumeration>421.303</spirit:enumeration>
-      <spirit:enumeration>436.907</spirit:enumeration>
-      <spirit:enumeration>442.368</spirit:enumeration>
-      <spirit:enumeration>453.711</spirit:enumeration>
-      <spirit:enumeration>465.651</spirit:enumeration>
-      <spirit:enumeration>471.859</spirit:enumeration>
+      <spirit:enumeration>249.756</spirit:enumeration>
+      <spirit:enumeration>250.776</spirit:enumeration>
+      <spirit:enumeration>256.000</spirit:enumeration>
+      <spirit:enumeration>256.000</spirit:enumeration>
+      <spirit:enumeration>261.447</spirit:enumeration>
+      <spirit:enumeration>262.564</spirit:enumeration>
+      <spirit:enumeration>267.130</spirit:enumeration>
+      <spirit:enumeration>269.474</spirit:enumeration>
+      <spirit:enumeration>273.067</spirit:enumeration>
+      <spirit:enumeration>276.757</spirit:enumeration>
+      <spirit:enumeration>279.273</spirit:enumeration>
+      <spirit:enumeration>284.444</spirit:enumeration>
+      <spirit:enumeration>285.767</spirit:enumeration>
+      <spirit:enumeration>292.571</spirit:enumeration>
+      <spirit:enumeration>292.571</spirit:enumeration>
+      <spirit:enumeration>299.707</spirit:enumeration>
+      <spirit:enumeration>301.177</spirit:enumeration>
+      <spirit:enumeration>307.200</spirit:enumeration>
+      <spirit:enumeration>310.303</spirit:enumeration>
+      <spirit:enumeration>315.077</spirit:enumeration>
+      <spirit:enumeration>320.000</spirit:enumeration>
+      <spirit:enumeration>323.368</spirit:enumeration>
+      <spirit:enumeration>330.323</spirit:enumeration>
+      <spirit:enumeration>332.108</spirit:enumeration>
+      <spirit:enumeration>341.333</spirit:enumeration>
+      <spirit:enumeration>341.333</spirit:enumeration>
+      <spirit:enumeration>351.086</spirit:enumeration>
+      <spirit:enumeration>353.104</spirit:enumeration>
+      <spirit:enumeration>361.412</spirit:enumeration>
+      <spirit:enumeration>365.714</spirit:enumeration>
+      <spirit:enumeration>372.364</spirit:enumeration>
+      <spirit:enumeration>379.259</spirit:enumeration>
+      <spirit:enumeration>384.000</spirit:enumeration>
+      <spirit:enumeration>393.846</spirit:enumeration>
+      <spirit:enumeration>396.387</spirit:enumeration>
+      <spirit:enumeration>409.600</spirit:enumeration>
+      <spirit:enumeration>409.600</spirit:enumeration>
+      <spirit:enumeration>423.724</spirit:enumeration>
+      <spirit:enumeration>426.667</spirit:enumeration>
+      <spirit:enumeration>438.857</spirit:enumeration>
+      <spirit:enumeration>445.217</spirit:enumeration>
+      <spirit:enumeration>455.111</spirit:enumeration>
+      <spirit:enumeration>465.455</spirit:enumeration>
+      <spirit:enumeration>472.615</spirit:enumeration>
+      <spirit:enumeration>487.619</spirit:enumeration>
       <spirit:enumeration>491.520</spirit:enumeration>
-      <spirit:enumeration>491.520</spirit:enumeration>
-      <spirit:enumeration>512.890</spirit:enumeration>
-      <spirit:enumeration>520.433</spirit:enumeration>
-      <spirit:enumeration>536.204</spirit:enumeration>
-      <spirit:enumeration>552.960</spirit:enumeration>
-      <spirit:enumeration>561.737</spirit:enumeration>
-      <spirit:enumeration>589.824</spirit:enumeration>
-      <spirit:enumeration>589.824</spirit:enumeration>
-      <spirit:enumeration>620.867</spirit:enumeration>
-      <spirit:enumeration>631.954</spirit:enumeration>
-      <spirit:enumeration>655.360</spirit:enumeration>
-      <spirit:enumeration>680.566</spirit:enumeration>
-      <spirit:enumeration>693.911</spirit:enumeration>
-      <spirit:enumeration>737.280</spirit:enumeration>
-      <spirit:enumeration>786.432</spirit:enumeration>
-      <spirit:enumeration>842.606</spirit:enumeration>
-      <spirit:enumeration>907.422</spirit:enumeration>
-    </spirit:choice>
-    <spirit:choice>
-      <spirit:name>choice_list_73bd7a4e</spirit:name>
-      <spirit:enumeration>11.520</spirit:enumeration>
+      <spirit:enumeration>512.000</spirit:enumeration>
+      <spirit:enumeration>512.000</spirit:enumeration>
+      <spirit:enumeration>534.261</spirit:enumeration>
+      <spirit:enumeration>538.947</spirit:enumeration>
+      <spirit:enumeration>558.546</spirit:enumeration>
+      <spirit:enumeration>568.889</spirit:enumeration>
+      <spirit:enumeration>585.143</spirit:enumeration>
+      <spirit:enumeration>602.353</spirit:enumeration>
+      <spirit:enumeration>614.400</spirit:enumeration>
+      <spirit:enumeration>640.000</spirit:enumeration>
+      <spirit:enumeration>646.737</spirit:enumeration>
+      <spirit:enumeration>682.667</spirit:enumeration>
+      <spirit:enumeration>682.667</spirit:enumeration>
+      <spirit:enumeration>722.824</spirit:enumeration>
+      <spirit:enumeration>731.429</spirit:enumeration>
+      <spirit:enumeration>768.000</spirit:enumeration>
+      <spirit:enumeration>787.692</spirit:enumeration>
+      <spirit:enumeration>819.200</spirit:enumeration>
+      <spirit:enumeration>877.714</spirit:enumeration>
+      <spirit:enumeration>945.231</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
       <spirit:name>choice_list_948aac48</spirit:name>
@@ -49926,17 +49956,8 @@
       <spirit:enumeration>16</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
-      <spirit:name>choice_list_b3363334</spirit:name>
-      <spirit:enumeration>3</spirit:enumeration>
-      <spirit:enumeration>4</spirit:enumeration>
-      <spirit:enumeration>5</spirit:enumeration>
-      <spirit:enumeration>6</spirit:enumeration>
-      <spirit:enumeration>7</spirit:enumeration>
-      <spirit:enumeration>8</spirit:enumeration>
-      <spirit:enumeration>9</spirit:enumeration>
-      <spirit:enumeration>10</spirit:enumeration>
-      <spirit:enumeration>11</spirit:enumeration>
-      <spirit:enumeration>12</spirit:enumeration>
+      <spirit:name>choice_list_bfaaf765</spirit:name>
+      <spirit:enumeration>64.000</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
       <spirit:name>choice_list_c83186bc</spirit:name>
@@ -50104,10 +50125,6 @@
       <spirit:enumeration spirit:text="Tile224">0</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
-      <spirit:name>choice_pairs_b8361206</spirit:name>
-      <spirit:enumeration spirit:text="10x">10</spirit:enumeration>
-    </spirit:choice>
-    <spirit:choice>
       <spirit:name>choice_pairs_b8a35c0f</spirit:name>
       <spirit:enumeration spirit:text="Disabled">0</spirit:enumeration>
       <spirit:enumeration spirit:text="Enabled">1</spirit:enumeration>
@@ -50141,6 +50158,10 @@
     <spirit:choice>
       <spirit:name>choice_pairs_db6ef5ef</spirit:name>
       <spirit:enumeration spirit:text="Autocal">2</spirit:enumeration>
+    </spirit:choice>
+    <spirit:choice>
+      <spirit:name>choice_pairs_de154293</spirit:name>
+      <spirit:enumeration spirit:text="16x">16</spirit:enumeration>
     </spirit:choice>
     <spirit:choice>
       <spirit:name>choice_pairs_e3612bad</spirit:name>
@@ -53006,7 +53027,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>ADC2_Sampling_Rate</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Sampling_Rate" spirit:order="215" spirit:minimum="1.0" spirit:maximum="5.0">1.47456</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Sampling_Rate" spirit:order="215" spirit:minimum="1.0" spirit:maximum="5.0">1.024</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53028,7 +53049,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>ADC2_Outclk_Freq</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Outclk_Freq" spirit:choiceRef="choice_list_73bd7a4e" spirit:order="217">11.520</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Outclk_Freq" spirit:choiceRef="choice_list_bfaaf765" spirit:order="217">64.000</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53039,7 +53060,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>ADC2_Fabric_Freq</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Fabric_Freq" spirit:order="218">147.456</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.ADC2_Fabric_Freq" spirit:order="218">64.000</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53179,7 +53200,7 @@
     <spirit:parameter>
       <spirit:name>ADC_Decimation_Mode20</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_Decimation_Mode20" spirit:choiceRef="choice_pairs_b8361206" spirit:order="230">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_Decimation_Mode20" spirit:choiceRef="choice_pairs_de154293" spirit:order="230">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53191,7 +53212,7 @@
     <spirit:parameter>
       <spirit:name>ADC_OBS_Decimation_Mode20</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_OBS_Decimation_Mode20" spirit:choiceRef="choice_pairs_b8361206" spirit:order="231">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_OBS_Decimation_Mode20" spirit:choiceRef="choice_pairs_de154293" spirit:order="231">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53405,7 +53426,7 @@
     <spirit:parameter>
       <spirit:name>ADC_Decimation_Mode21</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_Decimation_Mode21" spirit:choiceRef="choice_pairs_b8361206" spirit:order="249">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_Decimation_Mode21" spirit:choiceRef="choice_pairs_de154293" spirit:order="249">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -53417,7 +53438,7 @@
     <spirit:parameter>
       <spirit:name>ADC_OBS_Decimation_Mode21</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_OBS_Decimation_Mode21" spirit:choiceRef="choice_pairs_b8361206" spirit:order="250">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.ADC_OBS_Decimation_Mode21" spirit:choiceRef="choice_pairs_de154293" spirit:order="250">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55132,7 +55153,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>mADC_Sampling_Rate</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Sampling_Rate" spirit:order="395" spirit:minimum="1.0" spirit:maximum="5.0">1.47456</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Sampling_Rate" spirit:order="395" spirit:minimum="1.0" spirit:maximum="5.0">1.024</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55143,7 +55164,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>mADC_Refclk_Freq</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Refclk_Freq" spirit:choiceRef="choice_list_6e6ffc89" spirit:order="396">491.520</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Refclk_Freq" spirit:choiceRef="choice_list_685b67f3" spirit:order="396">491.520</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55154,7 +55175,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>mADC_Outclk_Freq</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Outclk_Freq" spirit:choiceRef="choice_list_231d7f81" spirit:order="397">11.520</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Outclk_Freq" spirit:choiceRef="choice_list_1e7e6c43" spirit:order="397">64.000</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55165,7 +55186,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>mADC_Fabric_Freq</spirit:name>
-      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Fabric_Freq" spirit:order="398">147.456</spirit:value>
+      <spirit:value spirit:format="float" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Fabric_Freq" spirit:order="398">64.000</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55261,7 +55282,7 @@
     <spirit:parameter>
       <spirit:name>mADC_Decimation_Mode00</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Decimation_Mode00" spirit:choiceRef="choice_pairs_ea37892d" spirit:order="406">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Decimation_Mode00" spirit:choiceRef="choice_pairs_ea37892d" spirit:order="406">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55464,7 +55485,7 @@
     <spirit:parameter>
       <spirit:name>mADC_Decimation_Mode01</spirit:name>
       <spirit:displayName>Decimation Mode</spirit:displayName>
-      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Decimation_Mode01" spirit:choiceRef="choice_pairs_b8361206" spirit:order="423">10</spirit:value>
+      <spirit:value spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Decimation_Mode01" spirit:choiceRef="choice_pairs_de154293" spirit:order="423">16</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -55714,7 +55735,7 @@
     </spirit:parameter>
     <spirit:parameter>
       <spirit:name>mADC_Data_Width02</spirit:name>
-      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Data_Width02" spirit:choiceRef="choice_list_b3363334" spirit:order="444">8</spirit:value>
+      <spirit:value spirit:format="long" spirit:resolve="user" spirit:id="PARAM_VALUE.mADC_Data_Width02" spirit:choiceRef="choice_list_4f6477d0" spirit:order="444">8</spirit:value>
       <spirit:vendorExtensions>
         <xilinx:parameterInfo>
           <xilinx:enablement>
@@ -60805,25 +60826,25 @@
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M0_AXIS_ACLK.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M0_AXIS_ARESETN.POLARITY" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.CLK_DOMAIN" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.FREQ_HZ" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.FREQ_HZ" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.HAS_TKEEP" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.HAS_TLAST" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.HAS_TREADY" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.HAS_TSTRB" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.LAYERED_METADATA" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.PHASE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.TDATA_NUM_BYTES" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.TDEST_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.TID_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M20_AXIS.TUSER_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.CLK_DOMAIN" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.FREQ_HZ" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.FREQ_HZ" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.HAS_TKEEP" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.HAS_TLAST" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.HAS_TREADY" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.HAS_TSTRB" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.LAYERED_METADATA" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.PHASE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.TDATA_NUM_BYTES" xilinx:valueSource="auto" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.TDEST_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M21_AXIS.TID_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
@@ -60832,9 +60853,9 @@
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.ASSOCIATED_PORT" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.ASSOCIATED_RESET" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.CLK_DOMAIN" xilinx:valueSource="default_prop" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.FREQ_HZ" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.FREQ_HZ" xilinx:valueSource="user_prop" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.FREQ_TOLERANCE_HZ" xilinx:valuePermission="bd"/>
-        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.PHASE" xilinx:valueSource="ip_propagated" xilinx:valuePermission="bd"/>
+        <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ACLK.PHASE" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.M2_AXIS_ARESETN.POLARITY" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.ADDR_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
         <xilinx:configElementInfo xilinx:referenceId="BUSIFPARAM_VALUE.S_AXI.ARUSER_WIDTH" xilinx:valueSource="constant" xilinx:valuePermission="bd"/>
@@ -60883,6 +60904,7 @@
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Data_Width00" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Decimation_Mode00" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Mixer_Type00" xilinx:valueSource="user"/>
+        <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Outclk_Freq" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_PLL_Enable" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Refclk_Freq" xilinx:valueSource="user"/>
         <xilinx:configElementInfo xilinx:referenceId="PARAM_VALUE.mADC_Sampling_Rate" xilinx:valueSource="user"/>

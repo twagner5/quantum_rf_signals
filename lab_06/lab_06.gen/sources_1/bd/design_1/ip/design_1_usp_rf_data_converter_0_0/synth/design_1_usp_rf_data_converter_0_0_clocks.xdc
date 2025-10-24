@@ -76,7 +76,7 @@ set_false_path -from $RFADC1_CLK -to [get_pins -filter {REF_PIN_NAME == D} -of [
 
 
 #Generated clocks on output pins
-create_clock -period 86.806 -name RFADC2_CLK [get_pins -hier rx2_u_adc/INTERNAL_FBRC_DIV1_MUX*]
+create_clock -period 15.625 -name RFADC2_CLK [get_pins -hier rx2_u_adc/INTERNAL_FBRC_DIV1_MUX*]
 set RFADC2_CLK  [get_clocks -of_objects [get_pins -hier rx2_u_adc/INTERNAL_FBRC_DIV1_MUX*]]
 
 # Exclude paths from the fabric clock to the status registers

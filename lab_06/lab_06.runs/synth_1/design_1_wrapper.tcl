@@ -56,9 +56,13 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param power.BramSDPPropagationFix 1
 set_param chipscope.maxJobs 4
 set_param general.usePosixSpawnForFork 1
 set_param bd.open.in_stealth_mode 2
+set_param power.enableUnconnectedCarry8PinPower 1
+set_param power.enableCarry8RouteBelPower 1
+set_param power.enableLutRouteBelPower 1
 set_msg_config -id {HDL-1065} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xczu48dr-ffvg1517-2-e
@@ -92,9 +96,6 @@ set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/synth/design_1_usp_rf_data_converter_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_board.xdc]
-set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0.xdc]
-set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_clk_wiz_0_0/design_1_clk_wiz_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axis_data_fifo_0_0/design_1_axis_data_fifo_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_proc_sys_reset_0_0/design_1_proc_sys_reset_0_0_ooc.xdc]
@@ -150,6 +151,8 @@ set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/bd_0/ip/ip_9/bd_a878_m00s2a_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_smc_1_0/smartconnect.xdc]
+set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_cic_compiler_0_1/design_1_cic_compiler_0_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/design_1_ooc.xdc]
 set_property used_in_implementation false [get_files -all /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_usp_rf_data_converter_0_0/data/startup.elf]
 

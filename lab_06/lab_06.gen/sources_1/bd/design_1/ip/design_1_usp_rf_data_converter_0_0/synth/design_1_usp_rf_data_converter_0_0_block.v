@@ -436,11 +436,11 @@ module design_1_usp_rf_data_converter_0_0_block (
   localparam [1:0] adc13_mixer         = 2'd2;
   localparam       adc20_enable        = 1'b1;
   localparam       adc20_data_type     = 1'b1;
-  localparam [5:0] adc20_decimation    = 6'd10;
+  localparam [5:0] adc20_decimation    = 6'd16;
   localparam [1:0] adc20_mixer         = 2'd0;
   localparam       adc21_enable        = 1'b1;
   localparam       adc21_data_type     = 1'b1;
-  localparam [5:0] adc21_decimation    = 6'd10;
+  localparam [5:0] adc21_decimation    = 6'd16;
   localparam [1:0] adc21_mixer         = 2'd0;
   localparam       adc22_enable        = 1'b0;
   localparam       adc22_data_type     = 1'b0;
@@ -5085,7 +5085,7 @@ always @(posedge Bus2IP_Clk)
   always @(posedge Bus2IP_Clk)
     if (~Bus2IP_Resetn)
     begin
-      adc2_sample_rate <= 32'd1474560;
+      adc2_sample_rate <= 32'd1024000;
     end
     else if (bank13_write[193])
     begin

@@ -2183,11 +2183,11 @@ RFADC #(
 RFADC #(
     .OPT_CLK_DIST         (226),
     .SIM_DEVICE           ("ULTRASCALE_PLUS"),
-    .XPA_SAMPLE_RATE_MSPS (1474.5600000000002),
+    .XPA_SAMPLE_RATE_MSPS (1024.0),
     .XPA_NUM_ADCS         ("1I"),
     .XPA_PLL_USED         ("INTERNAL_PLL"),
     .XPA_NUM_DDCS         (1),
-    .XPA_CFG0             (10),
+    .XPA_CFG0             (16),
     .XPA_CFG1             (1),
     .XPA_ACTIVE_DUTYCYCLE (100),
     .LD_DEVICE            (0)

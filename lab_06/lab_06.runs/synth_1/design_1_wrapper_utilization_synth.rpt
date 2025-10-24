@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Wed Oct 15 19:40:23 2025
+| Date         : Thu Oct 23 20:14:04 2025
 | Host         : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_utilization -file design_1_wrapper_utilization_synth.rpt -pb design_1_wrapper_utilization_synth.pb
 | Design       : design_1_wrapper
@@ -191,7 +191,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | design_1_proc_sys_reset_1_0        |    1 |
 | design_1_proc_sys_reset_0_0        |    1 |
 | design_1_ip_framer_0_1             |    1 |
-| design_1_clk_wiz_0_0               |    1 |
+| design_1_cic_compiler_0_1          |    1 |
+| design_1_cic_compiler_0_0          |    1 |
 | design_1_axis_data_fifo_0_0        |    1 |
 | design_1_axi_smc_1_0               |    1 |
 | design_1_axi_smc_0                 |    1 |

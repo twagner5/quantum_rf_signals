@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
--- Date        : Wed Oct 15 19:29:11 2025
+-- Date        : Thu Oct 23 20:12:09 2025
 -- Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_sim_netlist.vhdl
@@ -47,13 +47,13 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_fifo is
   signal \USE_SINGLE_REG.sig_push_regfifo\ : STD_LOGIC;
   signal \USE_SINGLE_REG.sig_regfifo_empty_reg_i_1_n_0\ : STD_LOGIC;
   signal \^use_single_reg.sig_regfifo_empty_reg_reg_0\ : STD_LOGIC;
-  signal \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\ : STD_LOGIC;
+  signal \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\ : STD_LOGIC;
   signal \^sig_cmd2mstr_cmd_valid\ : STD_LOGIC;
   signal sig_init_done_0 : STD_LOGIC;
   signal \sig_init_done_i_1__5_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__5\ : label is "soft_lutpair92";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__6\ : label is "soft_lutpair92";
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__5\ : label is "soft_lutpair95";
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__6\ : label is "soft_lutpair95";
 begin
   \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0\ <= \^use_single_reg.sig_regfifo_empty_reg_reg_0\;
   sig_cmd2mstr_cmd_valid <= \^sig_cmd2mstr_cmd_valid\;
@@ -717,7 +717,7 @@ begin
       Q => \^use_single_reg.sig_regfifo_empty_reg_reg_0\,
       R => SR(0)
     );
-\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0\: unisim.vcomponents.LUT6
+\USE_SINGLE_REG.sig_regfifo_full_reg_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"AA800080AA80AA80"
     )
@@ -728,7 +728,7 @@ begin
       I3 => \^sig_cmd2mstr_cmd_valid\,
       I4 => sig_psm_halt,
       I5 => sig_input_reg_empty,
-      O => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\
+      O => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\
     );
 \USE_SINGLE_REG.sig_regfifo_full_reg_reg\: unisim.vcomponents.FDRE
     generic map(
@@ -737,7 +737,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\,
+      D => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\,
       Q => \^sig_cmd2mstr_cmd_valid\,
       R => '0'
     );
@@ -819,12 +819,12 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0\ is
     sig_init_done : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0\ : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0\ : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0\ : out STD_LOGIC;
+    sts_received_i_reg : out STD_LOGIC;
     s2mm_decerr_i : out STD_LOGIC;
     s2mm_slverr_i : out STD_LOGIC;
     s2mm_interr_i : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\ : out STD_LOGIC;
+    sts_received_i_reg_0 : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_init_done_reg_0 : in STD_LOGIC;
     m_axi_s2mm_aclk : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -832,7 +832,6 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0\ is
     sig_cmd_stat_rst_int_reg_n : in STD_LOGIC;
     sig_wsc2stat_status_valid : in STD_LOGIC;
     m_axis_s2mm_sts_tready : in STD_LOGIC;
-    smpl_dma_overflow : in STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1\ : in STD_LOGIC_VECTOR ( 27 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
@@ -843,322 +842,309 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterize
   signal \USE_SINGLE_REG.sig_push_regfifo\ : STD_LOGIC;
   signal \USE_SINGLE_REG.sig_regfifo_empty_reg_i_1__0_n_0\ : STD_LOGIC;
   signal \^use_single_reg.sig_regfifo_empty_reg_reg_0\ : STD_LOGIC;
-  signal \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\ : STD_LOGIC;
+  signal \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\ : STD_LOGIC;
   signal \^use_single_reg.sig_regfifo_full_reg_reg_0\ : STD_LOGIC;
-  signal m_axis_s2mm_sts_tdata_int : STD_LOGIC_VECTOR ( 34 downto 4 );
+  signal m_axis_s2mm_sts_tdata_int : STD_LOGIC_VECTOR ( 30 downto 4 );
   signal \^sig_init_done\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1\ : label is "soft_lutpair78";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[0]_i_1\ : label is "soft_lutpair91";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[10]_i_1\ : label is "soft_lutpair86";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[11]_i_1\ : label is "soft_lutpair86";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[12]_i_1\ : label is "soft_lutpair85";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[13]_i_1\ : label is "soft_lutpair85";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[14]_i_1\ : label is "soft_lutpair84";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[15]_i_1\ : label is "soft_lutpair84";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[16]_i_1\ : label is "soft_lutpair83";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[17]_i_1\ : label is "soft_lutpair83";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[18]_i_1\ : label is "soft_lutpair82";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[19]_i_1\ : label is "soft_lutpair82";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[1]_i_1\ : label is "soft_lutpair91";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[20]_i_1\ : label is "soft_lutpair81";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[21]_i_1\ : label is "soft_lutpair81";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[22]_i_1\ : label is "soft_lutpair80";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[2]_i_1\ : label is "soft_lutpair90";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[3]_i_1\ : label is "soft_lutpair90";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[4]_i_1\ : label is "soft_lutpair89";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[5]_i_1\ : label is "soft_lutpair89";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[6]_i_1\ : label is "soft_lutpair88";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[7]_i_1\ : label is "soft_lutpair88";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[8]_i_1\ : label is "soft_lutpair87";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[9]_i_1\ : label is "soft_lutpair87";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_decerr_i_i_1\ : label is "soft_lutpair79";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_done_i_1\ : label is "soft_lutpair78";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_interr_i_i_1\ : label is "soft_lutpair80";
-  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_slverr_i_i_1\ : label is "soft_lutpair79";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[10]_i_1\ : label is "soft_lutpair90";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[11]_i_1\ : label is "soft_lutpair89";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[12]_i_1\ : label is "soft_lutpair89";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[13]_i_1\ : label is "soft_lutpair88";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[14]_i_1\ : label is "soft_lutpair88";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[15]_i_1\ : label is "soft_lutpair87";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[16]_i_1\ : label is "soft_lutpair87";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[17]_i_1\ : label is "soft_lutpair86";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[18]_i_1\ : label is "soft_lutpair86";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[19]_i_1\ : label is "soft_lutpair85";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[1]_i_1\ : label is "soft_lutpair94";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[20]_i_1\ : label is "soft_lutpair85";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[21]_i_1\ : label is "soft_lutpair84";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[22]_i_1\ : label is "soft_lutpair84";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[2]_i_1\ : label is "soft_lutpair94";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[3]_i_1\ : label is "soft_lutpair93";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[4]_i_1\ : label is "soft_lutpair93";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[5]_i_1\ : label is "soft_lutpair92";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[6]_i_1\ : label is "soft_lutpair92";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[7]_i_1\ : label is "soft_lutpair91";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[8]_i_1\ : label is "soft_lutpair91";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_brcvd[9]_i_1\ : label is "soft_lutpair90";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_decerr_i_i_1\ : label is "soft_lutpair82";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_done_i_1\ : label is "soft_lutpair82";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_interr_i_i_1\ : label is "soft_lutpair83";
+  attribute SOFT_HLUTNM of \INDETERMINATE_BTT_MODE.s2mm_slverr_i_i_1\ : label is "soft_lutpair83";
 begin
   \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0\ <= \^use_single_reg.sig_regfifo_empty_reg_reg_0\;
   \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0\ <= \^use_single_reg.sig_regfifo_full_reg_reg_0\;
   sig_init_done <= \^sig_init_done\;
-\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FF04"
-    )
-        port map (
-      I0 => m_axis_s2mm_sts_tdata_int(34),
-      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      I2 => s2mm_sts_received,
-      I3 => smpl_dma_overflow,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\
-    );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[0]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(8),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(0)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(8),
+      O => sts_received_i_reg_0(0)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[10]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(18),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(10)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(18),
+      O => sts_received_i_reg_0(10)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[11]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(19),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(11)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(19),
+      O => sts_received_i_reg_0(11)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[12]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(20),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(12)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(20),
+      O => sts_received_i_reg_0(12)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[13]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(21),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(13)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(21),
+      O => sts_received_i_reg_0(13)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[14]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(22),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(14)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(22),
+      O => sts_received_i_reg_0(14)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[15]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(23),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(15)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(23),
+      O => sts_received_i_reg_0(15)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[16]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(24),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(16)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(24),
+      O => sts_received_i_reg_0(16)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[17]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(25),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(17)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(25),
+      O => sts_received_i_reg_0(17)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[18]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(26),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(18)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(26),
+      O => sts_received_i_reg_0(18)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[19]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(27),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(19)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(27),
+      O => sts_received_i_reg_0(19)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[1]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(9),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(1)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(9),
+      O => sts_received_i_reg_0(1)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[20]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(28),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(20)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(28),
+      O => sts_received_i_reg_0(20)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[21]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(29),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(21)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(29),
+      O => sts_received_i_reg_0(21)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[22]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(30),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(22)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(30),
+      O => sts_received_i_reg_0(22)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[2]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(10),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(2)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(10),
+      O => sts_received_i_reg_0(2)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[3]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(11),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(3)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(11),
+      O => sts_received_i_reg_0(3)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[4]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(12),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(4)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(12),
+      O => sts_received_i_reg_0(4)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[5]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(13),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(5)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(13),
+      O => sts_received_i_reg_0(5)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[6]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(14),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(6)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(14),
+      O => sts_received_i_reg_0(6)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[7]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(15),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(7)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(15),
+      O => sts_received_i_reg_0(7)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[8]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(16),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(8)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(16),
+      O => sts_received_i_reg_0(8)
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd[9]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(17),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(9)
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(17),
+      O => sts_received_i_reg_0(9)
     );
 \INDETERMINATE_BTT_MODE.s2mm_decerr_i_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(5),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(5),
       O => s2mm_decerr_i
     );
 \INDETERMINATE_BTT_MODE.s2mm_done_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(7),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
-      O => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0\
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(7),
+      O => sts_received_i_reg
     );
 \INDETERMINATE_BTT_MODE.s2mm_interr_i_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(4),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(4),
       O => s2mm_interr_i
     );
 \INDETERMINATE_BTT_MODE.s2mm_slverr_i_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"20"
+      INIT => X"40"
     )
         port map (
-      I0 => m_axis_s2mm_sts_tdata_int(6),
-      I1 => s2mm_sts_received,
-      I2 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I0 => s2mm_sts_received,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
+      I2 => m_axis_s2mm_sts_tdata_int(6),
       O => s2mm_slverr_i
     );
 \USE_SINGLE_REG.sig_regfifo_dout_reg[34]_i_1\: unisim.vcomponents.LUT2
@@ -1409,7 +1395,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => \USE_SINGLE_REG.sig_push_regfifo\,
       D => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1\(27),
-      Q => m_axis_s2mm_sts_tdata_int(34),
+      Q => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(0),
       R => SR(0)
     );
 \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[4]\: unisim.vcomponents.FDRE
@@ -1501,7 +1487,7 @@ begin
       Q => \^use_single_reg.sig_regfifo_empty_reg_reg_0\,
       R => SR(0)
     );
-\USE_SINGLE_REG.sig_regfifo_full_reg_i_1\: unisim.vcomponents.LUT5
+\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"0080AA80"
     )
@@ -1511,7 +1497,7 @@ begin
       I2 => \^use_single_reg.sig_regfifo_empty_reg_reg_0\,
       I3 => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
       I4 => m_axis_s2mm_sts_tready,
-      O => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\
+      O => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\
     );
 \USE_SINGLE_REG.sig_regfifo_full_reg_reg\: unisim.vcomponents.FDRE
     generic map(
@@ -1520,7 +1506,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0\,
+      D => \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0\,
       Q => \^use_single_reg.sig_regfifo_full_reg_reg_0\,
       R => '0'
     );
@@ -1543,12 +1529,13 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_ibttcc is
   port (
     sig_calc2dm_calc_err : out STD_LOGIC;
+    sig_csm_ld_xfer : out STD_LOGIC;
     sig_psm_pop_input_cmd : out STD_LOGIC;
     sig_csm_pop_child_cmd : out STD_LOGIC;
     sig_mstr2dre_cmd_valid : out STD_LOGIC;
     sig_psm_halt : out STD_LOGIC;
     sig_input_reg_empty : out STD_LOGIC;
-    \in\ : out STD_LOGIC_VECTOR ( 38 downto 0 );
+    \in\ : out STD_LOGIC_VECTOR ( 39 downto 0 );
     sig_xfer_cmd_cmplt_reg_reg_0 : out STD_LOGIC_VECTOR ( 1 downto 0 );
     sig_realign_calc_err_reg_reg_0 : out STD_LOGIC_VECTOR ( 25 downto 0 );
     sig_mstr2data_cmd_valid : out STD_LOGIC;
@@ -1556,8 +1543,8 @@ entity design_1_axi_dma_0_0_axi_datamover_ibttcc is
     sig_child_qual_first_of_2 : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ : out STD_LOGIC;
     sig_first_realigner_cmd_reg_0 : out STD_LOGIC;
-    rd_en : out STD_LOGIC;
     \sig_child_addr_cntr_lsh_reg[1]_0\ : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    rd_en : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0]\ : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13]\ : out STD_LOGIC;
@@ -1568,19 +1555,21 @@ entity design_1_axi_dma_0_0_axi_datamover_ibttcc is
     sig_input_cache_type_reg0 : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 56 downto 0 );
     sig_xfer_is_seq_reg_reg_0 : in STD_LOGIC;
-    DI : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    DI : in STD_LOGIC_VECTOR ( 7 downto 0 );
     sig_calc_error_reg_reg_0 : in STD_LOGIC;
-    dout : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    dout : in STD_LOGIC_VECTOR ( 9 downto 0 );
     sig_cmd2mstr_cmd_valid : in STD_LOGIC;
     empty : in STD_LOGIC;
-    sig_realign_calc_err_reg_reg_1 : in STD_LOGIC;
     sig_inhibit_rdy_n : in STD_LOGIC;
-    \sig_xfer_len_reg_reg[0]_0\ : in STD_LOGIC;
-    sig_inhibit_rdy_n_0 : in STD_LOGIC;
-    sig_inhibit_rdy_n_1 : in STD_LOGIC;
     sig_cmd2data_valid_reg_0 : in STD_LOGIC;
+    sig_cmd2addr_valid_reg_0 : in STD_LOGIC;
+    sig_inhibit_rdy_n_0 : in STD_LOGIC;
+    \USE_SRL_FIFO.sig_wr_fifo\ : in STD_LOGIC;
+    \sig_xfer_len_reg_reg[0]_0\ : in STD_LOGIC;
+    sig_realign_calc_err_reg_reg_1 : in STD_LOGIC;
+    sig_inhibit_rdy_n_1 : in STD_LOGIC;
     \sig_realigner_btt2_reg[22]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    D : in STD_LOGIC_VECTOR ( 4 downto 0 )
+    D : in STD_LOGIC_VECTOR ( 5 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_ibttcc : entity is "axi_datamover_ibttcc";
@@ -1597,7 +1586,16 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal \FSM_onehot_sig_csm_state_reg_n_0_[4]\ : STD_LOGIC;
   signal \FSM_onehot_sig_csm_state_reg_n_0_[5]\ : STD_LOGIC;
   signal \FSM_sequential_sig_psm_state[0]_i_2_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_10_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_11_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_12_n_0\ : STD_LOGIC;
   signal \FSM_sequential_sig_psm_state[2]_i_2_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_4_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_5_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_6_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_7_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_8_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_sig_psm_state[2]_i_9_n_0\ : STD_LOGIC;
   signal \^use_single_reg.sig_regfifo_full_reg_reg\ : STD_LOGIC;
   signal data : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal \i__carry__0_i_1_n_0\ : STD_LOGIC;
@@ -1614,9 +1612,9 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal \i__carry_i_13_n_0\ : STD_LOGIC;
   signal \i__carry_i_14_n_0\ : STD_LOGIC;
   signal \i__carry_i_15_n_0\ : STD_LOGIC;
-  signal \i__carry_i_8_n_0\ : STD_LOGIC;
+  signal \i__carry_i_16_n_0\ : STD_LOGIC;
   signal \i__carry_i_9_n_0\ : STD_LOGIC;
-  signal \p_0_in__0\ : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal p_0_in : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal p_1_in7_in : STD_LOGIC;
   signal \sig_btt_cntr[15]_i_10_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[15]_i_11_n_0\ : STD_LOGIC;
@@ -1643,8 +1641,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal \sig_btt_cntr[22]_i_1_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[22]_i_3__0_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[22]_i_4__0_n_0\ : STD_LOGIC;
-  signal \sig_btt_cntr[22]_i_5__0_n_0\ : STD_LOGIC;
-  signal \sig_btt_cntr[22]_i_6_n_0\ : STD_LOGIC;
+  signal \sig_btt_cntr[22]_i_5_n_0\ : STD_LOGIC;
+  signal \sig_btt_cntr[22]_i_6__0_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[22]_i_7_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[22]_i_8_n_0\ : STD_LOGIC;
   signal \sig_btt_cntr[22]_i_9_n_0\ : STD_LOGIC;
@@ -1722,8 +1720,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_btt_lt_b2mbaa2_carry_n_5 : STD_LOGIC;
   signal sig_btt_lt_b2mbaa2_carry_n_6 : STD_LOGIC;
   signal sig_btt_lt_b2mbaa2_carry_n_7 : STD_LOGIC;
-  signal sig_btt_residue_slice : STD_LOGIC_VECTOR ( 6 downto 0 );
-  signal sig_btt_upper_slice : STD_LOGIC_VECTOR ( 15 downto 0 );
+  signal sig_btt_residue_slice : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal sig_btt_upper_slice : STD_LOGIC_VECTOR ( 14 downto 0 );
   signal \^sig_calc2dm_calc_err\ : STD_LOGIC;
   signal \sig_child_addr_cntr_lsh[15]_i_1_n_0\ : STD_LOGIC;
   signal \sig_child_addr_cntr_lsh_inferred__0/i__carry__0_n_1\ : STD_LOGIC;
@@ -1760,7 +1758,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_child_addr_cntr_lsh_reg : STD_LOGIC_VECTOR ( 14 downto 2 );
   signal \^sig_child_addr_cntr_lsh_reg[1]_0\ : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal \sig_child_addr_cntr_msh[11]_i_2_n_0\ : STD_LOGIC;
-  signal \sig_child_addr_cntr_msh[13]_i_2_n_0\ : STD_LOGIC;
+  signal \sig_child_addr_cntr_msh[12]_i_2_n_0\ : STD_LOGIC;
   signal \sig_child_addr_cntr_msh[15]_i_1_n_0\ : STD_LOGIC;
   signal \sig_child_addr_cntr_msh[15]_i_3_n_0\ : STD_LOGIC;
   signal \sig_child_addr_cntr_msh[4]_i_2_n_0\ : STD_LOGIC;
@@ -1770,6 +1768,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_child_addr_lsh_rollover : STD_LOGIC;
   signal sig_child_addr_lsh_rollover_reg : STD_LOGIC;
   signal sig_child_addr_lsh_rollover_reg_i_10_n_0 : STD_LOGIC;
+  signal sig_child_addr_lsh_rollover_reg_i_11_n_0 : STD_LOGIC;
   signal sig_child_addr_lsh_rollover_reg_i_4_n_0 : STD_LOGIC;
   signal sig_child_addr_lsh_rollover_reg_i_5_n_0 : STD_LOGIC;
   signal sig_child_addr_lsh_rollover_reg_i_6_n_0 : STD_LOGIC;
@@ -1816,7 +1815,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_child_qual_first_of_2_i_1_n_0 : STD_LOGIC;
   signal sig_cmd2addr_valid_i_1_n_0 : STD_LOGIC;
   signal sig_cmd2data_valid_i_1_n_0 : STD_LOGIC;
-  signal sig_csm_ld_xfer : STD_LOGIC;
+  signal \^sig_csm_ld_xfer\ : STD_LOGIC;
   signal sig_csm_ld_xfer_ns : STD_LOGIC;
   signal \^sig_csm_pop_child_cmd\ : STD_LOGIC;
   signal sig_csm_pop_child_cmd_ns : STD_LOGIC;
@@ -1848,6 +1847,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_psm_ld_chcmd_reg_ns : STD_LOGIC;
   signal sig_psm_ld_realigner_reg : STD_LOGIC;
   signal sig_psm_ld_realigner_reg_ns : STD_LOGIC;
+  signal sig_psm_pop_input_cmd_i_2_n_0 : STD_LOGIC;
   signal sig_psm_pop_input_cmd_ns : STD_LOGIC;
   signal sig_psm_state : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal sig_psm_state_ns : STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -1858,20 +1858,14 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal sig_realign_tag_reg0 : STD_LOGIC;
   signal sig_realigner_btt : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal sig_realigner_btt2 : STD_LOGIC_VECTOR ( 22 downto 0 );
+  signal \sig_realigner_btt2[22]_i_3_n_0\ : STD_LOGIC;
+  signal \sig_realigner_btt2[22]_i_4_n_0\ : STD_LOGIC;
+  signal \sig_realigner_btt2[4]_i_2_n_0\ : STD_LOGIC;
   signal \sig_realigner_btt2[5]_i_2_n_0\ : STD_LOGIC;
+  signal \sig_realigner_btt2[6]_i_2_n_0\ : STD_LOGIC;
   signal sig_skip_align2mbaa : STD_LOGIC;
   signal sig_skip_align2mbaa_s_h : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_10_n_0 : STD_LOGIC;
   signal sig_skip_align2mbaa_s_h_i_1_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_3_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_4_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_5_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_6_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_7_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_8_n_0 : STD_LOGIC;
-  signal sig_skip_align2mbaa_s_h_i_9_n_0 : STD_LOGIC;
-  signal \sig_xfer_addr_reg[31]_i_2_n_0\ : STD_LOGIC;
-  signal \sig_xfer_addr_reg[31]_i_3_n_0\ : STD_LOGIC;
   signal sig_xfer_cache_reg0 : STD_LOGIC;
   signal sig_xfer_cmd_cmplt_reg0 : STD_LOGIC;
   signal \NLW_sig_btt_cntr_reg[22]_i_2_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 6 );
@@ -1883,34 +1877,35 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   signal NLW_sig_child_addr_lsh_rollover_reg_reg_i_2_O_UNCONNECTED : STD_LOGIC_VECTOR ( 6 downto 0 );
   signal NLW_sig_child_addr_lsh_rollover_reg_reg_i_3_O_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_onehot_sig_csm_state[1]_i_1\ : label is "soft_lutpair52";
-  attribute SOFT_HLUTNM of \FSM_onehot_sig_csm_state[5]_i_1\ : label is "soft_lutpair54";
+  attribute SOFT_HLUTNM of \FSM_onehot_sig_csm_state[1]_i_1\ : label is "soft_lutpair57";
+  attribute SOFT_HLUTNM of \FSM_onehot_sig_csm_state[5]_i_1\ : label is "soft_lutpair58";
   attribute FSM_ENCODED_STATES : string;
   attribute FSM_ENCODED_STATES of \FSM_onehot_sig_csm_state_reg[0]\ : label is "ch_init:0000001,ch_ld_child_cmd:0100000,ch_chk_if_done:1000000,ch_wait_for_sf_cmd:0010000,wait_for_pcmd:0000010,ch_error_trap1:0000100,ch_error_trap2:0001000";
   attribute FSM_ENCODED_STATES of \FSM_onehot_sig_csm_state_reg[1]\ : label is "ch_init:0000001,ch_ld_child_cmd:0100000,ch_chk_if_done:1000000,ch_wait_for_sf_cmd:0010000,wait_for_pcmd:0000010,ch_error_trap1:0000100,ch_error_trap2:0001000";
   attribute FSM_ENCODED_STATES of \FSM_onehot_sig_csm_state_reg[2]\ : label is "ch_init:0000001,ch_ld_child_cmd:0100000,ch_chk_if_done:1000000,ch_wait_for_sf_cmd:0010000,wait_for_pcmd:0000010,ch_error_trap1:0000100,ch_error_trap2:0001000";
   attribute FSM_ENCODED_STATES of \FSM_onehot_sig_csm_state_reg[4]\ : label is "ch_init:0000001,ch_ld_child_cmd:0100000,ch_chk_if_done:1000000,ch_wait_for_sf_cmd:0010000,wait_for_pcmd:0000010,ch_error_trap1:0000100,ch_error_trap2:0001000";
   attribute FSM_ENCODED_STATES of \FSM_onehot_sig_csm_state_reg[5]\ : label is "ch_init:0000001,ch_ld_child_cmd:0100000,ch_chk_if_done:1000000,ch_wait_for_sf_cmd:0010000,wait_for_pcmd:0000010,ch_error_trap1:0000100,ch_error_trap2:0001000";
-  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[0]_i_2\ : label is "soft_lutpair59";
-  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[1]_i_1\ : label is "soft_lutpair51";
-  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[2]_i_2\ : label is "soft_lutpair58";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[0]_i_2\ : label is "soft_lutpair61";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[1]_i_1\ : label is "soft_lutpair56";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[2]_i_10\ : label is "soft_lutpair60";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[2]_i_12\ : label is "soft_lutpair59";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_psm_state[2]_i_2\ : label is "soft_lutpair62";
   attribute FSM_ENCODED_STATES of \FSM_sequential_sig_psm_state_reg[0]\ : label is "p_init:000,p_ld_first_cmd:010,p_ld_child_cmd:011,p_error_trap:100,p_ld_last_cmd:101,p_wait_for_cmd:001";
   attribute FSM_ENCODED_STATES of \FSM_sequential_sig_psm_state_reg[1]\ : label is "p_init:000,p_ld_first_cmd:010,p_ld_child_cmd:011,p_error_trap:100,p_ld_last_cmd:101,p_wait_for_cmd:001";
   attribute FSM_ENCODED_STATES of \FSM_sequential_sig_psm_state_reg[2]\ : label is "p_init:000,p_ld_first_cmd:010,p_ld_child_cmd:011,p_error_trap:100,p_ld_last_cmd:101,p_wait_for_cmd:001";
   attribute COMPARATOR_THRESHOLD : integer;
   attribute COMPARATOR_THRESHOLD of sig_btt_lt_b2mbaa2_carry : label is 11;
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[0]_i_1\ : label is "soft_lutpair60";
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[10]_i_1\ : label is "soft_lutpair50";
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[13]_i_2\ : label is "soft_lutpair50";
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[1]_i_1\ : label is "soft_lutpair60";
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[4]_i_2\ : label is "soft_lutpair49";
-  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[7]_i_2\ : label is "soft_lutpair49";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[0]_i_1\ : label is "soft_lutpair63";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[12]_i_2\ : label is "soft_lutpair54";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[15]_i_3\ : label is "soft_lutpair54";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[1]_i_1\ : label is "soft_lutpair63";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[4]_i_2\ : label is "soft_lutpair55";
+  attribute SOFT_HLUTNM of \sig_child_addr_cntr_msh[7]_i_2\ : label is "soft_lutpair55";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of sig_child_addr_lsh_rollover_reg_reg_i_2 : label is 35;
   attribute ADDER_THRESHOLD of sig_child_addr_lsh_rollover_reg_reg_i_3 : label is 35;
-  attribute SOFT_HLUTNM of sig_cmd2data_valid_i_1 : label is "soft_lutpair53";
-  attribute SOFT_HLUTNM of sig_csm_pop_child_cmd_i_1 : label is "soft_lutpair52";
-  attribute SOFT_HLUTNM of sig_csm_pop_sf_fifo_i_1 : label is "soft_lutpair54";
+  attribute SOFT_HLUTNM of sig_csm_pop_child_cmd_i_1 : label is "soft_lutpair57";
+  attribute SOFT_HLUTNM of sig_csm_pop_sf_fifo_i_1 : label is "soft_lutpair58";
   attribute KEEP : string;
   attribute KEEP of \sig_input_addr_reg_reg[0]\ : label is "yes";
   attribute equivalent_register_removal of \sig_input_addr_reg_reg[0]\ : label is "no";
@@ -1976,29 +1971,27 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_ibttcc is
   attribute equivalent_register_removal of \sig_input_addr_reg_reg[8]\ : label is "no";
   attribute KEEP of \sig_input_addr_reg_reg[9]\ : label is "yes";
   attribute equivalent_register_removal of \sig_input_addr_reg_reg[9]\ : label is "no";
-  attribute SOFT_HLUTNM of sig_psm_ld_chcmd_reg_i_1 : label is "soft_lutpair51";
-  attribute SOFT_HLUTNM of sig_psm_ld_realigner_reg_i_1 : label is "soft_lutpair59";
-  attribute SOFT_HLUTNM of sig_realign_cmd_cmplt_reg_i_1 : label is "soft_lutpair64";
-  attribute SOFT_HLUTNM of sig_realign_eof_reg_i_1 : label is "soft_lutpair64";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[10]_i_1\ : label is "soft_lutpair62";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[11]_i_1\ : label is "soft_lutpair63";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[12]_i_1\ : label is "soft_lutpair56";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[13]_i_1\ : label is "soft_lutpair63";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[15]_i_1\ : label is "soft_lutpair57";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[22]_i_2\ : label is "soft_lutpair58";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[6]_i_1\ : label is "soft_lutpair55";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[7]_i_1\ : label is "soft_lutpair61";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[8]_i_1\ : label is "soft_lutpair61";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[9]_i_1\ : label is "soft_lutpair62";
-  attribute SOFT_HLUTNM of sig_skip_align2mbaa_s_h_i_4 : label is "soft_lutpair55";
-  attribute SOFT_HLUTNM of sig_skip_align2mbaa_s_h_i_8 : label is "soft_lutpair56";
-  attribute SOFT_HLUTNM of sig_skip_align2mbaa_s_h_i_9 : label is "soft_lutpair57";
-  attribute SOFT_HLUTNM of \sig_xfer_addr_reg[31]_i_3\ : label is "soft_lutpair53";
+  attribute SOFT_HLUTNM of sig_psm_ld_chcmd_reg_i_1 : label is "soft_lutpair56";
+  attribute SOFT_HLUTNM of sig_psm_ld_realigner_reg_i_1 : label is "soft_lutpair62";
+  attribute SOFT_HLUTNM of sig_psm_pop_input_cmd_i_2 : label is "soft_lutpair61";
+  attribute SOFT_HLUTNM of sig_realign_cmd_cmplt_reg_i_1 : label is "soft_lutpair68";
+  attribute SOFT_HLUTNM of sig_realign_eof_reg_i_1 : label is "soft_lutpair68";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[10]_i_1\ : label is "soft_lutpair66";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[11]_i_1\ : label is "soft_lutpair67";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[12]_i_1\ : label is "soft_lutpair67";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[14]_i_1\ : label is "soft_lutpair60";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[15]_i_1\ : label is "soft_lutpair59";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[4]_i_1\ : label is "soft_lutpair64";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[5]_i_1\ : label is "soft_lutpair64";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[7]_i_1\ : label is "soft_lutpair65";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[8]_i_1\ : label is "soft_lutpair65";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[9]_i_1\ : label is "soft_lutpair66";
 begin
   \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ <= \^use_single_reg.sig_regfifo_full_reg_reg\;
   sig_calc2dm_calc_err <= \^sig_calc2dm_calc_err\;
   \sig_child_addr_cntr_lsh_reg[1]_0\(1 downto 0) <= \^sig_child_addr_cntr_lsh_reg[1]_0\(1 downto 0);
   sig_child_qual_first_of_2 <= \^sig_child_qual_first_of_2\;
+  sig_csm_ld_xfer <= \^sig_csm_ld_xfer\;
   sig_csm_pop_child_cmd <= \^sig_csm_pop_child_cmd\;
   sig_first_realigner_cmd_reg_0 <= \^sig_first_realigner_cmd_reg_0\;
   sig_input_reg_empty <= \^sig_input_reg_empty\;
@@ -2137,14 +2130,14 @@ begin
     );
 \FSM_sequential_sig_psm_state[1]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"40504550"
+      INIT => X"0A030F00"
     )
         port map (
-      I0 => sig_psm_state(2),
-      I1 => sig_child_cmd_reg_full,
-      I2 => sig_psm_state(1),
-      I3 => sig_psm_state(0),
-      I4 => \^use_single_reg.sig_regfifo_full_reg_reg\,
+      I0 => sig_child_cmd_reg_full,
+      I1 => \^use_single_reg.sig_regfifo_full_reg_reg\,
+      I2 => sig_psm_state(2),
+      I3 => sig_psm_state(1),
+      I4 => sig_psm_state(0),
       O => sig_psm_state_ns(1)
     );
 \FSM_sequential_sig_psm_state[1]_i_2\: unisim.vcomponents.LUT4
@@ -2160,27 +2153,144 @@ begin
     );
 \FSM_sequential_sig_psm_state[2]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"47CC44CC44CC44CC"
+      INIT => X"EAEAEAEAEAEEEEEE"
     )
         port map (
-      I0 => sig_realign_reg_empty,
-      I1 => sig_psm_state(2),
-      I2 => sig_child_cmd_reg_full,
-      I3 => sig_psm_state(0),
-      I4 => sig_psm_state(1),
-      I5 => \FSM_sequential_sig_psm_state[2]_i_2_n_0\,
+      I0 => \FSM_sequential_sig_psm_state[2]_i_2_n_0\,
+      I1 => sig_psm_ld_chcmd_reg_ns,
+      I2 => \^sig_calc2dm_calc_err\,
+      I3 => sig_skip_align2mbaa,
+      I4 => sig_first_realigner_cmd,
+      I5 => sig_skip_align2mbaa_s_h,
       O => sig_psm_state_ns(2)
     );
-\FSM_sequential_sig_psm_state[2]_i_2\: unisim.vcomponents.LUT4
+\FSM_sequential_sig_psm_state[2]_i_10\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"AABF"
+      INIT => X"0001"
+    )
+        port map (
+      I0 => sig_btt_upper_slice(6),
+      I1 => sig_btt_upper_slice(5),
+      I2 => sig_btt_upper_slice(4),
+      I3 => sig_btt_upper_slice(3),
+      O => \FSM_sequential_sig_psm_state[2]_i_10_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_11\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00010000"
+    )
+        port map (
+      I0 => sig_btt_upper_slice(11),
+      I1 => sig_btt_upper_slice(12),
+      I2 => sig_btt_upper_slice(13),
+      I3 => sig_btt_upper_slice(14),
+      I4 => \FSM_sequential_sig_psm_state[2]_i_12_n_0\,
+      O => \FSM_sequential_sig_psm_state[2]_i_11_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_12\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0001"
+    )
+        port map (
+      I0 => sig_btt_upper_slice(10),
+      I1 => sig_btt_upper_slice(9),
+      I2 => sig_btt_upper_slice(8),
+      I3 => sig_btt_upper_slice(7),
+      O => \FSM_sequential_sig_psm_state[2]_i_12_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_2\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"70"
+    )
+        port map (
+      I0 => sig_psm_state(0),
+      I1 => sig_realign_reg_empty,
+      I2 => sig_psm_state(2),
+      O => \FSM_sequential_sig_psm_state[2]_i_2_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_3\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFEFEEEEEEEEEE"
     )
         port map (
       I0 => \^sig_calc2dm_calc_err\,
-      I1 => sig_skip_align2mbaa,
+      I1 => \FSM_sequential_sig_psm_state[2]_i_4_n_0\,
+      I2 => \FSM_sequential_sig_psm_state[2]_i_5_n_0\,
+      I3 => \FSM_sequential_sig_psm_state[2]_i_6_n_0\,
+      I4 => sig_btt_lt_b2mbaa2,
+      I5 => \FSM_sequential_sig_psm_state[2]_i_7_n_0\,
+      O => sig_skip_align2mbaa
+    );
+\FSM_sequential_sig_psm_state[2]_i_4\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I1 => sig_input_addr_reg(6),
+      O => \FSM_sequential_sig_psm_state[2]_i_4_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_5\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"EBBD"
+    )
+        port map (
+      I0 => sig_btt_residue_slice(7),
+      I1 => sig_btt_residue_slice(6),
+      I2 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I3 => sig_input_addr_reg(6),
+      O => \FSM_sequential_sig_psm_state[2]_i_5_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_6\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000004104001"
+    )
+        port map (
+      I0 => \FSM_sequential_sig_psm_state[2]_i_8_n_0\,
+      I1 => sig_btt_residue_slice(0),
+      I2 => sig_btt_residue_slice(1),
+      I3 => sig_input_addr_reg(0),
+      I4 => sig_input_addr_reg(1),
+      I5 => \FSM_sequential_sig_psm_state[2]_i_9_n_0\,
+      O => \FSM_sequential_sig_psm_state[2]_i_6_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_7\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000002000000000"
+    )
+        port map (
+      I0 => \FSM_sequential_sig_psm_state[2]_i_10_n_0\,
+      I1 => sig_btt_upper_slice(0),
       I2 => sig_first_realigner_cmd,
-      I3 => sig_skip_align2mbaa_s_h,
-      O => \FSM_sequential_sig_psm_state[2]_i_2_n_0\
+      I3 => sig_btt_upper_slice(2),
+      I4 => sig_btt_upper_slice(1),
+      I5 => \FSM_sequential_sig_psm_state[2]_i_11_n_0\,
+      O => \FSM_sequential_sig_psm_state[2]_i_7_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_8\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"EDEDEDDBB7B7B77E"
+    )
+        port map (
+      I0 => sig_btt_residue_slice(2),
+      I1 => sig_btt_residue_slice(3),
+      I2 => sig_input_addr_reg(2),
+      I3 => sig_input_addr_reg(0),
+      I4 => sig_input_addr_reg(1),
+      I5 => sig_input_addr_reg(3),
+      O => \FSM_sequential_sig_psm_state[2]_i_8_n_0\
+    );
+\FSM_sequential_sig_psm_state[2]_i_9\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"EBD7BD7E"
+    )
+        port map (
+      I0 => sig_btt_residue_slice(5),
+      I1 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
+      I2 => sig_input_addr_reg(4),
+      I3 => sig_input_addr_reg(5),
+      I4 => sig_btt_residue_slice(4),
+      O => \FSM_sequential_sig_psm_state[2]_i_9_n_0\
     );
 \FSM_sequential_sig_psm_state_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -2565,13 +2675,24 @@ i_9: unisim.vcomponents.LUT1
       INIT => X"F606"
     )
         port map (
+      I0 => dout(6),
+      I1 => sig_child_addr_cntr_lsh_reg(6),
+      I2 => \^sig_csm_pop_child_cmd\,
+      I3 => \sig_child_addr_reg_reg_n_0_[6]\,
+      O => \i__carry_i_10_n_0\
+    );
+\i__carry_i_11\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"F606"
+    )
+        port map (
       I0 => dout(5),
       I1 => sig_child_addr_cntr_lsh_reg(5),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[5]\,
-      O => \i__carry_i_10_n_0\
+      O => \i__carry_i_11_n_0\
     );
-\i__carry_i_11\: unisim.vcomponents.LUT4
+\i__carry_i_12\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
@@ -2580,9 +2701,9 @@ i_9: unisim.vcomponents.LUT1
       I1 => sig_child_addr_cntr_lsh_reg(4),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[4]\,
-      O => \i__carry_i_11_n_0\
+      O => \i__carry_i_12_n_0\
     );
-\i__carry_i_12\: unisim.vcomponents.LUT4
+\i__carry_i_13\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
@@ -2591,9 +2712,9 @@ i_9: unisim.vcomponents.LUT1
       I1 => sig_child_addr_cntr_lsh_reg(3),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[3]\,
-      O => \i__carry_i_12_n_0\
+      O => \i__carry_i_13_n_0\
     );
-\i__carry_i_13\: unisim.vcomponents.LUT4
+\i__carry_i_14\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
@@ -2602,9 +2723,9 @@ i_9: unisim.vcomponents.LUT1
       I1 => sig_child_addr_cntr_lsh_reg(2),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[2]\,
-      O => \i__carry_i_13_n_0\
+      O => \i__carry_i_14_n_0\
     );
-\i__carry_i_14\: unisim.vcomponents.LUT4
+\i__carry_i_15\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
@@ -2613,9 +2734,9 @@ i_9: unisim.vcomponents.LUT1
       I1 => \^sig_child_addr_cntr_lsh_reg[1]_0\(1),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[1]\,
-      O => \i__carry_i_14_n_0\
+      O => \i__carry_i_15_n_0\
     );
-\i__carry_i_15\: unisim.vcomponents.LUT4
+\i__carry_i_16\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
@@ -2624,27 +2745,17 @@ i_9: unisim.vcomponents.LUT1
       I1 => \^sig_child_addr_cntr_lsh_reg[1]_0\(0),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \sig_child_addr_reg_reg_n_0_[0]\,
-      O => \i__carry_i_15_n_0\
-    );
-\i__carry_i_8\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"B8"
-    )
-        port map (
-      I0 => \sig_child_addr_reg_reg_n_0_[7]\,
-      I1 => \^sig_csm_pop_child_cmd\,
-      I2 => sig_child_addr_cntr_lsh_reg(7),
-      O => \i__carry_i_8_n_0\
+      O => \i__carry_i_16_n_0\
     );
 \i__carry_i_9\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F606"
     )
         port map (
-      I0 => dout(6),
-      I1 => sig_child_addr_cntr_lsh_reg(6),
+      I0 => dout(7),
+      I1 => sig_child_addr_cntr_lsh_reg(7),
       I2 => \^sig_csm_pop_child_cmd\,
-      I3 => \sig_child_addr_reg_reg_n_0_[6]\,
+      I3 => \sig_child_addr_reg_reg_n_0_[7]\,
       O => \i__carry_i_9_n_0\
     );
 \sig_btt_cntr[15]_i_10\: unisim.vcomponents.LUT4
@@ -2655,7 +2766,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(15),
       I1 => Q(15),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(8),
+      I3 => sig_btt_upper_slice(7),
       O => \sig_btt_cntr[15]_i_10_n_0\
     );
 \sig_btt_cntr[15]_i_11\: unisim.vcomponents.LUT4
@@ -2666,7 +2777,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(14),
       I1 => Q(14),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(7),
+      I3 => sig_btt_upper_slice(6),
       O => \sig_btt_cntr[15]_i_11_n_0\
     );
 \sig_btt_cntr[15]_i_12\: unisim.vcomponents.LUT4
@@ -2677,7 +2788,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(13),
       I1 => Q(13),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(6),
+      I3 => sig_btt_upper_slice(5),
       O => \sig_btt_cntr[15]_i_12_n_0\
     );
 \sig_btt_cntr[15]_i_13\: unisim.vcomponents.LUT4
@@ -2688,7 +2799,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(12),
       I1 => Q(12),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(5),
+      I3 => sig_btt_upper_slice(4),
       O => \sig_btt_cntr[15]_i_13_n_0\
     );
 \sig_btt_cntr[15]_i_14\: unisim.vcomponents.LUT4
@@ -2699,7 +2810,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(11),
       I1 => Q(11),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(4),
+      I3 => sig_btt_upper_slice(3),
       O => \sig_btt_cntr[15]_i_14_n_0\
     );
 \sig_btt_cntr[15]_i_15\: unisim.vcomponents.LUT4
@@ -2710,7 +2821,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(10),
       I1 => Q(10),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(3),
+      I3 => sig_btt_upper_slice(2),
       O => \sig_btt_cntr[15]_i_15_n_0\
     );
 \sig_btt_cntr[15]_i_16\: unisim.vcomponents.LUT4
@@ -2721,7 +2832,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(9),
       I1 => Q(9),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(2),
+      I3 => sig_btt_upper_slice(1),
       O => \sig_btt_cntr[15]_i_16_n_0\
     );
 \sig_btt_cntr[15]_i_17\: unisim.vcomponents.LUT4
@@ -2732,7 +2843,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(8),
       I1 => Q(8),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(1),
+      I3 => sig_btt_upper_slice(0),
       O => \sig_btt_cntr[15]_i_17_n_0\
     );
 \sig_btt_cntr[15]_i_2\: unisim.vcomponents.LUT5
@@ -2851,7 +2962,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(21),
       I1 => Q(21),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(14),
+      I3 => sig_btt_upper_slice(13),
       O => \sig_btt_cntr[22]_i_10_n_0\
     );
 \sig_btt_cntr[22]_i_11\: unisim.vcomponents.LUT4
@@ -2862,7 +2973,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(20),
       I1 => Q(20),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(13),
+      I3 => sig_btt_upper_slice(12),
       O => \sig_btt_cntr[22]_i_11_n_0\
     );
 \sig_btt_cntr[22]_i_12\: unisim.vcomponents.LUT4
@@ -2873,7 +2984,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(19),
       I1 => Q(19),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(12),
+      I3 => sig_btt_upper_slice(11),
       O => \sig_btt_cntr[22]_i_12_n_0\
     );
 \sig_btt_cntr[22]_i_13\: unisim.vcomponents.LUT4
@@ -2884,7 +2995,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(18),
       I1 => Q(18),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(11),
+      I3 => sig_btt_upper_slice(10),
       O => \sig_btt_cntr[22]_i_13_n_0\
     );
 \sig_btt_cntr[22]_i_14\: unisim.vcomponents.LUT4
@@ -2895,7 +3006,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(17),
       I1 => Q(17),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(10),
+      I3 => sig_btt_upper_slice(9),
       O => \sig_btt_cntr[22]_i_14_n_0\
     );
 \sig_btt_cntr[22]_i_15\: unisim.vcomponents.LUT4
@@ -2906,7 +3017,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(16),
       I1 => Q(16),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(9),
+      I3 => sig_btt_upper_slice(8),
       O => \sig_btt_cntr[22]_i_15_n_0\
     );
 \sig_btt_cntr[22]_i_3__0\: unisim.vcomponents.LUT5
@@ -2933,7 +3044,7 @@ i_9: unisim.vcomponents.LUT1
       I4 => sig_realigner_btt2(20),
       O => \sig_btt_cntr[22]_i_4__0_n_0\
     );
-\sig_btt_cntr[22]_i_5__0\: unisim.vcomponents.LUT5
+\sig_btt_cntr[22]_i_5\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"0000FBFF"
     )
@@ -2943,9 +3054,9 @@ i_9: unisim.vcomponents.LUT1
       I2 => \^sig_psm_halt\,
       I3 => sig_cmd2mstr_cmd_valid,
       I4 => sig_realigner_btt2(19),
-      O => \sig_btt_cntr[22]_i_5__0_n_0\
+      O => \sig_btt_cntr[22]_i_5_n_0\
     );
-\sig_btt_cntr[22]_i_6\: unisim.vcomponents.LUT5
+\sig_btt_cntr[22]_i_6__0\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"0000FBFF"
     )
@@ -2955,7 +3066,7 @@ i_9: unisim.vcomponents.LUT1
       I2 => \^sig_psm_halt\,
       I3 => sig_cmd2mstr_cmd_valid,
       I4 => sig_realigner_btt2(18),
-      O => \sig_btt_cntr[22]_i_6_n_0\
+      O => \sig_btt_cntr[22]_i_6__0_n_0\
     );
 \sig_btt_cntr[22]_i_7\: unisim.vcomponents.LUT5
     generic map(
@@ -2989,7 +3100,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(22),
       I1 => Q(22),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(15),
+      I3 => sig_btt_upper_slice(14),
       O => \sig_btt_cntr[22]_i_9_n_0\
     );
 \sig_btt_cntr[7]_i_10\: unisim.vcomponents.LUT4
@@ -3000,7 +3111,7 @@ i_9: unisim.vcomponents.LUT1
       I0 => sig_realigner_btt2(7),
       I1 => Q(7),
       I2 => \^use_single_reg.sig_regfifo_full_reg_reg\,
-      I3 => sig_btt_upper_slice(0),
+      I3 => sig_btt_residue_slice(7),
       O => \sig_btt_cntr[7]_i_10_n_0\
     );
 \sig_btt_cntr[7]_i_11\: unisim.vcomponents.LUT4
@@ -3195,7 +3306,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_13\,
-      Q => sig_btt_upper_slice(3),
+      Q => sig_btt_upper_slice(2),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[11]\: unisim.vcomponents.FDRE
@@ -3206,7 +3317,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_12\,
-      Q => sig_btt_upper_slice(4),
+      Q => sig_btt_upper_slice(3),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[12]\: unisim.vcomponents.FDRE
@@ -3217,7 +3328,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_11\,
-      Q => sig_btt_upper_slice(5),
+      Q => sig_btt_upper_slice(4),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[13]\: unisim.vcomponents.FDRE
@@ -3228,7 +3339,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_10\,
-      Q => sig_btt_upper_slice(6),
+      Q => sig_btt_upper_slice(5),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[14]\: unisim.vcomponents.FDRE
@@ -3239,7 +3350,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_9\,
-      Q => sig_btt_upper_slice(7),
+      Q => sig_btt_upper_slice(6),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[15]\: unisim.vcomponents.FDRE
@@ -3250,7 +3361,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_8\,
-      Q => sig_btt_upper_slice(8),
+      Q => sig_btt_upper_slice(7),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[15]_i_1\: unisim.vcomponents.CARRY8
@@ -3298,7 +3409,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_15\,
-      Q => sig_btt_upper_slice(9),
+      Q => sig_btt_upper_slice(8),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[17]\: unisim.vcomponents.FDRE
@@ -3309,7 +3420,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_14\,
-      Q => sig_btt_upper_slice(10),
+      Q => sig_btt_upper_slice(9),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[18]\: unisim.vcomponents.FDRE
@@ -3320,7 +3431,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_13\,
-      Q => sig_btt_upper_slice(11),
+      Q => sig_btt_upper_slice(10),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[19]\: unisim.vcomponents.FDRE
@@ -3331,7 +3442,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_12\,
-      Q => sig_btt_upper_slice(12),
+      Q => sig_btt_upper_slice(11),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[1]\: unisim.vcomponents.FDRE
@@ -3353,7 +3464,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_11\,
-      Q => sig_btt_upper_slice(13),
+      Q => sig_btt_upper_slice(12),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[21]\: unisim.vcomponents.FDRE
@@ -3364,7 +3475,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_10\,
-      Q => sig_btt_upper_slice(14),
+      Q => sig_btt_upper_slice(13),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[22]\: unisim.vcomponents.FDRE
@@ -3375,7 +3486,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[22]_i_2_n_9\,
-      Q => sig_btt_upper_slice(15),
+      Q => sig_btt_upper_slice(14),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[22]_i_2\: unisim.vcomponents.CARRY8
@@ -3392,8 +3503,8 @@ i_9: unisim.vcomponents.LUT1
       DI(7 downto 6) => B"00",
       DI(5) => \sig_btt_cntr[22]_i_3__0_n_0\,
       DI(4) => \sig_btt_cntr[22]_i_4__0_n_0\,
-      DI(3) => \sig_btt_cntr[22]_i_5__0_n_0\,
-      DI(2) => \sig_btt_cntr[22]_i_6_n_0\,
+      DI(3) => \sig_btt_cntr[22]_i_5_n_0\,
+      DI(2) => \sig_btt_cntr[22]_i_6__0_n_0\,
       DI(1) => \sig_btt_cntr[22]_i_7_n_0\,
       DI(0) => \sig_btt_cntr[22]_i_8_n_0\,
       O(7) => \NLW_sig_btt_cntr_reg[22]_i_2_O_UNCONNECTED\(7),
@@ -3476,7 +3587,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[7]_i_1_n_8\,
-      Q => sig_btt_upper_slice(0),
+      Q => sig_btt_residue_slice(7),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[7]_i_1\: unisim.vcomponents.CARRY8
@@ -3524,7 +3635,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_15\,
-      Q => sig_btt_upper_slice(1),
+      Q => sig_btt_upper_slice(0),
       R => sig_init_reg
     );
 \sig_btt_cntr_reg[9]\: unisim.vcomponents.FDRE
@@ -3535,7 +3646,7 @@ i_9: unisim.vcomponents.LUT1
       C => m_axi_s2mm_aclk,
       CE => \sig_btt_cntr[22]_i_1_n_0\,
       D => \sig_btt_cntr_reg[15]_i_1_n_14\,
-      Q => sig_btt_upper_slice(2),
+      Q => sig_btt_upper_slice(1),
       R => sig_init_reg
     );
 sig_btt_lt_b2mbaa2_carry: unisim.vcomponents.CARRY8
@@ -3559,36 +3670,38 @@ sig_btt_lt_b2mbaa2_carry: unisim.vcomponents.CARRY8
       S(1) => sig_btt_lt_b2mbaa2_carry_i_7_n_0,
       S(0) => sig_btt_lt_b2mbaa2_carry_i_8_n_0
     );
-sig_btt_lt_b2mbaa2_carry_i_1: unisim.vcomponents.LUT2
+sig_btt_lt_b2mbaa2_carry_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"1"
+      INIT => X"0113"
     )
         port map (
-      I0 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
-      I1 => sig_btt_residue_slice(6),
+      I0 => sig_btt_residue_slice(6),
+      I1 => sig_btt_residue_slice(7),
+      I2 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I3 => sig_input_addr_reg(6),
       O => sig_btt_lt_b2mbaa2_carry_i_1_n_0
     );
 sig_btt_lt_b2mbaa2_carry_i_2: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"10317307"
+      INIT => X"03171730"
     )
         port map (
       I0 => sig_btt_residue_slice(4),
       I1 => sig_btt_residue_slice(5),
-      I2 => \sig_realigner_btt2[5]_i_2_n_0\,
+      I2 => sig_input_addr_reg(5),
       I3 => sig_input_addr_reg(4),
-      I4 => sig_input_addr_reg(5),
+      I4 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
       O => sig_btt_lt_b2mbaa2_carry_i_2_n_0
     );
 sig_btt_lt_b2mbaa2_carry_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"000001FE001E1FFE"
+      INIT => X"00005556015457FE"
     )
         port map (
-      I0 => sig_input_addr_reg(0),
+      I0 => sig_input_addr_reg(3),
       I1 => sig_input_addr_reg(1),
-      I2 => sig_input_addr_reg(2),
-      I3 => sig_input_addr_reg(3),
+      I2 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(2),
       I4 => sig_btt_residue_slice(3),
       I5 => sig_btt_residue_slice(2),
       O => sig_btt_lt_b2mbaa2_carry_i_3_n_0
@@ -3604,62 +3717,62 @@ sig_btt_lt_b2mbaa2_carry_i_4: unisim.vcomponents.LUT4
       I3 => sig_input_addr_reg(1),
       O => sig_btt_lt_b2mbaa2_carry_i_4_n_0
     );
-sig_btt_lt_b2mbaa2_carry_i_5: unisim.vcomponents.LUT2
+sig_btt_lt_b2mbaa2_carry_i_5: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"6"
+      INIT => X"0168"
     )
         port map (
-      I0 => sig_btt_residue_slice(6),
-      I1 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
+      I0 => sig_input_addr_reg(6),
+      I1 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I2 => sig_btt_residue_slice(6),
+      I3 => sig_btt_residue_slice(7),
       O => sig_btt_lt_b2mbaa2_carry_i_5_n_0
     );
 sig_btt_lt_b2mbaa2_carry_i_6: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"41822418"
+      INIT => X"12244881"
     )
         port map (
-      I0 => sig_input_addr_reg(5),
-      I1 => sig_input_addr_reg(4),
-      I2 => \sig_realigner_btt2[5]_i_2_n_0\,
-      I3 => sig_btt_residue_slice(5),
-      I4 => sig_btt_residue_slice(4),
+      I0 => sig_btt_residue_slice(4),
+      I1 => sig_input_addr_reg(5),
+      I2 => sig_input_addr_reg(4),
+      I3 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
+      I4 => sig_btt_residue_slice(5),
       O => sig_btt_lt_b2mbaa2_carry_i_6_n_0
     );
 sig_btt_lt_b2mbaa2_carry_i_7: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"001E1E0001E0E001"
+      INIT => X"015402A85402A801"
     )
         port map (
-      I0 => sig_input_addr_reg(0),
+      I0 => sig_input_addr_reg(3),
       I1 => sig_input_addr_reg(1),
-      I2 => sig_input_addr_reg(2),
-      I3 => sig_input_addr_reg(3),
+      I2 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(2),
       I4 => sig_btt_residue_slice(3),
       I5 => sig_btt_residue_slice(2),
       O => sig_btt_lt_b2mbaa2_carry_i_7_n_0
     );
 sig_btt_lt_b2mbaa2_carry_i_8: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"4821"
+      INIT => X"2481"
     )
         port map (
-      I0 => sig_input_addr_reg(1),
-      I1 => sig_input_addr_reg(0),
-      I2 => sig_btt_residue_slice(1),
-      I3 => sig_btt_residue_slice(0),
+      I0 => sig_btt_residue_slice(0),
+      I1 => sig_btt_residue_slice(1),
+      I2 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(1),
       O => sig_btt_lt_b2mbaa2_carry_i_8_n_0
     );
-sig_btt_lt_b2mbaa2_carry_i_9: unisim.vcomponents.LUT6
+sig_btt_lt_b2mbaa2_carry_i_9: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"FFFE"
     )
         port map (
-      I0 => sig_input_addr_reg(3),
-      I1 => sig_input_addr_reg(2),
+      I0 => sig_input_addr_reg(2),
+      I1 => sig_input_addr_reg(0),
       I2 => sig_input_addr_reg(1),
-      I3 => sig_input_addr_reg(0),
-      I4 => sig_input_addr_reg(4),
-      I5 => sig_input_addr_reg(5),
+      I3 => sig_input_addr_reg(3),
       O => sig_btt_lt_b2mbaa2_carry_i_9_n_0
     );
 sig_calc_error_reg_i_2: unisim.vcomponents.LUT6
@@ -3730,7 +3843,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => sig_child_qual_burst_type,
-      I1 => sig_csm_ld_xfer,
+      I1 => \^sig_csm_ld_xfer\,
       I2 => \^sig_csm_pop_child_cmd\,
       O => \sig_child_addr_cntr_lsh[15]_i_1_n_0\
     );
@@ -3746,8 +3859,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       CO(2) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_5\,
       CO(1) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_6\,
       CO(0) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_7\,
-      DI(7) => '0',
-      DI(6 downto 0) => DI(6 downto 0),
+      DI(7 downto 0) => DI(7 downto 0),
       O(7) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_8\,
       O(6) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_9\,
       O(5) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_10\,
@@ -3756,14 +3868,14 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       O(2) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_13\,
       O(1) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_14\,
       O(0) => \sig_child_addr_cntr_lsh_inferred__0/i__carry_n_15\,
-      S(7) => \i__carry_i_8_n_0\,
-      S(6) => \i__carry_i_9_n_0\,
-      S(5) => \i__carry_i_10_n_0\,
-      S(4) => \i__carry_i_11_n_0\,
-      S(3) => \i__carry_i_12_n_0\,
-      S(2) => \i__carry_i_13_n_0\,
-      S(1) => \i__carry_i_14_n_0\,
-      S(0) => \i__carry_i_15_n_0\
+      S(7) => \i__carry_i_9_n_0\,
+      S(6) => \i__carry_i_10_n_0\,
+      S(5) => \i__carry_i_11_n_0\,
+      S(4) => \i__carry_i_12_n_0\,
+      S(3) => \i__carry_i_13_n_0\,
+      S(2) => \i__carry_i_14_n_0\,
+      S(1) => \i__carry_i_15_n_0\,
+      S(0) => \i__carry_i_16_n_0\
     );
 \sig_child_addr_cntr_lsh_inferred__0/i__carry__0\: unisim.vcomponents.CARRY8
      port map (
@@ -3979,32 +4091,32 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I0 => data(0),
       I1 => \^sig_csm_pop_child_cmd\,
       I2 => sig_child_addr_cntr_msh_reg(0),
-      O => \p_0_in__0\(0)
+      O => p_0_in(0)
     );
 \sig_child_addr_cntr_msh[10]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"AAAACF30"
+      INIT => X"FFA600A6"
     )
         port map (
-      I0 => data(10),
-      I1 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
-      I2 => sig_child_addr_cntr_msh_reg(9),
-      I3 => sig_child_addr_cntr_msh_reg(10),
-      I4 => \^sig_csm_pop_child_cmd\,
-      O => \p_0_in__0\(10)
+      I0 => sig_child_addr_cntr_msh_reg(10),
+      I1 => sig_child_addr_cntr_msh_reg(9),
+      I2 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
+      I3 => \^sig_csm_pop_child_cmd\,
+      I4 => data(10),
+      O => p_0_in(10)
     );
 \sig_child_addr_cntr_msh[11]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFF9AAA00009AAA"
+      INIT => X"FFFFA6AA0000A6AA"
     )
         port map (
       I0 => sig_child_addr_cntr_msh_reg(11),
-      I1 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
-      I2 => sig_child_addr_cntr_msh_reg(10),
+      I1 => sig_child_addr_cntr_msh_reg(10),
+      I2 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
       I3 => sig_child_addr_cntr_msh_reg(9),
       I4 => \^sig_csm_pop_child_cmd\,
       I5 => data(11),
-      O => \p_0_in__0\(11)
+      O => p_0_in(11)
     );
 \sig_child_addr_cntr_msh[11]_i_2\: unisim.vcomponents.LUT5
     generic map(
@@ -4020,49 +4132,48 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
     );
 \sig_child_addr_cntr_msh[12]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFA600A6"
+      INIT => X"AAAACF30"
     )
         port map (
-      I0 => sig_child_addr_cntr_msh_reg(12),
-      I1 => sig_child_addr_cntr_msh_reg(11),
-      I2 => \sig_child_addr_cntr_msh[13]_i_2_n_0\,
-      I3 => \^sig_csm_pop_child_cmd\,
-      I4 => data(12),
-      O => \p_0_in__0\(12)
-    );
-\sig_child_addr_cntr_msh[13]_i_1\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFA6AA0000A6AA"
-    )
-        port map (
-      I0 => sig_child_addr_cntr_msh_reg(13),
-      I1 => sig_child_addr_cntr_msh_reg(12),
-      I2 => \sig_child_addr_cntr_msh[13]_i_2_n_0\,
-      I3 => sig_child_addr_cntr_msh_reg(11),
+      I0 => data(12),
+      I1 => \sig_child_addr_cntr_msh[12]_i_2_n_0\,
+      I2 => sig_child_addr_cntr_msh_reg(11),
+      I3 => sig_child_addr_cntr_msh_reg(12),
       I4 => \^sig_csm_pop_child_cmd\,
-      I5 => data(13),
-      O => \p_0_in__0\(13)
+      O => p_0_in(12)
     );
-\sig_child_addr_cntr_msh[13]_i_2\: unisim.vcomponents.LUT3
+\sig_child_addr_cntr_msh[12]_i_2\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"F7"
+      INIT => X"DF"
     )
         port map (
       I0 => sig_child_addr_cntr_msh_reg(9),
-      I1 => sig_child_addr_cntr_msh_reg(10),
-      I2 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
-      O => \sig_child_addr_cntr_msh[13]_i_2_n_0\
+      I1 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
+      I2 => sig_child_addr_cntr_msh_reg(10),
+      O => \sig_child_addr_cntr_msh[12]_i_2_n_0\
     );
-\sig_child_addr_cntr_msh[14]_i_1\: unisim.vcomponents.LUT4
+\sig_child_addr_cntr_msh[13]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"F909"
+      INIT => X"F606"
+    )
+        port map (
+      I0 => sig_child_addr_cntr_msh_reg(13),
+      I1 => \sig_child_addr_cntr_msh[15]_i_3_n_0\,
+      I2 => \^sig_csm_pop_child_cmd\,
+      I3 => data(13),
+      O => p_0_in(13)
+    );
+\sig_child_addr_cntr_msh[14]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FF6A006A"
     )
         port map (
       I0 => sig_child_addr_cntr_msh_reg(14),
       I1 => \sig_child_addr_cntr_msh[15]_i_3_n_0\,
-      I2 => \^sig_csm_pop_child_cmd\,
-      I3 => data(14),
-      O => \p_0_in__0\(14)
+      I2 => sig_child_addr_cntr_msh_reg(13),
+      I3 => \^sig_csm_pop_child_cmd\,
+      I4 => data(14),
+      O => p_0_in(14)
     );
 \sig_child_addr_cntr_msh[15]_i_1\: unisim.vcomponents.LUT4
     generic map(
@@ -4070,34 +4181,34 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => sig_child_addr_lsh_rollover_reg,
-      I1 => sig_csm_ld_xfer,
+      I1 => \^sig_csm_ld_xfer\,
       I2 => sig_child_qual_burst_type,
       I3 => \^sig_csm_pop_child_cmd\,
       O => \sig_child_addr_cntr_msh[15]_i_1_n_0\
     );
-\sig_child_addr_cntr_msh[15]_i_2\: unisim.vcomponents.LUT5
+\sig_child_addr_cntr_msh[15]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFA600A6"
+      INIT => X"FFFF6AAA00006AAA"
     )
         port map (
       I0 => sig_child_addr_cntr_msh_reg(15),
       I1 => sig_child_addr_cntr_msh_reg(14),
-      I2 => \sig_child_addr_cntr_msh[15]_i_3_n_0\,
-      I3 => \^sig_csm_pop_child_cmd\,
-      I4 => data(15),
-      O => \p_0_in__0\(15)
+      I2 => sig_child_addr_cntr_msh_reg(13),
+      I3 => \sig_child_addr_cntr_msh[15]_i_3_n_0\,
+      I4 => \^sig_csm_pop_child_cmd\,
+      I5 => data(15),
+      O => p_0_in(15)
     );
-\sig_child_addr_cntr_msh[15]_i_3\: unisim.vcomponents.LUT6
+\sig_child_addr_cntr_msh[15]_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"DFFFFFFFFFFFFFFF"
+      INIT => X"00800000"
     )
         port map (
       I0 => sig_child_addr_cntr_msh_reg(12),
-      I1 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
+      I1 => sig_child_addr_cntr_msh_reg(11),
       I2 => sig_child_addr_cntr_msh_reg(10),
-      I3 => sig_child_addr_cntr_msh_reg(9),
-      I4 => sig_child_addr_cntr_msh_reg(11),
-      I5 => sig_child_addr_cntr_msh_reg(13),
+      I3 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
+      I4 => sig_child_addr_cntr_msh_reg(9),
       O => \sig_child_addr_cntr_msh[15]_i_3_n_0\
     );
 \sig_child_addr_cntr_msh[1]_i_1\: unisim.vcomponents.LUT4
@@ -4109,7 +4220,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I1 => sig_child_addr_cntr_msh_reg(0),
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => data(1),
-      O => \p_0_in__0\(1)
+      O => p_0_in(1)
     );
 \sig_child_addr_cntr_msh[2]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -4121,7 +4232,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I2 => sig_child_addr_cntr_msh_reg(0),
       I3 => \^sig_csm_pop_child_cmd\,
       I4 => data(2),
-      O => \p_0_in__0\(2)
+      O => p_0_in(2)
     );
 \sig_child_addr_cntr_msh[3]_i_1\: unisim.vcomponents.LUT6
     generic map(
@@ -4134,7 +4245,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I3 => sig_child_addr_cntr_msh_reg(1),
       I4 => \^sig_csm_pop_child_cmd\,
       I5 => data(3),
-      O => \p_0_in__0\(3)
+      O => p_0_in(3)
     );
 \sig_child_addr_cntr_msh[4]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -4146,7 +4257,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I2 => sig_child_addr_cntr_msh_reg(3),
       I3 => \sig_child_addr_cntr_msh[4]_i_2_n_0\,
       I4 => \^sig_csm_pop_child_cmd\,
-      O => \p_0_in__0\(4)
+      O => p_0_in(4)
     );
 \sig_child_addr_cntr_msh[4]_i_2\: unisim.vcomponents.LUT3
     generic map(
@@ -4167,7 +4278,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I1 => \sig_child_addr_cntr_msh[7]_i_2_n_0\,
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => data(5),
-      O => \p_0_in__0\(5)
+      O => p_0_in(5)
     );
 \sig_child_addr_cntr_msh[6]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -4179,7 +4290,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I2 => \sig_child_addr_cntr_msh[7]_i_2_n_0\,
       I3 => \^sig_csm_pop_child_cmd\,
       I4 => data(6),
-      O => \p_0_in__0\(6)
+      O => p_0_in(6)
     );
 \sig_child_addr_cntr_msh[7]_i_1\: unisim.vcomponents.LUT6
     generic map(
@@ -4192,7 +4303,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I3 => sig_child_addr_cntr_msh_reg(5),
       I4 => \^sig_csm_pop_child_cmd\,
       I5 => data(7),
-      O => \p_0_in__0\(7)
+      O => p_0_in(7)
     );
 \sig_child_addr_cntr_msh[7]_i_2\: unisim.vcomponents.LUT5
     generic map(
@@ -4217,7 +4328,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I3 => \sig_child_addr_cntr_msh[8]_i_2_n_0\,
       I4 => sig_child_addr_cntr_msh_reg(6),
       I5 => \^sig_csm_pop_child_cmd\,
-      O => \p_0_in__0\(8)
+      O => p_0_in(8)
     );
 \sig_child_addr_cntr_msh[8]_i_2\: unisim.vcomponents.LUT6
     generic map(
@@ -4241,7 +4352,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       I1 => \sig_child_addr_cntr_msh[11]_i_2_n_0\,
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => data(9),
-      O => \p_0_in__0\(9)
+      O => p_0_in(9)
     );
 \sig_child_addr_cntr_msh_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -4250,7 +4361,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(0),
+      D => p_0_in(0),
       Q => sig_child_addr_cntr_msh_reg(0),
       R => sig_init_reg
     );
@@ -4261,7 +4372,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(10),
+      D => p_0_in(10),
       Q => sig_child_addr_cntr_msh_reg(10),
       R => sig_init_reg
     );
@@ -4272,7 +4383,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(11),
+      D => p_0_in(11),
       Q => sig_child_addr_cntr_msh_reg(11),
       R => sig_init_reg
     );
@@ -4283,7 +4394,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(12),
+      D => p_0_in(12),
       Q => sig_child_addr_cntr_msh_reg(12),
       R => sig_init_reg
     );
@@ -4294,7 +4405,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(13),
+      D => p_0_in(13),
       Q => sig_child_addr_cntr_msh_reg(13),
       R => sig_init_reg
     );
@@ -4305,7 +4416,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(14),
+      D => p_0_in(14),
       Q => sig_child_addr_cntr_msh_reg(14),
       R => sig_init_reg
     );
@@ -4316,7 +4427,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(15),
+      D => p_0_in(15),
       Q => sig_child_addr_cntr_msh_reg(15),
       R => sig_init_reg
     );
@@ -4327,7 +4438,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(1),
+      D => p_0_in(1),
       Q => sig_child_addr_cntr_msh_reg(1),
       R => sig_init_reg
     );
@@ -4338,7 +4449,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(2),
+      D => p_0_in(2),
       Q => sig_child_addr_cntr_msh_reg(2),
       R => sig_init_reg
     );
@@ -4349,7 +4460,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(3),
+      D => p_0_in(3),
       Q => sig_child_addr_cntr_msh_reg(3),
       R => sig_init_reg
     );
@@ -4360,7 +4471,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(4),
+      D => p_0_in(4),
       Q => sig_child_addr_cntr_msh_reg(4),
       R => sig_init_reg
     );
@@ -4371,7 +4482,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(5),
+      D => p_0_in(5),
       Q => sig_child_addr_cntr_msh_reg(5),
       R => sig_init_reg
     );
@@ -4382,7 +4493,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(6),
+      D => p_0_in(6),
       Q => sig_child_addr_cntr_msh_reg(6),
       R => sig_init_reg
     );
@@ -4393,7 +4504,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(7),
+      D => p_0_in(7),
       Q => sig_child_addr_cntr_msh_reg(7),
       R => sig_init_reg
     );
@@ -4404,7 +4515,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(8),
+      D => p_0_in(8),
       Q => sig_child_addr_cntr_msh_reg(8),
       R => sig_init_reg
     );
@@ -4415,7 +4526,7 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => \sig_child_addr_cntr_msh[15]_i_1_n_0\,
-      D => \p_0_in__0\(9),
+      D => p_0_in(9),
       Q => sig_child_addr_cntr_msh_reg(9),
       R => sig_init_reg
     );
@@ -4433,17 +4544,26 @@ sig_child_addr_lsh_rollover_reg_i_10: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
+      I0 => \^sig_child_addr_cntr_lsh_reg[1]_0\(1),
+      I1 => dout(1),
+      O => sig_child_addr_lsh_rollover_reg_i_10_n_0
+    );
+sig_child_addr_lsh_rollover_reg_i_11: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"6"
+    )
+        port map (
       I0 => \^sig_child_addr_cntr_lsh_reg[1]_0\(0),
       I1 => dout(0),
-      O => sig_child_addr_lsh_rollover_reg_i_10_n_0
+      O => sig_child_addr_lsh_rollover_reg_i_11_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_4: unisim.vcomponents.LUT2
     generic map(
       INIT => X"6"
     )
         port map (
-      I0 => sig_child_addr_cntr_lsh_reg(6),
-      I1 => dout(6),
+      I0 => sig_child_addr_cntr_lsh_reg(7),
+      I1 => dout(7),
       O => sig_child_addr_lsh_rollover_reg_i_4_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_5: unisim.vcomponents.LUT2
@@ -4451,8 +4571,8 @@ sig_child_addr_lsh_rollover_reg_i_5: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
-      I0 => sig_child_addr_cntr_lsh_reg(5),
-      I1 => dout(5),
+      I0 => sig_child_addr_cntr_lsh_reg(6),
+      I1 => dout(6),
       O => sig_child_addr_lsh_rollover_reg_i_5_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_6: unisim.vcomponents.LUT2
@@ -4460,8 +4580,8 @@ sig_child_addr_lsh_rollover_reg_i_6: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
-      I0 => sig_child_addr_cntr_lsh_reg(4),
-      I1 => dout(4),
+      I0 => sig_child_addr_cntr_lsh_reg(5),
+      I1 => dout(5),
       O => sig_child_addr_lsh_rollover_reg_i_6_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_7: unisim.vcomponents.LUT2
@@ -4469,8 +4589,8 @@ sig_child_addr_lsh_rollover_reg_i_7: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
-      I0 => sig_child_addr_cntr_lsh_reg(3),
-      I1 => dout(3),
+      I0 => sig_child_addr_cntr_lsh_reg(4),
+      I1 => dout(4),
       O => sig_child_addr_lsh_rollover_reg_i_7_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_8: unisim.vcomponents.LUT2
@@ -4478,8 +4598,8 @@ sig_child_addr_lsh_rollover_reg_i_8: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
-      I0 => sig_child_addr_cntr_lsh_reg(2),
-      I1 => dout(2),
+      I0 => sig_child_addr_cntr_lsh_reg(3),
+      I1 => dout(3),
       O => sig_child_addr_lsh_rollover_reg_i_8_n_0
     );
 sig_child_addr_lsh_rollover_reg_i_9: unisim.vcomponents.LUT2
@@ -4487,8 +4607,8 @@ sig_child_addr_lsh_rollover_reg_i_9: unisim.vcomponents.LUT2
       INIT => X"6"
     )
         port map (
-      I0 => \^sig_child_addr_cntr_lsh_reg[1]_0\(1),
-      I1 => dout(1),
+      I0 => sig_child_addr_cntr_lsh_reg(2),
+      I1 => dout(2),
       O => sig_child_addr_lsh_rollover_reg_i_9_n_0
     );
 sig_child_addr_lsh_rollover_reg_reg: unisim.vcomponents.FDRE
@@ -4532,18 +4652,17 @@ sig_child_addr_lsh_rollover_reg_reg_i_3: unisim.vcomponents.CARRY8
       CO(2) => sig_child_addr_lsh_rollover_reg_reg_i_3_n_5,
       CO(1) => sig_child_addr_lsh_rollover_reg_reg_i_3_n_6,
       CO(0) => sig_child_addr_lsh_rollover_reg_reg_i_3_n_7,
-      DI(7) => '0',
-      DI(6 downto 2) => sig_child_addr_cntr_lsh_reg(6 downto 2),
+      DI(7 downto 2) => sig_child_addr_cntr_lsh_reg(7 downto 2),
       DI(1 downto 0) => \^sig_child_addr_cntr_lsh_reg[1]_0\(1 downto 0),
       O(7 downto 0) => NLW_sig_child_addr_lsh_rollover_reg_reg_i_3_O_UNCONNECTED(7 downto 0),
-      S(7) => sig_child_addr_cntr_lsh_reg(7),
-      S(6) => sig_child_addr_lsh_rollover_reg_i_4_n_0,
-      S(5) => sig_child_addr_lsh_rollover_reg_i_5_n_0,
-      S(4) => sig_child_addr_lsh_rollover_reg_i_6_n_0,
-      S(3) => sig_child_addr_lsh_rollover_reg_i_7_n_0,
-      S(2) => sig_child_addr_lsh_rollover_reg_i_8_n_0,
-      S(1) => sig_child_addr_lsh_rollover_reg_i_9_n_0,
-      S(0) => sig_child_addr_lsh_rollover_reg_i_10_n_0
+      S(7) => sig_child_addr_lsh_rollover_reg_i_4_n_0,
+      S(6) => sig_child_addr_lsh_rollover_reg_i_5_n_0,
+      S(5) => sig_child_addr_lsh_rollover_reg_i_6_n_0,
+      S(4) => sig_child_addr_lsh_rollover_reg_i_7_n_0,
+      S(3) => sig_child_addr_lsh_rollover_reg_i_8_n_0,
+      S(2) => sig_child_addr_lsh_rollover_reg_i_9_n_0,
+      S(1) => sig_child_addr_lsh_rollover_reg_i_10_n_0,
+      S(0) => sig_child_addr_lsh_rollover_reg_i_11_n_0
     );
 \sig_child_addr_reg_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -4961,7 +5080,7 @@ sig_child_qual_first_of_2_i_1: unisim.vcomponents.LUT6
       I1 => sig_needed_2_realign_cmds,
       I2 => \^sig_csm_pop_child_cmd\,
       I3 => \^sig_child_qual_first_of_2\,
-      I4 => dout(7),
+      I4 => dout(8),
       I5 => sig_pcc2sf_xfer_ready,
       O => sig_child_qual_first_of_2_i_1_n_0
     );
@@ -4978,14 +5097,14 @@ sig_child_qual_first_of_2_reg: unisim.vcomponents.FDRE
     );
 sig_cmd2addr_valid_i_1: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"55440544"
+      INIT => X"50554444"
     )
         port map (
       I0 => sig_init_reg,
-      I1 => sig_csm_ld_xfer,
-      I2 => sig_inhibit_rdy_n_0,
-      I3 => \^sig_mstr2addr_cmd_valid\,
-      I4 => \sig_xfer_len_reg_reg[0]_0\,
+      I1 => \^sig_csm_ld_xfer\,
+      I2 => sig_cmd2addr_valid_reg_0,
+      I3 => sig_inhibit_rdy_n_0,
+      I4 => \^sig_mstr2addr_cmd_valid\,
       O => sig_cmd2addr_valid_i_1_n_0
     );
 sig_cmd2addr_valid_reg: unisim.vcomponents.FDRE
@@ -5005,8 +5124,8 @@ sig_cmd2data_valid_i_1: unisim.vcomponents.LUT5
     )
         port map (
       I0 => sig_init_reg,
-      I1 => sig_csm_ld_xfer,
-      I2 => sig_inhibit_rdy_n_1,
+      I1 => \^sig_csm_ld_xfer\,
+      I2 => sig_inhibit_rdy_n,
       I3 => \^sig_mstr2data_cmd_valid\,
       I4 => sig_cmd2data_valid_reg_0,
       O => sig_cmd2data_valid_i_1_n_0
@@ -5041,7 +5160,7 @@ sig_csm_ld_xfer_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => sig_csm_ld_xfer_ns,
-      Q => sig_csm_ld_xfer,
+      Q => \^sig_csm_ld_xfer\,
       R => sig_init_reg
     );
 sig_csm_pop_child_cmd_i_1: unisim.vcomponents.LUT2
@@ -5544,13 +5663,13 @@ sig_psm_halt_reg: unisim.vcomponents.FDSE
     );
 sig_psm_ld_chcmd_reg_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"1000"
+      INIT => X"0040"
     )
         port map (
       I0 => sig_psm_state(2),
-      I1 => sig_child_cmd_reg_full,
+      I1 => sig_psm_state(1),
       I2 => sig_psm_state(0),
-      I3 => sig_psm_state(1),
+      I3 => sig_child_cmd_reg_full,
       O => sig_psm_ld_chcmd_reg_ns
     );
 sig_psm_ld_chcmd_reg_reg: unisim.vcomponents.FDRE
@@ -5566,13 +5685,13 @@ sig_psm_ld_chcmd_reg_reg: unisim.vcomponents.FDRE
     );
 sig_psm_ld_realigner_reg_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"0820"
+      INIT => X"4020"
     )
         port map (
-      I0 => sig_realign_reg_empty,
-      I1 => sig_psm_state(0),
-      I2 => sig_psm_state(1),
-      I3 => sig_psm_state(2),
+      I0 => sig_psm_state(1),
+      I1 => sig_psm_state(2),
+      I2 => sig_realign_reg_empty,
+      I3 => sig_psm_state(0),
       O => sig_psm_ld_realigner_reg_ns
     );
 sig_psm_ld_realigner_reg_reg: unisim.vcomponents.FDRE
@@ -5588,16 +5707,27 @@ sig_psm_ld_realigner_reg_reg: unisim.vcomponents.FDRE
     );
 sig_psm_pop_input_cmd_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00030000A0A00000"
+      INIT => X"FFFFFFFF55400000"
     )
         port map (
-      I0 => sig_realign_reg_empty,
-      I1 => \FSM_sequential_sig_psm_state[2]_i_2_n_0\,
-      I2 => sig_psm_state(2),
-      I3 => sig_child_cmd_reg_full,
-      I4 => sig_psm_state(0),
-      I5 => sig_psm_state(1),
+      I0 => \^sig_calc2dm_calc_err\,
+      I1 => sig_skip_align2mbaa,
+      I2 => sig_first_realigner_cmd,
+      I3 => sig_skip_align2mbaa_s_h,
+      I4 => sig_psm_ld_chcmd_reg_ns,
+      I5 => sig_psm_pop_input_cmd_i_2_n_0,
       O => sig_psm_pop_input_cmd_ns
+    );
+sig_psm_pop_input_cmd_i_2: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"4000"
+    )
+        port map (
+      I0 => sig_psm_state(1),
+      I1 => sig_psm_state(2),
+      I2 => sig_psm_state(0),
+      I3 => sig_realign_reg_empty,
+      O => sig_psm_pop_input_cmd_i_2_n_0
     );
 sig_psm_pop_input_cmd_reg: unisim.vcomponents.FDRE
     generic map(
@@ -5931,7 +6061,7 @@ sig_realign_reg_full_i_1: unisim.vcomponents.LUT5
         port map (
       I0 => sig_psm_ld_realigner_reg,
       I1 => sig_realign_calc_err_reg_reg_1,
-      I2 => sig_inhibit_rdy_n,
+      I2 => sig_inhibit_rdy_n_1,
       I3 => \^sig_mstr2dre_cmd_valid\,
       I4 => sig_init_reg,
       O => sig_realign_tag_reg0
@@ -5962,7 +6092,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(3),
+      I0 => sig_btt_upper_slice(2),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(10)
     );
@@ -5971,7 +6101,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(4),
+      I0 => sig_btt_upper_slice(3),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(11)
     );
@@ -5980,7 +6110,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(5),
+      I0 => sig_btt_upper_slice(4),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(12)
     );
@@ -5989,7 +6119,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(6),
+      I0 => sig_btt_upper_slice(5),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(13)
     );
@@ -5998,7 +6128,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(7),
+      I0 => sig_btt_upper_slice(6),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(14)
     );
@@ -6007,7 +6137,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(8),
+      I0 => sig_btt_upper_slice(7),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(15)
     );
@@ -6022,14 +6152,41 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       I3 => sig_btt_residue_slice(1),
       O => sig_realigner_btt(1)
     );
-\sig_realigner_btt2[22]_i_2\: unisim.vcomponents.LUT2
+\sig_realigner_btt2[22]_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"2"
+      INIT => X"000000002A2A2A00"
     )
         port map (
       I0 => sig_first_realigner_cmd,
-      I1 => sig_skip_align2mbaa,
+      I1 => \FSM_sequential_sig_psm_state[2]_i_7_n_0\,
+      I2 => \sig_realigner_btt2[22]_i_3_n_0\,
+      I3 => sig_input_addr_reg(6),
+      I4 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I5 => \^sig_calc2dm_calc_err\,
       O => \^sig_first_realigner_cmd_reg_0\
+    );
+\sig_realigner_btt2[22]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"FFFF0010"
+    )
+        port map (
+      I0 => \FSM_sequential_sig_psm_state[2]_i_5_n_0\,
+      I1 => \FSM_sequential_sig_psm_state[2]_i_8_n_0\,
+      I2 => \sig_realigner_btt2[22]_i_4_n_0\,
+      I3 => \FSM_sequential_sig_psm_state[2]_i_9_n_0\,
+      I4 => sig_btt_lt_b2mbaa2,
+      O => \sig_realigner_btt2[22]_i_3_n_0\
+    );
+\sig_realigner_btt2[22]_i_4\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"2481"
+    )
+        port map (
+      I0 => sig_btt_residue_slice(0),
+      I1 => sig_btt_residue_slice(1),
+      I2 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(1),
+      O => \sig_realigner_btt2[22]_i_4_n_0\
     );
 \sig_realigner_btt2[2]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -6045,66 +6202,92 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
     );
 \sig_realigner_btt2[3]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"5556FFFF55560000"
+      INIT => X"01FEFFFF01FE0000"
     )
         port map (
-      I0 => sig_input_addr_reg(3),
-      I1 => sig_input_addr_reg(2),
+      I0 => sig_input_addr_reg(2),
+      I1 => sig_input_addr_reg(0),
       I2 => sig_input_addr_reg(1),
-      I3 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(3),
       I4 => \^sig_first_realigner_cmd_reg_0\,
       I5 => sig_btt_residue_slice(3),
       O => sig_realigner_btt(3)
     );
-\sig_realigner_btt2[4]_i_1\: unisim.vcomponents.LUT4
+\sig_realigner_btt2[4]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"9F90"
+      INIT => X"B8"
     )
         port map (
-      I0 => \sig_realigner_btt2[5]_i_2_n_0\,
-      I1 => sig_input_addr_reg(4),
-      I2 => \^sig_first_realigner_cmd_reg_0\,
-      I3 => sig_btt_residue_slice(4),
+      I0 => \sig_realigner_btt2[4]_i_2_n_0\,
+      I1 => \^sig_first_realigner_cmd_reg_0\,
+      I2 => sig_btt_residue_slice(4),
       O => sig_realigner_btt(4)
     );
-\sig_realigner_btt2[5]_i_1\: unisim.vcomponents.LUT5
+\sig_realigner_btt2[4]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"2DFF2D00"
-    )
-        port map (
-      I0 => \sig_realigner_btt2[5]_i_2_n_0\,
-      I1 => sig_input_addr_reg(4),
-      I2 => sig_input_addr_reg(5),
-      I3 => \^sig_first_realigner_cmd_reg_0\,
-      I4 => sig_btt_residue_slice(5),
-      O => sig_realigner_btt(5)
-    );
-\sig_realigner_btt2[5]_i_2\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
+      INIT => X"0001FFFE"
     )
         port map (
       I0 => sig_input_addr_reg(3),
-      I1 => sig_input_addr_reg(2),
-      I2 => sig_input_addr_reg(1),
-      I3 => sig_input_addr_reg(0),
-      O => \sig_realigner_btt2[5]_i_2_n_0\
+      I1 => sig_input_addr_reg(1),
+      I2 => sig_input_addr_reg(0),
+      I3 => sig_input_addr_reg(2),
+      I4 => sig_input_addr_reg(4),
+      O => \sig_realigner_btt2[4]_i_2_n_0\
     );
-\sig_realigner_btt2[6]_i_1\: unisim.vcomponents.LUT2
+\sig_realigner_btt2[5]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"2"
+      INIT => X"74"
     )
         port map (
-      I0 => sig_btt_residue_slice(6),
+      I0 => \sig_realigner_btt2[5]_i_2_n_0\,
       I1 => \^sig_first_realigner_cmd_reg_0\,
+      I2 => sig_btt_residue_slice(5),
+      O => sig_realigner_btt(5)
+    );
+\sig_realigner_btt2[5]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"AAAAAAAAAAAAAAA9"
+    )
+        port map (
+      I0 => sig_input_addr_reg(5),
+      I1 => sig_input_addr_reg(4),
+      I2 => sig_input_addr_reg(2),
+      I3 => sig_input_addr_reg(0),
+      I4 => sig_input_addr_reg(1),
+      I5 => sig_input_addr_reg(3),
+      O => \sig_realigner_btt2[5]_i_2_n_0\
+    );
+\sig_realigner_btt2[6]_i_1\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"6F60"
+    )
+        port map (
+      I0 => sig_input_addr_reg(6),
+      I1 => \sig_realigner_btt2[6]_i_2_n_0\,
+      I2 => \^sig_first_realigner_cmd_reg_0\,
+      I3 => sig_btt_residue_slice(6),
       O => sig_realigner_btt(6)
+    );
+\sig_realigner_btt2[6]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFFFFFFFFFE"
+    )
+        port map (
+      I0 => sig_input_addr_reg(5),
+      I1 => sig_input_addr_reg(4),
+      I2 => sig_input_addr_reg(2),
+      I3 => sig_input_addr_reg(0),
+      I4 => sig_input_addr_reg(1),
+      I5 => sig_input_addr_reg(3),
+      O => \sig_realigner_btt2[6]_i_2_n_0\
     );
 \sig_realigner_btt2[7]_i_1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(0),
+      I0 => sig_btt_residue_slice(7),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(7)
     );
@@ -6113,7 +6296,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(1),
+      I0 => sig_btt_upper_slice(0),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(8)
     );
@@ -6122,7 +6305,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
       INIT => X"2"
     )
         port map (
-      I0 => sig_btt_upper_slice(2),
+      I0 => sig_btt_upper_slice(1),
       I1 => \^sig_first_realigner_cmd_reg_0\,
       O => sig_realigner_btt(9)
     );
@@ -6210,7 +6393,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(9),
+      D => sig_btt_upper_slice(8),
       Q => sig_realigner_btt2(16),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6221,7 +6404,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(10),
+      D => sig_btt_upper_slice(9),
       Q => sig_realigner_btt2(17),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6232,7 +6415,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(11),
+      D => sig_btt_upper_slice(10),
       Q => sig_realigner_btt2(18),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6243,7 +6426,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(12),
+      D => sig_btt_upper_slice(11),
       Q => sig_realigner_btt2(19),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6265,7 +6448,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(13),
+      D => sig_btt_upper_slice(12),
       Q => sig_realigner_btt2(20),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6276,7 +6459,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(14),
+      D => sig_btt_upper_slice(13),
       Q => sig_realigner_btt2(21),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6287,7 +6470,7 @@ sig_realign_reg_full_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_btt_upper_slice(15),
+      D => sig_btt_upper_slice(14),
       Q => sig_realigner_btt2(22),
       R => \sig_realigner_btt2_reg[22]_0\(0)
     );
@@ -6391,114 +6574,6 @@ sig_skip_align2mbaa_s_h_i_1: unisim.vcomponents.LUT5
       I4 => sig_psm_ld_realigner_reg,
       O => sig_skip_align2mbaa_s_h_i_1_n_0
     );
-sig_skip_align2mbaa_s_h_i_10: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000000000001"
-    )
-        port map (
-      I0 => sig_btt_upper_slice(10),
-      I1 => sig_btt_upper_slice(11),
-      I2 => sig_btt_upper_slice(12),
-      I3 => sig_btt_upper_slice(13),
-      I4 => sig_btt_upper_slice(15),
-      I5 => sig_btt_upper_slice(14),
-      O => sig_skip_align2mbaa_s_h_i_10_n_0
-    );
-sig_skip_align2mbaa_s_h_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFFF400FFFF"
-    )
-        port map (
-      I0 => sig_skip_align2mbaa_s_h_i_3_n_0,
-      I1 => sig_skip_align2mbaa_s_h_i_4_n_0,
-      I2 => sig_btt_lt_b2mbaa2,
-      I3 => sig_skip_align2mbaa_s_h_i_5_n_0,
-      I4 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
-      I5 => \^sig_calc2dm_calc_err\,
-      O => sig_skip_align2mbaa
-    );
-sig_skip_align2mbaa_s_h_i_3: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"DEBD7BE7"
-    )
-        port map (
-      I0 => sig_btt_residue_slice(4),
-      I1 => sig_btt_residue_slice(5),
-      I2 => \sig_realigner_btt2[5]_i_2_n_0\,
-      I3 => sig_input_addr_reg(4),
-      I4 => sig_input_addr_reg(5),
-      O => sig_skip_align2mbaa_s_h_i_3_n_0
-    );
-sig_skip_align2mbaa_s_h_i_4: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0014"
-    )
-        port map (
-      I0 => sig_skip_align2mbaa_s_h_i_6_n_0,
-      I1 => sig_btt_lt_b2mbaa2_carry_i_9_n_0,
-      I2 => sig_btt_residue_slice(6),
-      I3 => sig_skip_align2mbaa_s_h_i_7_n_0,
-      O => sig_skip_align2mbaa_s_h_i_4_n_0
-    );
-sig_skip_align2mbaa_s_h_i_5: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"1000000000000000"
-    )
-        port map (
-      I0 => sig_btt_upper_slice(1),
-      I1 => sig_btt_upper_slice(0),
-      I2 => sig_first_realigner_cmd,
-      I3 => sig_skip_align2mbaa_s_h_i_8_n_0,
-      I4 => sig_skip_align2mbaa_s_h_i_9_n_0,
-      I5 => sig_skip_align2mbaa_s_h_i_10_n_0,
-      O => sig_skip_align2mbaa_s_h_i_5_n_0
-    );
-sig_skip_align2mbaa_s_h_i_6: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"DB7E"
-    )
-        port map (
-      I0 => sig_btt_residue_slice(0),
-      I1 => sig_btt_residue_slice(1),
-      I2 => sig_input_addr_reg(0),
-      I3 => sig_input_addr_reg(1),
-      O => sig_skip_align2mbaa_s_h_i_6_n_0
-    );
-sig_skip_align2mbaa_s_h_i_7: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"EBD7EBD7EBD7D7BE"
-    )
-        port map (
-      I0 => sig_btt_residue_slice(2),
-      I1 => sig_btt_residue_slice(3),
-      I2 => sig_input_addr_reg(3),
-      I3 => sig_input_addr_reg(2),
-      I4 => sig_input_addr_reg(1),
-      I5 => sig_input_addr_reg(0),
-      O => sig_skip_align2mbaa_s_h_i_7_n_0
-    );
-sig_skip_align2mbaa_s_h_i_8: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => sig_btt_upper_slice(5),
-      I1 => sig_btt_upper_slice(4),
-      I2 => sig_btt_upper_slice(3),
-      I3 => sig_btt_upper_slice(2),
-      O => sig_skip_align2mbaa_s_h_i_8_n_0
-    );
-sig_skip_align2mbaa_s_h_i_9: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0001"
-    )
-        port map (
-      I0 => sig_btt_upper_slice(9),
-      I1 => sig_btt_upper_slice(8),
-      I2 => sig_btt_upper_slice(7),
-      I3 => sig_btt_upper_slice(6),
-      O => sig_skip_align2mbaa_s_h_i_9_n_0
-    );
 sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -6510,41 +6585,18 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
       Q => sig_skip_align2mbaa_s_h,
       R => '0'
     );
-\sig_xfer_addr_reg[31]_i_1\: unisim.vcomponents.LUT5
+\sig_xfer_addr_reg[31]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"BAFFAAAA"
+      INIT => X"FFFFAFAAAABBAAAA"
     )
         port map (
-      I0 => \sig_xfer_addr_reg[31]_i_2_n_0\,
-      I1 => \sig_xfer_len_reg_reg[0]_0\,
-      I2 => sig_inhibit_rdy_n_0,
-      I3 => \^sig_mstr2addr_cmd_valid\,
-      I4 => \sig_xfer_addr_reg[31]_i_3_n_0\,
+      I0 => sig_init_reg,
+      I1 => \^sig_csm_ld_xfer\,
+      I2 => \^sig_mstr2addr_cmd_valid\,
+      I3 => \^sig_mstr2data_cmd_valid\,
+      I4 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I5 => \sig_xfer_len_reg_reg[0]_0\,
       O => sig_xfer_cache_reg0
-    );
-\sig_xfer_addr_reg[31]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFF00000200"
-    )
-        port map (
-      I0 => \^sig_mstr2addr_cmd_valid\,
-      I1 => \sig_xfer_len_reg_reg[0]_0\,
-      I2 => \^sig_mstr2data_cmd_valid\,
-      I3 => sig_inhibit_rdy_n_0,
-      I4 => sig_csm_ld_xfer,
-      I5 => sig_init_reg,
-      O => \sig_xfer_addr_reg[31]_i_2_n_0\
-    );
-\sig_xfer_addr_reg[31]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"0400"
-    )
-        port map (
-      I0 => sig_csm_ld_xfer,
-      I1 => \^sig_mstr2data_cmd_valid\,
-      I2 => sig_cmd2data_valid_reg_0,
-      I3 => sig_inhibit_rdy_n_1,
-      O => \sig_xfer_addr_reg[31]_i_3_n_0\
     );
 \sig_xfer_addr_reg_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -6552,7 +6604,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => \^sig_child_addr_cntr_lsh_reg[1]_0\(0),
       Q => \in\(0),
       R => sig_xfer_cache_reg0
@@ -6563,7 +6615,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(10),
       Q => \in\(10),
       R => sig_xfer_cache_reg0
@@ -6574,7 +6626,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(11),
       Q => \in\(11),
       R => sig_xfer_cache_reg0
@@ -6585,7 +6637,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(12),
       Q => \in\(12),
       R => sig_xfer_cache_reg0
@@ -6596,7 +6648,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(13),
       Q => \in\(13),
       R => sig_xfer_cache_reg0
@@ -6607,7 +6659,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(14),
       Q => \in\(14),
       R => sig_xfer_cache_reg0
@@ -6618,7 +6670,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => p_1_in7_in,
       Q => \in\(15),
       R => sig_xfer_cache_reg0
@@ -6629,7 +6681,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(0),
       Q => \in\(16),
       R => sig_xfer_cache_reg0
@@ -6640,7 +6692,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(1),
       Q => \in\(17),
       R => sig_xfer_cache_reg0
@@ -6651,7 +6703,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(2),
       Q => \in\(18),
       R => sig_xfer_cache_reg0
@@ -6662,7 +6714,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(3),
       Q => \in\(19),
       R => sig_xfer_cache_reg0
@@ -6673,7 +6725,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => \^sig_child_addr_cntr_lsh_reg[1]_0\(1),
       Q => \in\(1),
       R => sig_xfer_cache_reg0
@@ -6684,7 +6736,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(4),
       Q => \in\(20),
       R => sig_xfer_cache_reg0
@@ -6695,7 +6747,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(5),
       Q => \in\(21),
       R => sig_xfer_cache_reg0
@@ -6706,7 +6758,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(6),
       Q => \in\(22),
       R => sig_xfer_cache_reg0
@@ -6717,7 +6769,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(7),
       Q => \in\(23),
       R => sig_xfer_cache_reg0
@@ -6728,7 +6780,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(8),
       Q => \in\(24),
       R => sig_xfer_cache_reg0
@@ -6739,7 +6791,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(9),
       Q => \in\(25),
       R => sig_xfer_cache_reg0
@@ -6750,7 +6802,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(10),
       Q => \in\(26),
       R => sig_xfer_cache_reg0
@@ -6761,7 +6813,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(11),
       Q => \in\(27),
       R => sig_xfer_cache_reg0
@@ -6772,7 +6824,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(12),
       Q => \in\(28),
       R => sig_xfer_cache_reg0
@@ -6783,7 +6835,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(13),
       Q => \in\(29),
       R => sig_xfer_cache_reg0
@@ -6794,7 +6846,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(2),
       Q => \in\(2),
       R => sig_xfer_cache_reg0
@@ -6805,7 +6857,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(14),
       Q => \in\(30),
       R => sig_xfer_cache_reg0
@@ -6816,7 +6868,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_msh_reg(15),
       Q => \in\(31),
       R => sig_xfer_cache_reg0
@@ -6827,7 +6879,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(3),
       Q => \in\(3),
       R => sig_xfer_cache_reg0
@@ -6838,7 +6890,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(4),
       Q => \in\(4),
       R => sig_xfer_cache_reg0
@@ -6849,7 +6901,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(5),
       Q => \in\(5),
       R => sig_xfer_cache_reg0
@@ -6860,7 +6912,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(6),
       Q => \in\(6),
       R => sig_xfer_cache_reg0
@@ -6871,7 +6923,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(7),
       Q => \in\(7),
       R => sig_xfer_cache_reg0
@@ -6882,7 +6934,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(8),
       Q => \in\(8),
       R => sig_xfer_cache_reg0
@@ -6893,7 +6945,7 @@ sig_skip_align2mbaa_s_h_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_addr_cntr_lsh_reg(9),
       Q => \in\(9),
       R => sig_xfer_cache_reg0
@@ -6904,9 +6956,9 @@ sig_xfer_calc_err_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_qual_error_reg,
-      Q => \in\(38),
+      Q => \in\(39),
       R => sig_xfer_cache_reg0
     );
 sig_xfer_cmd_cmplt_reg_i_1: unisim.vcomponents.LUT4
@@ -6915,8 +6967,8 @@ sig_xfer_cmd_cmplt_reg_i_1: unisim.vcomponents.LUT4
     )
         port map (
       I0 => sig_child_qual_error_reg,
-      I1 => dout(7),
-      I2 => dout(8),
+      I1 => dout(8),
+      I2 => dout(9),
       I3 => \^sig_child_qual_first_of_2\,
       O => sig_xfer_cmd_cmplt_reg0
     );
@@ -6926,7 +6978,7 @@ sig_xfer_cmd_cmplt_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_xfer_cmd_cmplt_reg0,
       Q => sig_xfer_cmd_cmplt_reg_reg_0(1),
       R => sig_xfer_cache_reg0
@@ -6937,7 +6989,7 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_xfer_is_seq_reg_reg_0,
       Q => sig_xfer_cmd_cmplt_reg_reg_0(0),
       R => sig_xfer_cache_reg0
@@ -6948,7 +7000,7 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => D(0),
       Q => \in\(32),
       R => sig_xfer_cache_reg0
@@ -6959,7 +7011,7 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => D(1),
       Q => \in\(33),
       R => sig_xfer_cache_reg0
@@ -6970,7 +7022,7 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => D(2),
       Q => \in\(34),
       R => sig_xfer_cache_reg0
@@ -6981,7 +7033,7 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => D(3),
       Q => \in\(35),
       R => sig_xfer_cache_reg0
@@ -6992,9 +7044,20 @@ sig_xfer_is_seq_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => D(4),
       Q => \in\(36),
+      R => sig_xfer_cache_reg0
+    );
+\sig_xfer_len_reg_reg[5]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => m_axi_s2mm_aclk,
+      CE => \^sig_csm_ld_xfer\,
+      D => D(5),
+      Q => \in\(37),
       R => sig_xfer_cache_reg0
     );
 sig_xfer_type_reg_reg: unisim.vcomponents.FDRE
@@ -7003,9 +7066,9 @@ sig_xfer_type_reg_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_csm_ld_xfer,
+      CE => \^sig_csm_ld_xfer\,
       D => sig_child_qual_burst_type,
-      Q => \in\(37),
+      Q => \in\(38),
       R => sig_xfer_cache_reg0
     );
 end STRUCTURE;
@@ -7016,122 +7079,74 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf is
   port (
     \out\ : out STD_LOGIC;
-    sig_m_valid_out_reg_0 : out STD_LOGIC;
     sig_s_ready_dup3_reg_0 : out STD_LOGIC;
-    sig_strm_tlast : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    \sig_mssa_index_reg_out_reg[1]_0\ : out STD_LOGIC;
-    \sig_byte_cntr_reg[0]\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]_1\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[1]_0\ : out STD_LOGIC;
     sig_cmd_full0 : out STD_LOGIC;
-    \sig_mssa_index_reg_out_reg[0]_0\ : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
+    sig_btt_eq_0_reg : out STD_LOGIC;
+    sig_btt_cntr0 : out STD_LOGIC;
+    sig_eop_sent1_out : out STD_LOGIC;
+    sig_eop_halt_xfer_reg : out STD_LOGIC;
     din : out STD_LOGIC_VECTOR ( 32 downto 0 );
+    sig_eop_halt_xfer_reg_0 : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
+    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_m_valid_out_reg_0 : out STD_LOGIC;
+    sig_m_valid_out_reg_1 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
     \sig_strb_reg_out_reg[3]_0\ : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    \sig_strb_reg_out_reg[1]_0\ : out STD_LOGIC;
+    \sig_strb_reg_out_reg[0]_1\ : out STD_LOGIC;
+    ld_btt_cntr_reg1_reg : out STD_LOGIC;
     \sig_strb_skid_reg_reg[1]_0\ : out STD_LOGIC;
     \sig_strb_skid_reg_reg[2]_0\ : out STD_LOGIC;
     m_axi_s2mm_aclk : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     skid2dre_wlast : in STD_LOGIC;
-    \sig_strb_reg_out_reg[3]_1\ : in STD_LOGIC;
+    \sig_data_reg_out_reg[31]_0\ : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
+    sig_s_ready_dup4_reg_0 : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
+    \GEN_INDET_BTT.lsig_absorb2tlast\ : in STD_LOGIC;
+    sig_btt_eq_0 : in STD_LOGIC;
+    sig_btt_eq_0_reg_0 : in STD_LOGIC;
+    sig_btt_eq_0_reg_1 : in STD_LOGIC;
+    sig_btt_eq_0_reg_2 : in STD_LOGIC;
+    sig_btt_eq_0_reg_3 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_eop_sent_reg_reg : in STD_LOGIC;
+    \gen_wr_a.gen_word_narrow.mem_reg\ : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    Q : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \gen_wr_a.gen_word_narrow.mem_reg_0\ : in STD_LOGIC;
     \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ : in STD_LOGIC;
-    \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg\ : in STD_LOGIC;
     sig_need_cmd_flush : in STD_LOGIC;
     sig_sm_pop_cmd_fifo : in STD_LOGIC;
-    \sig_byte_cntr_reg[3]\ : in STD_LOGIC;
-    Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    \GEN_INDET_BTT.lsig_absorb2tlast\ : in STD_LOGIC;
-    \GEN_INDET_BTT.lsig_set_absorb2tlast\ : in STD_LOGIC;
-    sig_cmd_empty_reg : in STD_LOGIC;
-    sig_m_valid_out_reg_1 : in STD_LOGIC;
-    sig_init_reg : in STD_LOGIC;
-    \gen_wr_a.gen_word_narrow.mem_reg\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
-    sig_eop_halt_xfer : in STD_LOGIC;
-    \gen_wr_a.gen_word_narrow.mem_reg_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_s_ready_dup4_reg_0 : in STD_LOGIC;
+    sig_clr_dbc_reg : in STD_LOGIC;
     full : in STD_LOGIC;
+    \sig_byte_cntr_reg[7]\ : in STD_LOGIC;
+    ld_btt_cntr_reg1 : in STD_LOGIC;
+    sig_sm_ld_dre_cmd : in STD_LOGIC;
+    sig_cmd_full : in STD_LOGIC;
+    CO : in STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_valid_fifo_ld12_out : in STD_LOGIC;
     \sig_strb_skid_reg_reg[3]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \sig_data_skid_reg_reg[31]_0\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    \sig_mssa_index_reg_out_reg[1]_1\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
+    \sig_mssa_index_reg_out_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf : entity is "axi_datamover_mssai_skid_buf";
 end design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf is
-  signal \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0\ : STD_LOGIC;
-  signal \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0\ : STD_LOGIC;
-  signal \sig_byte_cntr[2]_i_4_n_0\ : STD_LOGIC;
+  signal \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_set_absorb2tlast\ : STD_LOGIC;
+  signal \^sig_btt_cntr0\ : STD_LOGIC;
   signal \sig_byte_cntr[2]_i_5_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[0]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[10]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[11]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[12]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[13]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[14]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[15]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[16]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[17]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[18]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[19]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[1]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[20]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[21]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[22]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[23]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[24]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[25]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[26]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[27]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[28]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[29]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[2]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[30]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[31]_i_2_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[3]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[4]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[5]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[6]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[7]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[8]_i_1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[9]_i_1_n_0\ : STD_LOGIC;
+  signal \sig_byte_cntr[2]_i_6_n_0\ : STD_LOGIC;
+  signal sig_cmd_full_i_2_n_0 : STD_LOGIC;
   signal sig_data_reg_out_en : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[0]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[10]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[11]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[12]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[13]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[14]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[15]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[16]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[17]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[18]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[19]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[1]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[20]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[21]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[22]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[23]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[24]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[25]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[26]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[27]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[28]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[29]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[2]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[30]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[31]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[3]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[4]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[5]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[6]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[7]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[8]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[9]\ : STD_LOGIC;
+  signal sig_data_skid_mux_out : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal sig_data_skid_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \^sig_eop_halt_xfer_reg\ : STD_LOGIC;
   signal sig_last_skid_mux_out : STD_LOGIC;
   signal sig_last_skid_reg : STD_LOGIC;
   signal sig_m_valid_dup : STD_LOGIC;
@@ -7143,9 +7158,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf is
   signal sig_m_valid_out : STD_LOGIC;
   attribute RTL_KEEP of sig_m_valid_out : signal is "true";
   attribute equivalent_register_removal of sig_m_valid_out : signal is "no";
+  signal \^sig_m_valid_out_reg_0\ : STD_LOGIC;
   signal sig_mssa_index : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal \^sig_mssa_index_reg_out_reg[0]_0\ : STD_LOGIC;
-  signal \^sig_mssa_index_reg_out_reg[1]_0\ : STD_LOGIC;
   signal sig_s_ready_dup : STD_LOGIC;
   attribute RTL_KEEP of sig_s_ready_dup : signal is "true";
   attribute equivalent_register_removal of sig_s_ready_dup : signal is "no";
@@ -7159,26 +7173,26 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf is
   attribute RTL_KEEP of sig_s_ready_dup4 : signal is "true";
   attribute equivalent_register_removal of sig_s_ready_dup4 : signal is "no";
   signal sig_s_ready_dup_i_1_n_0 : STD_LOGIC;
-  signal \sig_s_ready_dup_i_2__1_n_0\ : STD_LOGIC;
-  signal sig_s_ready_dup_i_3_n_0 : STD_LOGIC;
+  signal sig_s_ready_dup_i_2_n_0 : STD_LOGIC;
   signal sig_s_ready_out : STD_LOGIC;
   attribute RTL_KEEP of sig_s_ready_out : signal is "true";
   attribute equivalent_register_removal of sig_s_ready_out : signal is "no";
-  signal \^sig_strb_reg_out_reg[0]_0\ : STD_LOGIC;
-  signal \^sig_strb_reg_out_reg[0]_1\ : STD_LOGIC;
-  signal \^sig_strb_reg_out_reg[1]_0\ : STD_LOGIC;
   signal \^sig_strb_reg_out_reg[3]_0\ : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_strb_skid_mux_out : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_strb_skid_reg : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal \^sig_strm_tlast\ : STD_LOGIC;
+  signal sig_strm_tlast : STD_LOGIC;
+  attribute SOFT_HLUTNM : string;
+  attribute SOFT_HLUTNM of \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1\ : label is "soft_lutpair71";
+  attribute SOFT_HLUTNM of \sig_btt_cntr[22]_i_1__0\ : label is "soft_lutpair69";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[7]_i_1\ : label is "soft_lutpair71";
+  attribute SOFT_HLUTNM of sig_eop_sent_reg_i_1 : label is "soft_lutpair69";
   attribute KEEP : string;
   attribute KEEP of sig_m_valid_dup_reg : label is "yes";
   attribute equivalent_register_removal of sig_m_valid_dup_reg : label is "no";
   attribute KEEP of sig_m_valid_out_reg : label is "yes";
   attribute equivalent_register_removal of sig_m_valid_out_reg : label is "no";
-  attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_mssa_index_reg_out[0]_i_2\ : label is "soft_lutpair65";
-  attribute SOFT_HLUTNM of \sig_mssa_index_reg_out[1]_i_2\ : label is "soft_lutpair65";
+  attribute SOFT_HLUTNM of \sig_mssa_index_reg_out[0]_i_2\ : label is "soft_lutpair70";
+  attribute SOFT_HLUTNM of \sig_mssa_index_reg_out[1]_i_2\ : label is "soft_lutpair70";
   attribute KEEP of sig_s_ready_dup2_reg : label is "yes";
   attribute equivalent_register_removal of sig_s_ready_dup2_reg : label is "no";
   attribute KEEP of sig_s_ready_dup3_reg : label is "yes";
@@ -7191,73 +7205,80 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf is
   attribute equivalent_register_removal of sig_s_ready_out_reg : label is "no";
 begin
   \out\ <= sig_s_ready_out;
-  sig_m_valid_out_reg_0 <= sig_m_valid_out;
-  \sig_mssa_index_reg_out_reg[0]_0\ <= \^sig_mssa_index_reg_out_reg[0]_0\;
-  \sig_mssa_index_reg_out_reg[1]_0\ <= \^sig_mssa_index_reg_out_reg[1]_0\;
+  sig_btt_cntr0 <= \^sig_btt_cntr0\;
+  sig_eop_halt_xfer_reg <= \^sig_eop_halt_xfer_reg\;
+  sig_m_valid_out_reg_0 <= \^sig_m_valid_out_reg_0\;
   sig_s_ready_dup3_reg_0 <= sig_s_ready_dup3;
-  \sig_strb_reg_out_reg[0]_0\ <= \^sig_strb_reg_out_reg[0]_0\;
-  \sig_strb_reg_out_reg[0]_1\ <= \^sig_strb_reg_out_reg[0]_1\;
-  \sig_strb_reg_out_reg[1]_0\ <= \^sig_strb_reg_out_reg[1]_0\;
   \sig_strb_reg_out_reg[3]_0\(3 downto 0) <= \^sig_strb_reg_out_reg[3]_0\(3 downto 0);
-  sig_strm_tlast <= \^sig_strm_tlast\;
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10\: unisim.vcomponents.LUT3
+\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1\: unisim.vcomponents.LUT1
     generic map(
-      INIT => X"FD"
+      INIT => X"1"
     )
         port map (
-      I0 => sig_m_valid_out,
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg_0\(0),
-      I2 => sig_eop_halt_xfer,
-      O => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0\
+      I0 => \^sig_m_valid_out_reg_0\,
+      O => sig_m_valid_out_reg_1(0)
     );
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11\: unisim.vcomponents.LUT4
+\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_2\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"DDFD"
+      INIT => X"0200"
     )
         port map (
-      I0 => sig_mssa_index(0),
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(4),
-      I2 => \gen_wr_a.gen_word_narrow.mem_reg\(5),
-      I3 => sig_mssa_index(1),
-      O => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0\
-    );
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000B00000000000"
-    )
-        port map (
-      I0 => \gen_wr_a.gen_word_narrow.mem_reg\(5),
-      I1 => sig_mssa_index(1),
-      I2 => \^sig_strm_tlast\,
+      I0 => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0\,
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg_0\,
+      I2 => Q(0),
       I3 => sig_m_valid_out,
-      I4 => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0\,
-      I5 => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0\,
-      O => \^sig_mssa_index_reg_out_reg[1]_0\
+      O => \^sig_eop_halt_xfer_reg\
     );
 \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFF0200"
+      INIT => X"FFFF0008"
     )
         port map (
       I0 => sig_m_valid_out,
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg_0\(0),
-      I2 => sig_eop_halt_xfer,
-      I3 => \gen_wr_a.gen_word_narrow.mem_reg\(7),
-      I4 => \^sig_mssa_index_reg_out_reg[1]_0\,
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(8),
+      I2 => \gen_wr_a.gen_word_narrow.mem_reg_0\,
+      I3 => Q(0),
+      I4 => \^sig_eop_halt_xfer_reg\,
       O => din(32)
+    );
+\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"B000F0000000B000"
+    )
+        port map (
+      I0 => \gen_wr_a.gen_word_narrow.mem_reg\(4),
+      I1 => sig_mssa_index(0),
+      I2 => sig_m_valid_out,
+      I3 => sig_strm_tlast,
+      I4 => sig_mssa_index(1),
+      I5 => \gen_wr_a.gen_word_narrow.mem_reg\(5),
+      O => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0\
+    );
+\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFF54555555"
+    )
+        port map (
+      I0 => \^sig_eop_halt_xfer_reg\,
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg_0\,
+      I2 => Q(0),
+      I3 => sig_m_valid_out,
+      I4 => \gen_wr_a.gen_word_narrow.mem_reg\(8),
+      I5 => sig_eop_sent_reg_reg,
+      O => sig_eop_halt_xfer_reg_0
     );
 \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000080AAAA0080"
+      INIT => X"00002000AAAA2000"
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => \^sig_mssa_index_reg_out_reg[1]_0\,
-      I2 => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\,
-      I3 => \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg\,
+      I1 => sig_eop_sent_reg_reg,
+      I2 => \^sig_eop_halt_xfer_reg\,
+      I3 => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\,
       I4 => sig_need_cmd_flush,
       I5 => sig_sm_pop_cmd_fifo,
-      O => sig_mmap_rst_reg_n_reg
+      O => sig_mmap_rst_reg_n_reg_0
     );
 \GEN_INDET_BTT.lsig_absorb2tlast_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -7268,36 +7289,86 @@ begin
       I1 => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
       I2 => \GEN_INDET_BTT.lsig_absorb2tlast\,
       I3 => sig_m_valid_out,
-      I4 => \^sig_strm_tlast\,
-      O => sig_mmap_rst_reg_n_reg_0
+      I4 => sig_strm_tlast,
+      O => sig_mmap_rst_reg_n_reg
     );
-\sig_btt_cntr[22]_i_5\: unisim.vcomponents.LUT6
+\addr_i[3]_i_2__1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"2FFF0FFFFFFF2FFF"
+      INIT => X"FFFFFFFD"
     )
         port map (
-      I0 => sig_mssa_index(0),
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(4),
-      I2 => sig_m_valid_out,
-      I3 => \^sig_strm_tlast\,
-      I4 => sig_mssa_index(1),
-      I5 => \gen_wr_a.gen_word_narrow.mem_reg\(5),
-      O => \^sig_mssa_index_reg_out_reg[0]_0\
+      I0 => sig_m_valid_out,
+      I1 => Q(0),
+      I2 => \gen_wr_a.gen_word_narrow.mem_reg_0\,
+      I3 => full,
+      I4 => \sig_byte_cntr_reg[7]\,
+      O => \^sig_m_valid_out_reg_0\
     );
-\sig_byte_cntr[1]_i_2\: unisim.vcomponents.LUT6
+ld_btt_cntr_reg1_i_1: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"000000AE00AE00AE"
+    )
+        port map (
+      I0 => ld_btt_cntr_reg1,
+      I1 => sig_sm_ld_dre_cmd,
+      I2 => sig_cmd_full,
+      I3 => \^sig_btt_cntr0\,
+      I4 => CO(0),
+      I5 => sig_valid_fifo_ld12_out,
+      O => ld_btt_cntr_reg1_reg
+    );
+\sig_btt_cntr[22]_i_1__0\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"4F44FFFF"
+    )
+        port map (
+      I0 => \GEN_INDET_BTT.lsig_absorb2tlast\,
+      I1 => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
+      I2 => sig_eop_sent_reg_reg,
+      I3 => \^sig_eop_halt_xfer_reg\,
+      I4 => sig_mmap_rst_reg_n,
+      O => \^sig_btt_cntr0\
+    );
+\sig_btt_cntr[22]_i_4\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000050D00000"
+    )
+        port map (
+      I0 => sig_strm_tlast,
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(6),
+      I2 => sig_m_valid_out,
+      I3 => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0\,
+      I4 => \gen_wr_a.gen_word_narrow.mem_reg\(7),
+      I5 => Q(0),
+      O => \GEN_INDET_BTT.lsig_set_absorb2tlast\
+    );
+sig_btt_eq_0_i_1: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FAAAAAAAEEEEEEEE"
+    )
+        port map (
+      I0 => \^sig_btt_cntr0\,
+      I1 => sig_btt_eq_0,
+      I2 => sig_btt_eq_0_reg_0,
+      I3 => sig_btt_eq_0_reg_1,
+      I4 => sig_btt_eq_0_reg_2,
+      I5 => sig_btt_eq_0_reg_3(0),
+      O => sig_btt_eq_0_reg
+    );
+\sig_byte_cntr[0]_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FF7F7FFF7FFF7FFF"
     )
         port map (
-      I0 => \sig_byte_cntr[2]_i_5_n_0\,
+      I0 => \sig_byte_cntr[2]_i_6_n_0\,
       I1 => \^sig_strb_reg_out_reg[3]_0\(0),
       I2 => \gen_wr_a.gen_word_narrow.mem_reg\(0),
-      I3 => \sig_byte_cntr[2]_i_4_n_0\,
+      I3 => \sig_byte_cntr[2]_i_5_n_0\,
       I4 => \^sig_strb_reg_out_reg[3]_0\(2),
       I5 => \gen_wr_a.gen_word_narrow.mem_reg\(2),
-      O => \^sig_strb_reg_out_reg[0]_1\
+      O => \sig_strb_reg_out_reg[0]_1\
     );
-\sig_byte_cntr[1]_i_3\: unisim.vcomponents.LUT6
+\sig_byte_cntr[2]_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0888000000000000"
     )
@@ -7308,51 +7379,48 @@ begin
       I3 => \gen_wr_a.gen_word_narrow.mem_reg\(3),
       I4 => \gen_wr_a.gen_word_narrow.mem_reg\(0),
       I5 => \^sig_strb_reg_out_reg[3]_0\(0),
-      O => \^sig_strb_reg_out_reg[1]_0\
+      O => \sig_strb_reg_out_reg[1]_0\
     );
-\sig_byte_cntr[2]_i_2\: unisim.vcomponents.LUT6
+\sig_byte_cntr[2]_i_4\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0040000000000000"
     )
         port map (
-      I0 => \sig_byte_cntr[2]_i_4_n_0\,
+      I0 => \sig_byte_cntr[2]_i_5_n_0\,
       I1 => \^sig_strb_reg_out_reg[3]_0\(0),
       I2 => \gen_wr_a.gen_word_narrow.mem_reg\(0),
-      I3 => \sig_byte_cntr[2]_i_5_n_0\,
+      I3 => \sig_byte_cntr[2]_i_6_n_0\,
       I4 => \^sig_strb_reg_out_reg[3]_0\(2),
       I5 => \gen_wr_a.gen_word_narrow.mem_reg\(2),
-      O => \^sig_strb_reg_out_reg[0]_0\
-    );
-\sig_byte_cntr[2]_i_4\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"7"
-    )
-        port map (
-      I0 => \^sig_strb_reg_out_reg[3]_0\(1),
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(1),
-      O => \sig_byte_cntr[2]_i_4_n_0\
+      O => \sig_strb_reg_out_reg[0]_0\
     );
 \sig_byte_cntr[2]_i_5\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"7"
     )
         port map (
-      I0 => \^sig_strb_reg_out_reg[3]_0\(3),
-      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(3),
+      I0 => \^sig_strb_reg_out_reg[3]_0\(1),
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(1),
       O => \sig_byte_cntr[2]_i_5_n_0\
     );
-\sig_byte_cntr[6]_i_3\: unisim.vcomponents.LUT6
+\sig_byte_cntr[2]_i_6\: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"AFAFABAAABAAAAAA"
+      INIT => X"7"
     )
         port map (
-      I0 => \^sig_strb_reg_out_reg[0]_0\,
-      I1 => \^sig_strb_reg_out_reg[0]_1\,
-      I2 => \sig_byte_cntr_reg[3]\,
-      I3 => Q(0),
-      I4 => \^sig_strb_reg_out_reg[1]_0\,
-      I5 => Q(1),
-      O => \sig_byte_cntr_reg[0]\
+      I0 => \^sig_strb_reg_out_reg[3]_0\(3),
+      I1 => \gen_wr_a.gen_word_narrow.mem_reg\(3),
+      O => \sig_byte_cntr[2]_i_6_n_0\
+    );
+\sig_byte_cntr[7]_i_1\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"8F"
+    )
+        port map (
+      I0 => \^sig_m_valid_out_reg_0\,
+      I1 => sig_clr_dbc_reg,
+      I2 => sig_mmap_rst_reg_n,
+      O => sig_clr_dbc_reg_reg(0)
     );
 sig_cmd_full_i_1: unisim.vcomponents.LUT6
     generic map(
@@ -7360,341 +7428,363 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => \^sig_strm_tlast\,
+      I1 => sig_strm_tlast,
       I2 => sig_m_valid_out,
       I3 => \GEN_INDET_BTT.lsig_absorb2tlast\,
       I4 => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
-      I5 => sig_cmd_empty_reg,
+      I5 => sig_cmd_full_i_2_n_0,
       O => sig_cmd_full0
+    );
+sig_cmd_full_i_2: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"00000000ABAAAAAA"
+    )
+        port map (
+      I0 => \^sig_eop_halt_xfer_reg\,
+      I1 => Q(0),
+      I2 => \gen_wr_a.gen_word_narrow.mem_reg_0\,
+      I3 => \gen_wr_a.gen_word_narrow.mem_reg\(8),
+      I4 => sig_m_valid_out,
+      I5 => sig_eop_sent_reg_reg,
+      O => sig_cmd_full_i_2_n_0
     );
 \sig_data_reg_out[0]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[0]\,
+      I0 => sig_data_skid_reg(0),
       I1 => \sig_data_skid_reg_reg[31]_0\(0),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[0]_i_1_n_0\
+      O => sig_data_skid_mux_out(0)
     );
 \sig_data_reg_out[10]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[10]\,
+      I0 => sig_data_skid_reg(10),
       I1 => \sig_data_skid_reg_reg[31]_0\(10),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[10]_i_1_n_0\
+      O => sig_data_skid_mux_out(10)
     );
 \sig_data_reg_out[11]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[11]\,
+      I0 => sig_data_skid_reg(11),
       I1 => \sig_data_skid_reg_reg[31]_0\(11),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[11]_i_1_n_0\
+      O => sig_data_skid_mux_out(11)
     );
 \sig_data_reg_out[12]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[12]\,
+      I0 => sig_data_skid_reg(12),
       I1 => \sig_data_skid_reg_reg[31]_0\(12),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[12]_i_1_n_0\
+      O => sig_data_skid_mux_out(12)
     );
 \sig_data_reg_out[13]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[13]\,
+      I0 => sig_data_skid_reg(13),
       I1 => \sig_data_skid_reg_reg[31]_0\(13),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[13]_i_1_n_0\
+      O => sig_data_skid_mux_out(13)
     );
 \sig_data_reg_out[14]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[14]\,
+      I0 => sig_data_skid_reg(14),
       I1 => \sig_data_skid_reg_reg[31]_0\(14),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[14]_i_1_n_0\
+      O => sig_data_skid_mux_out(14)
     );
 \sig_data_reg_out[15]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[15]\,
+      I0 => sig_data_skid_reg(15),
       I1 => \sig_data_skid_reg_reg[31]_0\(15),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[15]_i_1_n_0\
+      O => sig_data_skid_mux_out(15)
     );
 \sig_data_reg_out[16]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[16]\,
+      I0 => sig_data_skid_reg(16),
       I1 => \sig_data_skid_reg_reg[31]_0\(16),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[16]_i_1_n_0\
+      O => sig_data_skid_mux_out(16)
     );
 \sig_data_reg_out[17]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[17]\,
+      I0 => sig_data_skid_reg(17),
       I1 => \sig_data_skid_reg_reg[31]_0\(17),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[17]_i_1_n_0\
+      O => sig_data_skid_mux_out(17)
     );
 \sig_data_reg_out[18]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[18]\,
+      I0 => sig_data_skid_reg(18),
       I1 => \sig_data_skid_reg_reg[31]_0\(18),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[18]_i_1_n_0\
+      O => sig_data_skid_mux_out(18)
     );
 \sig_data_reg_out[19]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[19]\,
+      I0 => sig_data_skid_reg(19),
       I1 => \sig_data_skid_reg_reg[31]_0\(19),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[19]_i_1_n_0\
+      O => sig_data_skid_mux_out(19)
     );
 \sig_data_reg_out[1]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[1]\,
+      I0 => sig_data_skid_reg(1),
       I1 => \sig_data_skid_reg_reg[31]_0\(1),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[1]_i_1_n_0\
+      O => sig_data_skid_mux_out(1)
     );
 \sig_data_reg_out[20]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[20]\,
+      I0 => sig_data_skid_reg(20),
       I1 => \sig_data_skid_reg_reg[31]_0\(20),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[20]_i_1_n_0\
+      O => sig_data_skid_mux_out(20)
     );
 \sig_data_reg_out[21]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[21]\,
+      I0 => sig_data_skid_reg(21),
       I1 => \sig_data_skid_reg_reg[31]_0\(21),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[21]_i_1_n_0\
+      O => sig_data_skid_mux_out(21)
     );
 \sig_data_reg_out[22]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[22]\,
+      I0 => sig_data_skid_reg(22),
       I1 => \sig_data_skid_reg_reg[31]_0\(22),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[22]_i_1_n_0\
+      O => sig_data_skid_mux_out(22)
     );
 \sig_data_reg_out[23]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[23]\,
+      I0 => sig_data_skid_reg(23),
       I1 => \sig_data_skid_reg_reg[31]_0\(23),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[23]_i_1_n_0\
+      O => sig_data_skid_mux_out(23)
     );
 \sig_data_reg_out[24]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[24]\,
+      I0 => sig_data_skid_reg(24),
       I1 => \sig_data_skid_reg_reg[31]_0\(24),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[24]_i_1_n_0\
+      O => sig_data_skid_mux_out(24)
     );
 \sig_data_reg_out[25]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[25]\,
+      I0 => sig_data_skid_reg(25),
       I1 => \sig_data_skid_reg_reg[31]_0\(25),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[25]_i_1_n_0\
+      O => sig_data_skid_mux_out(25)
     );
 \sig_data_reg_out[26]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[26]\,
+      I0 => sig_data_skid_reg(26),
       I1 => \sig_data_skid_reg_reg[31]_0\(26),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[26]_i_1_n_0\
+      O => sig_data_skid_mux_out(26)
     );
 \sig_data_reg_out[27]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[27]\,
+      I0 => sig_data_skid_reg(27),
       I1 => \sig_data_skid_reg_reg[31]_0\(27),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[27]_i_1_n_0\
+      O => sig_data_skid_mux_out(27)
     );
 \sig_data_reg_out[28]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[28]\,
+      I0 => sig_data_skid_reg(28),
       I1 => \sig_data_skid_reg_reg[31]_0\(28),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[28]_i_1_n_0\
+      O => sig_data_skid_mux_out(28)
     );
 \sig_data_reg_out[29]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[29]\,
+      I0 => sig_data_skid_reg(29),
       I1 => \sig_data_skid_reg_reg[31]_0\(29),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[29]_i_1_n_0\
+      O => sig_data_skid_mux_out(29)
     );
 \sig_data_reg_out[2]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[2]\,
+      I0 => sig_data_skid_reg(2),
       I1 => \sig_data_skid_reg_reg[31]_0\(2),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[2]_i_1_n_0\
+      O => sig_data_skid_mux_out(2)
     );
 \sig_data_reg_out[30]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[30]\,
+      I0 => sig_data_skid_reg(30),
       I1 => \sig_data_skid_reg_reg[31]_0\(30),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[30]_i_1_n_0\
+      O => sig_data_skid_mux_out(30)
     );
-\sig_data_reg_out[31]_i_1\: unisim.vcomponents.LUT2
+\sig_data_reg_out[31]_i_1__0\: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"7"
+      INIT => X"B"
     )
         port map (
-      I0 => sig_m_valid_dup,
-      I1 => \sig_s_ready_dup_i_2__1_n_0\,
+      I0 => sig_s_ready_dup_i_2_n_0,
+      I1 => sig_m_valid_dup,
       O => sig_data_reg_out_en
     );
-\sig_data_reg_out[31]_i_2\: unisim.vcomponents.LUT3
+\sig_data_reg_out[31]_i_2\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => sig_s_ready_out,
+      I1 => \sig_data_reg_out_reg[31]_0\,
+      O => E(0)
+    );
+\sig_data_reg_out[31]_i_2__0\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[31]\,
+      I0 => sig_data_skid_reg(31),
       I1 => \sig_data_skid_reg_reg[31]_0\(31),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[31]_i_2_n_0\
+      O => sig_data_skid_mux_out(31)
     );
 \sig_data_reg_out[3]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[3]\,
+      I0 => sig_data_skid_reg(3),
       I1 => \sig_data_skid_reg_reg[31]_0\(3),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[3]_i_1_n_0\
+      O => sig_data_skid_mux_out(3)
     );
 \sig_data_reg_out[4]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[4]\,
+      I0 => sig_data_skid_reg(4),
       I1 => \sig_data_skid_reg_reg[31]_0\(4),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[4]_i_1_n_0\
+      O => sig_data_skid_mux_out(4)
     );
 \sig_data_reg_out[5]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[5]\,
+      I0 => sig_data_skid_reg(5),
       I1 => \sig_data_skid_reg_reg[31]_0\(5),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[5]_i_1_n_0\
+      O => sig_data_skid_mux_out(5)
     );
 \sig_data_reg_out[6]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[6]\,
+      I0 => sig_data_skid_reg(6),
       I1 => \sig_data_skid_reg_reg[31]_0\(6),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[6]_i_1_n_0\
+      O => sig_data_skid_mux_out(6)
     );
 \sig_data_reg_out[7]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[7]\,
+      I0 => sig_data_skid_reg(7),
       I1 => \sig_data_skid_reg_reg[31]_0\(7),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[7]_i_1_n_0\
+      O => sig_data_skid_mux_out(7)
     );
 \sig_data_reg_out[8]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[8]\,
+      I0 => sig_data_skid_reg(8),
       I1 => \sig_data_skid_reg_reg[31]_0\(8),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[8]_i_1_n_0\
+      O => sig_data_skid_mux_out(8)
     );
 \sig_data_reg_out[9]_i_1\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"CA"
     )
         port map (
-      I0 => \sig_data_skid_reg_reg_n_0_[9]\,
+      I0 => sig_data_skid_reg(9),
       I1 => \sig_data_skid_reg_reg[31]_0\(9),
       I2 => sig_s_ready_dup2,
-      O => \sig_data_reg_out[9]_i_1_n_0\
+      O => sig_data_skid_mux_out(9)
     );
 \sig_data_reg_out_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -7703,7 +7793,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[0]_i_1_n_0\,
+      D => sig_data_skid_mux_out(0),
       Q => din(0),
       R => '0'
     );
@@ -7714,7 +7804,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[10]_i_1_n_0\,
+      D => sig_data_skid_mux_out(10),
       Q => din(10),
       R => '0'
     );
@@ -7725,7 +7815,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[11]_i_1_n_0\,
+      D => sig_data_skid_mux_out(11),
       Q => din(11),
       R => '0'
     );
@@ -7736,7 +7826,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[12]_i_1_n_0\,
+      D => sig_data_skid_mux_out(12),
       Q => din(12),
       R => '0'
     );
@@ -7747,7 +7837,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[13]_i_1_n_0\,
+      D => sig_data_skid_mux_out(13),
       Q => din(13),
       R => '0'
     );
@@ -7758,7 +7848,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[14]_i_1_n_0\,
+      D => sig_data_skid_mux_out(14),
       Q => din(14),
       R => '0'
     );
@@ -7769,7 +7859,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[15]_i_1_n_0\,
+      D => sig_data_skid_mux_out(15),
       Q => din(15),
       R => '0'
     );
@@ -7780,7 +7870,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[16]_i_1_n_0\,
+      D => sig_data_skid_mux_out(16),
       Q => din(16),
       R => '0'
     );
@@ -7791,7 +7881,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[17]_i_1_n_0\,
+      D => sig_data_skid_mux_out(17),
       Q => din(17),
       R => '0'
     );
@@ -7802,7 +7892,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[18]_i_1_n_0\,
+      D => sig_data_skid_mux_out(18),
       Q => din(18),
       R => '0'
     );
@@ -7813,7 +7903,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[19]_i_1_n_0\,
+      D => sig_data_skid_mux_out(19),
       Q => din(19),
       R => '0'
     );
@@ -7824,7 +7914,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[1]_i_1_n_0\,
+      D => sig_data_skid_mux_out(1),
       Q => din(1),
       R => '0'
     );
@@ -7835,7 +7925,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[20]_i_1_n_0\,
+      D => sig_data_skid_mux_out(20),
       Q => din(20),
       R => '0'
     );
@@ -7846,7 +7936,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[21]_i_1_n_0\,
+      D => sig_data_skid_mux_out(21),
       Q => din(21),
       R => '0'
     );
@@ -7857,7 +7947,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[22]_i_1_n_0\,
+      D => sig_data_skid_mux_out(22),
       Q => din(22),
       R => '0'
     );
@@ -7868,7 +7958,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[23]_i_1_n_0\,
+      D => sig_data_skid_mux_out(23),
       Q => din(23),
       R => '0'
     );
@@ -7879,7 +7969,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[24]_i_1_n_0\,
+      D => sig_data_skid_mux_out(24),
       Q => din(24),
       R => '0'
     );
@@ -7890,7 +7980,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[25]_i_1_n_0\,
+      D => sig_data_skid_mux_out(25),
       Q => din(25),
       R => '0'
     );
@@ -7901,7 +7991,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[26]_i_1_n_0\,
+      D => sig_data_skid_mux_out(26),
       Q => din(26),
       R => '0'
     );
@@ -7912,7 +8002,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[27]_i_1_n_0\,
+      D => sig_data_skid_mux_out(27),
       Q => din(27),
       R => '0'
     );
@@ -7923,7 +8013,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[28]_i_1_n_0\,
+      D => sig_data_skid_mux_out(28),
       Q => din(28),
       R => '0'
     );
@@ -7934,7 +8024,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[29]_i_1_n_0\,
+      D => sig_data_skid_mux_out(29),
       Q => din(29),
       R => '0'
     );
@@ -7945,7 +8035,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[2]_i_1_n_0\,
+      D => sig_data_skid_mux_out(2),
       Q => din(2),
       R => '0'
     );
@@ -7956,7 +8046,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[30]_i_1_n_0\,
+      D => sig_data_skid_mux_out(30),
       Q => din(30),
       R => '0'
     );
@@ -7967,7 +8057,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[31]_i_2_n_0\,
+      D => sig_data_skid_mux_out(31),
       Q => din(31),
       R => '0'
     );
@@ -7978,7 +8068,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[3]_i_1_n_0\,
+      D => sig_data_skid_mux_out(3),
       Q => din(3),
       R => '0'
     );
@@ -7989,7 +8079,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[4]_i_1_n_0\,
+      D => sig_data_skid_mux_out(4),
       Q => din(4),
       R => '0'
     );
@@ -8000,7 +8090,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[5]_i_1_n_0\,
+      D => sig_data_skid_mux_out(5),
       Q => din(5),
       R => '0'
     );
@@ -8011,7 +8101,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[6]_i_1_n_0\,
+      D => sig_data_skid_mux_out(6),
       Q => din(6),
       R => '0'
     );
@@ -8022,7 +8112,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[7]_i_1_n_0\,
+      D => sig_data_skid_mux_out(7),
       Q => din(7),
       R => '0'
     );
@@ -8033,7 +8123,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[8]_i_1_n_0\,
+      D => sig_data_skid_mux_out(8),
       Q => din(8),
       R => '0'
     );
@@ -8044,7 +8134,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[9]_i_1_n_0\,
+      D => sig_data_skid_mux_out(9),
       Q => din(9),
       R => '0'
     );
@@ -8056,7 +8146,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(0),
-      Q => \sig_data_skid_reg_reg_n_0_[0]\,
+      Q => sig_data_skid_reg(0),
       R => '0'
     );
 \sig_data_skid_reg_reg[10]\: unisim.vcomponents.FDRE
@@ -8067,7 +8157,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(10),
-      Q => \sig_data_skid_reg_reg_n_0_[10]\,
+      Q => sig_data_skid_reg(10),
       R => '0'
     );
 \sig_data_skid_reg_reg[11]\: unisim.vcomponents.FDRE
@@ -8078,7 +8168,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(11),
-      Q => \sig_data_skid_reg_reg_n_0_[11]\,
+      Q => sig_data_skid_reg(11),
       R => '0'
     );
 \sig_data_skid_reg_reg[12]\: unisim.vcomponents.FDRE
@@ -8089,7 +8179,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(12),
-      Q => \sig_data_skid_reg_reg_n_0_[12]\,
+      Q => sig_data_skid_reg(12),
       R => '0'
     );
 \sig_data_skid_reg_reg[13]\: unisim.vcomponents.FDRE
@@ -8100,7 +8190,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(13),
-      Q => \sig_data_skid_reg_reg_n_0_[13]\,
+      Q => sig_data_skid_reg(13),
       R => '0'
     );
 \sig_data_skid_reg_reg[14]\: unisim.vcomponents.FDRE
@@ -8111,7 +8201,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(14),
-      Q => \sig_data_skid_reg_reg_n_0_[14]\,
+      Q => sig_data_skid_reg(14),
       R => '0'
     );
 \sig_data_skid_reg_reg[15]\: unisim.vcomponents.FDRE
@@ -8122,7 +8212,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(15),
-      Q => \sig_data_skid_reg_reg_n_0_[15]\,
+      Q => sig_data_skid_reg(15),
       R => '0'
     );
 \sig_data_skid_reg_reg[16]\: unisim.vcomponents.FDRE
@@ -8133,7 +8223,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(16),
-      Q => \sig_data_skid_reg_reg_n_0_[16]\,
+      Q => sig_data_skid_reg(16),
       R => '0'
     );
 \sig_data_skid_reg_reg[17]\: unisim.vcomponents.FDRE
@@ -8144,7 +8234,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(17),
-      Q => \sig_data_skid_reg_reg_n_0_[17]\,
+      Q => sig_data_skid_reg(17),
       R => '0'
     );
 \sig_data_skid_reg_reg[18]\: unisim.vcomponents.FDRE
@@ -8155,7 +8245,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(18),
-      Q => \sig_data_skid_reg_reg_n_0_[18]\,
+      Q => sig_data_skid_reg(18),
       R => '0'
     );
 \sig_data_skid_reg_reg[19]\: unisim.vcomponents.FDRE
@@ -8166,7 +8256,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(19),
-      Q => \sig_data_skid_reg_reg_n_0_[19]\,
+      Q => sig_data_skid_reg(19),
       R => '0'
     );
 \sig_data_skid_reg_reg[1]\: unisim.vcomponents.FDRE
@@ -8177,7 +8267,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(1),
-      Q => \sig_data_skid_reg_reg_n_0_[1]\,
+      Q => sig_data_skid_reg(1),
       R => '0'
     );
 \sig_data_skid_reg_reg[20]\: unisim.vcomponents.FDRE
@@ -8188,7 +8278,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(20),
-      Q => \sig_data_skid_reg_reg_n_0_[20]\,
+      Q => sig_data_skid_reg(20),
       R => '0'
     );
 \sig_data_skid_reg_reg[21]\: unisim.vcomponents.FDRE
@@ -8199,7 +8289,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(21),
-      Q => \sig_data_skid_reg_reg_n_0_[21]\,
+      Q => sig_data_skid_reg(21),
       R => '0'
     );
 \sig_data_skid_reg_reg[22]\: unisim.vcomponents.FDRE
@@ -8210,7 +8300,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(22),
-      Q => \sig_data_skid_reg_reg_n_0_[22]\,
+      Q => sig_data_skid_reg(22),
       R => '0'
     );
 \sig_data_skid_reg_reg[23]\: unisim.vcomponents.FDRE
@@ -8221,7 +8311,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(23),
-      Q => \sig_data_skid_reg_reg_n_0_[23]\,
+      Q => sig_data_skid_reg(23),
       R => '0'
     );
 \sig_data_skid_reg_reg[24]\: unisim.vcomponents.FDRE
@@ -8232,7 +8322,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(24),
-      Q => \sig_data_skid_reg_reg_n_0_[24]\,
+      Q => sig_data_skid_reg(24),
       R => '0'
     );
 \sig_data_skid_reg_reg[25]\: unisim.vcomponents.FDRE
@@ -8243,7 +8333,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(25),
-      Q => \sig_data_skid_reg_reg_n_0_[25]\,
+      Q => sig_data_skid_reg(25),
       R => '0'
     );
 \sig_data_skid_reg_reg[26]\: unisim.vcomponents.FDRE
@@ -8254,7 +8344,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(26),
-      Q => \sig_data_skid_reg_reg_n_0_[26]\,
+      Q => sig_data_skid_reg(26),
       R => '0'
     );
 \sig_data_skid_reg_reg[27]\: unisim.vcomponents.FDRE
@@ -8265,7 +8355,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(27),
-      Q => \sig_data_skid_reg_reg_n_0_[27]\,
+      Q => sig_data_skid_reg(27),
       R => '0'
     );
 \sig_data_skid_reg_reg[28]\: unisim.vcomponents.FDRE
@@ -8276,7 +8366,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(28),
-      Q => \sig_data_skid_reg_reg_n_0_[28]\,
+      Q => sig_data_skid_reg(28),
       R => '0'
     );
 \sig_data_skid_reg_reg[29]\: unisim.vcomponents.FDRE
@@ -8287,7 +8377,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(29),
-      Q => \sig_data_skid_reg_reg_n_0_[29]\,
+      Q => sig_data_skid_reg(29),
       R => '0'
     );
 \sig_data_skid_reg_reg[2]\: unisim.vcomponents.FDRE
@@ -8298,7 +8388,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(2),
-      Q => \sig_data_skid_reg_reg_n_0_[2]\,
+      Q => sig_data_skid_reg(2),
       R => '0'
     );
 \sig_data_skid_reg_reg[30]\: unisim.vcomponents.FDRE
@@ -8309,7 +8399,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(30),
-      Q => \sig_data_skid_reg_reg_n_0_[30]\,
+      Q => sig_data_skid_reg(30),
       R => '0'
     );
 \sig_data_skid_reg_reg[31]\: unisim.vcomponents.FDRE
@@ -8320,7 +8410,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(31),
-      Q => \sig_data_skid_reg_reg_n_0_[31]\,
+      Q => sig_data_skid_reg(31),
       R => '0'
     );
 \sig_data_skid_reg_reg[3]\: unisim.vcomponents.FDRE
@@ -8331,7 +8421,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(3),
-      Q => \sig_data_skid_reg_reg_n_0_[3]\,
+      Q => sig_data_skid_reg(3),
       R => '0'
     );
 \sig_data_skid_reg_reg[4]\: unisim.vcomponents.FDRE
@@ -8342,7 +8432,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(4),
-      Q => \sig_data_skid_reg_reg_n_0_[4]\,
+      Q => sig_data_skid_reg(4),
       R => '0'
     );
 \sig_data_skid_reg_reg[5]\: unisim.vcomponents.FDRE
@@ -8353,7 +8443,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(5),
-      Q => \sig_data_skid_reg_reg_n_0_[5]\,
+      Q => sig_data_skid_reg(5),
       R => '0'
     );
 \sig_data_skid_reg_reg[6]\: unisim.vcomponents.FDRE
@@ -8364,7 +8454,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(6),
-      Q => \sig_data_skid_reg_reg_n_0_[6]\,
+      Q => sig_data_skid_reg(6),
       R => '0'
     );
 \sig_data_skid_reg_reg[7]\: unisim.vcomponents.FDRE
@@ -8375,7 +8465,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(7),
-      Q => \sig_data_skid_reg_reg_n_0_[7]\,
+      Q => sig_data_skid_reg(7),
       R => '0'
     );
 \sig_data_skid_reg_reg[8]\: unisim.vcomponents.FDRE
@@ -8386,7 +8476,7 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(8),
-      Q => \sig_data_skid_reg_reg_n_0_[8]\,
+      Q => sig_data_skid_reg(8),
       R => '0'
     );
 \sig_data_skid_reg_reg[9]\: unisim.vcomponents.FDRE
@@ -8397,8 +8487,19 @@ sig_cmd_full_i_1: unisim.vcomponents.LUT6
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => \sig_data_skid_reg_reg[31]_0\(9),
-      Q => \sig_data_skid_reg_reg_n_0_[9]\,
+      Q => sig_data_skid_reg(9),
       R => '0'
+    );
+sig_eop_sent_reg_i_1: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"4F44"
+    )
+        port map (
+      I0 => \GEN_INDET_BTT.lsig_absorb2tlast\,
+      I1 => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
+      I2 => sig_eop_sent_reg_reg,
+      I3 => \^sig_eop_halt_xfer_reg\,
+      O => sig_eop_sent1_out
     );
 \sig_last_reg_out_i_1__2\: unisim.vcomponents.LUT3
     generic map(
@@ -8418,7 +8519,7 @@ sig_last_reg_out_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
       D => sig_last_skid_mux_out,
-      Q => \^sig_strm_tlast\,
+      Q => sig_strm_tlast,
       R => SR(0)
     );
 sig_last_skid_reg_reg: unisim.vcomponents.FDRE
@@ -8434,13 +8535,13 @@ sig_last_skid_reg_reg: unisim.vcomponents.FDRE
     );
 \sig_m_valid_dup_i_1__0\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000000FFB00000"
+      INIT => X"00000000FF700000"
     )
         port map (
-      I0 => \sig_s_ready_dup_i_2__1_n_0\,
+      I0 => sig_s_ready_dup_i_2_n_0,
       I1 => sig_s_ready_dup,
       I2 => sig_m_valid_dup,
-      I3 => sig_m_valid_out_reg_1,
+      I3 => sig_s_ready_dup4_reg_0,
       I4 => sig_mmap_rst_reg_n,
       I5 => sig_init_reg,
       O => \sig_m_valid_dup_i_1__0_n_0\
@@ -8496,7 +8597,7 @@ sig_m_valid_out_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_mssa_index_reg_out_reg[1]_1\(0),
+      D => \sig_mssa_index_reg_out_reg[1]_0\(0),
       Q => sig_mssa_index(0),
       R => SR(0)
     );
@@ -8507,7 +8608,7 @@ sig_m_valid_out_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_mssa_index_reg_out_reg[1]_1\(1),
+      D => \sig_mssa_index_reg_out_reg[1]_0\(1),
       Q => sig_mssa_index(1),
       R => SR(0)
     );
@@ -8546,40 +8647,28 @@ sig_s_ready_dup4_reg: unisim.vcomponents.FDRE
     );
 sig_s_ready_dup_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"AEEEFFFF00000000"
+      INIT => X"EFFF0000EEEE0000"
     )
         port map (
-      I0 => sig_init_reg,
-      I1 => sig_s_ready_dup,
-      I2 => sig_m_valid_out_reg_1,
-      I3 => sig_m_valid_dup,
-      I4 => \sig_s_ready_dup_i_2__1_n_0\,
-      I5 => sig_mmap_rst_reg_n,
+      I0 => sig_s_ready_dup_i_2_n_0,
+      I1 => sig_init_reg,
+      I2 => sig_m_valid_dup,
+      I3 => sig_s_ready_dup4_reg_0,
+      I4 => sig_mmap_rst_reg_n,
+      I5 => sig_s_ready_dup,
       O => sig_s_ready_dup_i_1_n_0
     );
-\sig_s_ready_dup_i_2__1\: unisim.vcomponents.LUT5
+sig_s_ready_dup_i_2: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F0FFF0FE"
+      INIT => X"AAAAFFBF"
     )
         port map (
-      I0 => sig_s_ready_dup4_reg_0,
-      I1 => full,
-      I2 => sig_s_ready_dup_i_3_n_0,
-      I3 => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      I4 => \gen_wr_a.gen_word_narrow.mem_reg_0\(0),
-      O => \sig_s_ready_dup_i_2__1_n_0\
-    );
-sig_s_ready_dup_i_3: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00FF0080"
-    )
-        port map (
-      I0 => \^sig_mssa_index_reg_out_reg[0]_0\,
+      I0 => \GEN_INDET_BTT.lsig_absorb2tlast\,
       I1 => \gen_wr_a.gen_word_narrow.mem_reg\(6),
       I2 => sig_m_valid_out,
-      I3 => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      I4 => sig_eop_halt_xfer,
-      O => sig_s_ready_dup_i_3_n_0
+      I3 => \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0\,
+      I4 => sig_eop_sent_reg_reg,
+      O => sig_s_ready_dup_i_2_n_0
     );
 sig_s_ready_dup_reg: unisim.vcomponents.FDRE
     generic map(
@@ -8642,15 +8731,6 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
       I1 => sig_s_ready_dup3,
       I2 => sig_strb_skid_reg(3),
       O => sig_strb_skid_mux_out(3)
-    );
-\sig_strb_reg_out[3]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"B"
-    )
-        port map (
-      I0 => sig_s_ready_out,
-      I1 => \sig_strb_reg_out_reg[3]_1\,
-      O => E(0)
     );
 \sig_strb_reg_out_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -8748,21 +8828,28 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_reset is
   port (
     sig_cmd_stat_rst_int_reg_n : out STD_LOGIC;
+    sig_rst2all_stop_request : out STD_LOGIC;
+    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_mmap_rst_reg_n : out STD_LOGIC;
     sig_stream_rst_reg_n : out STD_LOGIC;
-    sig_s_h_halt_reg : out STD_LOGIC;
-    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg_1 : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg_2 : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_stream_rst_reg_n_reg_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_s_h_halt_reg_reg_0 : out STD_LOGIC;
     s2mm_halt_cmplt : out STD_LOGIC;
     \out\ : in STD_LOGIC;
     m_axi_s2mm_aclk : in STD_LOGIC;
-    sig_s_h_halt_reg_reg_0 : in STD_LOGIC;
+    sig_s_h_halt_reg_reg_1 : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
+    sig_init_reg2 : in STD_LOGIC;
+    sig_init_done : in STD_LOGIC;
+    sig_init_done_0 : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
+    sig_addr2wsc_calc_error : in STD_LOGIC;
     sig_halt_cmplt_reg_0 : in STD_LOGIC;
-    sig_halt_reg_dly3 : in STD_LOGIC;
-    sig_next_calc_error_reg : in STD_LOGIC;
     sig_halt_cmplt_reg_1 : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC
+    sig_addr_reg_empty : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_reset : entity is "axi_datamover_reset";
@@ -8777,12 +8864,16 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_reset is
   attribute RTL_KEEP of sig_cmd_stat_rst_user_reg_n_cdc_from : signal is "true";
   signal sig_halt_cmplt_i_2_n_0 : STD_LOGIC;
   signal \^sig_mmap_rst_reg_n\ : STD_LOGIC;
+  signal \^sig_rst2all_stop_request\ : STD_LOGIC;
   signal \^sig_stream_rst_reg_n\ : STD_LOGIC;
   attribute equivalent_register_removal : string;
   attribute equivalent_register_removal of sig_cmd_stat_rst_int_reg_n_reg : label is "no";
   attribute KEEP : string;
   attribute KEEP of sig_cmd_stat_rst_user_reg_n_cdc_from_reg : label is "yes";
   attribute equivalent_register_removal of sig_cmd_stat_rst_user_reg_n_cdc_from_reg : label is "no";
+  attribute SOFT_HLUTNM : string;
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__0\ : label is "soft_lutpair96";
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__1\ : label is "soft_lutpair96";
   attribute equivalent_register_removal of sig_mmap_rst_reg_n_reg : label is "no";
   attribute equivalent_register_removal of sig_stream_rst_reg_n_reg : label is "no";
 begin
@@ -8790,14 +8881,15 @@ begin
   s2mm_halt_cmplt <= \^s2mm_halt_cmplt\;
   sig_cmd_stat_rst_int_reg_n <= \^sig_cmd_stat_rst_int_reg_n\;
   sig_mmap_rst_reg_n <= \^sig_mmap_rst_reg_n\;
+  sig_rst2all_stop_request <= \^sig_rst2all_stop_request\;
   sig_stream_rst_reg_n <= \^sig_stream_rst_reg_n\;
-\FSM_sequential_sig_cmdcntl_sm_state[2]_i_1\: unisim.vcomponents.LUT1
+\addr_i[3]_i_1\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
       I0 => \^sig_mmap_rst_reg_n\,
-      O => sig_mmap_rst_reg_n_reg_0(0)
+      O => sig_mmap_rst_reg_n_reg_2(0)
     );
 sig_cmd_stat_rst_int_reg_n_reg: unisim.vcomponents.FDRE
     generic map(
@@ -8829,17 +8921,16 @@ sig_halt_cmplt_i_1: unisim.vcomponents.LUT1
       I0 => \^sig_cmd_stat_rst_int_reg_n\,
       O => \^sr\(0)
     );
-sig_halt_cmplt_i_2: unisim.vcomponents.LUT6
+sig_halt_cmplt_i_2: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFFFFF80880000"
+      INIT => X"FFFF2322"
     )
         port map (
-      I0 => sig_halt_cmplt_reg_0,
-      I1 => sig_halt_reg_dly3,
-      I2 => sig_next_calc_error_reg,
-      I3 => sig_halt_cmplt_reg_1,
-      I4 => sig_data2addr_stop_req,
-      I5 => \^s2mm_halt_cmplt\,
+      I0 => sig_addr2wsc_calc_error,
+      I1 => sig_halt_cmplt_reg_0,
+      I2 => sig_halt_cmplt_reg_1,
+      I3 => sig_addr_reg_empty,
+      I4 => \^s2mm_halt_cmplt\,
       O => sig_halt_cmplt_i_2_n_0
     );
 sig_halt_cmplt_reg: unisim.vcomponents.FDRE
@@ -8852,6 +8943,37 @@ sig_halt_cmplt_reg: unisim.vcomponents.FDRE
       D => sig_halt_cmplt_i_2_n_0,
       Q => \^s2mm_halt_cmplt\,
       R => \^sr\(0)
+    );
+sig_halt_reg_i_1: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => \^sig_rst2all_stop_request\,
+      I1 => sig_halt_reg,
+      O => sig_s_h_halt_reg_reg_0
+    );
+\sig_init_done_i_1__0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0080"
+    )
+        port map (
+      I0 => \^sig_mmap_rst_reg_n\,
+      I1 => sig_init_reg,
+      I2 => sig_init_reg2,
+      I3 => sig_init_done,
+      O => sig_mmap_rst_reg_n_reg_0
+    );
+\sig_init_done_i_1__1\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"2000"
+    )
+        port map (
+      I0 => \^sig_mmap_rst_reg_n\,
+      I1 => sig_init_done_0,
+      I2 => sig_init_reg2,
+      I3 => sig_init_reg,
+      O => sig_mmap_rst_reg_n_reg_1
     );
 sig_mmap_rst_reg_n_reg: unisim.vcomponents.FDRE
     generic map(
@@ -8871,8 +8993,8 @@ sig_s_h_halt_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_s_h_halt_reg_reg_0,
-      Q => sig_s_h_halt_reg,
+      D => sig_s_h_halt_reg_reg_1,
+      Q => \^sig_rst2all_stop_request\,
       R => \^sr\(0)
     );
 \sig_strb_reg_out[3]_i_1__0\: unisim.vcomponents.LUT1
@@ -8916,7 +9038,7 @@ entity design_1_axi_dma_0_0_axi_datamover_skid2mm_buf is
     sig_m_valid_out_reg_0 : in STD_LOGIC;
     m_axi_s2mm_wready : in STD_LOGIC;
     \sig_strb_reg_out_reg[3]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    sig_data2addr_stop_req : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
     \sig_strb_reg_out_reg[0]_0\ : in STD_LOGIC;
     sig_next_strt_strb_reg : in STD_LOGIC_VECTOR ( 3 downto 0 );
     D : in STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -8927,77 +9049,15 @@ entity design_1_axi_dma_0_0_axi_datamover_skid2mm_buf is
 end design_1_axi_dma_0_0_axi_datamover_skid2mm_buf;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_skid2mm_buf is
-  signal \sig_data_reg_out[0]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[10]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[11]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[12]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[13]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[14]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[15]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[16]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[17]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[18]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[19]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[1]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[20]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[21]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[22]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[23]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[24]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[25]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[26]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[27]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[28]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[29]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[2]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[30]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[31]_i_2_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[3]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[4]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[5]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[6]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[7]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[8]_i_1__1_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[9]_i_1__1_n_0\ : STD_LOGIC;
   signal sig_data_reg_out_en : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[0]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[10]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[11]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[12]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[13]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[14]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[15]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[16]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[17]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[18]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[19]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[1]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[20]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[21]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[22]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[23]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[24]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[25]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[26]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[27]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[28]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[29]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[2]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[30]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[31]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[3]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[4]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[5]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[6]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[7]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[8]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[9]\ : STD_LOGIC;
+  signal sig_data_skid_mux_out : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal sig_data_skid_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal sig_m_valid_dup : STD_LOGIC;
   attribute RTL_KEEP : string;
   attribute RTL_KEEP of sig_m_valid_dup : signal is "true";
   attribute equivalent_register_removal : string;
   attribute equivalent_register_removal of sig_m_valid_dup : signal is "no";
-  signal \sig_m_valid_dup_i_1__2_n_0\ : STD_LOGIC;
+  signal \sig_m_valid_dup_i_1__1_n_0\ : STD_LOGIC;
   signal sig_m_valid_out : STD_LOGIC;
   attribute RTL_KEEP of sig_m_valid_out : signal is "true";
   attribute equivalent_register_removal of sig_m_valid_out : signal is "no";
@@ -9031,8 +9091,8 @@ begin
         port map (
       I0 => D(0),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[0]\,
-      O => \sig_data_reg_out[0]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(0),
+      O => sig_data_skid_mux_out(0)
     );
 \sig_data_reg_out[10]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9041,8 +9101,8 @@ begin
         port map (
       I0 => D(10),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[10]\,
-      O => \sig_data_reg_out[10]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(10),
+      O => sig_data_skid_mux_out(10)
     );
 \sig_data_reg_out[11]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9051,8 +9111,8 @@ begin
         port map (
       I0 => D(11),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[11]\,
-      O => \sig_data_reg_out[11]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(11),
+      O => sig_data_skid_mux_out(11)
     );
 \sig_data_reg_out[12]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9061,8 +9121,8 @@ begin
         port map (
       I0 => D(12),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[12]\,
-      O => \sig_data_reg_out[12]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(12),
+      O => sig_data_skid_mux_out(12)
     );
 \sig_data_reg_out[13]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9071,8 +9131,8 @@ begin
         port map (
       I0 => D(13),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[13]\,
-      O => \sig_data_reg_out[13]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(13),
+      O => sig_data_skid_mux_out(13)
     );
 \sig_data_reg_out[14]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9081,8 +9141,8 @@ begin
         port map (
       I0 => D(14),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[14]\,
-      O => \sig_data_reg_out[14]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(14),
+      O => sig_data_skid_mux_out(14)
     );
 \sig_data_reg_out[15]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9091,8 +9151,8 @@ begin
         port map (
       I0 => D(15),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[15]\,
-      O => \sig_data_reg_out[15]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(15),
+      O => sig_data_skid_mux_out(15)
     );
 \sig_data_reg_out[16]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9101,8 +9161,8 @@ begin
         port map (
       I0 => D(16),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[16]\,
-      O => \sig_data_reg_out[16]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(16),
+      O => sig_data_skid_mux_out(16)
     );
 \sig_data_reg_out[17]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9111,8 +9171,8 @@ begin
         port map (
       I0 => D(17),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[17]\,
-      O => \sig_data_reg_out[17]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(17),
+      O => sig_data_skid_mux_out(17)
     );
 \sig_data_reg_out[18]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9121,8 +9181,8 @@ begin
         port map (
       I0 => D(18),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[18]\,
-      O => \sig_data_reg_out[18]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(18),
+      O => sig_data_skid_mux_out(18)
     );
 \sig_data_reg_out[19]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9131,8 +9191,8 @@ begin
         port map (
       I0 => D(19),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[19]\,
-      O => \sig_data_reg_out[19]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(19),
+      O => sig_data_skid_mux_out(19)
     );
 \sig_data_reg_out[1]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9141,8 +9201,8 @@ begin
         port map (
       I0 => D(1),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[1]\,
-      O => \sig_data_reg_out[1]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(1),
+      O => sig_data_skid_mux_out(1)
     );
 \sig_data_reg_out[20]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9151,8 +9211,8 @@ begin
         port map (
       I0 => D(20),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[20]\,
-      O => \sig_data_reg_out[20]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(20),
+      O => sig_data_skid_mux_out(20)
     );
 \sig_data_reg_out[21]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9161,8 +9221,8 @@ begin
         port map (
       I0 => D(21),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[21]\,
-      O => \sig_data_reg_out[21]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(21),
+      O => sig_data_skid_mux_out(21)
     );
 \sig_data_reg_out[22]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9171,8 +9231,8 @@ begin
         port map (
       I0 => D(22),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[22]\,
-      O => \sig_data_reg_out[22]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(22),
+      O => sig_data_skid_mux_out(22)
     );
 \sig_data_reg_out[23]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9181,8 +9241,8 @@ begin
         port map (
       I0 => D(23),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[23]\,
-      O => \sig_data_reg_out[23]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(23),
+      O => sig_data_skid_mux_out(23)
     );
 \sig_data_reg_out[24]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9191,8 +9251,8 @@ begin
         port map (
       I0 => D(24),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[24]\,
-      O => \sig_data_reg_out[24]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(24),
+      O => sig_data_skid_mux_out(24)
     );
 \sig_data_reg_out[25]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9201,8 +9261,8 @@ begin
         port map (
       I0 => D(25),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[25]\,
-      O => \sig_data_reg_out[25]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(25),
+      O => sig_data_skid_mux_out(25)
     );
 \sig_data_reg_out[26]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9211,8 +9271,8 @@ begin
         port map (
       I0 => D(26),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[26]\,
-      O => \sig_data_reg_out[26]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(26),
+      O => sig_data_skid_mux_out(26)
     );
 \sig_data_reg_out[27]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9221,8 +9281,8 @@ begin
         port map (
       I0 => D(27),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[27]\,
-      O => \sig_data_reg_out[27]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(27),
+      O => sig_data_skid_mux_out(27)
     );
 \sig_data_reg_out[28]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9231,8 +9291,8 @@ begin
         port map (
       I0 => D(28),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[28]\,
-      O => \sig_data_reg_out[28]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(28),
+      O => sig_data_skid_mux_out(28)
     );
 \sig_data_reg_out[29]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9241,8 +9301,8 @@ begin
         port map (
       I0 => D(29),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[29]\,
-      O => \sig_data_reg_out[29]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(29),
+      O => sig_data_skid_mux_out(29)
     );
 \sig_data_reg_out[2]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9251,8 +9311,8 @@ begin
         port map (
       I0 => D(2),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[2]\,
-      O => \sig_data_reg_out[2]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(2),
+      O => sig_data_skid_mux_out(2)
     );
 \sig_data_reg_out[30]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9261,10 +9321,10 @@ begin
         port map (
       I0 => D(30),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[30]\,
-      O => \sig_data_reg_out[30]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(30),
+      O => sig_data_skid_mux_out(30)
     );
-\sig_data_reg_out[31]_i_1__0\: unisim.vcomponents.LUT2
+\sig_data_reg_out[31]_i_1__1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"B"
     )
@@ -9273,15 +9333,15 @@ begin
       I1 => sig_m_valid_dup,
       O => sig_data_reg_out_en
     );
-\sig_data_reg_out[31]_i_2\: unisim.vcomponents.LUT3
+\sig_data_reg_out[31]_i_2__0\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
         port map (
       I0 => D(31),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[31]\,
-      O => \sig_data_reg_out[31]_i_2_n_0\
+      I2 => sig_data_skid_reg(31),
+      O => sig_data_skid_mux_out(31)
     );
 \sig_data_reg_out[3]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9290,8 +9350,8 @@ begin
         port map (
       I0 => D(3),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[3]\,
-      O => \sig_data_reg_out[3]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(3),
+      O => sig_data_skid_mux_out(3)
     );
 \sig_data_reg_out[4]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9300,8 +9360,8 @@ begin
         port map (
       I0 => D(4),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[4]\,
-      O => \sig_data_reg_out[4]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(4),
+      O => sig_data_skid_mux_out(4)
     );
 \sig_data_reg_out[5]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9310,8 +9370,8 @@ begin
         port map (
       I0 => D(5),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[5]\,
-      O => \sig_data_reg_out[5]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(5),
+      O => sig_data_skid_mux_out(5)
     );
 \sig_data_reg_out[6]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9320,8 +9380,8 @@ begin
         port map (
       I0 => D(6),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[6]\,
-      O => \sig_data_reg_out[6]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(6),
+      O => sig_data_skid_mux_out(6)
     );
 \sig_data_reg_out[7]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9330,8 +9390,8 @@ begin
         port map (
       I0 => D(7),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[7]\,
-      O => \sig_data_reg_out[7]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(7),
+      O => sig_data_skid_mux_out(7)
     );
 \sig_data_reg_out[8]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9340,8 +9400,8 @@ begin
         port map (
       I0 => D(8),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[8]\,
-      O => \sig_data_reg_out[8]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(8),
+      O => sig_data_skid_mux_out(8)
     );
 \sig_data_reg_out[9]_i_1__1\: unisim.vcomponents.LUT3
     generic map(
@@ -9350,8 +9410,8 @@ begin
         port map (
       I0 => D(9),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[9]\,
-      O => \sig_data_reg_out[9]_i_1__1_n_0\
+      I2 => sig_data_skid_reg(9),
+      O => sig_data_skid_mux_out(9)
     );
 \sig_data_reg_out_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -9360,7 +9420,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[0]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(0),
       Q => m_axi_s2mm_wdata(0),
       R => '0'
     );
@@ -9371,7 +9431,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[10]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(10),
       Q => m_axi_s2mm_wdata(10),
       R => '0'
     );
@@ -9382,7 +9442,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[11]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(11),
       Q => m_axi_s2mm_wdata(11),
       R => '0'
     );
@@ -9393,7 +9453,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[12]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(12),
       Q => m_axi_s2mm_wdata(12),
       R => '0'
     );
@@ -9404,7 +9464,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[13]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(13),
       Q => m_axi_s2mm_wdata(13),
       R => '0'
     );
@@ -9415,7 +9475,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[14]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(14),
       Q => m_axi_s2mm_wdata(14),
       R => '0'
     );
@@ -9426,7 +9486,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[15]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(15),
       Q => m_axi_s2mm_wdata(15),
       R => '0'
     );
@@ -9437,7 +9497,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[16]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(16),
       Q => m_axi_s2mm_wdata(16),
       R => '0'
     );
@@ -9448,7 +9508,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[17]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(17),
       Q => m_axi_s2mm_wdata(17),
       R => '0'
     );
@@ -9459,7 +9519,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[18]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(18),
       Q => m_axi_s2mm_wdata(18),
       R => '0'
     );
@@ -9470,7 +9530,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[19]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(19),
       Q => m_axi_s2mm_wdata(19),
       R => '0'
     );
@@ -9481,7 +9541,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[1]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(1),
       Q => m_axi_s2mm_wdata(1),
       R => '0'
     );
@@ -9492,7 +9552,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[20]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(20),
       Q => m_axi_s2mm_wdata(20),
       R => '0'
     );
@@ -9503,7 +9563,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[21]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(21),
       Q => m_axi_s2mm_wdata(21),
       R => '0'
     );
@@ -9514,7 +9574,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[22]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(22),
       Q => m_axi_s2mm_wdata(22),
       R => '0'
     );
@@ -9525,7 +9585,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[23]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(23),
       Q => m_axi_s2mm_wdata(23),
       R => '0'
     );
@@ -9536,7 +9596,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[24]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(24),
       Q => m_axi_s2mm_wdata(24),
       R => '0'
     );
@@ -9547,7 +9607,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[25]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(25),
       Q => m_axi_s2mm_wdata(25),
       R => '0'
     );
@@ -9558,7 +9618,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[26]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(26),
       Q => m_axi_s2mm_wdata(26),
       R => '0'
     );
@@ -9569,7 +9629,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[27]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(27),
       Q => m_axi_s2mm_wdata(27),
       R => '0'
     );
@@ -9580,7 +9640,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[28]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(28),
       Q => m_axi_s2mm_wdata(28),
       R => '0'
     );
@@ -9591,7 +9651,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[29]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(29),
       Q => m_axi_s2mm_wdata(29),
       R => '0'
     );
@@ -9602,7 +9662,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[2]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(2),
       Q => m_axi_s2mm_wdata(2),
       R => '0'
     );
@@ -9613,7 +9673,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[30]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(30),
       Q => m_axi_s2mm_wdata(30),
       R => '0'
     );
@@ -9624,7 +9684,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[31]_i_2_n_0\,
+      D => sig_data_skid_mux_out(31),
       Q => m_axi_s2mm_wdata(31),
       R => '0'
     );
@@ -9635,7 +9695,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[3]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(3),
       Q => m_axi_s2mm_wdata(3),
       R => '0'
     );
@@ -9646,7 +9706,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[4]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(4),
       Q => m_axi_s2mm_wdata(4),
       R => '0'
     );
@@ -9657,7 +9717,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[5]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(5),
       Q => m_axi_s2mm_wdata(5),
       R => '0'
     );
@@ -9668,7 +9728,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[6]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(6),
       Q => m_axi_s2mm_wdata(6),
       R => '0'
     );
@@ -9679,7 +9739,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[7]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(7),
       Q => m_axi_s2mm_wdata(7),
       R => '0'
     );
@@ -9690,7 +9750,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[8]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(8),
       Q => m_axi_s2mm_wdata(8),
       R => '0'
     );
@@ -9701,7 +9761,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[9]_i_1__1_n_0\,
+      D => sig_data_skid_mux_out(9),
       Q => m_axi_s2mm_wdata(9),
       R => '0'
     );
@@ -9713,7 +9773,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(0),
-      Q => \sig_data_skid_reg_reg_n_0_[0]\,
+      Q => sig_data_skid_reg(0),
       R => '0'
     );
 \sig_data_skid_reg_reg[10]\: unisim.vcomponents.FDRE
@@ -9724,7 +9784,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(10),
-      Q => \sig_data_skid_reg_reg_n_0_[10]\,
+      Q => sig_data_skid_reg(10),
       R => '0'
     );
 \sig_data_skid_reg_reg[11]\: unisim.vcomponents.FDRE
@@ -9735,7 +9795,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(11),
-      Q => \sig_data_skid_reg_reg_n_0_[11]\,
+      Q => sig_data_skid_reg(11),
       R => '0'
     );
 \sig_data_skid_reg_reg[12]\: unisim.vcomponents.FDRE
@@ -9746,7 +9806,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(12),
-      Q => \sig_data_skid_reg_reg_n_0_[12]\,
+      Q => sig_data_skid_reg(12),
       R => '0'
     );
 \sig_data_skid_reg_reg[13]\: unisim.vcomponents.FDRE
@@ -9757,7 +9817,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(13),
-      Q => \sig_data_skid_reg_reg_n_0_[13]\,
+      Q => sig_data_skid_reg(13),
       R => '0'
     );
 \sig_data_skid_reg_reg[14]\: unisim.vcomponents.FDRE
@@ -9768,7 +9828,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(14),
-      Q => \sig_data_skid_reg_reg_n_0_[14]\,
+      Q => sig_data_skid_reg(14),
       R => '0'
     );
 \sig_data_skid_reg_reg[15]\: unisim.vcomponents.FDRE
@@ -9779,7 +9839,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(15),
-      Q => \sig_data_skid_reg_reg_n_0_[15]\,
+      Q => sig_data_skid_reg(15),
       R => '0'
     );
 \sig_data_skid_reg_reg[16]\: unisim.vcomponents.FDRE
@@ -9790,7 +9850,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(16),
-      Q => \sig_data_skid_reg_reg_n_0_[16]\,
+      Q => sig_data_skid_reg(16),
       R => '0'
     );
 \sig_data_skid_reg_reg[17]\: unisim.vcomponents.FDRE
@@ -9801,7 +9861,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(17),
-      Q => \sig_data_skid_reg_reg_n_0_[17]\,
+      Q => sig_data_skid_reg(17),
       R => '0'
     );
 \sig_data_skid_reg_reg[18]\: unisim.vcomponents.FDRE
@@ -9812,7 +9872,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(18),
-      Q => \sig_data_skid_reg_reg_n_0_[18]\,
+      Q => sig_data_skid_reg(18),
       R => '0'
     );
 \sig_data_skid_reg_reg[19]\: unisim.vcomponents.FDRE
@@ -9823,7 +9883,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(19),
-      Q => \sig_data_skid_reg_reg_n_0_[19]\,
+      Q => sig_data_skid_reg(19),
       R => '0'
     );
 \sig_data_skid_reg_reg[1]\: unisim.vcomponents.FDRE
@@ -9834,7 +9894,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(1),
-      Q => \sig_data_skid_reg_reg_n_0_[1]\,
+      Q => sig_data_skid_reg(1),
       R => '0'
     );
 \sig_data_skid_reg_reg[20]\: unisim.vcomponents.FDRE
@@ -9845,7 +9905,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(20),
-      Q => \sig_data_skid_reg_reg_n_0_[20]\,
+      Q => sig_data_skid_reg(20),
       R => '0'
     );
 \sig_data_skid_reg_reg[21]\: unisim.vcomponents.FDRE
@@ -9856,7 +9916,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(21),
-      Q => \sig_data_skid_reg_reg_n_0_[21]\,
+      Q => sig_data_skid_reg(21),
       R => '0'
     );
 \sig_data_skid_reg_reg[22]\: unisim.vcomponents.FDRE
@@ -9867,7 +9927,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(22),
-      Q => \sig_data_skid_reg_reg_n_0_[22]\,
+      Q => sig_data_skid_reg(22),
       R => '0'
     );
 \sig_data_skid_reg_reg[23]\: unisim.vcomponents.FDRE
@@ -9878,7 +9938,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(23),
-      Q => \sig_data_skid_reg_reg_n_0_[23]\,
+      Q => sig_data_skid_reg(23),
       R => '0'
     );
 \sig_data_skid_reg_reg[24]\: unisim.vcomponents.FDRE
@@ -9889,7 +9949,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(24),
-      Q => \sig_data_skid_reg_reg_n_0_[24]\,
+      Q => sig_data_skid_reg(24),
       R => '0'
     );
 \sig_data_skid_reg_reg[25]\: unisim.vcomponents.FDRE
@@ -9900,7 +9960,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(25),
-      Q => \sig_data_skid_reg_reg_n_0_[25]\,
+      Q => sig_data_skid_reg(25),
       R => '0'
     );
 \sig_data_skid_reg_reg[26]\: unisim.vcomponents.FDRE
@@ -9911,7 +9971,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(26),
-      Q => \sig_data_skid_reg_reg_n_0_[26]\,
+      Q => sig_data_skid_reg(26),
       R => '0'
     );
 \sig_data_skid_reg_reg[27]\: unisim.vcomponents.FDRE
@@ -9922,7 +9982,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(27),
-      Q => \sig_data_skid_reg_reg_n_0_[27]\,
+      Q => sig_data_skid_reg(27),
       R => '0'
     );
 \sig_data_skid_reg_reg[28]\: unisim.vcomponents.FDRE
@@ -9933,7 +9993,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(28),
-      Q => \sig_data_skid_reg_reg_n_0_[28]\,
+      Q => sig_data_skid_reg(28),
       R => '0'
     );
 \sig_data_skid_reg_reg[29]\: unisim.vcomponents.FDRE
@@ -9944,7 +10004,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(29),
-      Q => \sig_data_skid_reg_reg_n_0_[29]\,
+      Q => sig_data_skid_reg(29),
       R => '0'
     );
 \sig_data_skid_reg_reg[2]\: unisim.vcomponents.FDRE
@@ -9955,7 +10015,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(2),
-      Q => \sig_data_skid_reg_reg_n_0_[2]\,
+      Q => sig_data_skid_reg(2),
       R => '0'
     );
 \sig_data_skid_reg_reg[30]\: unisim.vcomponents.FDRE
@@ -9966,7 +10026,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(30),
-      Q => \sig_data_skid_reg_reg_n_0_[30]\,
+      Q => sig_data_skid_reg(30),
       R => '0'
     );
 \sig_data_skid_reg_reg[31]\: unisim.vcomponents.FDRE
@@ -9977,7 +10037,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(31),
-      Q => \sig_data_skid_reg_reg_n_0_[31]\,
+      Q => sig_data_skid_reg(31),
       R => '0'
     );
 \sig_data_skid_reg_reg[3]\: unisim.vcomponents.FDRE
@@ -9988,7 +10048,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(3),
-      Q => \sig_data_skid_reg_reg_n_0_[3]\,
+      Q => sig_data_skid_reg(3),
       R => '0'
     );
 \sig_data_skid_reg_reg[4]\: unisim.vcomponents.FDRE
@@ -9999,7 +10059,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(4),
-      Q => \sig_data_skid_reg_reg_n_0_[4]\,
+      Q => sig_data_skid_reg(4),
       R => '0'
     );
 \sig_data_skid_reg_reg[5]\: unisim.vcomponents.FDRE
@@ -10010,7 +10070,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(5),
-      Q => \sig_data_skid_reg_reg_n_0_[5]\,
+      Q => sig_data_skid_reg(5),
       R => '0'
     );
 \sig_data_skid_reg_reg[6]\: unisim.vcomponents.FDRE
@@ -10021,7 +10081,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(6),
-      Q => \sig_data_skid_reg_reg_n_0_[6]\,
+      Q => sig_data_skid_reg(6),
       R => '0'
     );
 \sig_data_skid_reg_reg[7]\: unisim.vcomponents.FDRE
@@ -10032,7 +10092,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(7),
-      Q => \sig_data_skid_reg_reg_n_0_[7]\,
+      Q => sig_data_skid_reg(7),
       R => '0'
     );
 \sig_data_skid_reg_reg[8]\: unisim.vcomponents.FDRE
@@ -10043,7 +10103,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(8),
-      Q => \sig_data_skid_reg_reg_n_0_[8]\,
+      Q => sig_data_skid_reg(8),
       R => '0'
     );
 \sig_data_skid_reg_reg[9]\: unisim.vcomponents.FDRE
@@ -10054,7 +10114,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => D(9),
-      Q => \sig_data_skid_reg_reg_n_0_[9]\,
+      Q => sig_data_skid_reg(9),
       R => '0'
     );
 sig_last_reg_out_reg: unisim.vcomponents.FDRE
@@ -10079,7 +10139,7 @@ sig_last_skid_reg_reg: unisim.vcomponents.FDRE
       Q => sig_last_skid_reg,
       R => SR(0)
     );
-\sig_m_valid_dup_i_1__2\: unisim.vcomponents.LUT6
+\sig_m_valid_dup_i_1__1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0444444404040404"
     )
@@ -10090,7 +10150,7 @@ sig_last_skid_reg_reg: unisim.vcomponents.FDRE
       I3 => sig_s_ready_dup,
       I4 => m_axi_s2mm_wready,
       I5 => sig_m_valid_dup,
-      O => \sig_m_valid_dup_i_1__2_n_0\
+      O => \sig_m_valid_dup_i_1__1_n_0\
     );
 sig_m_valid_dup_reg: unisim.vcomponents.FDRE
     generic map(
@@ -10099,7 +10159,7 @@ sig_m_valid_dup_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \sig_m_valid_dup_i_1__2_n_0\,
+      D => \sig_m_valid_dup_i_1__1_n_0\,
       Q => sig_m_valid_dup,
       R => '0'
     );
@@ -10110,7 +10170,7 @@ sig_m_valid_out_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \sig_m_valid_dup_i_1__2_n_0\,
+      D => \sig_m_valid_dup_i_1__1_n_0\,
       Q => sig_m_valid_out,
       R => '0'
     );
@@ -10168,7 +10228,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
       I0 => sig_strb_skid_reg(0),
       I1 => \sig_strb_reg_out_reg[3]_0\(0),
       I2 => sig_s_ready_dup,
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \sig_strb_reg_out_reg[0]_0\,
       I5 => sig_next_strt_strb_reg(0),
       O => sig_strb_skid_mux_out(0)
@@ -10181,7 +10241,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
       I0 => sig_strb_skid_reg(1),
       I1 => \sig_strb_reg_out_reg[3]_0\(1),
       I2 => sig_s_ready_dup,
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \sig_strb_reg_out_reg[0]_0\,
       I5 => sig_next_strt_strb_reg(1),
       O => sig_strb_skid_mux_out(1)
@@ -10194,12 +10254,12 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
       I0 => sig_strb_skid_reg(2),
       I1 => \sig_strb_reg_out_reg[3]_0\(2),
       I2 => sig_s_ready_dup,
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \sig_strb_reg_out_reg[0]_0\,
       I5 => sig_next_strt_strb_reg(2),
       O => sig_strb_skid_mux_out(2)
     );
-\sig_strb_reg_out[3]_i_2__0\: unisim.vcomponents.LUT6
+\sig_strb_reg_out[3]_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FACAFACAFACA0ACA"
     )
@@ -10207,7 +10267,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
       I0 => sig_strb_skid_reg(3),
       I1 => \sig_strb_reg_out_reg[3]_0\(3),
       I2 => sig_s_ready_dup,
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \sig_strb_reg_out_reg[0]_0\,
       I5 => sig_next_strt_strb_reg(3),
       O => sig_strb_skid_mux_out(3)
@@ -10370,7 +10430,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_skid_buf is
   signal sig_strb_skid_mux_out : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_strb_skid_reg : STD_LOGIC_VECTOR ( 3 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of sig_last_skid_reg_i_1 : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of sig_last_skid_reg_i_1 : label is "soft_lutpair22";
   attribute KEEP : string;
   attribute KEEP of sig_m_valid_dup_reg : label is "yes";
   attribute equivalent_register_removal of sig_m_valid_dup_reg : label is "no";
@@ -10380,9 +10440,9 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_skid_buf is
   attribute equivalent_register_removal of sig_s_ready_dup_reg : label is "no";
   attribute KEEP of sig_s_ready_out_reg : label is "yes";
   attribute equivalent_register_removal of sig_s_ready_out_reg : label is "no";
-  attribute SOFT_HLUTNM of \sig_strb_skid_reg[1]_i_1\ : label is "soft_lutpair21";
-  attribute SOFT_HLUTNM of \sig_strb_skid_reg[2]_i_1\ : label is "soft_lutpair21";
-  attribute SOFT_HLUTNM of \sig_strb_skid_reg[3]_i_1\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \sig_strb_skid_reg[1]_i_1\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \sig_strb_skid_reg[2]_i_1\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \sig_strb_skid_reg[3]_i_1\ : label is "soft_lutpair22";
 begin
   Q(3 downto 0) <= \^q\(3 downto 0);
   \out\ <= sig_m_valid_dup;
@@ -10630,7 +10690,16 @@ begin
       I2 => sig_data_skid_reg(30),
       O => sig_data_skid_mux_out(30)
     );
-\sig_data_reg_out[31]_i_1__1\: unisim.vcomponents.LUT3
+\sig_data_reg_out[31]_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => \^sig_mvalid_stop\,
+      I1 => sig_mmap_rst_reg_n,
+      O => sig_data_reg_out0
+    );
+\sig_data_reg_out[31]_i_3\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
     )
@@ -11539,7 +11608,7 @@ sig_mvalid_stop_reg_reg: unisim.vcomponents.FDRE
       Q => \^sig_mvalid_stop\,
       R => SR(0)
     );
-\sig_s_ready_dup_i_2__0\: unisim.vcomponents.LUT5
+\sig_s_ready_dup_i_2__2\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"FFFFFF2A"
     )
@@ -11617,16 +11686,7 @@ sig_sready_stop_reg_reg: unisim.vcomponents.FDRE
       I3 => s_axis_s2mm_tkeep(2),
       O => sig_strb_skid_mux_out(2)
     );
-\sig_strb_reg_out[3]_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"B"
-    )
-        port map (
-      I0 => \^sig_mvalid_stop\,
-      I1 => sig_mmap_rst_reg_n,
-      O => sig_data_reg_out0
-    );
-\sig_strb_reg_out[3]_i_3\: unisim.vcomponents.LUT4
+\sig_strb_reg_out[3]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"FCAC"
     )
@@ -11769,93 +11829,36 @@ use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0\ is
   port (
     \out\ : out STD_LOGIC;
+    sig_m_valid_dup_reg_0 : out STD_LOGIC;
     sig_m_valid_out_reg_0 : out STD_LOGIC;
+    sig_m_valid_out_reg_1 : out STD_LOGIC_VECTOR ( 0 to 0 );
     rd_en : out STD_LOGIC;
-    \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ : out STD_LOGIC;
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
     \sig_data_reg_out_reg[34]_0\ : out STD_LOGIC_VECTOR ( 34 downto 0 );
     \sig_strb_reg_out_reg[4]_0\ : out STD_LOGIC_VECTOR ( 4 downto 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     dout : in STD_LOGIC_VECTOR ( 37 downto 0 );
-    sig_s_ready_out_reg_0 : in STD_LOGIC;
+    sig_last_reg_out_reg_0 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \GEN_INDET_BTT.lsig_eop_reg_reg\ : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
     empty : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    sig_init_reg : in STD_LOGIC;
-    sig_next_cmd_cmplt_reg : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    \sig_data_reg_out_reg[34]_1\ : in STD_LOGIC_VECTOR ( 2 downto 0 )
+    sig_next_cmd_cmplt_reg : in STD_LOGIC;
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg\ : in STD_LOGIC;
+    \sig_data_skid_reg_reg[34]_0\ : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of \design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0\ : entity is "axi_datamover_skid_buf";
 end \design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0\ is
-  signal \sig_data_reg_out[0]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[10]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[11]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[12]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[13]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[14]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[15]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[16]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[17]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[18]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[19]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[1]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[20]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[21]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[22]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[23]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[24]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[25]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[26]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[27]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[28]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[29]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[2]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[30]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[31]_i_1__2_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[3]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[4]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[5]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[6]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[7]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[8]_i_1__0_n_0\ : STD_LOGIC;
-  signal \sig_data_reg_out[9]_i_1__0_n_0\ : STD_LOGIC;
-  signal sig_data_reg_out_en : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[0]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[10]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[11]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[12]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[13]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[14]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[15]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[16]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[17]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[18]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[19]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[1]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[20]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[21]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[22]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[23]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[24]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[25]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[26]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[27]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[28]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[29]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[2]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[30]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[31]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[3]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[4]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[5]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[6]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[7]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[8]\ : STD_LOGIC;
-  signal \sig_data_skid_reg_reg_n_0_[9]\ : STD_LOGIC;
+  signal \^sig_data_reg_out_reg[34]_0\ : STD_LOGIC_VECTOR ( 34 downto 0 );
+  signal sig_data_skid_mux_out : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal sig_data_skid_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal sig_ibtt2wdc_tlast : STD_LOGIC;
   signal sig_last_skid_mux_out : STD_LOGIC;
   signal sig_last_skid_reg : STD_LOGIC;
@@ -11864,7 +11867,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_skid_buf__paramete
   attribute RTL_KEEP of sig_m_valid_dup : signal is "true";
   attribute equivalent_register_removal : string;
   attribute equivalent_register_removal of sig_m_valid_dup : signal is "no";
-  signal \sig_m_valid_dup_i_1__1_n_0\ : STD_LOGIC;
+  signal \sig_m_valid_dup_i_1__2_n_0\ : STD_LOGIC;
   signal sig_m_valid_out : STD_LOGIC;
   attribute RTL_KEEP of sig_m_valid_out : signal is "true";
   attribute equivalent_register_removal of sig_m_valid_out : signal is "no";
@@ -11888,6 +11891,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_skid_buf__paramete
   attribute equivalent_register_removal of sig_s_ready_out_reg : label is "no";
 begin
   \out\ <= sig_s_ready_dup;
+  \sig_data_reg_out_reg[34]_0\(34 downto 0) <= \^sig_data_reg_out_reg[34]_0\(34 downto 0);
+  sig_m_valid_dup_reg_0 <= sig_m_valid_dup;
   sig_m_valid_out_reg_0 <= sig_m_valid_out;
 \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_8\: unisim.vcomponents.LUT2
     generic map(
@@ -11898,6 +11903,39 @@ begin
       I1 => empty,
       O => rd_en
     );
+\GEN_INDET_BTT.lsig_byte_cntr[7]_i_3\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F00"
+    )
+        port map (
+      I0 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I1 => sig_m_valid_out,
+      I2 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      I3 => \^sig_data_reg_out_reg[34]_0\(34),
+      O => \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(2)
+    );
+\GEN_INDET_BTT.lsig_byte_cntr[7]_i_4\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F00"
+    )
+        port map (
+      I0 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I1 => sig_m_valid_out,
+      I2 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      I3 => \^sig_data_reg_out_reg[34]_0\(33),
+      O => \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(1)
+    );
+\GEN_INDET_BTT.lsig_byte_cntr[7]_i_5\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F00"
+    )
+        port map (
+      I0 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I1 => sig_m_valid_out,
+      I2 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      I3 => \^sig_data_reg_out_reg[34]_0\(32),
+      O => \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(0)
+    );
 \GEN_INDET_BTT.lsig_end_of_cmd_reg_i_1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"8"
@@ -11907,6 +11945,15 @@ begin
       I1 => sig_next_cmd_cmplt_reg,
       O => \GEN_INDET_BTT.lsig_end_of_cmd_reg0\
     );
+\GEN_INDET_BTT.lsig_eop_reg_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"8"
+    )
+        port map (
+      I0 => sig_m_valid_out,
+      I1 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      O => sig_m_valid_out_reg_1(0)
+    );
 \sig_data_reg_out[0]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"B8"
@@ -11914,8 +11961,8 @@ begin
         port map (
       I0 => dout(0),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[0]\,
-      O => \sig_data_reg_out[0]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(0),
+      O => sig_data_skid_mux_out(0)
     );
 \sig_data_reg_out[10]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11924,8 +11971,8 @@ begin
         port map (
       I0 => dout(10),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[10]\,
-      O => \sig_data_reg_out[10]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(10),
+      O => sig_data_skid_mux_out(10)
     );
 \sig_data_reg_out[11]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11934,8 +11981,8 @@ begin
         port map (
       I0 => dout(11),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[11]\,
-      O => \sig_data_reg_out[11]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(11),
+      O => sig_data_skid_mux_out(11)
     );
 \sig_data_reg_out[12]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11944,8 +11991,8 @@ begin
         port map (
       I0 => dout(12),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[12]\,
-      O => \sig_data_reg_out[12]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(12),
+      O => sig_data_skid_mux_out(12)
     );
 \sig_data_reg_out[13]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11954,8 +12001,8 @@ begin
         port map (
       I0 => dout(13),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[13]\,
-      O => \sig_data_reg_out[13]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(13),
+      O => sig_data_skid_mux_out(13)
     );
 \sig_data_reg_out[14]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11964,8 +12011,8 @@ begin
         port map (
       I0 => dout(14),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[14]\,
-      O => \sig_data_reg_out[14]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(14),
+      O => sig_data_skid_mux_out(14)
     );
 \sig_data_reg_out[15]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11974,8 +12021,8 @@ begin
         port map (
       I0 => dout(15),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[15]\,
-      O => \sig_data_reg_out[15]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(15),
+      O => sig_data_skid_mux_out(15)
     );
 \sig_data_reg_out[16]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11984,8 +12031,8 @@ begin
         port map (
       I0 => dout(16),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[16]\,
-      O => \sig_data_reg_out[16]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(16),
+      O => sig_data_skid_mux_out(16)
     );
 \sig_data_reg_out[17]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -11994,8 +12041,8 @@ begin
         port map (
       I0 => dout(17),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[17]\,
-      O => \sig_data_reg_out[17]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(17),
+      O => sig_data_skid_mux_out(17)
     );
 \sig_data_reg_out[18]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12004,8 +12051,8 @@ begin
         port map (
       I0 => dout(18),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[18]\,
-      O => \sig_data_reg_out[18]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(18),
+      O => sig_data_skid_mux_out(18)
     );
 \sig_data_reg_out[19]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12014,8 +12061,8 @@ begin
         port map (
       I0 => dout(19),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[19]\,
-      O => \sig_data_reg_out[19]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(19),
+      O => sig_data_skid_mux_out(19)
     );
 \sig_data_reg_out[1]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12024,8 +12071,8 @@ begin
         port map (
       I0 => dout(1),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[1]\,
-      O => \sig_data_reg_out[1]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(1),
+      O => sig_data_skid_mux_out(1)
     );
 \sig_data_reg_out[20]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12034,8 +12081,8 @@ begin
         port map (
       I0 => dout(20),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[20]\,
-      O => \sig_data_reg_out[20]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(20),
+      O => sig_data_skid_mux_out(20)
     );
 \sig_data_reg_out[21]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12044,8 +12091,8 @@ begin
         port map (
       I0 => dout(21),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[21]\,
-      O => \sig_data_reg_out[21]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(21),
+      O => sig_data_skid_mux_out(21)
     );
 \sig_data_reg_out[22]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12054,8 +12101,8 @@ begin
         port map (
       I0 => dout(22),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[22]\,
-      O => \sig_data_reg_out[22]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(22),
+      O => sig_data_skid_mux_out(22)
     );
 \sig_data_reg_out[23]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12064,8 +12111,8 @@ begin
         port map (
       I0 => dout(23),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[23]\,
-      O => \sig_data_reg_out[23]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(23),
+      O => sig_data_skid_mux_out(23)
     );
 \sig_data_reg_out[24]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12074,8 +12121,8 @@ begin
         port map (
       I0 => dout(24),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[24]\,
-      O => \sig_data_reg_out[24]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(24),
+      O => sig_data_skid_mux_out(24)
     );
 \sig_data_reg_out[25]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12084,8 +12131,8 @@ begin
         port map (
       I0 => dout(25),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[25]\,
-      O => \sig_data_reg_out[25]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(25),
+      O => sig_data_skid_mux_out(25)
     );
 \sig_data_reg_out[26]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12094,8 +12141,8 @@ begin
         port map (
       I0 => dout(26),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[26]\,
-      O => \sig_data_reg_out[26]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(26),
+      O => sig_data_skid_mux_out(26)
     );
 \sig_data_reg_out[27]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12104,8 +12151,8 @@ begin
         port map (
       I0 => dout(27),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[27]\,
-      O => \sig_data_reg_out[27]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(27),
+      O => sig_data_skid_mux_out(27)
     );
 \sig_data_reg_out[28]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12114,8 +12161,8 @@ begin
         port map (
       I0 => dout(28),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[28]\,
-      O => \sig_data_reg_out[28]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(28),
+      O => sig_data_skid_mux_out(28)
     );
 \sig_data_reg_out[29]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12124,8 +12171,8 @@ begin
         port map (
       I0 => dout(29),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[29]\,
-      O => \sig_data_reg_out[29]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(29),
+      O => sig_data_skid_mux_out(29)
     );
 \sig_data_reg_out[2]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12134,8 +12181,8 @@ begin
         port map (
       I0 => dout(2),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[2]\,
-      O => \sig_data_reg_out[2]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(2),
+      O => sig_data_skid_mux_out(2)
     );
 \sig_data_reg_out[30]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12144,8 +12191,8 @@ begin
         port map (
       I0 => dout(30),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[30]\,
-      O => \sig_data_reg_out[30]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(30),
+      O => sig_data_skid_mux_out(30)
     );
 \sig_data_reg_out[31]_i_1__2\: unisim.vcomponents.LUT3
     generic map(
@@ -12154,17 +12201,8 @@ begin
         port map (
       I0 => dout(31),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[31]\,
-      O => \sig_data_reg_out[31]_i_1__2_n_0\
-    );
-\sig_data_reg_out[34]_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"7"
-    )
-        port map (
-      I0 => sig_m_valid_dup,
-      I1 => sig_s_ready_out_reg_0,
-      O => sig_data_reg_out_en
+      I2 => sig_data_skid_reg(31),
+      O => sig_data_skid_mux_out(31)
     );
 \sig_data_reg_out[3]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12173,8 +12211,8 @@ begin
         port map (
       I0 => dout(3),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[3]\,
-      O => \sig_data_reg_out[3]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(3),
+      O => sig_data_skid_mux_out(3)
     );
 \sig_data_reg_out[4]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12183,8 +12221,8 @@ begin
         port map (
       I0 => dout(4),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[4]\,
-      O => \sig_data_reg_out[4]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(4),
+      O => sig_data_skid_mux_out(4)
     );
 \sig_data_reg_out[5]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12193,8 +12231,8 @@ begin
         port map (
       I0 => dout(5),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[5]\,
-      O => \sig_data_reg_out[5]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(5),
+      O => sig_data_skid_mux_out(5)
     );
 \sig_data_reg_out[6]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12203,8 +12241,8 @@ begin
         port map (
       I0 => dout(6),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[6]\,
-      O => \sig_data_reg_out[6]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(6),
+      O => sig_data_skid_mux_out(6)
     );
 \sig_data_reg_out[7]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12213,8 +12251,8 @@ begin
         port map (
       I0 => dout(7),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[7]\,
-      O => \sig_data_reg_out[7]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(7),
+      O => sig_data_skid_mux_out(7)
     );
 \sig_data_reg_out[8]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12223,8 +12261,8 @@ begin
         port map (
       I0 => dout(8),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[8]\,
-      O => \sig_data_reg_out[8]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(8),
+      O => sig_data_skid_mux_out(8)
     );
 \sig_data_reg_out[9]_i_1__0\: unisim.vcomponents.LUT3
     generic map(
@@ -12233,8 +12271,8 @@ begin
         port map (
       I0 => dout(9),
       I1 => sig_s_ready_dup,
-      I2 => \sig_data_skid_reg_reg_n_0_[9]\,
-      O => \sig_data_reg_out[9]_i_1__0_n_0\
+      I2 => sig_data_skid_reg(9),
+      O => sig_data_skid_mux_out(9)
     );
 \sig_data_reg_out_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -12242,9 +12280,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[0]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(0),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(0),
+      Q => \^sig_data_reg_out_reg[34]_0\(0),
       R => SR(0)
     );
 \sig_data_reg_out_reg[10]\: unisim.vcomponents.FDRE
@@ -12253,9 +12291,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[10]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(10),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(10),
+      Q => \^sig_data_reg_out_reg[34]_0\(10),
       R => SR(0)
     );
 \sig_data_reg_out_reg[11]\: unisim.vcomponents.FDRE
@@ -12264,9 +12302,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[11]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(11),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(11),
+      Q => \^sig_data_reg_out_reg[34]_0\(11),
       R => SR(0)
     );
 \sig_data_reg_out_reg[12]\: unisim.vcomponents.FDRE
@@ -12275,9 +12313,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[12]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(12),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(12),
+      Q => \^sig_data_reg_out_reg[34]_0\(12),
       R => SR(0)
     );
 \sig_data_reg_out_reg[13]\: unisim.vcomponents.FDRE
@@ -12286,9 +12324,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[13]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(13),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(13),
+      Q => \^sig_data_reg_out_reg[34]_0\(13),
       R => SR(0)
     );
 \sig_data_reg_out_reg[14]\: unisim.vcomponents.FDRE
@@ -12297,9 +12335,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[14]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(14),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(14),
+      Q => \^sig_data_reg_out_reg[34]_0\(14),
       R => SR(0)
     );
 \sig_data_reg_out_reg[15]\: unisim.vcomponents.FDRE
@@ -12308,9 +12346,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[15]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(15),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(15),
+      Q => \^sig_data_reg_out_reg[34]_0\(15),
       R => SR(0)
     );
 \sig_data_reg_out_reg[16]\: unisim.vcomponents.FDRE
@@ -12319,9 +12357,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[16]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(16),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(16),
+      Q => \^sig_data_reg_out_reg[34]_0\(16),
       R => SR(0)
     );
 \sig_data_reg_out_reg[17]\: unisim.vcomponents.FDRE
@@ -12330,9 +12368,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[17]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(17),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(17),
+      Q => \^sig_data_reg_out_reg[34]_0\(17),
       R => SR(0)
     );
 \sig_data_reg_out_reg[18]\: unisim.vcomponents.FDRE
@@ -12341,9 +12379,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[18]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(18),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(18),
+      Q => \^sig_data_reg_out_reg[34]_0\(18),
       R => SR(0)
     );
 \sig_data_reg_out_reg[19]\: unisim.vcomponents.FDRE
@@ -12352,9 +12390,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[19]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(19),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(19),
+      Q => \^sig_data_reg_out_reg[34]_0\(19),
       R => SR(0)
     );
 \sig_data_reg_out_reg[1]\: unisim.vcomponents.FDRE
@@ -12363,9 +12401,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[1]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(1),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(1),
+      Q => \^sig_data_reg_out_reg[34]_0\(1),
       R => SR(0)
     );
 \sig_data_reg_out_reg[20]\: unisim.vcomponents.FDRE
@@ -12374,9 +12412,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[20]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(20),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(20),
+      Q => \^sig_data_reg_out_reg[34]_0\(20),
       R => SR(0)
     );
 \sig_data_reg_out_reg[21]\: unisim.vcomponents.FDRE
@@ -12385,9 +12423,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[21]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(21),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(21),
+      Q => \^sig_data_reg_out_reg[34]_0\(21),
       R => SR(0)
     );
 \sig_data_reg_out_reg[22]\: unisim.vcomponents.FDRE
@@ -12396,9 +12434,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[22]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(22),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(22),
+      Q => \^sig_data_reg_out_reg[34]_0\(22),
       R => SR(0)
     );
 \sig_data_reg_out_reg[23]\: unisim.vcomponents.FDRE
@@ -12407,9 +12445,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[23]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(23),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(23),
+      Q => \^sig_data_reg_out_reg[34]_0\(23),
       R => SR(0)
     );
 \sig_data_reg_out_reg[24]\: unisim.vcomponents.FDRE
@@ -12418,9 +12456,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[24]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(24),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(24),
+      Q => \^sig_data_reg_out_reg[34]_0\(24),
       R => SR(0)
     );
 \sig_data_reg_out_reg[25]\: unisim.vcomponents.FDRE
@@ -12429,9 +12467,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[25]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(25),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(25),
+      Q => \^sig_data_reg_out_reg[34]_0\(25),
       R => SR(0)
     );
 \sig_data_reg_out_reg[26]\: unisim.vcomponents.FDRE
@@ -12440,9 +12478,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[26]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(26),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(26),
+      Q => \^sig_data_reg_out_reg[34]_0\(26),
       R => SR(0)
     );
 \sig_data_reg_out_reg[27]\: unisim.vcomponents.FDRE
@@ -12451,9 +12489,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[27]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(27),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(27),
+      Q => \^sig_data_reg_out_reg[34]_0\(27),
       R => SR(0)
     );
 \sig_data_reg_out_reg[28]\: unisim.vcomponents.FDRE
@@ -12462,9 +12500,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[28]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(28),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(28),
+      Q => \^sig_data_reg_out_reg[34]_0\(28),
       R => SR(0)
     );
 \sig_data_reg_out_reg[29]\: unisim.vcomponents.FDRE
@@ -12473,9 +12511,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[29]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(29),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(29),
+      Q => \^sig_data_reg_out_reg[34]_0\(29),
       R => SR(0)
     );
 \sig_data_reg_out_reg[2]\: unisim.vcomponents.FDRE
@@ -12484,9 +12522,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[2]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(2),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(2),
+      Q => \^sig_data_reg_out_reg[34]_0\(2),
       R => SR(0)
     );
 \sig_data_reg_out_reg[30]\: unisim.vcomponents.FDRE
@@ -12495,9 +12533,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[30]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(30),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(30),
+      Q => \^sig_data_reg_out_reg[34]_0\(30),
       R => SR(0)
     );
 \sig_data_reg_out_reg[31]\: unisim.vcomponents.FDRE
@@ -12506,9 +12544,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[31]_i_1__2_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(31),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(31),
+      Q => \^sig_data_reg_out_reg[34]_0\(31),
       R => SR(0)
     );
 \sig_data_reg_out_reg[32]\: unisim.vcomponents.FDRE
@@ -12517,9 +12555,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out_reg[34]_1\(0),
-      Q => \sig_data_reg_out_reg[34]_0\(32),
+      CE => sig_last_reg_out_reg_0(0),
+      D => D(0),
+      Q => \^sig_data_reg_out_reg[34]_0\(32),
       R => SR(0)
     );
 \sig_data_reg_out_reg[33]\: unisim.vcomponents.FDRE
@@ -12528,9 +12566,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out_reg[34]_1\(1),
-      Q => \sig_data_reg_out_reg[34]_0\(33),
+      CE => sig_last_reg_out_reg_0(0),
+      D => D(1),
+      Q => \^sig_data_reg_out_reg[34]_0\(33),
       R => SR(0)
     );
 \sig_data_reg_out_reg[34]\: unisim.vcomponents.FDRE
@@ -12539,9 +12577,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out_reg[34]_1\(2),
-      Q => \sig_data_reg_out_reg[34]_0\(34),
+      CE => sig_last_reg_out_reg_0(0),
+      D => D(2),
+      Q => \^sig_data_reg_out_reg[34]_0\(34),
       R => SR(0)
     );
 \sig_data_reg_out_reg[3]\: unisim.vcomponents.FDRE
@@ -12550,9 +12588,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[3]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(3),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(3),
+      Q => \^sig_data_reg_out_reg[34]_0\(3),
       R => SR(0)
     );
 \sig_data_reg_out_reg[4]\: unisim.vcomponents.FDRE
@@ -12561,9 +12599,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[4]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(4),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(4),
+      Q => \^sig_data_reg_out_reg[34]_0\(4),
       R => SR(0)
     );
 \sig_data_reg_out_reg[5]\: unisim.vcomponents.FDRE
@@ -12572,9 +12610,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[5]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(5),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(5),
+      Q => \^sig_data_reg_out_reg[34]_0\(5),
       R => SR(0)
     );
 \sig_data_reg_out_reg[6]\: unisim.vcomponents.FDRE
@@ -12583,9 +12621,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[6]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(6),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(6),
+      Q => \^sig_data_reg_out_reg[34]_0\(6),
       R => SR(0)
     );
 \sig_data_reg_out_reg[7]\: unisim.vcomponents.FDRE
@@ -12594,9 +12632,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[7]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(7),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(7),
+      Q => \^sig_data_reg_out_reg[34]_0\(7),
       R => SR(0)
     );
 \sig_data_reg_out_reg[8]\: unisim.vcomponents.FDRE
@@ -12605,9 +12643,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[8]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(8),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(8),
+      Q => \^sig_data_reg_out_reg[34]_0\(8),
       R => SR(0)
     );
 \sig_data_reg_out_reg[9]\: unisim.vcomponents.FDRE
@@ -12616,9 +12654,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
-      D => \sig_data_reg_out[9]_i_1__0_n_0\,
-      Q => \sig_data_reg_out_reg[34]_0\(9),
+      CE => sig_last_reg_out_reg_0(0),
+      D => sig_data_skid_mux_out(9),
+      Q => \^sig_data_reg_out_reg[34]_0\(9),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[0]\: unisim.vcomponents.FDRE
@@ -12629,7 +12667,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(0),
-      Q => \sig_data_skid_reg_reg_n_0_[0]\,
+      Q => sig_data_skid_reg(0),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[10]\: unisim.vcomponents.FDRE
@@ -12640,7 +12678,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(10),
-      Q => \sig_data_skid_reg_reg_n_0_[10]\,
+      Q => sig_data_skid_reg(10),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[11]\: unisim.vcomponents.FDRE
@@ -12651,7 +12689,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(11),
-      Q => \sig_data_skid_reg_reg_n_0_[11]\,
+      Q => sig_data_skid_reg(11),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[12]\: unisim.vcomponents.FDRE
@@ -12662,7 +12700,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(12),
-      Q => \sig_data_skid_reg_reg_n_0_[12]\,
+      Q => sig_data_skid_reg(12),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[13]\: unisim.vcomponents.FDRE
@@ -12673,7 +12711,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(13),
-      Q => \sig_data_skid_reg_reg_n_0_[13]\,
+      Q => sig_data_skid_reg(13),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[14]\: unisim.vcomponents.FDRE
@@ -12684,7 +12722,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(14),
-      Q => \sig_data_skid_reg_reg_n_0_[14]\,
+      Q => sig_data_skid_reg(14),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[15]\: unisim.vcomponents.FDRE
@@ -12695,7 +12733,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(15),
-      Q => \sig_data_skid_reg_reg_n_0_[15]\,
+      Q => sig_data_skid_reg(15),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[16]\: unisim.vcomponents.FDRE
@@ -12706,7 +12744,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(16),
-      Q => \sig_data_skid_reg_reg_n_0_[16]\,
+      Q => sig_data_skid_reg(16),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[17]\: unisim.vcomponents.FDRE
@@ -12717,7 +12755,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(17),
-      Q => \sig_data_skid_reg_reg_n_0_[17]\,
+      Q => sig_data_skid_reg(17),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[18]\: unisim.vcomponents.FDRE
@@ -12728,7 +12766,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(18),
-      Q => \sig_data_skid_reg_reg_n_0_[18]\,
+      Q => sig_data_skid_reg(18),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[19]\: unisim.vcomponents.FDRE
@@ -12739,7 +12777,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(19),
-      Q => \sig_data_skid_reg_reg_n_0_[19]\,
+      Q => sig_data_skid_reg(19),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[1]\: unisim.vcomponents.FDRE
@@ -12750,7 +12788,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(1),
-      Q => \sig_data_skid_reg_reg_n_0_[1]\,
+      Q => sig_data_skid_reg(1),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[20]\: unisim.vcomponents.FDRE
@@ -12761,7 +12799,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(20),
-      Q => \sig_data_skid_reg_reg_n_0_[20]\,
+      Q => sig_data_skid_reg(20),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[21]\: unisim.vcomponents.FDRE
@@ -12772,7 +12810,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(21),
-      Q => \sig_data_skid_reg_reg_n_0_[21]\,
+      Q => sig_data_skid_reg(21),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[22]\: unisim.vcomponents.FDRE
@@ -12783,7 +12821,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(22),
-      Q => \sig_data_skid_reg_reg_n_0_[22]\,
+      Q => sig_data_skid_reg(22),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[23]\: unisim.vcomponents.FDRE
@@ -12794,7 +12832,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(23),
-      Q => \sig_data_skid_reg_reg_n_0_[23]\,
+      Q => sig_data_skid_reg(23),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[24]\: unisim.vcomponents.FDRE
@@ -12805,7 +12843,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(24),
-      Q => \sig_data_skid_reg_reg_n_0_[24]\,
+      Q => sig_data_skid_reg(24),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[25]\: unisim.vcomponents.FDRE
@@ -12816,7 +12854,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(25),
-      Q => \sig_data_skid_reg_reg_n_0_[25]\,
+      Q => sig_data_skid_reg(25),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[26]\: unisim.vcomponents.FDRE
@@ -12827,7 +12865,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(26),
-      Q => \sig_data_skid_reg_reg_n_0_[26]\,
+      Q => sig_data_skid_reg(26),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[27]\: unisim.vcomponents.FDRE
@@ -12838,7 +12876,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(27),
-      Q => \sig_data_skid_reg_reg_n_0_[27]\,
+      Q => sig_data_skid_reg(27),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[28]\: unisim.vcomponents.FDRE
@@ -12849,7 +12887,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(28),
-      Q => \sig_data_skid_reg_reg_n_0_[28]\,
+      Q => sig_data_skid_reg(28),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[29]\: unisim.vcomponents.FDRE
@@ -12860,7 +12898,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(29),
-      Q => \sig_data_skid_reg_reg_n_0_[29]\,
+      Q => sig_data_skid_reg(29),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[2]\: unisim.vcomponents.FDRE
@@ -12871,7 +12909,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(2),
-      Q => \sig_data_skid_reg_reg_n_0_[2]\,
+      Q => sig_data_skid_reg(2),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[30]\: unisim.vcomponents.FDRE
@@ -12882,7 +12920,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(30),
-      Q => \sig_data_skid_reg_reg_n_0_[30]\,
+      Q => sig_data_skid_reg(30),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[31]\: unisim.vcomponents.FDRE
@@ -12893,7 +12931,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(31),
-      Q => \sig_data_skid_reg_reg_n_0_[31]\,
+      Q => sig_data_skid_reg(31),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[32]\: unisim.vcomponents.FDRE
@@ -12903,7 +12941,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
-      D => D(0),
+      D => \sig_data_skid_reg_reg[34]_0\(0),
       Q => Q(0),
       R => SR(0)
     );
@@ -12914,7 +12952,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
-      D => D(1),
+      D => \sig_data_skid_reg_reg[34]_0\(1),
       Q => Q(1),
       R => SR(0)
     );
@@ -12925,7 +12963,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
-      D => D(2),
+      D => \sig_data_skid_reg_reg[34]_0\(2),
       Q => Q(2),
       R => SR(0)
     );
@@ -12937,7 +12975,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(3),
-      Q => \sig_data_skid_reg_reg_n_0_[3]\,
+      Q => sig_data_skid_reg(3),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[4]\: unisim.vcomponents.FDRE
@@ -12948,7 +12986,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(4),
-      Q => \sig_data_skid_reg_reg_n_0_[4]\,
+      Q => sig_data_skid_reg(4),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[5]\: unisim.vcomponents.FDRE
@@ -12959,7 +12997,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(5),
-      Q => \sig_data_skid_reg_reg_n_0_[5]\,
+      Q => sig_data_skid_reg(5),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[6]\: unisim.vcomponents.FDRE
@@ -12970,7 +13008,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(6),
-      Q => \sig_data_skid_reg_reg_n_0_[6]\,
+      Q => sig_data_skid_reg(6),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[7]\: unisim.vcomponents.FDRE
@@ -12981,7 +13019,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(7),
-      Q => \sig_data_skid_reg_reg_n_0_[7]\,
+      Q => sig_data_skid_reg(7),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[8]\: unisim.vcomponents.FDRE
@@ -12992,7 +13030,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(8),
-      Q => \sig_data_skid_reg_reg_n_0_[8]\,
+      Q => sig_data_skid_reg(8),
       R => SR(0)
     );
 \sig_data_skid_reg_reg[9]\: unisim.vcomponents.FDRE
@@ -13003,7 +13041,7 @@ begin
       C => m_axi_s2mm_aclk,
       CE => sig_s_ready_dup,
       D => dout(9),
-      Q => \sig_data_skid_reg_reg_n_0_[9]\,
+      Q => sig_data_skid_reg(9),
       R => SR(0)
     );
 \sig_last_reg_out_i_1__0\: unisim.vcomponents.LUT3
@@ -13022,7 +13060,7 @@ sig_last_reg_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_last_skid_mux_out,
       Q => sig_ibtt2wdc_tlast,
       R => SR(0)
@@ -13038,18 +13076,18 @@ sig_last_skid_reg_reg: unisim.vcomponents.FDRE
       Q => sig_last_skid_reg,
       R => SR(0)
     );
-\sig_m_valid_dup_i_1__1\: unisim.vcomponents.LUT6
+\sig_m_valid_dup_i_1__2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000000B0FF0000"
+      INIT => X"0000000070FF0000"
     )
         port map (
-      I0 => sig_s_ready_out_reg_0,
+      I0 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
       I1 => sig_s_ready_dup,
       I2 => sig_m_valid_dup,
       I3 => empty,
       I4 => sig_mmap_rst_reg_n,
       I5 => sig_init_reg,
-      O => \sig_m_valid_dup_i_1__1_n_0\
+      O => \sig_m_valid_dup_i_1__2_n_0\
     );
 sig_m_valid_dup_reg: unisim.vcomponents.FDRE
     generic map(
@@ -13058,7 +13096,7 @@ sig_m_valid_dup_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \sig_m_valid_dup_i_1__1_n_0\,
+      D => \sig_m_valid_dup_i_1__2_n_0\,
       Q => sig_m_valid_dup,
       R => '0'
     );
@@ -13069,21 +13107,21 @@ sig_m_valid_out_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \sig_m_valid_dup_i_1__1_n_0\,
+      D => \sig_m_valid_dup_i_1__2_n_0\,
       Q => sig_m_valid_out,
       R => '0'
     );
 \sig_s_ready_dup_i_1__0\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"EEAEFFFF00000000"
+      INIT => X"FEFF0000EEEE0000"
     )
         port map (
-      I0 => sig_init_reg,
-      I1 => sig_s_ready_dup,
-      I2 => sig_m_valid_dup,
-      I3 => empty,
-      I4 => sig_s_ready_out_reg_0,
-      I5 => sig_mmap_rst_reg_n,
+      I0 => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      I1 => sig_init_reg,
+      I2 => empty,
+      I3 => sig_m_valid_dup,
+      I4 => sig_mmap_rst_reg_n,
+      I5 => sig_s_ready_dup,
       O => \sig_s_ready_dup_i_1__0_n_0\
     );
 sig_s_ready_dup_reg: unisim.vcomponents.FDRE
@@ -13164,7 +13202,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_strb_skid_mux_out(0),
       Q => \sig_strb_reg_out_reg[4]_0\(0),
       R => SR(0)
@@ -13175,7 +13213,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_strb_skid_mux_out(1),
       Q => \sig_strb_reg_out_reg[4]_0\(1),
       R => SR(0)
@@ -13186,7 +13224,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_strb_skid_mux_out(2),
       Q => \sig_strb_reg_out_reg[4]_0\(2),
       R => SR(0)
@@ -13197,7 +13235,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_strb_skid_mux_out(3),
       Q => \sig_strb_reg_out_reg[4]_0\(3),
       R => SR(0)
@@ -13208,7 +13246,7 @@ sig_s_ready_out_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_data_reg_out_en,
+      CE => sig_last_reg_out_reg_0(0),
       D => sig_strb_skid_mux_out(4),
       Q => \sig_strb_reg_out_reg[4]_0\(4),
       R => SR(0)
@@ -13325,14 +13363,14 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_slice is
   signal \storage_data[6]_i_5_n_0\ : STD_LOGIC;
   signal \storage_data[6]_i_6_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of ld_btt_cntr_reg2_i_1 : label is "soft_lutpair72";
-  attribute SOFT_HLUTNM of \sig_btt_cntr[22]_i_2\ : label is "soft_lutpair71";
-  attribute SOFT_HLUTNM of \sig_curr_strt_offset[1]_i_1\ : label is "soft_lutpair72";
-  attribute SOFT_HLUTNM of \sig_max_first_increment[1]_i_1\ : label is "soft_lutpair71";
-  attribute SOFT_HLUTNM of \storage_data[1]_i_1\ : label is "soft_lutpair70";
-  attribute SOFT_HLUTNM of \storage_data[2]_i_1\ : label is "soft_lutpair69";
-  attribute SOFT_HLUTNM of \storage_data[3]_i_1\ : label is "soft_lutpair70";
-  attribute SOFT_HLUTNM of \storage_data[6]_i_1\ : label is "soft_lutpair69";
+  attribute SOFT_HLUTNM of ld_btt_cntr_reg2_i_1 : label is "soft_lutpair76";
+  attribute SOFT_HLUTNM of \sig_btt_cntr[22]_i_2\ : label is "soft_lutpair75";
+  attribute SOFT_HLUTNM of \sig_curr_strt_offset[1]_i_1\ : label is "soft_lutpair76";
+  attribute SOFT_HLUTNM of \sig_max_first_increment[1]_i_1\ : label is "soft_lutpair75";
+  attribute SOFT_HLUTNM of \storage_data[1]_i_1\ : label is "soft_lutpair74";
+  attribute SOFT_HLUTNM of \storage_data[2]_i_1\ : label is "soft_lutpair73";
+  attribute SOFT_HLUTNM of \storage_data[3]_i_1\ : label is "soft_lutpair74";
+  attribute SOFT_HLUTNM of \storage_data[6]_i_1\ : label is "soft_lutpair73";
 begin
   sig_valid_fifo_ld12_out <= \^sig_valid_fifo_ld12_out\;
   slice_insert_valid <= \^slice_insert_valid\;
@@ -13544,10 +13582,10 @@ m_valid_i_reg: unisim.vcomponents.FDRE
       INIT => X"00010000"
     )
         port map (
-      I0 => Q(16),
-      I1 => Q(17),
-      I2 => Q(18),
-      I3 => Q(19),
+      I0 => Q(17),
+      I1 => Q(18),
+      I2 => Q(19),
+      I3 => Q(21),
       I4 => \storage_data[6]_i_6_n_0\,
       O => \storage_data[6]_i_3_n_0\
     );
@@ -13568,11 +13606,11 @@ m_valid_i_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => Q(9),
-      I1 => Q(20),
+      I1 => Q(16),
       I2 => Q(6),
       I3 => Q(7),
       I4 => Q(22),
-      I5 => Q(21),
+      I5 => Q(20),
       O => \storage_data[6]_i_5_n_0\
     );
 \storage_data[6]_i_6\: unisim.vcomponents.LUT4
@@ -13708,8 +13746,8 @@ entity design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo is
     m_axi_s2mm_aclk : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \out\ : in STD_LOGIC;
-    \addr_i_reg[3]_2\ : in STD_LOGIC;
-    \addr_i_reg[1]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \addr_i_reg[2]_0\ : in STD_LOGIC;
+    \addr_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     sig_coelsc_reg_empty : in STD_LOGIC;
     sig_inhibit_rdy_n : in STD_LOGIC;
     m_axi_s2mm_bvalid : in STD_LOGIC;
@@ -13731,8 +13769,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo is
   signal fifo_full_p1 : STD_LOGIC;
   signal sig_wresp_sfifo_out : STD_LOGIC_VECTOR ( 1 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_decerr_reg_i_1\ : label is "soft_lutpair109";
-  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_i_1\ : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_decerr_reg_i_1\ : label is "soft_lutpair112";
+  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_i_1\ : label is "soft_lutpair112";
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[5][0]_srl6\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/I_WRESP_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5] ";
   attribute srl_name : string;
@@ -13743,15 +13781,15 @@ begin
   \addr_i_reg[3]_0\(0) <= \^addr_i_reg[3]_0\(0);
 FIFO_Full_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000020080220"
+      INIT => X"0040000404000040"
     )
         port map (
-      I0 => addr_i(2),
-      I1 => addr_i(1),
+      I0 => \^addr_i_reg[3]_0\(0),
+      I1 => addr_i(2),
       I2 => addr_i(0),
-      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I4 => \addr_i_reg[3]_2\,
-      I5 => \^addr_i_reg[3]_0\(0),
+      I3 => addr_i(1),
+      I4 => \addr_i_reg[2]_0\,
+      I5 => \USE_SRL_FIFO.sig_wr_fifo\,
       O => fifo_full_p1
     );
 FIFO_Full_reg: unisim.vcomponents.FDRE
@@ -13798,52 +13836,52 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
     );
 \addr_i[0]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"04FBFB04"
+      INIT => X"5565AA9A"
     )
         port map (
-      I0 => \addr_i_reg[1]_0\(0),
-      I1 => sig_coelsc_reg_empty,
-      I2 => \^addr_i_reg[3]_0\(0),
-      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I0 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I1 => \addr_i_reg[0]_0\(0),
+      I2 => sig_coelsc_reg_empty,
+      I3 => \^addr_i_reg[3]_0\(0),
       I4 => addr_i(0),
       O => addr_i_p1(0)
     );
 \addr_i[1]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"04FFFFFBFB000004"
+      INIT => X"5575AA8AFFEF0010"
     )
         port map (
-      I0 => \addr_i_reg[1]_0\(0),
-      I1 => sig_coelsc_reg_empty,
-      I2 => \^addr_i_reg[3]_0\(0),
-      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I4 => addr_i(0),
-      I5 => addr_i(1),
+      I0 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I1 => \addr_i_reg[0]_0\(0),
+      I2 => sig_coelsc_reg_empty,
+      I3 => \^addr_i_reg[3]_0\(0),
+      I4 => addr_i(1),
+      I5 => addr_i(0),
       O => addr_i_p1(1)
     );
 \addr_i[2]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F7EF0810"
+      INIT => X"FE7F0180"
     )
         port map (
       I0 => addr_i(0),
-      I1 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I2 => \addr_i_reg[3]_2\,
-      I3 => addr_i(1),
+      I1 => addr_i(1),
+      I2 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I3 => \addr_i_reg[2]_0\,
       I4 => addr_i(2),
       O => addr_i_p1(2)
     );
-\addr_i[3]_i_1\: unisim.vcomponents.LUT6
+\addr_i[3]_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"9AAAAAAAAAAAAAAE"
     )
         port map (
       I0 => \^addr_i_reg[3]_0\(0),
-      I1 => \addr_i_reg[3]_2\,
-      I2 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I3 => addr_i(0),
-      I4 => addr_i(1),
-      I5 => addr_i(2),
+      I1 => \addr_i_reg[2]_0\,
+      I2 => addr_i(0),
+      I3 => addr_i(1),
+      I4 => addr_i(2),
+      I5 => \USE_SRL_FIFO.sig_wr_fifo\,
       O => addr_i_p1(3)
     );
 \addr_i_reg[0]\: unisim.vcomponents.FDSE
@@ -13985,22 +14023,22 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0\ is
   port (
+    FIFO_Full_reg_0 : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     \addr_i_reg[3]_0\ : out STD_LOGIC;
-    sig_inhibit_rdy_n_reg : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
     D : out STD_LOGIC_VECTOR ( 2 downto 0 );
     \out\ : out STD_LOGIC_VECTOR ( 25 downto 0 );
     \addr_i_reg[3]_1\ : out STD_LOGIC;
     sig_coelsc_interr_reg0 : out STD_LOGIC;
-    sig_data2wsc_cmd_cmplt_reg : out STD_LOGIC;
+    p_0_in : out STD_LOGIC;
     \addr_i_reg[3]_2\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
-    sig_inhibit_rdy_n : in STD_LOGIC;
+    \addr_i_reg[0]_0\ : in STD_LOGIC;
     sig_data2wsc_valid : in STD_LOGIC;
     \sig_wdc_statcnt_reg[3]\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     sig_coelsc_reg_empty : in STD_LOGIC;
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \in\ : in STD_LOGIC_VECTOR ( 25 downto 0 )
   );
@@ -14009,20 +14047,20 @@ entity \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0\ is
 end \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0\ is
-  signal FIFO_Full_reg_n_0 : STD_LOGIC;
+  signal \^fifo_full_reg_0\ : STD_LOGIC;
   signal \^q\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \USE_SRL_FIFO.sig_wr_fifo\ : STD_LOGIC;
   signal addr_i : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal \addr_i[3]_i_2__0_n_0\ : STD_LOGIC;
   signal addr_i_p1 : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \^addr_i_reg[3]_0\ : STD_LOGIC;
   signal fifo_full_p1 : STD_LOGIC;
   signal \^out\ : STD_LOGIC_VECTOR ( 25 downto 0 );
-  signal \^sig_inhibit_rdy_n_reg\ : STD_LOGIC;
   signal \sig_wdc_statcnt[3]_i_3_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_2\ : label is "soft_lutpair108";
-  attribute SOFT_HLUTNM of \addr_i[0]_i_1__0\ : label is "soft_lutpair107";
-  attribute SOFT_HLUTNM of \addr_i[3]_i_2\ : label is "soft_lutpair108";
+  attribute SOFT_HLUTNM of \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_2\ : label is "soft_lutpair111";
+  attribute SOFT_HLUTNM of \addr_i[0]_i_1__0\ : label is "soft_lutpair110";
+  attribute SOFT_HLUTNM of \addr_i[3]_i_3\ : label is "soft_lutpair111";
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[5][0]_srl6\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5] ";
   attribute srl_name : string;
@@ -14077,14 +14115,14 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   attribute srl_name of \data_reg[5][8]_srl6\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5][8]_srl6 ";
   attribute srl_bus_name of \data_reg[5][9]_srl6\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5] ";
   attribute srl_name of \data_reg[5][9]_srl6\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5][9]_srl6 ";
-  attribute SOFT_HLUTNM of \sig_wdc_statcnt[1]_i_1\ : label is "soft_lutpair106";
-  attribute SOFT_HLUTNM of \sig_wdc_statcnt[3]_i_2\ : label is "soft_lutpair106";
-  attribute SOFT_HLUTNM of \sig_wdc_statcnt[3]_i_3\ : label is "soft_lutpair107";
+  attribute SOFT_HLUTNM of \sig_wdc_statcnt[1]_i_1\ : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of \sig_wdc_statcnt[3]_i_2\ : label is "soft_lutpair109";
+  attribute SOFT_HLUTNM of \sig_wdc_statcnt[3]_i_3\ : label is "soft_lutpair110";
 begin
+  FIFO_Full_reg_0 <= \^fifo_full_reg_0\;
   Q(0) <= \^q\(0);
   \addr_i_reg[3]_0\ <= \^addr_i_reg[3]_0\;
   \out\(25 downto 0) <= \^out\(25 downto 0);
-  sig_inhibit_rdy_n_reg <= \^sig_inhibit_rdy_n_reg\;
 \FIFO_Full_i_1__0\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0040140100000000"
@@ -14092,7 +14130,7 @@ begin
         port map (
       I0 => \^q\(0),
       I1 => \^addr_i_reg[3]_0\,
-      I2 => \^sig_inhibit_rdy_n_reg\,
+      I2 => \addr_i[3]_i_2__0_n_0\,
       I3 => addr_i(0),
       I4 => addr_i(1),
       I5 => addr_i(2),
@@ -14103,21 +14141,10 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => fifo_full_p1,
-      Q => FIFO_Full_reg_n_0,
+      Q => \^fifo_full_reg_0\,
       R => \addr_i_reg[3]_2\(0)
     );
-\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_2\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"4404"
-    )
-        port map (
-      I0 => \^q\(0),
-      I1 => sig_coelsc_reg_empty,
-      I2 => \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\(0),
-      I3 => \^out\(0),
-      O => \^addr_i_reg[3]_0\
-    );
-\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_3\: unisim.vcomponents.LUT2
+\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"E"
     )
@@ -14126,13 +14153,24 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I1 => \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\(0),
       O => sig_coelsc_interr_reg0
     );
-\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_1\: unisim.vcomponents.LUT1
+\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_2\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"4404"
+    )
+        port map (
+      I0 => \^q\(0),
+      I1 => sig_coelsc_reg_empty,
+      I2 => \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\(0),
+      I3 => \^out\(0),
+      O => \^addr_i_reg[3]_0\
+    );
+\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_3\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
       I0 => \^out\(1),
-      O => sig_data2wsc_cmd_cmplt_reg
+      O => p_0_in
     );
 \addr_i[0]_i_1__0\: unisim.vcomponents.LUT5
     generic map(
@@ -14140,8 +14178,8 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => addr_i(0),
-      I1 => sig_inhibit_rdy_n,
-      I2 => FIFO_Full_reg_n_0,
+      I1 => \addr_i_reg[0]_0\,
+      I2 => \^fifo_full_reg_0\,
       I3 => sig_data2wsc_valid,
       I4 => \^addr_i_reg[3]_0\,
       O => addr_i_p1(0)
@@ -14153,8 +14191,8 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => \^addr_i_reg[3]_0\,
       I1 => sig_data2wsc_valid,
-      I2 => FIFO_Full_reg_n_0,
-      I3 => sig_inhibit_rdy_n,
+      I2 => \^fifo_full_reg_0\,
+      I3 => \addr_i_reg[0]_0\,
       I4 => addr_i(0),
       I5 => addr_i(1),
       O => addr_i_p1(1)
@@ -14166,7 +14204,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => addr_i(1),
       I1 => addr_i(0),
-      I2 => \^sig_inhibit_rdy_n_reg\,
+      I2 => \addr_i[3]_i_2__0_n_0\,
       I3 => \^addr_i_reg[3]_0\,
       I4 => addr_i(2),
       O => addr_i_p1(2)
@@ -14179,30 +14217,30 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I0 => addr_i(2),
       I1 => addr_i(1),
       I2 => addr_i(0),
-      I3 => \^sig_inhibit_rdy_n_reg\,
+      I3 => \addr_i[3]_i_2__0_n_0\,
       I4 => \^addr_i_reg[3]_0\,
       I5 => \^q\(0),
       O => addr_i_p1(3)
-    );
-\addr_i[3]_i_2\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"04"
-    )
-        port map (
-      I0 => \^q\(0),
-      I1 => sig_coelsc_reg_empty,
-      I2 => \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\(0),
-      O => \addr_i_reg[3]_1\
     );
 \addr_i[3]_i_2__0\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"DF"
     )
         port map (
-      I0 => sig_inhibit_rdy_n,
-      I1 => FIFO_Full_reg_n_0,
+      I0 => \addr_i_reg[0]_0\,
+      I1 => \^fifo_full_reg_0\,
       I2 => sig_data2wsc_valid,
-      O => \^sig_inhibit_rdy_n_reg\
+      O => \addr_i[3]_i_2__0_n_0\
+    );
+\addr_i[3]_i_3\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"04"
+    )
+        port map (
+      I0 => \^q\(0),
+      I1 => sig_coelsc_reg_empty,
+      I2 => \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\(0),
+      O => \addr_i_reg[3]_1\
     );
 \addr_i_reg[0]\: unisim.vcomponents.FDSE
      port map (
@@ -14494,8 +14532,8 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => sig_data2wsc_valid,
-      I1 => FIFO_Full_reg_n_0,
-      I2 => sig_inhibit_rdy_n,
+      I1 => \^fifo_full_reg_0\,
+      I2 => \addr_i_reg[0]_0\,
       O => \USE_SRL_FIFO.sig_wr_fifo\
     );
 \data_reg[5][2]_srl6\: unisim.vcomponents.SRL16E
@@ -14641,7 +14679,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I0 => \sig_wdc_statcnt_reg[3]\(1),
       I1 => \sig_wdc_statcnt_reg[3]\(2),
       I2 => \^addr_i_reg[3]_0\,
-      I3 => \^sig_inhibit_rdy_n_reg\,
+      I3 => \addr_i[3]_i_2__0_n_0\,
       I4 => \sig_wdc_statcnt_reg[3]\(0),
       I5 => \sig_wdc_statcnt_reg[3]\(3),
       O => E(0)
@@ -14665,8 +14703,8 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => \^addr_i_reg[3]_0\,
       I1 => sig_data2wsc_valid,
-      I2 => FIFO_Full_reg_n_0,
-      I3 => sig_inhibit_rdy_n,
+      I2 => \^fifo_full_reg_0\,
+      I3 => \addr_i_reg[0]_0\,
       O => \sig_wdc_statcnt[3]_i_3_n_0\
     );
 end STRUCTURE;
@@ -14719,10 +14757,10 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   signal \^out\ : STD_LOGIC_VECTOR ( 23 downto 0 );
   signal sig_cmd_fifo_data_out : STD_LOGIC_VECTOR ( 32 downto 31 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_sequential_sig_cmdcntl_sm_state[0]_i_2\ : label is "soft_lutpair76";
-  attribute SOFT_HLUTNM of \FSM_sequential_sig_cmdcntl_sm_state[1]_i_3\ : label is "soft_lutpair76";
-  attribute SOFT_HLUTNM of \addr_i[1]_i_1__1\ : label is "soft_lutpair75";
-  attribute SOFT_HLUTNM of \addr_i[2]_i_1__1\ : label is "soft_lutpair75";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_cmdcntl_sm_state[0]_i_2\ : label is "soft_lutpair80";
+  attribute SOFT_HLUTNM of \FSM_sequential_sig_cmdcntl_sm_state[1]_i_3\ : label is "soft_lutpair80";
+  attribute SOFT_HLUTNM of \addr_i[1]_i_1__3\ : label is "soft_lutpair79";
+  attribute SOFT_HLUTNM of \addr_i[2]_i_1__3\ : label is "soft_lutpair79";
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[3][10]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/I_DRE_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name : string;
@@ -14781,7 +14819,7 @@ begin
   FIFO_Full_reg_0 <= \^fifo_full_reg_0\;
   Q(0) <= \^q\(0);
   \out\(23 downto 0) <= \^out\(23 downto 0);
-\FIFO_Full_i_1__1\: unisim.vcomponents.LUT5
+\FIFO_Full_i_1__3\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"41100000"
     )
@@ -14868,7 +14906,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I2 => sig_cmd_fifo_data_out(32),
       O => \FSM_sequential_sig_cmdcntl_sm_state[1]_i_3_n_0\
     );
-\FSM_sequential_sig_cmdcntl_sm_state[2]_i_2\: unisim.vcomponents.LUT6
+\FSM_sequential_sig_cmdcntl_sm_state[2]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"003000300C380838"
     )
@@ -14883,7 +14921,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
     );
 \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000000AAAA0020"
+      INIT => X"AAAA002000000000"
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
@@ -14894,7 +14932,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I5 => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_reg\,
       O => sig_mmap_rst_reg_n_reg
     );
-\addr_i[0]_i_1__1\: unisim.vcomponents.LUT6
+\addr_i[0]_i_1__3\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"BF40BF4040BFBF40"
     )
@@ -14907,7 +14945,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I5 => \^q\(0),
       O => addr_i_p1(0)
     );
-\addr_i[1]_i_1__1\: unisim.vcomponents.LUT5
+\addr_i[1]_i_1__3\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"6C6CC96C"
     )
@@ -14919,7 +14957,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I4 => \^q\(0),
       O => addr_i_p1(1)
     );
-\addr_i[2]_i_1__1\: unisim.vcomponents.LUT5
+\addr_i[2]_i_1__3\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"1AAAAAAE"
     )
@@ -15373,43 +15411,16 @@ entity \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2\ is
   port (
     FIFO_Full_reg_0 : out STD_LOGIC;
     SS : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_eop_halt_xfer_reg : out STD_LOGIC;
-    \out\ : out STD_LOGIC_VECTOR ( 7 downto 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_btt_eq_0_reg : out STD_LOGIC;
-    sig_btt_cntr0 : out STD_LOGIC;
-    sig_eop_sent1_out : out STD_LOGIC;
-    \GEN_INDET_BTT.lsig_set_absorb2tlast\ : out STD_LOGIC;
     din : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    ld_btt_cntr_reg1_reg : out STD_LOGIC;
+    \out\ : out STD_LOGIC_VECTOR ( 8 downto 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
-    wr_en : in STD_LOGIC;
-    sig_mmap_rst_reg_n : in STD_LOGIC;
+    \addr_i_reg[3]_0\ : in STD_LOGIC;
     slice_insert_valid : in STD_LOGIC;
     \addr_i_reg[1]_0\ : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]\ : in STD_LOGIC;
-    sig_eop_halt_xfer : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_0\ : in STD_LOGIC;
-    sig_btt_eq_0 : in STD_LOGIC;
-    sig_btt_eq_0_reg_0 : in STD_LOGIC;
-    sig_btt_eq_0_reg_1 : in STD_LOGIC;
-    sig_btt_eq_0_reg_2 : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_INDET_BTT.lsig_absorb2tlast\ : in STD_LOGIC;
-    full : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_1\ : in STD_LOGIC;
-    sig_strm_tlast : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_2\ : in STD_LOGIC;
     sig_eop_sent_reg : in STD_LOGIC;
+    sig_mmap_rst_reg_n : in STD_LOGIC;
     \gen_wr_a.gen_word_narrow.mem_reg\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    ld_btt_cntr_reg1 : in STD_LOGIC;
-    sig_sm_ld_dre_cmd : in STD_LOGIC;
-    sig_cmd_full : in STD_LOGIC;
-    CO : in STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_valid_fifo_ld12_out : in STD_LOGIC;
     \in\ : in STD_LOGIC_VECTOR ( 0 to 8 )
   );
   attribute ORIG_REF_NAME : string;
@@ -15419,7 +15430,6 @@ end \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2\;
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2\ is
   signal FIFO_Full_i_2_n_0 : STD_LOGIC;
   signal \^fifo_full_reg_0\ : STD_LOGIC;
-  signal \^gen_indet_btt.lsig_set_absorb2tlast\ : STD_LOGIC;
   signal \^q\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \^ss\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \USE_SRL_FIFO.sig_wr_fifo\ : STD_LOGIC;
@@ -15428,15 +15438,10 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   signal \addr_i[4]_i_4_n_0\ : STD_LOGIC;
   signal addr_i_p1 : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal fifo_full_p1 : STD_LOGIC;
-  signal \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : STD_LOGIC;
-  signal \^out\ : STD_LOGIC_VECTOR ( 7 downto 0 );
-  signal \^sig_btt_cntr0\ : STD_LOGIC;
-  signal sig_tstrb_fifo_data_out : STD_LOGIC_VECTOR ( 7 to 7 );
+  signal \^out\ : STD_LOGIC_VECTOR ( 8 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1\ : label is "soft_lutpair68";
-  attribute SOFT_HLUTNM of \addr_i[0]_i_1__2\ : label is "soft_lutpair67";
-  attribute SOFT_HLUTNM of \addr_i[2]_i_1__2\ : label is "soft_lutpair68";
-  attribute SOFT_HLUTNM of \addr_i[4]_i_4\ : label is "soft_lutpair67";
+  attribute SOFT_HLUTNM of \addr_i[0]_i_1__4\ : label is "soft_lutpair72";
+  attribute SOFT_HLUTNM of \addr_i[4]_i_4\ : label is "soft_lutpair72";
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[15][0]_srl16\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15] ";
   attribute srl_name : string;
@@ -15457,24 +15462,11 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   attribute srl_name of \data_reg[15][7]_srl16\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15][7]_srl16 ";
   attribute srl_bus_name of \data_reg[15][8]_srl16\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15] ";
   attribute srl_name of \data_reg[15][8]_srl16\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15][8]_srl16 ";
-  attribute SOFT_HLUTNM of \sig_btt_cntr[22]_i_1__0\ : label is "soft_lutpair66";
-  attribute SOFT_HLUTNM of sig_eop_sent_reg_i_1 : label is "soft_lutpair66";
 begin
   FIFO_Full_reg_0 <= \^fifo_full_reg_0\;
-  \GEN_INDET_BTT.lsig_set_absorb2tlast\ <= \^gen_indet_btt.lsig_set_absorb2tlast\;
   Q(0) <= \^q\(0);
   SS(0) <= \^ss\(0);
-  \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ <= \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\;
-  \out\(7 downto 0) <= \^out\(7 downto 0);
-  sig_btt_cntr0 <= \^sig_btt_cntr0\;
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1\: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      O => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0)
-    );
+  \out\(8 downto 0) <= \^out\(8 downto 0);
 \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_4\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"8"
@@ -15511,42 +15503,29 @@ begin
       I1 => \gen_wr_a.gen_word_narrow.mem_reg\(0),
       O => din(0)
     );
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9\: unisim.vcomponents.LUT5
+\FIFO_Full_i_1__4\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFEFFFF"
+      INIT => X"04404004"
     )
         port map (
-      I0 => full,
-      I1 => \sig_btt_cntr_dup_reg[0]_1\,
-      I2 => sig_eop_halt_xfer,
-      I3 => \^q\(0),
-      I4 => \sig_btt_cntr_dup_reg[0]_0\,
-      O => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\
-    );
-\FIFO_Full_i_1__2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"8222222822222222"
-    )
-        port map (
-      I0 => FIFO_Full_i_2_n_0,
-      I1 => \^q\(0),
-      I2 => addr_i(3),
-      I3 => addr_i(2),
-      I4 => \addr_i[4]_i_4_n_0\,
-      I5 => \addr_i[4]_i_3_n_0\,
+      I0 => addr_i_p1(4),
+      I1 => FIFO_Full_i_2_n_0,
+      I2 => \addr_i_reg[3]_0\,
+      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I4 => addr_i(0),
       O => fifo_full_p1
     );
 FIFO_Full_i_2: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0080800080000001"
+      INIT => X"2AA8800000000001"
     )
         port map (
-      I0 => addr_i(2),
-      I1 => addr_i(1),
-      I2 => addr_i(3),
-      I3 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      I4 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I5 => addr_i(0),
+      I0 => addr_i(3),
+      I1 => \addr_i_reg[3]_0\,
+      I2 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I3 => addr_i(0),
+      I4 => addr_i(1),
+      I5 => addr_i(2),
       O => FIFO_Full_i_2_n_0
     );
 FIFO_Full_reg: unisim.vcomponents.FDRE
@@ -15557,32 +15536,32 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       Q => \^fifo_full_reg_0\,
       R => \^ss\(0)
     );
-\addr_i[0]_i_1__2\: unisim.vcomponents.LUT5
+\addr_i[0]_i_1__4\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"AA6A5595"
     )
         port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I0 => \addr_i_reg[3]_0\,
       I1 => slice_insert_valid,
       I2 => \addr_i_reg[1]_0\,
       I3 => \^fifo_full_reg_0\,
       I4 => addr_i(0),
       O => addr_i_p1(0)
     );
-\addr_i[1]_i_1__2\: unisim.vcomponents.LUT6
+\addr_i[1]_i_1__4\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"A9A9A9A96AA9A9A9"
     )
         port map (
       I0 => addr_i(1),
       I1 => addr_i(0),
-      I2 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I2 => \addr_i_reg[3]_0\,
       I3 => slice_insert_valid,
       I4 => \addr_i_reg[1]_0\,
       I5 => \^fifo_full_reg_0\,
       O => addr_i_p1(1)
     );
-\addr_i[2]_i_1__2\: unisim.vcomponents.LUT5
+\addr_i[2]_i_1__4\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"7FFE8001"
     )
@@ -15590,7 +15569,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I0 => addr_i(1),
       I1 => addr_i(0),
       I2 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I3 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I3 => \addr_i_reg[3]_0\,
       I4 => addr_i(2),
       O => addr_i_p1(2)
     );
@@ -15603,7 +15582,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I1 => addr_i(1),
       I2 => addr_i(0),
       I3 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I4 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I4 => \addr_i_reg[3]_0\,
       I5 => addr_i(3),
       O => addr_i_p1(3)
     );
@@ -15633,7 +15612,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       INIT => X"0080000000005515"
     )
         port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I0 => \addr_i_reg[3]_0\,
       I1 => slice_insert_valid,
       I2 => \addr_i_reg[1]_0\,
       I3 => \^fifo_full_reg_0\,
@@ -15646,7 +15625,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       INIT => X"AAEA"
     )
         port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I0 => \addr_i_reg[3]_0\,
       I1 => slice_insert_valid,
       I2 => \addr_i_reg[1]_0\,
       I3 => \^fifo_full_reg_0\,
@@ -15704,7 +15683,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       CE => \USE_SRL_FIFO.sig_wr_fifo\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(0),
-      Q => \^out\(7)
+      Q => \^out\(8)
     );
 \data_reg[15][1]_srl16\: unisim.vcomponents.SRL16E
     generic map(
@@ -15718,7 +15697,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       CE => \USE_SRL_FIFO.sig_wr_fifo\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(1),
-      Q => sig_tstrb_fifo_data_out(7)
+      Q => \^out\(7)
     );
 \data_reg[15][2]_srl16\: unisim.vcomponents.SRL16E
     generic map(
@@ -15828,91 +15807,6 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I2 => slice_insert_valid,
       O => \USE_SRL_FIFO.sig_wr_fifo\
     );
-ld_btt_cntr_reg1_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"000000AE00AE00AE"
-    )
-        port map (
-      I0 => ld_btt_cntr_reg1,
-      I1 => sig_sm_ld_dre_cmd,
-      I2 => sig_cmd_full,
-      I3 => \^sig_btt_cntr0\,
-      I4 => CO(0),
-      I5 => sig_valid_fifo_ld12_out,
-      O => ld_btt_cntr_reg1_reg
-    );
-\sig_btt_cntr[22]_i_1__0\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"4F44FFFF"
-    )
-        port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      I1 => \sig_btt_cntr_dup_reg[0]\,
-      I2 => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      I3 => \^gen_indet_btt.lsig_set_absorb2tlast\,
-      I4 => sig_mmap_rst_reg_n,
-      O => \^sig_btt_cntr0\
-    );
-\sig_btt_cntr[22]_i_4\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"4040004000400040"
-    )
-        port map (
-      I0 => \^q\(0),
-      I1 => \sig_btt_cntr_dup_reg[0]_0\,
-      I2 => sig_tstrb_fifo_data_out(7),
-      I3 => sig_strm_tlast,
-      I4 => \sig_btt_cntr_dup_reg[0]_2\,
-      I5 => \^out\(6),
-      O => \^gen_indet_btt.lsig_set_absorb2tlast\
-    );
-sig_btt_eq_0_i_1: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FAAAAAAAEEEEEEEE"
-    )
-        port map (
-      I0 => \^sig_btt_cntr0\,
-      I1 => sig_btt_eq_0,
-      I2 => sig_btt_eq_0_reg_0,
-      I3 => sig_btt_eq_0_reg_1,
-      I4 => sig_btt_eq_0_reg_2,
-      I5 => E(0),
-      O => sig_btt_eq_0_reg
-    );
-\sig_byte_cntr[6]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"8F"
-    )
-        port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      I1 => wr_en,
-      I2 => sig_mmap_rst_reg_n,
-      O => sig_clr_dbc_reg_reg(0)
-    );
-sig_cmd_full_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00000000AAAEAAAA"
-    )
-        port map (
-      I0 => \sig_btt_cntr_dup_reg[0]\,
-      I1 => \^out\(7),
-      I2 => sig_eop_halt_xfer,
-      I3 => \^q\(0),
-      I4 => \sig_btt_cntr_dup_reg[0]_0\,
-      I5 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      O => sig_eop_halt_xfer_reg
-    );
-sig_eop_sent_reg_i_1: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"4F44"
-    )
-        port map (
-      I0 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      I1 => \sig_btt_cntr_dup_reg[0]\,
-      I2 => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      I3 => \^gen_indet_btt.lsig_set_absorb2tlast\,
-      O => sig_eop_sent1_out
-    );
 end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -15921,18 +15815,19 @@ use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3\ is
   port (
     FIFO_Full_reg_0 : out STD_LOGIC;
+    sig_cmd2addr_valid_reg : out STD_LOGIC;
     sig_push_addr_reg1_out : out STD_LOGIC;
     \addr_i_reg[2]_0\ : out STD_LOGIC;
-    sig_xfer_calc_err_reg_reg : out STD_LOGIC;
-    \out\ : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    p_0_in : out STD_LOGIC;
+    \out\ : out STD_LOGIC_VECTOR ( 40 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
     FIFO_Full_reg_1 : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
     sig_mstr2addr_cmd_valid : in STD_LOGIC;
     \addr_i_reg[0]_0\ : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    \in\ : in STD_LOGIC_VECTOR ( 38 downto 0 )
+    \in\ : in STD_LOGIC_VECTOR ( 39 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3\ : entity is "axi_datamover_v5_1_37_srl_fifo";
@@ -15940,12 +15835,12 @@ end \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3\ is
   signal \^fifo_full_reg_0\ : STD_LOGIC;
-  signal \USE_SRL_FIFO.sig_wr_fifo\ : STD_LOGIC;
   signal addr_i : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal addr_i_p1 : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal \addr_i_reg_n_0_[2]\ : STD_LOGIC;
   signal fifo_full_p1 : STD_LOGIC;
-  signal \^out\ : STD_LOGIC_VECTOR ( 39 downto 0 );
+  signal \^out\ : STD_LOGIC_VECTOR ( 40 downto 0 );
+  signal \^sig_cmd2addr_valid_reg\ : STD_LOGIC;
   signal \^sig_push_addr_reg1_out\ : STD_LOGIC;
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[3][11]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
@@ -15953,6 +15848,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   attribute srl_name of \data_reg[3][11]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][11]_srl4 ";
   attribute srl_bus_name of \data_reg[3][13]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name of \data_reg[3][13]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][13]_srl4 ";
+  attribute srl_bus_name of \data_reg[3][17]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
+  attribute srl_name of \data_reg[3][17]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][17]_srl4 ";
   attribute srl_bus_name of \data_reg[3][18]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name of \data_reg[3][18]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][18]_srl4 ";
   attribute srl_bus_name of \data_reg[3][19]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
@@ -16030,23 +15927,24 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   attribute srl_bus_name of \data_reg[3][8]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name of \data_reg[3][8]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][8]_srl4 ";
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_next_addr_reg[31]_i_2\ : label is "soft_lutpair77";
-  attribute SOFT_HLUTNM of sig_posted_to_axi_2_i_1 : label is "soft_lutpair77";
+  attribute SOFT_HLUTNM of \sig_next_addr_reg[31]_i_2\ : label is "soft_lutpair81";
+  attribute SOFT_HLUTNM of sig_posted_to_axi_2_i_1 : label is "soft_lutpair81";
 begin
   FIFO_Full_reg_0 <= \^fifo_full_reg_0\;
-  \out\(39 downto 0) <= \^out\(39 downto 0);
+  \out\(40 downto 0) <= \^out\(40 downto 0);
+  sig_cmd2addr_valid_reg <= \^sig_cmd2addr_valid_reg\;
   sig_push_addr_reg1_out <= \^sig_push_addr_reg1_out\;
-\FIFO_Full_i_1__4\: unisim.vcomponents.LUT6
+\FIFO_Full_i_1__2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"000000002D00D000"
+      INIT => X"040B0B0000000000"
     )
         port map (
-      I0 => FIFO_Full_reg_1,
-      I1 => sig_data2addr_stop_req,
-      I2 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I3 => addr_i(1),
+      I0 => sig_halt_reg,
+      I1 => FIFO_Full_reg_1,
+      I2 => \addr_i_reg_n_0_[2]\,
+      I3 => \^sig_cmd2addr_valid_reg\,
       I4 => addr_i(0),
-      I5 => \addr_i_reg_n_0_[2]\,
+      I5 => addr_i(1),
       O => fifo_full_p1
     );
 FIFO_Full_reg: unisim.vcomponents.FDRE
@@ -16057,32 +15955,32 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       Q => \^fifo_full_reg_0\,
       R => SR(0)
     );
-\addr_i[0]_i_1__4\: unisim.vcomponents.LUT5
+\addr_i[0]_i_1__2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"40BFBF40"
+      INIT => X"5595AA6A"
     )
         port map (
-      I0 => \^fifo_full_reg_0\,
+      I0 => \^sig_push_addr_reg1_out\,
       I1 => sig_mstr2addr_cmd_valid,
       I2 => \addr_i_reg[0]_0\,
-      I3 => addr_i(0),
-      I4 => \^sig_push_addr_reg1_out\,
+      I3 => \^fifo_full_reg_0\,
+      I4 => addr_i(0),
       O => addr_i_p1(0)
     );
-\addr_i[1]_i_1__4\: unisim.vcomponents.LUT6
+\addr_i[1]_i_1__2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"AAEAFF7F55150080"
+      INIT => X"AAAA9AAA6666A666"
     )
         port map (
-      I0 => addr_i(0),
-      I1 => \addr_i_reg[0]_0\,
+      I0 => addr_i(1),
+      I1 => \^sig_push_addr_reg1_out\,
       I2 => sig_mstr2addr_cmd_valid,
-      I3 => \^fifo_full_reg_0\,
-      I4 => \^sig_push_addr_reg1_out\,
-      I5 => addr_i(1),
+      I3 => \addr_i_reg[0]_0\,
+      I4 => \^fifo_full_reg_0\,
+      I5 => addr_i(0),
       O => addr_i_p1(1)
     );
-\addr_i[2]_i_1__4\: unisim.vcomponents.LUT6
+\addr_i[2]_i_1__2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"6AAA2AAB6AAA6AAA"
     )
@@ -16090,8 +15988,8 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I0 => \addr_i_reg_n_0_[2]\,
       I1 => addr_i(0),
       I2 => addr_i(1),
-      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I4 => sig_data2addr_stop_req,
+      I3 => \^sig_cmd2addr_valid_reg\,
+      I4 => sig_halt_reg,
       I5 => FIFO_Full_reg_1,
       O => addr_i_p1(2)
     );
@@ -16128,10 +16026,10 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
-      D => \in\(37),
-      Q => \^out\(38)
+      D => \in\(38),
+      Q => \^out\(39)
     );
 \data_reg[3][13]_srl4\: unisim.vcomponents.SRL16E
     generic map(
@@ -16142,9 +16040,23 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => '1',
+      Q => \^out\(38)
+    );
+\data_reg[3][17]_srl4\: unisim.vcomponents.SRL16E
+    generic map(
+      INIT => X"0000"
+    )
+        port map (
+      A0 => addr_i(0),
+      A1 => addr_i(1),
+      A2 => '0',
+      A3 => '0',
+      CE => \^sig_cmd2addr_valid_reg\,
+      CLK => m_axi_s2mm_aclk,
+      D => \in\(37),
       Q => \^out\(37)
     );
 \data_reg[3][18]_srl4\: unisim.vcomponents.SRL16E
@@ -16156,7 +16068,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(36),
       Q => \^out\(36)
@@ -16170,7 +16082,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(35),
       Q => \^out\(35)
@@ -16184,7 +16096,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(34),
       Q => \^out\(34)
@@ -16198,7 +16110,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(33),
       Q => \^out\(33)
@@ -16212,7 +16124,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(32),
       Q => \^out\(32)
@@ -16226,7 +16138,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(31),
       Q => \^out\(31)
@@ -16240,7 +16152,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(30),
       Q => \^out\(30)
@@ -16254,7 +16166,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(29),
       Q => \^out\(29)
@@ -16268,7 +16180,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(28),
       Q => \^out\(28)
@@ -16282,7 +16194,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(27),
       Q => \^out\(27)
@@ -16296,7 +16208,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(26),
       Q => \^out\(26)
@@ -16310,7 +16222,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(25),
       Q => \^out\(25)
@@ -16324,7 +16236,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(24),
       Q => \^out\(24)
@@ -16338,7 +16250,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(23),
       Q => \^out\(23)
@@ -16352,7 +16264,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(22),
       Q => \^out\(22)
@@ -16366,7 +16278,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(21),
       Q => \^out\(21)
@@ -16380,7 +16292,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(20),
       Q => \^out\(20)
@@ -16394,7 +16306,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(19),
       Q => \^out\(19)
@@ -16408,7 +16320,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(18),
       Q => \^out\(18)
@@ -16422,7 +16334,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(17),
       Q => \^out\(17)
@@ -16436,7 +16348,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(16),
       Q => \^out\(16)
@@ -16450,7 +16362,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(15),
       Q => \^out\(15)
@@ -16464,7 +16376,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(14),
       Q => \^out\(14)
@@ -16478,7 +16390,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(13),
       Q => \^out\(13)
@@ -16492,7 +16404,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(12),
       Q => \^out\(12)
@@ -16506,7 +16418,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(11),
       Q => \^out\(11)
@@ -16520,7 +16432,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(10),
       Q => \^out\(10)
@@ -16534,7 +16446,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(9),
       Q => \^out\(9)
@@ -16548,7 +16460,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(8),
       Q => \^out\(8)
@@ -16562,7 +16474,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(7),
       Q => \^out\(7)
@@ -16576,7 +16488,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(6),
       Q => \^out\(6)
@@ -16590,7 +16502,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(5),
       Q => \^out\(5)
@@ -16604,7 +16516,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(4),
       Q => \^out\(4)
@@ -16618,7 +16530,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(3),
       Q => \^out\(3)
@@ -16632,7 +16544,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(2),
       Q => \^out\(2)
@@ -16646,7 +16558,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(1),
       Q => \^out\(1)
@@ -16660,20 +16572,20 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
       D => \in\(0),
       Q => \^out\(0)
     );
 \data_reg[3][54]_srl4_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"40"
+      INIT => X"08"
     )
         port map (
-      I0 => \^fifo_full_reg_0\,
-      I1 => sig_mstr2addr_cmd_valid,
-      I2 => \addr_i_reg[0]_0\,
-      O => \USE_SRL_FIFO.sig_wr_fifo\
+      I0 => sig_mstr2addr_cmd_valid,
+      I1 => \addr_i_reg[0]_0\,
+      I2 => \^fifo_full_reg_0\,
+      O => \^sig_cmd2addr_valid_reg\
     );
 \data_reg[3][8]_srl4\: unisim.vcomponents.SRL16E
     generic map(
@@ -16684,25 +16596,25 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A1 => addr_i(1),
       A2 => '0',
       A3 => '0',
-      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CE => \^sig_cmd2addr_valid_reg\,
       CLK => m_axi_s2mm_aclk,
-      D => \in\(38),
-      Q => \^out\(39)
+      D => \in\(39),
+      Q => \^out\(40)
     );
 sig_addr_valid_reg_i_1: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
-      I0 => \^out\(39),
-      O => sig_xfer_calc_err_reg_reg
+      I0 => \^out\(40),
+      O => p_0_in
     );
 \sig_next_addr_reg[31]_i_2\: unisim.vcomponents.LUT3
     generic map(
       INIT => X"04"
     )
         port map (
-      I0 => sig_data2addr_stop_req,
+      I0 => sig_halt_reg,
       I1 => FIFO_Full_reg_1,
       I2 => \addr_i_reg_n_0_[2]\,
       O => \^sig_push_addr_reg1_out\
@@ -16714,7 +16626,7 @@ sig_posted_to_axi_2_i_1: unisim.vcomponents.LUT4
         port map (
       I0 => \addr_i_reg_n_0_[2]\,
       I1 => FIFO_Full_reg_1,
-      I2 => sig_data2addr_stop_req,
+      I2 => sig_halt_reg,
       I3 => sig_mmap_rst_reg_n,
       O => \addr_i_reg[2]_0\
     );
@@ -16726,50 +16638,48 @@ use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4\ is
   port (
     FIFO_Full_reg_0 : out STD_LOGIC;
-    sig_first_dbeat_reg : out STD_LOGIC;
-    sig_s_ready_out_reg : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_last_dbeat_reg : out STD_LOGIC;
+    sig_last_dbeat3_out : out STD_LOGIC;
+    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
     D : out STD_LOGIC_VECTOR ( 7 downto 0 );
     sig_single_dbeat2_out : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
-    sig_m_valid_out_reg : out STD_LOGIC;
-    sig_halt_reg_dly3_reg : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
     \sig_addr_posted_cntr_reg[0]\ : out STD_LOGIC;
+    FIFO_Full_reg_1 : out STD_LOGIC;
     \sig_xfer_addr_reg_reg[0]\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_last_dbeat3_out : out STD_LOGIC;
+    E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
+    sig_first_dbeat_reg : out STD_LOGIC;
     \out\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
     \addr_i_reg[2]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
-    \sig_dbeat_cntr_reg[0]\ : in STD_LOGIC;
-    sig_first_dbeat_reg_0 : in STD_LOGIC;
+    \addr_i_reg[0]_0\ : in STD_LOGIC;
+    sig_mstr2data_cmd_valid : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_last_dbeat_reg_0 : in STD_LOGIC;
+    sig_next_cmd_cmplt_reg_reg : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 7 downto 0 );
     \sig_dbeat_cntr_reg[6]\ : in STD_LOGIC;
     sig_ld_new_cmd_reg : in STD_LOGIC;
-    \addr_i_reg[1]_0\ : in STD_LOGIC;
-    sig_mstr2data_cmd_valid : in STD_LOGIC;
     \sig_dbeat_cntr_reg[5]\ : in STD_LOGIC;
     \sig_dbeat_cntr_reg[4]\ : in STD_LOGIC;
     sig_dqual_reg_empty_reg : in STD_LOGIC;
     sig_dqual_reg_empty_reg_0 : in STD_LOGIC;
     sig_next_sequential_reg : in STD_LOGIC;
     sig_dqual_reg_empty : in STD_LOGIC;
-    sig_dqual_reg_empty_reg_1 : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
+    \sig_s_ready_dup_i_2__1\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
     sig_last_mmap_dbeat_reg : in STD_LOGIC;
-    sig_halt_reg_dly3 : in STD_LOGIC;
-    sig_dqual_reg_empty_reg_2 : in STD_LOGIC;
-    sig_s_ready_dup_i_2 : in STD_LOGIC;
-    sig_halt_cmplt_reg : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    \sig_s_ready_dup_i_3__0_0\ : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
+    sig_s_ready_dup_i_3_0 : in STD_LOGIC;
+    sig_dqual_reg_empty_reg_1 : in STD_LOGIC;
+    sig_s_ready_dup_i_3_1 : in STD_LOGIC;
     sig_wdc_status_going_full : in STD_LOGIC;
     sig_wsc2stat_status_valid : in STD_LOGIC;
     sig_stat2wsc_status_ready : in STD_LOGIC;
-    sig_next_cmd_cmplt_reg_reg : in STD_LOGIC;
-    sig_last_dbeat_reg : in STD_LOGIC;
-    sig_next_calc_error_reg_reg : in STD_LOGIC_VECTOR ( 9 downto 0 )
+    sig_csm_ld_xfer : in STD_LOGIC;
+    sig_first_dbeat_reg_0 : in STD_LOGIC;
+    sig_first_dbeat_reg_1 : in STD_LOGIC;
+    sig_next_calc_error_reg_reg : in STD_LOGIC_VECTOR ( 10 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4\ : entity is "axi_datamover_v5_1_37_srl_fifo";
@@ -16782,19 +16692,18 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   signal addr_i_p1 : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal \addr_i_reg_n_0_[2]\ : STD_LOGIC;
   signal fifo_full_p1 : STD_LOGIC;
-  signal \^sig_addr_posted_cntr_reg[0]\ : STD_LOGIC;
-  signal sig_cmd_fifo_data_out : STD_LOGIC_VECTOR ( 10 downto 4 );
-  signal \^sig_halt_reg_dly3_reg\ : STD_LOGIC;
+  signal sig_cmd_fifo_data_out : STD_LOGIC_VECTOR ( 11 downto 4 );
   signal sig_last_dbeat_i_3_n_0 : STD_LOGIC;
-  signal \^sig_m_valid_out_reg\ : STD_LOGIC;
-  signal sig_next_calc_error_reg_i_4_n_0 : STD_LOGIC;
+  signal \^sig_last_dbeat_reg\ : STD_LOGIC;
   signal sig_next_calc_error_reg_i_5_n_0 : STD_LOGIC;
+  signal sig_next_calc_error_reg_i_6_n_0 : STD_LOGIC;
   signal sig_s_ready_dup_i_4_n_0 : STD_LOGIC;
-  signal \^sig_s_ready_out_reg\ : STD_LOGIC;
   attribute srl_bus_name : string;
   attribute srl_bus_name of \data_reg[3][0]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name : string;
   attribute srl_name of \data_reg[3][0]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][0]_srl4 ";
+  attribute srl_bus_name of \data_reg[3][15]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
+  attribute srl_name of \data_reg[3][15]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][15]_srl4 ";
   attribute srl_bus_name of \data_reg[3][16]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name of \data_reg[3][16]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][16]_srl4 ";
   attribute srl_bus_name of \data_reg[3][17]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
@@ -16814,36 +16723,31 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__
   attribute srl_bus_name of \data_reg[3][2]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] ";
   attribute srl_name of \data_reg[3][2]_srl4\ : label is "U0/\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][2]_srl4 ";
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[0]_i_1\ : label is "soft_lutpair96";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[1]_i_1\ : label is "soft_lutpair96";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[4]_i_1\ : label is "soft_lutpair95";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[5]_i_1\ : label is "soft_lutpair98";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[6]_i_1\ : label is "soft_lutpair94";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[7]_i_1\ : label is "soft_lutpair95";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[7]_i_2\ : label is "soft_lutpair94";
-  attribute SOFT_HLUTNM of sig_first_dbeat_i_1 : label is "soft_lutpair93";
-  attribute SOFT_HLUTNM of sig_halt_cmplt_i_4 : label is "soft_lutpair97";
-  attribute SOFT_HLUTNM of sig_last_dbeat_i_1 : label is "soft_lutpair93";
-  attribute SOFT_HLUTNM of sig_next_calc_error_reg_i_5 : label is "soft_lutpair97";
-  attribute SOFT_HLUTNM of \sig_next_strt_strb_reg[0]_i_1\ : label is "soft_lutpair99";
-  attribute SOFT_HLUTNM of \sig_next_strt_strb_reg[2]_i_1\ : label is "soft_lutpair99";
-  attribute SOFT_HLUTNM of sig_single_dbeat_i_1 : label is "soft_lutpair98";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[0]_i_1\ : label is "soft_lutpair100";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[1]_i_1\ : label is "soft_lutpair100";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[6]_i_1\ : label is "soft_lutpair98";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[7]_i_1\ : label is "soft_lutpair97";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[7]_i_2\ : label is "soft_lutpair98";
+  attribute SOFT_HLUTNM of sig_last_dbeat_i_1 : label is "soft_lutpair97";
+  attribute SOFT_HLUTNM of sig_last_dbeat_i_2 : label is "soft_lutpair99";
+  attribute SOFT_HLUTNM of sig_ld_new_cmd_reg_i_1 : label is "soft_lutpair101";
+  attribute SOFT_HLUTNM of sig_next_calc_error_reg_i_1 : label is "soft_lutpair101";
+  attribute SOFT_HLUTNM of \sig_next_strt_strb_reg[0]_i_1\ : label is "soft_lutpair102";
+  attribute SOFT_HLUTNM of \sig_next_strt_strb_reg[2]_i_1\ : label is "soft_lutpair102";
+  attribute SOFT_HLUTNM of sig_single_dbeat_i_1 : label is "soft_lutpair99";
 begin
   FIFO_Full_reg_0 <= \^fifo_full_reg_0\;
-  \sig_addr_posted_cntr_reg[0]\ <= \^sig_addr_posted_cntr_reg[0]\;
-  sig_halt_reg_dly3_reg <= \^sig_halt_reg_dly3_reg\;
-  sig_m_valid_out_reg <= \^sig_m_valid_out_reg\;
-  sig_s_ready_out_reg <= \^sig_s_ready_out_reg\;
-\FIFO_Full_i_1__3\: unisim.vcomponents.LUT5
+  sig_last_dbeat_reg <= \^sig_last_dbeat_reg\;
+\FIFO_Full_i_1__1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"40140000"
+      INIT => X"20020240"
     )
         port map (
-      I0 => \addr_i_reg_n_0_[2]\,
-      I1 => addr_i(0),
-      I2 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I3 => \^sig_s_ready_out_reg\,
-      I4 => addr_i(1),
+      I0 => addr_i(1),
+      I1 => \addr_i_reg_n_0_[2]\,
+      I2 => \^sig_last_dbeat_reg\,
+      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I4 => addr_i(0),
       O => fifo_full_p1
     );
 FIFO_Full_reg: unisim.vcomponents.FDRE
@@ -16854,41 +16758,41 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       Q => \^fifo_full_reg_0\,
       R => \addr_i_reg[2]_0\(0)
     );
-\addr_i[0]_i_1__3\: unisim.vcomponents.LUT5
+\addr_i[0]_i_1__1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"40BFBF40"
+      INIT => X"5595AA6A"
     )
         port map (
-      I0 => \^fifo_full_reg_0\,
-      I1 => sig_mstr2data_cmd_valid,
-      I2 => \addr_i_reg[1]_0\,
-      I3 => \^sig_s_ready_out_reg\,
+      I0 => \^sig_last_dbeat_reg\,
+      I1 => \addr_i_reg[0]_0\,
+      I2 => sig_mstr2data_cmd_valid,
+      I3 => \^fifo_full_reg_0\,
       I4 => addr_i(0),
       O => addr_i_p1(0)
     );
-\addr_i[1]_i_1__3\: unisim.vcomponents.LUT6
+\addr_i[1]_i_1__1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"C6C6C6C69CC6C6C6"
+      INIT => X"EFFF755510008AAA"
     )
         port map (
-      I0 => \^sig_s_ready_out_reg\,
-      I1 => addr_i(1),
-      I2 => addr_i(0),
-      I3 => \addr_i_reg[1]_0\,
-      I4 => sig_mstr2data_cmd_valid,
-      I5 => \^fifo_full_reg_0\,
+      I0 => \^sig_last_dbeat_reg\,
+      I1 => \^fifo_full_reg_0\,
+      I2 => sig_mstr2data_cmd_valid,
+      I3 => \addr_i_reg[0]_0\,
+      I4 => addr_i(0),
+      I5 => addr_i(1),
       O => addr_i_p1(1)
     );
-\addr_i[2]_i_1__3\: unisim.vcomponents.LUT5
+\addr_i[2]_i_1__1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"AAAB6AAA"
+      INIT => X"A6AAAA9A"
     )
         port map (
       I0 => \addr_i_reg_n_0_[2]\,
-      I1 => \USE_SRL_FIFO.sig_wr_fifo\,
-      I2 => addr_i(0),
-      I3 => addr_i(1),
-      I4 => \^sig_s_ready_out_reg\,
+      I1 => addr_i(1),
+      I2 => \^sig_last_dbeat_reg\,
+      I3 => \USE_SRL_FIFO.sig_wr_fifo\,
+      I4 => addr_i(0),
       O => addr_i_p1(2)
     );
 \addr_i_reg[0]\: unisim.vcomponents.FDSE
@@ -16926,8 +16830,22 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A3 => '0',
       CE => \USE_SRL_FIFO.sig_wr_fifo\,
       CLK => m_axi_s2mm_aclk,
-      D => sig_next_calc_error_reg_reg(9),
+      D => sig_next_calc_error_reg_reg(10),
       Q => \out\(2)
+    );
+\data_reg[3][15]_srl4\: unisim.vcomponents.SRL16E
+    generic map(
+      INIT => X"0000"
+    )
+        port map (
+      A0 => addr_i(0),
+      A1 => addr_i(1),
+      A2 => '0',
+      A3 => '0',
+      CE => \USE_SRL_FIFO.sig_wr_fifo\,
+      CLK => m_axi_s2mm_aclk,
+      D => sig_next_calc_error_reg_reg(7),
+      Q => sig_cmd_fifo_data_out(11)
     );
 \data_reg[3][16]_srl4\: unisim.vcomponents.SRL16E
     generic map(
@@ -16996,7 +16914,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A3 => '0',
       CE => \USE_SRL_FIFO.sig_wr_fifo\,
       CLK => m_axi_s2mm_aclk,
-      D => sig_next_calc_error_reg_reg(8),
+      D => sig_next_calc_error_reg_reg(9),
       Q => \out\(1)
     );
 \data_reg[3][20]_srl4\: unisim.vcomponents.SRL16E
@@ -17048,7 +16966,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => \^fifo_full_reg_0\,
       I1 => sig_mstr2data_cmd_valid,
-      I2 => \addr_i_reg[1]_0\,
+      I2 => \addr_i_reg[0]_0\,
       O => \USE_SRL_FIFO.sig_wr_fifo\
     );
 \data_reg[3][2]_srl4\: unisim.vcomponents.SRL16E
@@ -17062,7 +16980,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       A3 => '0',
       CE => \USE_SRL_FIFO.sig_wr_fifo\,
       CLK => m_axi_s2mm_aclk,
-      D => sig_next_calc_error_reg_reg(7),
+      D => sig_next_calc_error_reg_reg(8),
       Q => \out\(0)
     );
 \sig_dbeat_cntr[0]_i_1\: unisim.vcomponents.LUT3
@@ -17071,7 +16989,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
     )
         port map (
       I0 => sig_cmd_fifo_data_out(6),
-      I1 => \^sig_s_ready_out_reg\,
+      I1 => \^sig_last_dbeat_reg\,
       I2 => Q(0),
       O => D(0)
     );
@@ -17082,7 +17000,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => Q(1),
       I1 => Q(0),
-      I2 => \^sig_s_ready_out_reg\,
+      I2 => \^sig_last_dbeat_reg\,
       I3 => sig_cmd_fifo_data_out(7),
       O => D(1)
     );
@@ -17094,7 +17012,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I0 => Q(2),
       I1 => Q(0),
       I2 => Q(1),
-      I3 => \^sig_s_ready_out_reg\,
+      I3 => \^sig_last_dbeat_reg\,
       I4 => sig_cmd_fifo_data_out(8),
       O => D(2)
     );
@@ -17107,7 +17025,7 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       I1 => Q(1),
       I2 => Q(0),
       I3 => Q(2),
-      I4 => \^sig_s_ready_out_reg\,
+      I4 => \^sig_last_dbeat_reg\,
       I5 => sig_cmd_fifo_data_out(9),
       O => D(3)
     );
@@ -17118,18 +17036,19 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
         port map (
       I0 => Q(4),
       I1 => \sig_dbeat_cntr_reg[4]\,
-      I2 => \^sig_s_ready_out_reg\,
+      I2 => \^sig_last_dbeat_reg\,
       I3 => sig_cmd_fifo_data_out(10),
       O => D(4)
     );
-\sig_dbeat_cntr[5]_i_1\: unisim.vcomponents.LUT3
+\sig_dbeat_cntr[5]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"41"
+      INIT => X"F909"
     )
         port map (
-      I0 => \^sig_s_ready_out_reg\,
+      I0 => Q(5),
       I1 => \sig_dbeat_cntr_reg[5]\,
-      I2 => Q(5),
+      I2 => \^sig_last_dbeat_reg\,
+      I3 => sig_cmd_fifo_data_out(11),
       O => D(5)
     );
 \sig_dbeat_cntr[6]_i_1\: unisim.vcomponents.LUT3
@@ -17137,18 +17056,19 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       INIT => X"41"
     )
         port map (
-      I0 => \^sig_s_ready_out_reg\,
+      I0 => \^sig_last_dbeat_reg\,
       I1 => \sig_dbeat_cntr_reg[6]\,
       I2 => Q(6),
       O => D(6)
     );
-\sig_dbeat_cntr[7]_i_1\: unisim.vcomponents.LUT2
+\sig_dbeat_cntr[7]_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"B"
+      INIT => X"F8"
     )
         port map (
-      I0 => \^sig_s_ready_out_reg\,
-      I1 => \sig_dbeat_cntr_reg[0]\,
+      I0 => sig_first_dbeat_reg_0,
+      I1 => sig_dqual_reg_empty_reg,
+      I2 => \^sig_last_dbeat_reg\,
       O => E(0)
     );
 \sig_dbeat_cntr[7]_i_2\: unisim.vcomponents.LUT4
@@ -17156,67 +17076,58 @@ FIFO_Full_reg: unisim.vcomponents.FDRE
       INIT => X"5401"
     )
         port map (
-      I0 => \^sig_s_ready_out_reg\,
+      I0 => \^sig_last_dbeat_reg\,
       I1 => Q(6),
       I2 => \sig_dbeat_cntr_reg[6]\,
       I3 => Q(7),
       O => D(7)
     );
-sig_first_dbeat_i_1: unisim.vcomponents.LUT5
+sig_first_dbeat_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"F8080000"
+      INIT => X"FF70007000000000"
     )
         port map (
-      I0 => \sig_dbeat_cntr_reg[0]\,
-      I1 => sig_first_dbeat_reg_0,
-      I2 => \^sig_s_ready_out_reg\,
-      I3 => sig_last_dbeat_i_3_n_0,
-      I4 => sig_mmap_rst_reg_n,
+      I0 => sig_first_dbeat_reg_0,
+      I1 => sig_dqual_reg_empty_reg,
+      I2 => sig_first_dbeat_reg_1,
+      I3 => \^sig_last_dbeat_reg\,
+      I4 => sig_last_dbeat_i_3_n_0,
+      I5 => sig_mmap_rst_reg_n,
       O => sig_first_dbeat_reg
     );
-sig_halt_cmplt_i_4: unisim.vcomponents.LUT3
+sig_last_dbeat_i_1: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FE"
+      INIT => X"FF8F"
     )
         port map (
-      I0 => sig_halt_cmplt_reg(0),
-      I1 => sig_halt_cmplt_reg(1),
-      I2 => sig_halt_cmplt_reg(2),
-      O => \^sig_addr_posted_cntr_reg[0]\
-    );
-sig_last_dbeat_i_1: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"F7"
-    )
-        port map (
-      I0 => sig_mmap_rst_reg_n,
-      I1 => \sig_dbeat_cntr_reg[0]\,
-      I2 => \^sig_s_ready_out_reg\,
-      O => sig_mmap_rst_reg_n_reg
-    );
-sig_last_dbeat_i_2: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0F0044440F000000"
-    )
-        port map (
-      I0 => \^sig_m_valid_out_reg\,
+      I0 => sig_first_dbeat_reg_0,
       I1 => sig_dqual_reg_empty_reg,
-      I2 => sig_last_dbeat_i_3_n_0,
-      I3 => sig_mmap_rst_reg_n,
-      I4 => \^sig_s_ready_out_reg\,
-      I5 => sig_last_dbeat_reg,
+      I2 => sig_mmap_rst_reg_n,
+      I3 => \^sig_last_dbeat_reg\,
+      O => sig_mmap_rst_reg_n_reg_0
+    );
+sig_last_dbeat_i_2: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"4F40"
+    )
+        port map (
+      I0 => sig_last_dbeat_i_3_n_0,
+      I1 => sig_mmap_rst_reg_n,
+      I2 => \^sig_last_dbeat_reg\,
+      I3 => sig_last_dbeat_reg_0,
       O => sig_last_dbeat3_out
     );
-sig_last_dbeat_i_3: unisim.vcomponents.LUT5
+sig_last_dbeat_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFE"
+      INIT => X"FFFFFFFFFFFFFFFE"
     )
         port map (
-      I0 => sig_cmd_fifo_data_out(8),
-      I1 => sig_cmd_fifo_data_out(6),
+      I0 => sig_cmd_fifo_data_out(9),
+      I1 => sig_cmd_fifo_data_out(10),
       I2 => sig_cmd_fifo_data_out(7),
-      I3 => sig_cmd_fifo_data_out(10),
-      I4 => sig_cmd_fifo_data_out(9),
+      I3 => sig_cmd_fifo_data_out(8),
+      I4 => sig_cmd_fifo_data_out(11),
+      I5 => sig_cmd_fifo_data_out(6),
       O => sig_last_dbeat_i_3_n_0
     );
 sig_ld_new_cmd_reg_i_1: unisim.vcomponents.LUT3
@@ -17225,68 +17136,54 @@ sig_ld_new_cmd_reg_i_1: unisim.vcomponents.LUT3
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => \^sig_s_ready_out_reg\,
+      I1 => \^sig_last_dbeat_reg\,
       I2 => sig_ld_new_cmd_reg,
-      O => sig_mmap_rst_reg_n_reg_0
+      O => sig_mmap_rst_reg_n_reg
     );
-sig_next_calc_error_reg_i_1: unisim.vcomponents.LUT5
+sig_next_calc_error_reg_i_1: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"0004FFFF"
+      INIT => X"1F"
     )
         port map (
-      I0 => \^sig_m_valid_out_reg\,
-      I1 => sig_dqual_reg_empty_reg,
-      I2 => \^sig_s_ready_out_reg\,
-      I3 => sig_next_cmd_cmplt_reg_reg,
-      I4 => sig_mmap_rst_reg_n,
+      I0 => \^sig_last_dbeat_reg\,
+      I1 => sig_next_cmd_cmplt_reg_reg,
+      I2 => sig_mmap_rst_reg_n,
       O => SR(0)
     );
-sig_next_calc_error_reg_i_2: unisim.vcomponents.LUT6
+sig_next_calc_error_reg_i_2: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000FFFF00004000"
+      INIT => X"00FF0080"
     )
         port map (
-      I0 => \^sig_m_valid_out_reg\,
-      I1 => sig_dqual_reg_empty_reg,
-      I2 => sig_dqual_reg_empty_reg_0,
-      I3 => sig_next_sequential_reg,
-      I4 => sig_next_calc_error_reg_i_4_n_0,
-      I5 => sig_dqual_reg_empty,
-      O => \^sig_s_ready_out_reg\
+      I0 => sig_dqual_reg_empty_reg,
+      I1 => sig_dqual_reg_empty_reg_0,
+      I2 => sig_next_sequential_reg,
+      I3 => sig_next_calc_error_reg_i_5_n_0,
+      I4 => sig_dqual_reg_empty,
+      O => \^sig_last_dbeat_reg\
     );
-sig_next_calc_error_reg_i_3: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"FBAB"
-    )
-        port map (
-      I0 => \^sig_halt_reg_dly3_reg\,
-      I1 => sig_dqual_reg_empty_reg_1,
-      I2 => sig_data2addr_stop_req,
-      I3 => sig_last_mmap_dbeat_reg,
-      O => \^sig_m_valid_out_reg\
-    );
-sig_next_calc_error_reg_i_4: unisim.vcomponents.LUT6
+sig_next_calc_error_reg_i_5: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFDFFFDFFFFFFFD"
     )
         port map (
-      I0 => sig_next_calc_error_reg_i_5_n_0,
-      I1 => sig_dqual_reg_empty_reg_2,
+      I0 => sig_next_calc_error_reg_i_6_n_0,
+      I1 => \addr_i_reg_n_0_[2]\,
       I2 => sig_wdc_status_going_full,
-      I3 => \addr_i_reg_n_0_[2]\,
+      I3 => sig_dqual_reg_empty_reg_1,
       I4 => sig_wsc2stat_status_valid,
       I5 => sig_stat2wsc_status_ready,
-      O => sig_next_calc_error_reg_i_4_n_0
+      O => sig_next_calc_error_reg_i_5_n_0
     );
-sig_next_calc_error_reg_i_5: unisim.vcomponents.LUT3
+sig_next_calc_error_reg_i_6: unisim.vcomponents.LUT3
     generic map(
       INIT => X"7F"
     )
         port map (
-      I0 => sig_halt_cmplt_reg(0),
-      I1 => sig_halt_cmplt_reg(1),
-      I2 => sig_halt_cmplt_reg(2),
-      O => sig_next_calc_error_reg_i_5_n_0
+      I0 => \sig_s_ready_dup_i_2__1\(0),
+      I1 => \sig_s_ready_dup_i_2__1\(1),
+      I2 => \sig_s_ready_dup_i_2__1\(2),
+      O => sig_next_calc_error_reg_i_6_n_0
     );
 \sig_next_strt_strb_reg[0]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -17314,28 +17211,30 @@ sig_next_calc_error_reg_i_5: unisim.vcomponents.LUT3
       I1 => sig_cmd_fifo_data_out(5),
       O => \sig_xfer_addr_reg_reg[0]\(2)
     );
-\sig_s_ready_dup_i_3__0\: unisim.vcomponents.LUT5
+sig_s_ready_dup_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"EAFFFFFF"
+      INIT => X"FFFFAAABAAABAAAB"
     )
         port map (
       I0 => sig_s_ready_dup_i_4_n_0,
-      I1 => sig_halt_reg_dly3,
-      I2 => sig_dqual_reg_empty_reg_2,
-      I3 => sig_s_ready_dup_i_2,
-      I4 => \^sig_addr_posted_cntr_reg[0]\,
-      O => \^sig_halt_reg_dly3_reg\
+      I1 => \sig_s_ready_dup_i_2__1\(0),
+      I2 => \sig_s_ready_dup_i_2__1\(1),
+      I3 => \sig_s_ready_dup_i_2__1\(2),
+      I4 => sig_last_mmap_dbeat_reg,
+      I5 => sig_halt_reg,
+      O => \sig_addr_posted_cntr_reg[0]\
     );
-sig_s_ready_dup_i_4: unisim.vcomponents.LUT5
+sig_s_ready_dup_i_4: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFF0002"
+      INIT => X"DDDDDDDDDDDFDDDD"
     )
         port map (
-      I0 => sig_last_mmap_dbeat_reg,
-      I1 => \sig_s_ready_dup_i_3__0_0\,
-      I2 => sig_halt_cmplt_reg(1),
-      I3 => sig_halt_cmplt_reg(2),
-      I4 => sig_dqual_reg_empty_reg_2,
+      I0 => sig_s_ready_dup_i_3_0,
+      I1 => sig_dqual_reg_empty_reg_1,
+      I2 => \sig_s_ready_dup_i_2__1\(2),
+      I3 => sig_s_ready_dup_i_3_1,
+      I4 => sig_last_mmap_dbeat_reg,
+      I5 => \sig_s_ready_dup_i_2__1\(1),
       O => sig_s_ready_dup_i_4_n_0
     );
 sig_single_dbeat_i_1: unisim.vcomponents.LUT3
@@ -17344,9 +17243,19 @@ sig_single_dbeat_i_1: unisim.vcomponents.LUT3
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => \^sig_s_ready_out_reg\,
+      I1 => \^sig_last_dbeat_reg\,
       I2 => sig_last_dbeat_i_3_n_0,
       O => sig_single_dbeat2_out
+    );
+\sig_xfer_addr_reg[31]_i_2\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"04"
+    )
+        port map (
+      I0 => \^fifo_full_reg_0\,
+      I1 => \addr_i_reg[0]_0\,
+      I2 => sig_csm_ld_xfer,
+      O => FIFO_Full_reg_1
     );
 end STRUCTURE;
 library IEEE;
@@ -17355,7 +17264,7 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_dma_lite_if is
   port (
-    s_axi_lite_wready : out STD_LOGIC;
+    s_axi_lite_awready : out STD_LOGIC;
     s_axi_lite_arready : out STD_LOGIC;
     s_axi_lite_bvalid : out STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0\ : out STD_LOGIC;
@@ -17365,13 +17274,12 @@ entity design_1_axi_dma_0_0_axi_dma_lite_if is
     \GEN_SYNC_WRITE.axi2ip_wrce_reg[22]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     SS : out STD_LOGIC_VECTOR ( 0 to 0 );
     buffer_length_wren0 : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0\ : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0\ : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1\ : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1\ : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0\ : out STD_LOGIC;
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4\ : out STD_LOGIC;
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5\ : out STD_LOGIC;
     s_axi_lite_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     s_axi_lite_aclk : in STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -17382,15 +17290,16 @@ entity design_1_axi_dma_0_0_axi_dma_lite_if is
     \dmacr_i_reg[23]\ : in STD_LOGIC;
     s_axi_lite_wdata : in STD_LOGIC_VECTOR ( 16 downto 0 );
     \out\ : in STD_LOGIC;
-    D : in STD_LOGIC_VECTOR ( 19 downto 0 );
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\ : in STD_LOGIC_VECTOR ( 11 downto 0 );
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\ : in STD_LOGIC;
-    Q : in STD_LOGIC_VECTOR ( 11 downto 0 );
+    D : in STD_LOGIC_VECTOR ( 18 downto 0 );
+    Q : in STD_LOGIC_VECTOR ( 12 downto 0 );
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\ : in STD_LOGIC_VECTOR ( 12 downto 0 );
+    idle : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0\ : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0\ : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\ : in STD_LOGIC;
     \GEN_SYNC_WRITE.rdy_reg_0\ : in STD_LOGIC;
     s_axi_lite_bready : in STD_LOGIC;
     s_axi_lite_rready : in STD_LOGIC;
@@ -17406,13 +17315,20 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_lite_if is
   signal \GEN_REG_FOR_SMPL.buffer_length_wren_i_3_n_0\ : STD_LOGIC;
   signal \GEN_REG_FOR_SMPL.buffer_length_wren_i_4_n_0\ : STD_LOGIC;
   signal \GEN_REG_FOR_SMPL.buffer_length_wren_i_5_n_0\ : STD_LOGIC;
-  signal \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\ : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal \^gen_sync_read.axi2ip_rdaddr_reg[3]_0\ : STD_LOGIC;
-  signal \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\ : STD_LOGIC;
-  signal \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\ : STD_LOGIC;
-  signal \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\ : STD_LOGIC;
+  signal \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\ : STD_LOGIC;
+  signal \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\ : STD_LOGIC;
+  signal \^gen_sync_read.axi2ip_rdaddr_reg[9]_2\ : STD_LOGIC;
+  signal \^gen_sync_read.axi2ip_rdaddr_reg[9]_3\ : STD_LOGIC;
+  signal \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0\ : STD_LOGIC;
   signal \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\ : STD_LOGIC;
   signal \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0\ : STD_LOGIC;
   signal \GEN_SYNC_READ.s_axi_lite_rvalid_i_i_1_n_0\ : STD_LOGIC;
   signal \^gen_sync_read.s_axi_lite_rvalid_i_reg_0\ : STD_LOGIC;
   signal \GEN_SYNC_WRITE.awvalid_d1_i_1_n_0\ : STD_LOGIC;
@@ -17439,39 +17355,43 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_lite_if is
   signal axi2ip_rdaddr : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal axi2ip_rdaddr_i : STD_LOGIC_VECTOR ( 9 downto 0 );
   signal axi2ip_wrce : STD_LOGIC_VECTOR ( 22 to 22 );
-  signal ip2axi_rddata1_out : STD_LOGIC_VECTOR ( 22 downto 2 );
+  signal ip2axi_rddata1_out : STD_LOGIC_VECTOR ( 22 downto 1 );
   signal rdy : STD_LOGIC;
   signal rvalid : STD_LOGIC;
   signal \^s_axi_lite_arready\ : STD_LOGIC;
+  signal \^s_axi_lite_awready\ : STD_LOGIC;
   signal \^s_axi_lite_bvalid\ : STD_LOGIC;
-  signal \^s_axi_lite_wready\ : STD_LOGIC;
   signal wr_addr_cap : STD_LOGIC;
   signal wr_data_cap : STD_LOGIC;
   signal wr_in_progress : STD_LOGIC;
   signal wvalid : STD_LOGIC;
   signal wvalid_d1 : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rvalid_i_i_1\ : label is "soft_lutpair16";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[12]_i_1\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_1\ : label is "soft_lutpair14";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_2\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[18]_i_1\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_1\ : label is "soft_lutpair13";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_2\ : label is "soft_lutpair15";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.rdy_i_2\ : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.wr_addr_cap_i_1\ : label is "soft_lutpair17";
-  attribute SOFT_HLUTNM of arvalid_d1_i_1 : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_2\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_3\ : label is "soft_lutpair14";
+  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_2\ : label is "soft_lutpair13";
+  attribute SOFT_HLUTNM of \GEN_SYNC_READ.s_axi_lite_rvalid_i_i_1\ : label is "soft_lutpair18";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[12]_i_1\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_1\ : label is "soft_lutpair16";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_2\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[18]_i_1\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_1\ : label is "soft_lutpair15";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_2\ : label is "soft_lutpair17";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.rdy_i_2\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \GEN_SYNC_WRITE.wr_addr_cap_i_1\ : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of arvalid_d1_i_1 : label is "soft_lutpair18";
 begin
-  \GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0\(0) <= \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0);
-  \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0\ <= \^gen_sync_read.axi2ip_rdaddr_reg[3]_0\;
-  \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1\ <= \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\;
-  \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0\ <= \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\;
-  \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1\ <= \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\;
+  \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0\ <= \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\;
+  \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1\ <= \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\;
+  \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2\ <= \^gen_sync_read.axi2ip_rdaddr_reg[9]_2\;
+  \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3\ <= \^gen_sync_read.axi2ip_rdaddr_reg[9]_3\;
+  \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4\ <= \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\;
   \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0\ <= \^gen_sync_read.s_axi_lite_rvalid_i_reg_0\;
   \GEN_SYNC_WRITE.axi2ip_wrce_reg[12]_0\(0) <= \^gen_sync_write.axi2ip_wrce_reg[12]_0\(0);
   s_axi_lite_arready <= \^s_axi_lite_arready\;
+  s_axi_lite_awready <= \^s_axi_lite_awready\;
   s_axi_lite_bvalid <= \^s_axi_lite_bvalid\;
-  s_axi_lite_wready <= \^s_axi_lite_wready\;
 \GEN_REG_FOR_SMPL.buffer_length_i[22]_i_1\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"E"
@@ -17499,8 +17419,8 @@ begin
       INIT => X"FFFFFFE0"
     )
         port map (
-      I0 => s_axi_lite_wdata(12),
-      I1 => s_axi_lite_wdata(13),
+      I0 => s_axi_lite_wdata(14),
+      I1 => s_axi_lite_wdata(15),
       I2 => axi2ip_wrce(22),
       I3 => \GEN_REG_FOR_SMPL.buffer_length_wren_i_4_n_0\,
       I4 => \GEN_REG_FOR_SMPL.buffer_length_wren_i_5_n_0\,
@@ -17514,8 +17434,8 @@ begin
       I0 => s_axi_lite_wdata(11),
       I1 => s_axi_lite_wdata(10),
       I2 => axi2ip_wrce(22),
-      I3 => s_axi_lite_wdata(5),
-      I4 => s_axi_lite_wdata(4),
+      I3 => s_axi_lite_wdata(7),
+      I4 => s_axi_lite_wdata(6),
       O => \GEN_REG_FOR_SMPL.buffer_length_wren_i_3_n_0\
     );
 \GEN_REG_FOR_SMPL.buffer_length_wren_i_4\: unisim.vcomponents.LUT5
@@ -17523,8 +17443,8 @@ begin
       INIT => X"F0F0F0E0"
     )
         port map (
-      I0 => s_axi_lite_wdata(7),
-      I1 => s_axi_lite_wdata(6),
+      I0 => s_axi_lite_wdata(5),
+      I1 => s_axi_lite_wdata(4),
       I2 => axi2ip_wrce(22),
       I3 => s_axi_lite_wdata(1),
       I4 => s_axi_lite_wdata(0),
@@ -17535,8 +17455,8 @@ begin
       INIT => X"F0F0F0E0"
     )
         port map (
-      I0 => s_axi_lite_wdata(15),
-      I1 => s_axi_lite_wdata(14),
+      I0 => s_axi_lite_wdata(13),
+      I1 => s_axi_lite_wdata(12),
       I2 => axi2ip_wrce(22),
       I3 => s_axi_lite_wdata(9),
       I4 => s_axi_lite_wdata(8),
@@ -17673,7 +17593,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => axi2ip_rdaddr_i(2),
-      Q => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
+      Q => axi2ip_rdaddr(2),
       R => SR(0)
     );
 \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]\: unisim.vcomponents.FDRE
@@ -17748,38 +17668,25 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(4),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0\(0),
-      I4 => Q(4),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(5),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(5),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0\(0),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(13)
-    );
-\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0400000000000000"
-    )
-        port map (
-      I0 => axi2ip_rdaddr(3),
-      I1 => axi2ip_rdaddr(4),
-      I2 => axi2ip_rdaddr(6),
-      I3 => axi2ip_rdaddr(5),
-      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
-      O => \^gen_sync_read.axi2ip_rdaddr_reg[3]_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[16]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(5),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(0),
-      I4 => Q(5),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(6),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(6),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(0),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(16)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[17]_i_1\: unisim.vcomponents.LUT6
@@ -17787,12 +17694,12 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(6),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(1),
-      I4 => Q(6),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(7),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(7),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(1),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(17)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[18]_i_1\: unisim.vcomponents.LUT6
@@ -17800,12 +17707,12 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(7),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(2),
-      I4 => Q(7),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(8),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(8),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(2),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(18)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[19]_i_1\: unisim.vcomponents.LUT6
@@ -17813,37 +17720,62 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(8),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(3),
-      I4 => Q(8),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(9),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(9),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(3),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(19)
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFFFFFFF888"
+    )
+        port map (
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(0),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(0),
+      I4 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_2\,
+      I5 => \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0\,
+      O => ip2axi_rddata1_out(1)
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00000002"
+    )
+        port map (
+      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0\,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\,
+      I2 => axi2ip_rdaddr(9),
+      I3 => axi2ip_rdaddr(8),
+      I4 => axi2ip_rdaddr(7),
+      O => \^gen_sync_read.axi2ip_rdaddr_reg[9]_2\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"00000800"
+      INIT => X"00020000"
     )
         port map (
-      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I1 => axi2ip_rdaddr(5),
-      I2 => axi2ip_rdaddr(6),
-      I3 => axi2ip_rdaddr(4),
-      I4 => axi2ip_rdaddr(3),
-      O => \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0\
+      I0 => idle,
+      I1 => axi2ip_rdaddr(9),
+      I2 => axi2ip_rdaddr(8),
+      I3 => axi2ip_rdaddr(7),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0\,
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[20]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(9),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(4),
-      I4 => Q(9),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(10),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(10),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(4),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(20)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[21]_i_1\: unisim.vcomponents.LUT6
@@ -17851,12 +17783,12 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(10),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(5),
-      I4 => Q(10),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(11),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(11),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(5),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(21)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_1\: unisim.vcomponents.LUT6
@@ -17864,51 +17796,62 @@ begin
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(11),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(6),
-      I4 => Q(11),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(12),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(12),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(6),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(22)
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_2\: unisim.vcomponents.LUT6
+\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_2\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000200000000000"
+      INIT => X"00000100"
     )
         port map (
-      I0 => axi2ip_rdaddr(6),
-      I1 => axi2ip_rdaddr(5),
-      I2 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I3 => axi2ip_rdaddr(3),
-      I4 => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
-      I5 => axi2ip_rdaddr(4),
-      O => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\
+      I0 => axi2ip_rdaddr(9),
+      I1 => axi2ip_rdaddr(8),
+      I2 => axi2ip_rdaddr(7),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0\,
+      O => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_3\: unisim.vcomponents.LUT6
+\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000000000002000"
+      INIT => X"01000000"
     )
         port map (
-      I0 => axi2ip_rdaddr(6),
-      I1 => axi2ip_rdaddr(5),
-      I2 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I3 => axi2ip_rdaddr(3),
-      I4 => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
+      I0 => axi2ip_rdaddr(9),
+      I1 => axi2ip_rdaddr(8),
+      I2 => axi2ip_rdaddr(7),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0\,
+      O => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFEFFCFFFFFFFFFF"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(2),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0\,
+      I2 => axi2ip_rdaddr(6),
+      I3 => axi2ip_rdaddr(5),
+      I4 => axi2ip_rdaddr(3),
       I5 => axi2ip_rdaddr(4),
-      O => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[2]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(0),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0\,
-      I4 => Q(0),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(1),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(1),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0\,
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(2)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1\: unisim.vcomponents.LUT3
@@ -17921,82 +17864,152 @@ begin
       I2 => \GEN_SYNC_WRITE.rdy_reg_0\,
       O => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_3\: unisim.vcomponents.LUT6
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_3\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"0000000000200000"
+      INIT => X"00000100"
     )
         port map (
-      I0 => axi2ip_rdaddr(6),
-      I1 => axi2ip_rdaddr(5),
-      I2 => axi2ip_rdaddr(3),
-      I3 => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
-      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I5 => axi2ip_rdaddr(4),
-      O => \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2\
+      I0 => axi2ip_rdaddr(9),
+      I1 => axi2ip_rdaddr(8),
+      I2 => axi2ip_rdaddr(7),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\,
+      O => \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5\
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_4\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000004000000"
-    )
-        port map (
-      I0 => axi2ip_rdaddr(3),
-      I1 => axi2ip_rdaddr(4),
-      I2 => axi2ip_rdaddr(6),
-      I3 => axi2ip_rdaddr(5),
-      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\,
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[2]_0\(0),
-      O => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\
-    );
-\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5\: unisim.vcomponents.LUT5
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_4\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"00000001"
     )
         port map (
-      I0 => axi2ip_rdaddr(0),
+      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\,
+      I1 => axi2ip_rdaddr(9),
+      I2 => axi2ip_rdaddr(8),
+      I3 => axi2ip_rdaddr(7),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0\,
+      O => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000010000000000"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(2),
       I1 => axi2ip_rdaddr(1),
-      I2 => axi2ip_rdaddr(7),
-      I3 => axi2ip_rdaddr(9),
-      I4 => axi2ip_rdaddr(8),
+      I2 => axi2ip_rdaddr(0),
+      I3 => axi2ip_rdaddr(6),
+      I4 => axi2ip_rdaddr(5),
+      I5 => axi2ip_rdaddr(3),
       O => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFFFFFFFBDF"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(4),
+      I1 => axi2ip_rdaddr(3),
+      I2 => axi2ip_rdaddr(5),
+      I3 => axi2ip_rdaddr(6),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0\,
+      I5 => axi2ip_rdaddr(2),
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFDFFFFFFFF"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(4),
+      I1 => axi2ip_rdaddr(1),
+      I2 => axi2ip_rdaddr(0),
+      I3 => axi2ip_rdaddr(6),
+      I4 => axi2ip_rdaddr(3),
+      I5 => axi2ip_rdaddr(5),
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(1),
+      I1 => axi2ip_rdaddr(0),
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[3]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(1),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_1\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0\(0),
-      I4 => Q(1),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(2),
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(2),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0\(0),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_4\,
       O => ip2axi_rddata1_out(3)
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[5]_i_1\: unisim.vcomponents.LUT6
+\GEN_SYNC_READ.s_axi_lite_rdata[5]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"FFFFF888F888F888"
+      INIT => X"FFF8F8F8"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(2),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_0\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\,
-      I4 => Q(2),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I1 => Q(3),
+      I2 => \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(3),
+      I4 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
       O => ip2axi_rddata1_out(5)
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0000000000000040"
+    )
+        port map (
+      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0\,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\,
+      I2 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\,
+      I3 => axi2ip_rdaddr(9),
+      I4 => axi2ip_rdaddr(8),
+      I5 => axi2ip_rdaddr(7),
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_1\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFF888F888F888"
     )
         port map (
-      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(3),
-      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[3]_0\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0\,
-      I4 => Q(3),
-      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[6]_1\,
+      I0 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_3\,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0\,
+      I2 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_0\,
+      I3 => Q(4),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(4),
+      I5 => \^gen_sync_read.axi2ip_rdaddr_reg[9]_1\,
       O => ip2axi_rddata1_out(6)
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00020000"
+    )
+        port map (
+      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0\,
+      I1 => axi2ip_rdaddr(9),
+      I2 => axi2ip_rdaddr(8),
+      I3 => axi2ip_rdaddr(7),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0\,
+      O => \^gen_sync_read.axi2ip_rdaddr_reg[9]_3\
+    );
+\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"00000020"
+    )
+        port map (
+      I0 => axi2ip_rdaddr(4),
+      I1 => axi2ip_rdaddr(3),
+      I2 => axi2ip_rdaddr(5),
+      I3 => axi2ip_rdaddr(6),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0\,
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\: unisim.vcomponents.FDRE
      port map (
@@ -18010,7 +18023,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(6),
+      D => D(5),
       Q => s_axi_lite_rdata(10),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18018,7 +18031,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(7),
+      D => D(6),
       Q => s_axi_lite_rdata(11),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18026,7 +18039,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(8),
+      D => D(7),
       Q => s_axi_lite_rdata(12),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18042,7 +18055,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(9),
+      D => D(8),
       Q => s_axi_lite_rdata(14),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18050,7 +18063,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(10),
+      D => D(9),
       Q => s_axi_lite_rdata(15),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18090,7 +18103,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(1),
+      D => ip2axi_rddata1_out(1),
       Q => s_axi_lite_rdata(1),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18122,7 +18135,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(11),
+      D => D(10),
       Q => s_axi_lite_rdata(23),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18130,7 +18143,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(12),
+      D => D(11),
       Q => s_axi_lite_rdata(24),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18138,7 +18151,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(13),
+      D => D(12),
       Q => s_axi_lite_rdata(25),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18146,7 +18159,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(14),
+      D => D(13),
       Q => s_axi_lite_rdata(26),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18154,7 +18167,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(15),
+      D => D(14),
       Q => s_axi_lite_rdata(27),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18162,7 +18175,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(16),
+      D => D(15),
       Q => s_axi_lite_rdata(28),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18170,7 +18183,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(17),
+      D => D(16),
       Q => s_axi_lite_rdata(29),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18186,7 +18199,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(18),
+      D => D(17),
       Q => s_axi_lite_rdata(30),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18194,7 +18207,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(19),
+      D => D(18),
       Q => s_axi_lite_rdata(31),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18210,7 +18223,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(2),
+      D => D(1),
       Q => s_axi_lite_rdata(4),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18234,7 +18247,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(3),
+      D => D(2),
       Q => s_axi_lite_rdata(7),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18242,7 +18255,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(4),
+      D => D(3),
       Q => s_axi_lite_rdata(8),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18250,7 +18263,7 @@ begin
      port map (
       C => s_axi_lite_aclk,
       CE => rvalid,
-      D => D(5),
+      D => D(4),
       Q => s_axi_lite_rdata(9),
       R => \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0\
     );
@@ -18399,7 +18412,7 @@ begin
       INIT => X"0C88"
     )
         port map (
-      I0 => \^s_axi_lite_wready\,
+      I0 => \^s_axi_lite_awready\,
       I1 => \GEN_SYNC_WRITE.rdy_reg_0\,
       I2 => s_axi_lite_bready,
       I3 => \^s_axi_lite_bvalid\,
@@ -18517,7 +18530,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => rdy,
-      Q => \^s_axi_lite_wready\,
+      Q => \^s_axi_lite_awready\,
       R => '0'
     );
 \GEN_SYNC_WRITE.wvalid_d1_reg\: unisim.vcomponents.FDRE
@@ -18734,33 +18747,29 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_dma_register_s2mm is
   port (
-    dma_interr_reg_0 : out STD_LOGIC;
-    dma_slverr_reg_0 : out STD_LOGIC;
-    dma_decerr_reg_0 : out STD_LOGIC;
     s2mm_length_wren : out STD_LOGIC;
     \dmacr_i_reg[0]_0\ : out STD_LOGIC;
     s2mm_dmasr : out STD_LOGIC;
-    idle_reg_0 : out STD_LOGIC;
+    idle : out STD_LOGIC;
     s2mm_introut : out STD_LOGIC;
+    dma_decerr_reg_0 : out STD_LOGIC;
+    dma_slverr_reg_0 : out STD_LOGIC;
     \dmacr_i_reg[2]_0\ : out STD_LOGIC;
     soft_reset_re0 : out STD_LOGIC;
     s2mm_halted_set0 : out STD_LOGIC;
     s_axi_lite_wdata_16_sp_1 : out STD_LOGIC;
-    D : out STD_LOGIC_VECTOR ( 19 downto 0 );
-    Q : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    D : out STD_LOGIC_VECTOR ( 18 downto 0 );
+    Q : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\ : out STD_LOGIC_VECTOR ( 31 downto 0 );
+    \dmacr_i_reg[22]_0\ : out STD_LOGIC_VECTOR ( 6 downto 0 );
     \dmacr_i_reg[3]_0\ : out STD_LOGIC;
     \dmacr_i_reg[3]_1\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     \dmacr_i_reg[13]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \dmacr_i_reg[22]_0\ : out STD_LOGIC_VECTOR ( 6 downto 0 );
     \dmacr_i_reg[4]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    dma_interr_reg_1 : in STD_LOGIC;
     s_axi_lite_aclk : in STD_LOGIC;
-    dma_slverr_reg_1 : in STD_LOGIC;
-    dma_decerr_reg_1 : in STD_LOGIC;
     buffer_length_wren0 : in STD_LOGIC;
     halted_reg_0 : in STD_LOGIC;
-    idle_reg_1 : in STD_LOGIC;
+    idle_reg_0 : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     s_axi_lite_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -18769,35 +18778,40 @@ entity design_1_axi_dma_0_0_axi_dma_register_s2mm is
     s2mm_halt_cmplt : in STD_LOGIC;
     dma_s2mm_error : in STD_LOGIC;
     s2mm_all_idle : in STD_LOGIC;
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]\ : in STD_LOGIC;
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\ : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\ : in STD_LOGIC;
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\ : in STD_LOGIC;
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\ : in STD_LOGIC;
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\ : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\ : in STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\ : in STD_LOGIC;
     soft_reset_clr : in STD_LOGIC;
     SS : in STD_LOGIC_VECTOR ( 0 to 0 );
+    smpl_dma_overflow : in STD_LOGIC;
+    dma_interr_reg_0 : in STD_LOGIC;
+    s2mm_smpl_slverr_set : in STD_LOGIC;
+    s2mm_smpl_decerr_set : in STD_LOGIC;
     p_0_in1_in : in STD_LOGIC;
     axi_dma_tstvec : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\ : in STD_LOGIC_VECTOR ( 22 downto 0 )
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\ : in STD_LOGIC_VECTOR ( 22 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_register_s2mm : entity is "axi_dma_register_s2mm";
 end design_1_axi_dma_0_0_axi_dma_register_s2mm;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_register_s2mm is
-  signal \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\ : STD_LOGIC_VECTOR ( 22 downto 0 );
+  signal \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\ : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal \GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0\ : STD_LOGIC;
   signal \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0\ : STD_LOGIC;
-  signal \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0\ : STD_LOGIC;
-  signal \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0\ : STD_LOGIC;
+  signal \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0\ : STD_LOGIC;
   signal \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0\ : STD_LOGIC;
-  signal \^q\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \^q\ : STD_LOGIC_VECTOR ( 22 downto 0 );
+  signal dma_decerr_i_1_n_0 : STD_LOGIC;
   signal \^dma_decerr_reg_0\ : STD_LOGIC;
-  signal \^dma_interr_reg_0\ : STD_LOGIC;
+  signal dma_interr_i_1_n_0 : STD_LOGIC;
+  signal dma_interr_reg_n_0 : STD_LOGIC;
+  signal dma_slverr_i_1_n_0 : STD_LOGIC;
   signal \^dma_slverr_reg_0\ : STD_LOGIC;
   signal \dmacr_i[0]_i_1_n_0\ : STD_LOGIC;
   signal \dmacr_i[0]_i_2_n_0\ : STD_LOGIC;
@@ -18806,9 +18820,9 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_register_s2mm is
   signal \^dmacr_i_reg[0]_0\ : STD_LOGIC;
   signal \^dmacr_i_reg[2]_0\ : STD_LOGIC;
   signal \^dmacr_i_reg[3]_1\ : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal \dmacr_i_reg__0\ : STD_LOGIC_VECTOR ( 7 to 7 );
   signal \dmacr_i_reg_n_0_[12]\ : STD_LOGIC;
   signal \dmacr_i_reg_n_0_[14]\ : STD_LOGIC;
-  signal \dmacr_i_reg_n_0_[23]\ : STD_LOGIC;
   signal \dmacr_i_reg_n_0_[24]\ : STD_LOGIC;
   signal \dmacr_i_reg_n_0_[25]\ : STD_LOGIC;
   signal \dmacr_i_reg_n_0_[26]\ : STD_LOGIC;
@@ -18822,27 +18836,24 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_register_s2mm is
   signal err_irq_reg_n_0 : STD_LOGIC;
   signal error_d1 : STD_LOGIC;
   signal error_d1_i_1_n_0 : STD_LOGIC;
-  signal \^idle_reg_0\ : STD_LOGIC;
   signal introut_i_1_n_0 : STD_LOGIC;
   signal ioc_irq_i_1_n_0 : STD_LOGIC;
   signal ioc_irq_reg_n_0 : STD_LOGIC;
   signal \^s2mm_dmasr\ : STD_LOGIC;
   signal s_axi_lite_wdata_16_sn_1 : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \dmacr_i[0]_i_1\ : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of \dmacr_i[2]_i_1\ : label is "soft_lutpair19";
-  attribute SOFT_HLUTNM of error_d1_i_1 : label is "soft_lutpair18";
-  attribute SOFT_HLUTNM of soft_reset_re_i_1 : label is "soft_lutpair19";
+  attribute SOFT_HLUTNM of \dmacr_i[0]_i_1\ : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of \dmacr_i[2]_i_1\ : label is "soft_lutpair21";
+  attribute SOFT_HLUTNM of error_d1_i_1 : label is "soft_lutpair20";
+  attribute SOFT_HLUTNM of soft_reset_re_i_1 : label is "soft_lutpair21";
 begin
-  \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(22 downto 0) <= \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(22 downto 0);
-  Q(31 downto 0) <= \^q\(31 downto 0);
+  \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(31 downto 0) <= \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(31 downto 0);
+  Q(22 downto 0) <= \^q\(22 downto 0);
   dma_decerr_reg_0 <= \^dma_decerr_reg_0\;
-  dma_interr_reg_0 <= \^dma_interr_reg_0\;
   dma_slverr_reg_0 <= \^dma_slverr_reg_0\;
   \dmacr_i_reg[0]_0\ <= \^dmacr_i_reg[0]_0\;
   \dmacr_i_reg[2]_0\ <= \^dmacr_i_reg[2]_0\;
   \dmacr_i_reg[3]_1\(0) <= \^dmacr_i_reg[3]_1\(0);
-  idle_reg_0 <= \^idle_reg_0\;
   s2mm_dmasr <= \^s2mm_dmasr\;
   s_axi_lite_wdata_16_sp_1 <= s_axi_lite_wdata_16_sn_1;
 \GEN_CMD_BTT_LESS_23.cmnd_data[26]_i_1\: unisim.vcomponents.LUT1
@@ -18859,9 +18870,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(0),
-      Q => \^q\(0),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(0),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[10]\: unisim.vcomponents.FDRE
@@ -18870,9 +18881,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(10),
-      Q => \^q\(10),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(10),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[11]\: unisim.vcomponents.FDRE
@@ -18881,9 +18892,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(11),
-      Q => \^q\(11),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(11),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[12]\: unisim.vcomponents.FDRE
@@ -18892,9 +18903,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(12),
-      Q => \^q\(12),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(12),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[13]\: unisim.vcomponents.FDRE
@@ -18903,9 +18914,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(13),
-      Q => \^q\(13),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(13),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[14]\: unisim.vcomponents.FDRE
@@ -18914,9 +18925,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(14),
-      Q => \^q\(14),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(14),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[15]\: unisim.vcomponents.FDRE
@@ -18925,9 +18936,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(15),
-      Q => \^q\(15),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(15),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[16]\: unisim.vcomponents.FDRE
@@ -18936,9 +18947,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(16),
-      Q => \^q\(16),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(16),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[17]\: unisim.vcomponents.FDRE
@@ -18947,9 +18958,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(17),
-      Q => \^q\(17),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(17),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[18]\: unisim.vcomponents.FDRE
@@ -18958,9 +18969,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(18),
-      Q => \^q\(18),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(18),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[19]\: unisim.vcomponents.FDRE
@@ -18969,9 +18980,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(19),
-      Q => \^q\(19),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(19),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[1]\: unisim.vcomponents.FDRE
@@ -18980,9 +18991,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(1),
-      Q => \^q\(1),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(1),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[20]\: unisim.vcomponents.FDRE
@@ -18991,9 +19002,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(20),
-      Q => \^q\(20),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(20),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[21]\: unisim.vcomponents.FDRE
@@ -19002,9 +19013,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(21),
-      Q => \^q\(21),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(21),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[22]\: unisim.vcomponents.FDRE
@@ -19013,9 +19024,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(22),
-      Q => \^q\(22),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(22),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[23]\: unisim.vcomponents.FDRE
@@ -19024,9 +19035,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(23),
-      Q => \^q\(23),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(23),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[24]\: unisim.vcomponents.FDRE
@@ -19035,9 +19046,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(24),
-      Q => \^q\(24),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(24),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[25]\: unisim.vcomponents.FDRE
@@ -19046,9 +19057,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(25),
-      Q => \^q\(25),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(25),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[26]\: unisim.vcomponents.FDRE
@@ -19057,9 +19068,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(26),
-      Q => \^q\(26),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(26),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[27]\: unisim.vcomponents.FDRE
@@ -19068,9 +19079,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(27),
-      Q => \^q\(27),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(27),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[28]\: unisim.vcomponents.FDRE
@@ -19079,9 +19090,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(28),
-      Q => \^q\(28),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(28),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[29]\: unisim.vcomponents.FDRE
@@ -19090,9 +19101,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(29),
-      Q => \^q\(29),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(29),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[2]\: unisim.vcomponents.FDRE
@@ -19101,9 +19112,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(2),
-      Q => \^q\(2),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(2),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[30]\: unisim.vcomponents.FDRE
@@ -19112,9 +19123,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(30),
-      Q => \^q\(30),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(30),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]\: unisim.vcomponents.FDRE
@@ -19123,9 +19134,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(31),
-      Q => \^q\(31),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(31),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[3]\: unisim.vcomponents.FDRE
@@ -19134,9 +19145,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(3),
-      Q => \^q\(3),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(3),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[4]\: unisim.vcomponents.FDRE
@@ -19145,9 +19156,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(4),
-      Q => \^q\(4),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(4),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[5]\: unisim.vcomponents.FDRE
@@ -19156,9 +19167,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(5),
-      Q => \^q\(5),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(5),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[6]\: unisim.vcomponents.FDRE
@@ -19167,9 +19178,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(6),
-      Q => \^q\(6),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(6),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[7]\: unisim.vcomponents.FDRE
@@ -19178,9 +19189,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(7),
-      Q => \^q\(7),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(7),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[8]\: unisim.vcomponents.FDRE
@@ -19189,9 +19200,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(8),
-      Q => \^q\(8),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(8),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_address_i_reg[9]\: unisim.vcomponents.FDRE
@@ -19200,9 +19211,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0),
       D => s_axi_lite_wdata(9),
-      Q => \^q\(9),
+      Q => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(9),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[0]\: unisim.vcomponents.FDRE
@@ -19211,9 +19222,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(0),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(0),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
+      Q => \^q\(0),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[10]\: unisim.vcomponents.FDRE
@@ -19222,9 +19233,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(10),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(10),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(10),
+      Q => \^q\(10),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[11]\: unisim.vcomponents.FDRE
@@ -19233,9 +19244,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(11),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(11),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(11),
+      Q => \^q\(11),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[12]\: unisim.vcomponents.FDRE
@@ -19244,9 +19255,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(12),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(12),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(12),
+      Q => \^q\(12),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[13]\: unisim.vcomponents.FDRE
@@ -19255,9 +19266,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(13),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(13),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(13),
+      Q => \^q\(13),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[14]\: unisim.vcomponents.FDRE
@@ -19266,9 +19277,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(14),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(14),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(14),
+      Q => \^q\(14),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[15]\: unisim.vcomponents.FDRE
@@ -19277,9 +19288,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(15),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(15),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(15),
+      Q => \^q\(15),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[16]\: unisim.vcomponents.FDRE
@@ -19288,9 +19299,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(16),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(16),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(16),
+      Q => \^q\(16),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[17]\: unisim.vcomponents.FDRE
@@ -19299,9 +19310,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(17),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(17),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(17),
+      Q => \^q\(17),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[18]\: unisim.vcomponents.FDRE
@@ -19310,9 +19321,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(18),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(18),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(18),
+      Q => \^q\(18),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[19]\: unisim.vcomponents.FDRE
@@ -19321,9 +19332,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(19),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(19),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(19),
+      Q => \^q\(19),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[1]\: unisim.vcomponents.FDRE
@@ -19332,9 +19343,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(1),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(1),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(1),
+      Q => \^q\(1),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[20]\: unisim.vcomponents.FDRE
@@ -19343,9 +19354,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(20),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(20),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(20),
+      Q => \^q\(20),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[21]\: unisim.vcomponents.FDRE
@@ -19354,9 +19365,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(21),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(21),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(21),
+      Q => \^q\(21),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]\: unisim.vcomponents.FDRE
@@ -19365,9 +19376,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(22),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(22),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(22),
+      Q => \^q\(22),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[2]\: unisim.vcomponents.FDRE
@@ -19376,9 +19387,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(2),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(2),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(2),
+      Q => \^q\(2),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[3]\: unisim.vcomponents.FDRE
@@ -19387,9 +19398,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(3),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(3),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(3),
+      Q => \^q\(3),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[4]\: unisim.vcomponents.FDRE
@@ -19398,9 +19409,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(4),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(4),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(4),
+      Q => \^q\(4),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[5]\: unisim.vcomponents.FDRE
@@ -19409,9 +19420,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(5),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(5),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(5),
+      Q => \^q\(5),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[6]\: unisim.vcomponents.FDRE
@@ -19420,9 +19431,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(6),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(6),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(6),
+      Q => \^q\(6),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[7]\: unisim.vcomponents.FDRE
@@ -19431,9 +19442,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(7),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(7),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(7),
+      Q => \^q\(7),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[8]\: unisim.vcomponents.FDRE
@@ -19442,9 +19453,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(8),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(8),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(8),
+      Q => \^q\(8),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_i_reg[9]\: unisim.vcomponents.FDRE
@@ -19453,9 +19464,9 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0),
-      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(9),
-      Q => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(9),
+      CE => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0),
+      D => \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(9),
+      Q => \^q\(9),
       R => \dmacr_i_reg[4]_0\(0)
     );
 \GEN_REG_FOR_SMPL.buffer_length_wren_reg\: unisim.vcomponents.FDRE
@@ -19474,7 +19485,7 @@ begin
       I0 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
       I1 => \^q\(0),
       I2 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
-      I3 => \^s2mm_dmasr\,
+      I3 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(0),
       I4 => \GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0\,
       O => D(0)
     );
@@ -19483,10 +19494,10 @@ begin
       INIT => X"F888"
     )
         port map (
-      I0 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(0),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
+      I0 => \^s2mm_dmasr\,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\,
       I2 => \^dmacr_i_reg[0]_0\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\,
       O => \GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[10]_i_1\: unisim.vcomponents.LUT4
@@ -19494,22 +19505,22 @@ begin
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(10),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(10),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(6)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(10),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(10),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(5)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[11]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(11),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(11),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(7)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(11),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(11),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(6)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -19519,19 +19530,19 @@ begin
       I0 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
       I1 => \^q\(12),
       I2 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
-      I3 => ioc_irq_reg_n_0,
+      I3 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(12),
       I4 => \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0\,
-      O => D(8)
+      O => D(7)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(12),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
+      I0 => ioc_irq_reg_n_0,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\,
       I2 => \dmacr_i_reg_n_0_[12]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\,
       O => \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_1\: unisim.vcomponents.LUT5
@@ -19542,152 +19553,130 @@ begin
       I0 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
       I1 => \^q\(14),
       I2 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
-      I3 => err_irq_reg_n_0,
-      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0\,
-      O => D(9)
+      I3 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(14),
+      I4 => \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0\,
+      O => D(8)
     );
-\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3\: unisim.vcomponents.LUT4
+\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(14),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
+      I0 => err_irq_reg_n_0,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\,
       I2 => \dmacr_i_reg_n_0_[14]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0\
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\,
+      O => \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[15]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(15),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(15),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(10)
-    );
-\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"EEAE"
-    )
-        port map (
-      I0 => \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0\,
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]\,
-      I2 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0\(0),
-      I3 => \^idle_reg_0\,
-      O => D(1)
-    );
-\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"F888"
-    )
-        port map (
-      I0 => \^q\(1),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(1),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0\
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(15),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(15),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(9)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[23]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(23),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
-      I2 => \dmacr_i_reg_n_0_[23]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(11)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(23),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
+      I2 => \dmacr_i_reg__0\(7),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(10)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[24]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(24),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(24),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[24]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(12)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(11)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[25]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(25),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(25),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[25]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(13)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(12)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[26]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(26),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(26),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[26]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(14)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(13)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[27]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(27),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(27),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[27]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(15)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(14)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[28]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(28),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(28),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[28]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(16)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(15)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[29]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(29),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(29),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[29]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(17)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(16)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[30]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \dmacr_i_reg_n_0_[30]\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(30),
       I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      I2 => \^q\(30),
+      I2 => \dmacr_i_reg_n_0_[30]\,
       I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
-      O => D(18)
+      O => D(17)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_2\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(31),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(31),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
       I2 => \dmacr_i_reg_n_0_[31]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
-      O => D(19)
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\,
+      O => D(18)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -19697,19 +19686,19 @@ begin
       I0 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
       I1 => \^q\(4),
       I2 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
-      I3 => \^dma_interr_reg_0\,
+      I3 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(4),
       I4 => \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0\,
-      O => D(2)
+      O => D(1)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(4),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
+      I0 => dma_interr_reg_n_0,
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\,
       I2 => \dmacr_i_reg_n_0_[4]\,
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\,
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\,
       O => \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0\
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[7]_i_1\: unisim.vcomponents.LUT4
@@ -19717,33 +19706,42 @@ begin
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(7),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(7),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(3)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(7),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(7),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(2)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[8]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(8),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(8),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(4)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(8),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(8),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(3)
     );
 \GEN_SYNC_READ.s_axi_lite_rdata[9]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"F888"
     )
         port map (
-      I0 => \^q\(9),
-      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
-      I2 => \^gen_reg_for_smpl.buffer_length_i_reg[22]_0\(9),
-      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\,
-      O => D(5)
+      I0 => \^gen_reg_for_smpl.buffer_address_i_reg[31]_0\(9),
+      I1 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\,
+      I2 => \^q\(9),
+      I3 => \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\,
+      O => D(4)
+    );
+dma_decerr_i_1: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => s2mm_smpl_decerr_set,
+      I1 => \^dma_decerr_reg_0\,
+      O => dma_decerr_i_1_n_0
     );
 dma_decerr_reg: unisim.vcomponents.FDRE
     generic map(
@@ -19752,9 +19750,19 @@ dma_decerr_reg: unisim.vcomponents.FDRE
         port map (
       C => s_axi_lite_aclk,
       CE => '1',
-      D => dma_decerr_reg_1,
+      D => dma_decerr_i_1_n_0,
       Q => \^dma_decerr_reg_0\,
       R => \dmacr_i_reg[4]_0\(0)
+    );
+dma_interr_i_1: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"FE"
+    )
+        port map (
+      I0 => smpl_dma_overflow,
+      I1 => dma_interr_reg_0,
+      I2 => dma_interr_reg_n_0,
+      O => dma_interr_i_1_n_0
     );
 dma_interr_reg: unisim.vcomponents.FDRE
     generic map(
@@ -19763,9 +19771,18 @@ dma_interr_reg: unisim.vcomponents.FDRE
         port map (
       C => s_axi_lite_aclk,
       CE => '1',
-      D => dma_interr_reg_1,
-      Q => \^dma_interr_reg_0\,
+      D => dma_interr_i_1_n_0,
+      Q => dma_interr_reg_n_0,
       R => \dmacr_i_reg[4]_0\(0)
+    );
+dma_slverr_i_1: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => s2mm_smpl_slverr_set,
+      I1 => \^dma_slverr_reg_0\,
+      O => dma_slverr_i_1_n_0
     );
 dma_slverr_reg: unisim.vcomponents.FDRE
     generic map(
@@ -19774,7 +19791,7 @@ dma_slverr_reg: unisim.vcomponents.FDRE
         port map (
       C => s_axi_lite_aclk,
       CE => '1',
-      D => dma_slverr_reg_1,
+      D => dma_slverr_i_1_n_0,
       Q => \^dma_slverr_reg_0\,
       R => \dmacr_i_reg[4]_0\(0)
     );
@@ -19786,7 +19803,7 @@ dma_slverr_reg: unisim.vcomponents.FDRE
       I0 => \dmacr_i[0]_i_2_n_0\,
       I1 => \^dma_decerr_reg_0\,
       I2 => \^dma_slverr_reg_0\,
-      I3 => \^dma_interr_reg_0\,
+      I3 => dma_interr_reg_n_0,
       O => \dmacr_i[0]_i_1_n_0\
     );
 \dmacr_i[0]_i_2\: unisim.vcomponents.LUT6
@@ -19964,7 +19981,7 @@ dma_slverr_reg: unisim.vcomponents.FDRE
       C => s_axi_lite_aclk,
       CE => E(0),
       D => s_axi_lite_wdata(23),
-      Q => \dmacr_i_reg_n_0_[23]\,
+      Q => \dmacr_i_reg__0\(7),
       R => SS(0)
     );
 \dmacr_i_reg[24]\: unisim.vcomponents.FDRE
@@ -20116,7 +20133,7 @@ error_d1_i_1: unisim.vcomponents.LUT3
       INIT => X"FE"
     )
         port map (
-      I0 => \^dma_interr_reg_0\,
+      I0 => dma_interr_reg_n_0,
       I1 => \^dma_slverr_reg_0\,
       I2 => \^dma_decerr_reg_0\,
       O => error_d1_i_1_n_0
@@ -20150,8 +20167,8 @@ idle_reg: unisim.vcomponents.FDRE
         port map (
       C => s_axi_lite_aclk,
       CE => '1',
-      D => idle_reg_1,
-      Q => \^idle_reg_0\,
+      D => idle_reg_0,
+      Q => idle,
       R => '0'
     );
 introut_i_1: unisim.vcomponents.LUT6
@@ -20242,7 +20259,7 @@ entity design_1_axi_dma_0_0_axi_dma_reset is
     soft_reset_clr : in STD_LOGIC;
     dest_rst : in STD_LOGIC;
     s2mm_stop : in STD_LOGIC;
-    sig_s_h_halt_reg : in STD_LOGIC
+    sig_rst2all_stop_request : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_reset : entity is "axi_dma_reset";
@@ -20260,7 +20277,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_reset is
   attribute equivalent_register_removal : string;
   attribute equivalent_register_removal of dm_s2mm_scndry_resetn : signal is "no";
   signal min_assert_sftrst : STD_LOGIC;
-  signal n_0_831 : STD_LOGIC;
+  signal n_0_859 : STD_LOGIC;
   signal \^out\ : STD_LOGIC;
   attribute RTL_KEEP of \out\ : signal is "true";
   attribute equivalent_register_removal of \out\ : signal is "no";
@@ -20277,8 +20294,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_reset is
   signal sft_rst_dly7 : STD_LOGIC;
   signal soft_reset_re : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \GEN_RESET_FOR_S2MM.s2mm_soft_reset_done_i_1\ : label is "soft_lutpair115";
-  attribute SOFT_HLUTNM of \GNE_SYNC_RESET.prmry_reset_out_n_i_1\ : label is "soft_lutpair115";
+  attribute SOFT_HLUTNM of \GEN_RESET_FOR_S2MM.s2mm_soft_reset_done_i_1\ : label is "soft_lutpair118";
+  attribute SOFT_HLUTNM of \GNE_SYNC_RESET.prmry_reset_out_n_i_1\ : label is "soft_lutpair118";
   attribute KEEP : string;
   attribute KEEP of \GNE_SYNC_RESET.prmry_reset_out_n_reg\ : label is "yes";
   attribute equivalent_register_removal of \GNE_SYNC_RESET.prmry_reset_out_n_reg\ : label is "no";
@@ -20288,6 +20305,14 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_reset is
   attribute equivalent_register_removal of \GNE_SYNC_RESET.scndry_resetn_reg\ : label is "no";
 begin
   \out\ <= \^out\;
+\FSM_sequential_smpl_cs[1]_i_1\: unisim.vcomponents.LUT1
+    generic map(
+      INIT => X"1"
+    )
+        port map (
+      I0 => \^out\,
+      O => \GNE_SYNC_RESET.scndry_resetn_reg_0\(0)
+    );
 \GEN_RESET_FOR_S2MM.s2mm_soft_reset_done_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"0040"
@@ -20298,15 +20323,6 @@ begin
       I2 => dest_rst,
       I3 => soft_reset_clr,
       O => \GNE_SYNC_RESET.min_assert_sftrst_reg_0\
-    );
-\GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_RESET/sig_s_h_halt_reg_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => s2mm_halt,
-      I1 => sig_s_h_halt_reg,
-      O => \GNE_SYNC_RESET.halt_i_reg_0\
     );
 \GNE_SYNC_RESET.halt_i_i_1\: unisim.vcomponents.LUT6
     generic map(
@@ -20506,6 +20522,15 @@ begin
       Q => sft_rst_dly7,
       R => s_soft_reset_i_re
     );
+\I_RESET/sig_s_h_halt_reg_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"E"
+    )
+        port map (
+      I0 => s2mm_halt,
+      I1 => sig_rst2all_stop_request,
+      O => \GNE_SYNC_RESET.halt_i_reg_0\
+    );
 assert_sftrst_d1_reg: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -20525,14 +20550,6 @@ dm_prmry_resetn_inst: unisim.vcomponents.LUT1
       I0 => dm_s2mm_scndry_resetn,
       O => \GNE_SYNC_RESET.s_soft_reset_i_reg_0\
     );
-\dmacr_i[4]_i_1\: unisim.vcomponents.LUT1
-    generic map(
-      INIT => X"1"
-    )
-        port map (
-      I0 => \^out\,
-      O => \GNE_SYNC_RESET.scndry_resetn_reg_0\(0)
-    );
 i_0: unisim.vcomponents.LUT1
     generic map(
       INIT => X"2"
@@ -20541,13 +20558,13 @@ i_0: unisim.vcomponents.LUT1
       I0 => '1',
       O => s2mm_sts_reset_out_n
     );
-i_831: unisim.vcomponents.LUT1
+i_859: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
       I0 => \^out\,
-      O => n_0_831
+      O => n_0_859
     );
 resetn_i: unisim.vcomponents.LUT3
     generic map(
@@ -20599,8 +20616,10 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if is
   port (
+    s2mm_smpl_slverr_set : out STD_LOGIC;
+    s2mm_smpl_decerr_set : out STD_LOGIC;
     \INDETERMINATE_BTT_MODE.s2mm_done_reg_0\ : out STD_LOGIC;
-    smpl_dma_overflow : out STD_LOGIC;
+    \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0\ : out STD_LOGIC;
     \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0\ : out STD_LOGIC;
     sts_received_i_reg_0 : out STD_LOGIC;
     m_axis_s2mm_sts_tready : out STD_LOGIC;
@@ -20611,15 +20630,12 @@ entity design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if is
     write_cmnd_cmb : out STD_LOGIC;
     s2mm_stop_i : out STD_LOGIC;
     \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\ : out STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0\ : out STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0\ : out STD_LOGIC;
+    smpl_dma_overflow : out STD_LOGIC;
     halted1 : in STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_done_reg_1\ : in STD_LOGIC;
+    s2mm_slverr_i : in STD_LOGIC;
     s_axi_lite_aclk : in STD_LOGIC;
     s2mm_decerr_i : in STD_LOGIC;
-    s2mm_slverr_i : in STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1\ : in STD_LOGIC;
+    \INDETERMINATE_BTT_MODE.s2mm_done_reg_1\ : in STD_LOGIC;
     s2mm_interr_i : in STD_LOGIC;
     \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1\ : in STD_LOGIC;
     sts_received_i_reg_1 : in STD_LOGIC;
@@ -20630,10 +20646,8 @@ entity design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if is
     Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     m_axis_s2mm_sts_tvalid_int : in STD_LOGIC;
     s_axi_lite_wdata : in STD_LOGIC_VECTOR ( 22 downto 0 );
-    dma_interr_reg : in STD_LOGIC;
-    dma_slverr_reg : in STD_LOGIC;
-    dma_decerr_reg : in STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\ : in STD_LOGIC_VECTOR ( 22 downto 0 )
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\ : in STD_LOGIC_VECTOR ( 22 downto 0 );
+    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if : entity is "axi_dma_s2mm_cmdsts_if";
@@ -20641,14 +20655,15 @@ end design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if is
   signal \^gen_hold_no_data.s_axis_s2mm_cmd_tvalid_reg_0\ : STD_LOGIC;
+  signal \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0\ : STD_LOGIC;
   signal \^indeterminate_btt_mode.s2mm_done_reg_0\ : STD_LOGIC;
-  signal \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0\ : STD_LOGIC;
+  signal \^indeterminate_btt_mode.s2mm_interr_i_reg_0\ : STD_LOGIC;
   signal \^m_axis_s2mm_sts_tready\ : STD_LOGIC;
-  signal s2mm_bytes_rcvd : STD_LOGIC_VECTOR ( 22 downto 0 );
+  signal s2mm_brcvd : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal s2mm_error_i_1_n_0 : STD_LOGIC;
   signal \^s2mm_error_reg_0\ : STD_LOGIC;
-  signal s2mm_smpl_decerr_set : STD_LOGIC;
-  signal s2mm_smpl_slverr_set : STD_LOGIC;
+  signal \^s2mm_smpl_decerr_set\ : STD_LOGIC;
+  signal \^s2mm_smpl_slverr_set\ : STD_LOGIC;
   signal \^smpl_dma_overflow\ : STD_LOGIC;
   signal \^sts_received_i_reg_0\ : STD_LOGIC;
   signal sts_tready_i_1_n_0 : STD_LOGIC;
@@ -20680,8 +20695,11 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if is
 begin
   \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0\ <= \^gen_hold_no_data.s_axis_s2mm_cmd_tvalid_reg_0\;
   \INDETERMINATE_BTT_MODE.s2mm_done_reg_0\ <= \^indeterminate_btt_mode.s2mm_done_reg_0\;
+  \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0\ <= \^indeterminate_btt_mode.s2mm_interr_i_reg_0\;
   m_axis_s2mm_sts_tready <= \^m_axis_s2mm_sts_tready\;
   s2mm_error_reg_0 <= \^s2mm_error_reg_0\;
+  s2mm_smpl_decerr_set <= \^s2mm_smpl_decerr_set\;
+  s2mm_smpl_slverr_set <= \^s2mm_smpl_slverr_set\;
   smpl_dma_overflow <= \^smpl_dma_overflow\;
   sts_received_i_reg_0 <= \^sts_received_i_reg_0\;
 \FSM_sequential_smpl_cs[0]_i_1\: unisim.vcomponents.LUT5
@@ -20696,7 +20714,7 @@ begin
       I4 => Q(0),
       O => D(0)
     );
-\FSM_sequential_smpl_cs[1]_i_2\: unisim.vcomponents.LUT6
+\FSM_sequential_smpl_cs[1]_i_3\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"0000010000030100"
     )
@@ -20747,7 +20765,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(0),
+      I0 => s2mm_brcvd(0),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(0),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(0)
@@ -20757,7 +20775,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(10),
+      I0 => s2mm_brcvd(10),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(10),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(10)
@@ -20767,7 +20785,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(11),
+      I0 => s2mm_brcvd(11),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(11),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(11)
@@ -20777,7 +20795,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(12),
+      I0 => s2mm_brcvd(12),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(12),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(12)
@@ -20787,7 +20805,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(13),
+      I0 => s2mm_brcvd(13),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(13),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(13)
@@ -20797,7 +20815,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(14),
+      I0 => s2mm_brcvd(14),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(14),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(14)
@@ -20807,7 +20825,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(15),
+      I0 => s2mm_brcvd(15),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(15),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(15)
@@ -20817,7 +20835,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(16),
+      I0 => s2mm_brcvd(16),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(16),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(16)
@@ -20827,7 +20845,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(17),
+      I0 => s2mm_brcvd(17),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(17),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(17)
@@ -20837,7 +20855,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(18),
+      I0 => s2mm_brcvd(18),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(18),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(18)
@@ -20847,7 +20865,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(19),
+      I0 => s2mm_brcvd(19),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(19),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(19)
@@ -20857,7 +20875,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(1),
+      I0 => s2mm_brcvd(1),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(1),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(1)
@@ -20867,7 +20885,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(20),
+      I0 => s2mm_brcvd(20),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(20),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(20)
@@ -20877,7 +20895,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(21),
+      I0 => s2mm_brcvd(21),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(21),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(21)
@@ -20887,7 +20905,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(22),
+      I0 => s2mm_brcvd(22),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(22),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(22)
@@ -20897,7 +20915,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(2),
+      I0 => s2mm_brcvd(2),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(2),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(2)
@@ -20907,7 +20925,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(3),
+      I0 => s2mm_brcvd(3),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(3),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(3)
@@ -20917,7 +20935,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(4),
+      I0 => s2mm_brcvd(4),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(4),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(4)
@@ -20927,7 +20945,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(5),
+      I0 => s2mm_brcvd(5),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(5),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(5)
@@ -20937,7 +20955,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(6),
+      I0 => s2mm_brcvd(6),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(6),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(6)
@@ -20947,7 +20965,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(7),
+      I0 => s2mm_brcvd(7),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(7),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(7)
@@ -20957,7 +20975,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(8),
+      I0 => s2mm_brcvd(8),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(8),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(8)
@@ -20967,7 +20985,7 @@ begin
       INIT => X"B8"
     )
         port map (
-      I0 => s2mm_bytes_rcvd(9),
+      I0 => s2mm_brcvd(9),
       I1 => \^indeterminate_btt_mode.s2mm_done_reg_0\,
       I2 => s_axi_lite_wdata(9),
       O => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(9)
@@ -20981,33 +20999,16 @@ begin
       I1 => soft_reset,
       O => s2mm_stop_i
     );
-\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_decerr_i_1\: unisim.vcomponents.LUT2
+\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"E"
+      INIT => X"FF04"
     )
         port map (
-      I0 => s2mm_smpl_decerr_set,
-      I1 => dma_decerr_reg,
-      O => \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0\
-    );
-\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_interr_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"FE"
-    )
-        port map (
-      I0 => \^smpl_dma_overflow\,
-      I1 => \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0\,
-      I2 => dma_interr_reg,
-      O => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\
-    );
-\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_slverr_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => s2mm_smpl_slverr_set,
-      I1 => dma_slverr_reg,
-      O => \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0\
+      I0 => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\(0),
+      I1 => m_axis_s2mm_sts_tvalid_int,
+      I2 => \^sts_received_i_reg_0\,
+      I3 => \^smpl_dma_overflow\,
+      O => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0\
     );
 \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\: unisim.vcomponents.FDRE
     generic map(
@@ -21016,7 +21017,7 @@ begin
         port map (
       C => s_axi_lite_aclk,
       CE => '1',
-      D => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1\,
+      D => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0\,
       Q => \^smpl_dma_overflow\,
       R => halted1
     );
@@ -21025,7 +21026,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(0),
-      Q => s2mm_bytes_rcvd(0),
+      Q => s2mm_brcvd(0),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[10]\: unisim.vcomponents.FDRE
@@ -21033,7 +21034,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(10),
-      Q => s2mm_bytes_rcvd(10),
+      Q => s2mm_brcvd(10),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[11]\: unisim.vcomponents.FDRE
@@ -21041,7 +21042,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(11),
-      Q => s2mm_bytes_rcvd(11),
+      Q => s2mm_brcvd(11),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[12]\: unisim.vcomponents.FDRE
@@ -21049,7 +21050,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(12),
-      Q => s2mm_bytes_rcvd(12),
+      Q => s2mm_brcvd(12),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[13]\: unisim.vcomponents.FDRE
@@ -21057,7 +21058,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(13),
-      Q => s2mm_bytes_rcvd(13),
+      Q => s2mm_brcvd(13),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[14]\: unisim.vcomponents.FDRE
@@ -21065,7 +21066,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(14),
-      Q => s2mm_bytes_rcvd(14),
+      Q => s2mm_brcvd(14),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[15]\: unisim.vcomponents.FDRE
@@ -21073,7 +21074,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(15),
-      Q => s2mm_bytes_rcvd(15),
+      Q => s2mm_brcvd(15),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[16]\: unisim.vcomponents.FDRE
@@ -21081,7 +21082,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(16),
-      Q => s2mm_bytes_rcvd(16),
+      Q => s2mm_brcvd(16),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[17]\: unisim.vcomponents.FDRE
@@ -21089,7 +21090,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(17),
-      Q => s2mm_bytes_rcvd(17),
+      Q => s2mm_brcvd(17),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[18]\: unisim.vcomponents.FDRE
@@ -21097,7 +21098,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(18),
-      Q => s2mm_bytes_rcvd(18),
+      Q => s2mm_brcvd(18),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[19]\: unisim.vcomponents.FDRE
@@ -21105,7 +21106,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(19),
-      Q => s2mm_bytes_rcvd(19),
+      Q => s2mm_brcvd(19),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[1]\: unisim.vcomponents.FDRE
@@ -21113,7 +21114,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(1),
-      Q => s2mm_bytes_rcvd(1),
+      Q => s2mm_brcvd(1),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[20]\: unisim.vcomponents.FDRE
@@ -21121,7 +21122,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(20),
-      Q => s2mm_bytes_rcvd(20),
+      Q => s2mm_brcvd(20),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[21]\: unisim.vcomponents.FDRE
@@ -21129,7 +21130,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(21),
-      Q => s2mm_bytes_rcvd(21),
+      Q => s2mm_brcvd(21),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\: unisim.vcomponents.FDRE
@@ -21137,7 +21138,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(22),
-      Q => s2mm_bytes_rcvd(22),
+      Q => s2mm_brcvd(22),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[2]\: unisim.vcomponents.FDRE
@@ -21145,7 +21146,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(2),
-      Q => s2mm_bytes_rcvd(2),
+      Q => s2mm_brcvd(2),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[3]\: unisim.vcomponents.FDRE
@@ -21153,7 +21154,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(3),
-      Q => s2mm_bytes_rcvd(3),
+      Q => s2mm_brcvd(3),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[4]\: unisim.vcomponents.FDRE
@@ -21161,7 +21162,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(4),
-      Q => s2mm_bytes_rcvd(4),
+      Q => s2mm_brcvd(4),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[5]\: unisim.vcomponents.FDRE
@@ -21169,7 +21170,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(5),
-      Q => s2mm_bytes_rcvd(5),
+      Q => s2mm_brcvd(5),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[6]\: unisim.vcomponents.FDRE
@@ -21177,7 +21178,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(6),
-      Q => s2mm_bytes_rcvd(6),
+      Q => s2mm_brcvd(6),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[7]\: unisim.vcomponents.FDRE
@@ -21185,7 +21186,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(7),
-      Q => s2mm_bytes_rcvd(7),
+      Q => s2mm_brcvd(7),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[8]\: unisim.vcomponents.FDRE
@@ -21193,7 +21194,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(8),
-      Q => s2mm_bytes_rcvd(8),
+      Q => s2mm_brcvd(8),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[9]\: unisim.vcomponents.FDRE
@@ -21201,7 +21202,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(9),
-      Q => s2mm_bytes_rcvd(9),
+      Q => s2mm_brcvd(9),
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg\: unisim.vcomponents.FDRE
@@ -21212,7 +21213,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => s2mm_decerr_i,
-      Q => s2mm_smpl_decerr_set,
+      Q => \^s2mm_smpl_decerr_set\,
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_done_reg\: unisim.vcomponents.FDRE
@@ -21231,7 +21232,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => s2mm_interr_i,
-      Q => \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0\,
+      Q => \^indeterminate_btt_mode.s2mm_interr_i_reg_0\,
       R => halted1
     );
 \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg\: unisim.vcomponents.FDRE
@@ -21242,7 +21243,7 @@ begin
       C => s_axi_lite_aclk,
       CE => '1',
       D => s2mm_slverr_i,
-      Q => s2mm_smpl_slverr_set,
+      Q => \^s2mm_smpl_slverr_set\,
       R => halted1
     );
 cmnds_queued_i_1: unisim.vcomponents.LUT6
@@ -21263,9 +21264,9 @@ s2mm_error_i_1: unisim.vcomponents.LUT5
       INIT => X"FFFFFFFE"
     )
         port map (
-      I0 => s2mm_smpl_slverr_set,
-      I1 => s2mm_smpl_decerr_set,
-      I2 => \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0\,
+      I0 => \^s2mm_smpl_slverr_set\,
+      I1 => \^s2mm_smpl_decerr_set\,
+      I2 => \^indeterminate_btt_mode.s2mm_interr_i_reg_0\,
       I3 => \^smpl_dma_overflow\,
       I4 => \^s2mm_error_reg_0\,
       O => s2mm_error_i_1_n_0
@@ -21331,7 +21332,7 @@ entity design_1_axi_dma_0_0_axi_dma_s2mm_sts_mngr is
     soft_reset : in STD_LOGIC;
     s2mm_sts_received_clr : in STD_LOGIC;
     \out\ : in STD_LOGIC;
-    idle_reg : in STD_LOGIC
+    idle : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_s2mm_sts_mngr : entity is "axi_dma_s2mm_sts_mngr";
@@ -21384,7 +21385,7 @@ idle_i_1: unisim.vcomponents.LUT6
       I0 => s2mm_halted_set,
       I1 => \out\,
       I2 => s2mm_dmacr(0),
-      I3 => idle_reg,
+      I3 => idle,
       I4 => all_is_idle_d1,
       I5 => s2mm_all_idle,
       O => s2mm_halted_set_reg_0
@@ -21445,7 +21446,7 @@ entity design_1_axi_dma_0_0_axi_dma_smple_sm is
 end design_1_axi_dma_0_0_axi_dma_smple_sm;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_smple_sm is
-  signal \FSM_sequential_smpl_cs[1]_i_1_n_0\ : STD_LOGIC;
+  signal \FSM_sequential_smpl_cs[1]_i_2_n_0\ : STD_LOGIC;
   signal \GEN_CMD_BTT_LESS_23.cmnd_data[33]_i_1_n_0\ : STD_LOGIC;
   signal \^gen_cmd_btt_less_23.cmnd_data_reg[66]_0\ : STD_LOGIC_VECTOR ( 56 downto 0 );
   signal \^q\ : STD_LOGIC_VECTOR ( 1 downto 0 );
@@ -21462,7 +21463,7 @@ begin
   cmnds_queued <= \^cmnds_queued\;
   s2mm_cmnd_wr <= \^s2mm_cmnd_wr\;
   s2mm_sts_received_clr <= \^s2mm_sts_received_clr\;
-\FSM_sequential_smpl_cs[1]_i_1\: unisim.vcomponents.LUT6
+\FSM_sequential_smpl_cs[1]_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"6667666666666666"
     )
@@ -21473,7 +21474,7 @@ begin
       I3 => \^cmnds_queued\,
       I4 => s2mm_dmacr(0),
       I5 => s2mm_length_wren,
-      O => \FSM_sequential_smpl_cs[1]_i_1_n_0\
+      O => \FSM_sequential_smpl_cs[1]_i_2_n_0\
     );
 \FSM_sequential_smpl_cs_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -21481,7 +21482,7 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \FSM_sequential_smpl_cs[1]_i_1_n_0\,
+      CE => \FSM_sequential_smpl_cs[1]_i_2_n_0\,
       D => D(0),
       Q => \^q\(0),
       R => halted1
@@ -21492,7 +21493,7 @@ begin
     )
         port map (
       C => s_axi_lite_aclk,
-      CE => \FSM_sequential_smpl_cs[1]_i_1_n_0\,
+      CE => \FSM_sequential_smpl_cs[1]_i_2_n_0\,
       D => D(1),
       Q => \^q\(1),
       R => halted1
@@ -21984,7 +21985,7 @@ begin
       I2 => \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg\,
       O => \GEN_CMD_BTT_LESS_23.cmnd_wr_i_reg_0\
     );
-all_is_idle_d1_i_1: unisim.vcomponents.LUT6
+\GNE_SYNC_RESET.sft_rst_dly1_i_2\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"00000000000000F7"
     )
@@ -22543,10 +22544,10 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
   signal \gwdc.wr_data_count_i[2]_i_2_n_0\ : STD_LOGIC;
   signal \gwdc.wr_data_count_i[4]_i_2_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[0]_i_1__1\ : label is "soft_lutpair33";
-  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__1\ : label is "soft_lutpair33";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__1\ : label is "soft_lutpair34";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__0\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \count_value_i[0]_i_1__1\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__1\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__1\ : label is "soft_lutpair36";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__0\ : label is "soft_lutpair36";
 begin
   Q(3 downto 0) <= \^q\(3 downto 0);
   enb <= \^enb\;
@@ -22800,14 +22801,14 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
   signal going_empty1 : STD_LOGIC;
   signal leaving_empty0 : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[1]_i_1\ : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of \count_value_i[2]_i_1\ : label is "soft_lutpair38";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1\ : label is "soft_lutpair36";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1\ : label is "soft_lutpair36";
-  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5\ : label is "soft_lutpair37";
-  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6\ : label is "soft_lutpair39";
-  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.ram_empty_i_i_2\ : label is "soft_lutpair37";
-  attribute SOFT_HLUTNM of \gwdc.wr_data_count_i[4]_i_3\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \count_value_i[1]_i_1\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \count_value_i[2]_i_1\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1\ : label is "soft_lutpair38";
+  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6\ : label is "soft_lutpair41";
+  attribute SOFT_HLUTNM of \gen_pntr_flags_cc.ram_empty_i_i_2\ : label is "soft_lutpair39";
+  attribute SOFT_HLUTNM of \gwdc.wr_data_count_i[4]_i_3\ : label is "soft_lutpair41";
 begin
   \count_value_i_reg[4]_0\(4 downto 0) <= \^count_value_i_reg[4]_0\(4 downto 0);
 \count_value_i[0]_i_1\: unisim.vcomponents.LUT1
@@ -23041,8 +23042,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized3
   signal \count_value_i[2]_i_1__2_n_0\ : STD_LOGIC;
   signal \count_value_i[3]_i_1__2_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__2\ : label is "soft_lutpair35";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__2\ : label is "soft_lutpair35";
+  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__2\ : label is "soft_lutpair37";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__2\ : label is "soft_lutpair37";
 begin
   Q(3 downto 0) <= \^q\(3 downto 0);
 \count_value_i[0]_i_1__2\: unisim.vcomponents.LUT4
@@ -23156,8 +23157,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized3
   signal \count_value_i[2]_i_1__0_n_0\ : STD_LOGIC;
   signal \count_value_i[3]_i_1__0_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__0\ : label is "soft_lutpair40";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__0\ : label is "soft_lutpair40";
+  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__0\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__0\ : label is "soft_lutpair42";
 begin
   Q(3 downto 0) <= \^q\(3 downto 0);
 \count_value_i[0]_i_1__0\: unisim.vcomponents.LUT1
@@ -23249,17 +23250,17 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6\ is
   port (
-    Q : out STD_LOGIC_VECTOR ( 6 downto 0 );
+    Q : out STD_LOGIC_VECTOR ( 7 downto 0 );
     leaving_empty0 : out STD_LOGIC;
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
-    enb : out STD_LOGIC;
-    \count_value_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    \count_value_i_reg[0]_0\ : in STD_LOGIC;
+    \count_value_i_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     rd_en : in STD_LOGIC;
     ram_empty_i : in STD_LOGIC;
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2\ : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
+    ram_wr_en_pf : in STD_LOGIC;
     clr_full : in STD_LOGIC;
     \count_value_i_reg[0]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     wr_clk : in STD_LOGIC
@@ -23269,7 +23270,7 @@ entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6\ is
 end \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6\ is
-  signal \^q\ : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal \^q\ : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \count_value_i[0]_i_1__1_n_0\ : STD_LOGIC;
   signal \count_value_i[1]_i_1__1_n_0\ : STD_LOGIC;
   signal \count_value_i[2]_i_1__1_n_0\ : STD_LOGIC;
@@ -23278,7 +23279,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
   signal \count_value_i[5]_i_1__1_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_1__1_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_2__1_n_0\ : STD_LOGIC;
-  signal \^enb\ : STD_LOGIC;
+  signal \count_value_i[7]_i_1__1_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_2__1_n_0\ : STD_LOGIC;
   signal \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0\ : STD_LOGIC;
   signal \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0\ : STD_LOGIC;
   signal \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0\ : STD_LOGIC;
@@ -23286,13 +23288,12 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
   signal going_full1 : STD_LOGIC;
   signal \^leaving_empty0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[0]_i_1__1\ : label is "soft_lutpair22";
-  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__1\ : label is "soft_lutpair22";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__1\ : label is "soft_lutpair23";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__1\ : label is "soft_lutpair23";
+  attribute SOFT_HLUTNM of \count_value_i[0]_i_1__1\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__1\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__1\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__1\ : label is "soft_lutpair25";
 begin
-  Q(6 downto 0) <= \^q\(6 downto 0);
-  enb <= \^enb\;
+  Q(7 downto 0) <= \^q\(7 downto 0);
   leaving_empty0 <= \^leaving_empty0\;
 \count_value_i[0]_i_1__1\: unisim.vcomponents.LUT4
     generic map(
@@ -23300,8 +23301,8 @@ begin
     )
         port map (
       I0 => rd_en,
-      I1 => \count_value_i_reg[0]_0\(0),
-      I2 => \count_value_i_reg[0]_0\(1),
+      I1 => \count_value_i_reg[1]_0\(0),
+      I2 => \count_value_i_reg[1]_0\(1),
       I3 => \^q\(0),
       O => \count_value_i[0]_i_1__1_n_0\
     );
@@ -23310,8 +23311,8 @@ begin
       INIT => X"02FFFD00"
     )
         port map (
-      I0 => \count_value_i_reg[0]_0\(1),
-      I1 => \count_value_i_reg[0]_0\(0),
+      I0 => \count_value_i_reg[1]_0\(1),
+      I1 => \count_value_i_reg[1]_0\(0),
       I2 => rd_en,
       I3 => \^q\(0),
       I4 => \^q\(1),
@@ -23381,12 +23382,36 @@ begin
     )
         port map (
       I0 => \^q\(1),
-      I1 => \count_value_i_reg[0]_0\(1),
-      I2 => \count_value_i_reg[0]_0\(0),
+      I1 => \count_value_i_reg[1]_0\(1),
+      I2 => \count_value_i_reg[1]_0\(0),
       I3 => rd_en,
       I4 => ram_empty_i,
       I5 => \^q\(0),
       O => \count_value_i[6]_i_2__1_n_0\
+    );
+\count_value_i[7]_i_1__1\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F80"
+    )
+        port map (
+      I0 => \^q\(5),
+      I1 => \count_value_i[7]_i_2__1_n_0\,
+      I2 => \^q\(6),
+      I3 => \^q\(7),
+      O => \count_value_i[7]_i_1__1_n_0\
+    );
+\count_value_i[7]_i_2__1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"8000000000000000"
+    )
+        port map (
+      I0 => \^q\(4),
+      I1 => \^q\(2),
+      I2 => \^q\(0),
+      I3 => \count_value_i_reg[0]_0\,
+      I4 => \^q\(1),
+      I5 => \^q\(3),
+      O => \count_value_i[7]_i_2__1_n_0\
     );
 \count_value_i_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -23394,7 +23419,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[0]_i_1__1_n_0\,
       Q => \^q\(0),
       R => \count_value_i_reg[0]_1\(0)
@@ -23405,7 +23430,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[1]_i_1__1_n_0\,
       Q => \^q\(1),
       R => \count_value_i_reg[0]_1\(0)
@@ -23416,7 +23441,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[2]_i_1__1_n_0\,
       Q => \^q\(2),
       R => \count_value_i_reg[0]_1\(0)
@@ -23427,7 +23452,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[3]_i_1__1_n_0\,
       Q => \^q\(3),
       R => \count_value_i_reg[0]_1\(0)
@@ -23438,7 +23463,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[4]_i_1__1_n_0\,
       Q => \^q\(4),
       R => \count_value_i_reg[0]_1\(0)
@@ -23449,7 +23474,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[5]_i_1__1_n_0\,
       Q => \^q\(5),
       R => \count_value_i_reg[0]_1\(0)
@@ -23460,9 +23485,20 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => \^enb\,
+      CE => \count_value_i_reg[0]_0\,
       D => \count_value_i[6]_i_1__1_n_0\,
       Q => \^q\(6),
+      R => \count_value_i_reg[0]_1\(0)
+    );
+\count_value_i_reg[7]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => wr_clk,
+      CE => \count_value_i_reg[0]_0\,
+      D => \count_value_i[7]_i_1__1_n_0\,
+      Q => \^q\(7),
       R => \count_value_i_reg[0]_1\(0)
     );
 \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_1\: unisim.vcomponents.LUT6
@@ -23471,33 +23507,37 @@ begin
     )
         port map (
       I0 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2\,
-      I1 => \^enb\,
+      I1 => \count_value_i_reg[0]_0\,
       I2 => \^leaving_empty0\,
       I3 => going_full1,
-      I4 => E(0),
+      I4 => ram_wr_en_pf,
       I5 => clr_full,
       O => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\
     );
-\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_2\: unisim.vcomponents.LUT4
+\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"9000"
+      INIT => X"9009000000000000"
     )
         port map (
-      I0 => \^q\(6),
-      I1 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(6),
-      I2 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0\,
-      I3 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0\,
+      I0 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(7),
+      I1 => \^q\(7),
+      I2 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(6),
+      I3 => \^q\(6),
+      I4 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0\,
+      I5 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0\,
       O => \^leaving_empty0\
     );
-\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_3\: unisim.vcomponents.LUT4
+\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_3\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"9000"
+      INIT => X"9009000000000000"
     )
         port map (
-      I0 => \^q\(6),
-      I1 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(6),
-      I2 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0\,
-      I3 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0\,
+      I0 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(7),
+      I1 => \^q\(7),
+      I2 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(6),
+      I3 => \^q\(6),
+      I4 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0\,
+      I5 => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0\,
       O => going_full1
     );
 \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5\: unisim.vcomponents.LUT6
@@ -23552,17 +23592,6 @@ begin
       I5 => \^q\(1),
       O => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0\
     );
-\gen_sdpram.xpm_memory_base_inst_i_2\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"00FD"
-    )
-        port map (
-      I0 => \count_value_i_reg[0]_0\(1),
-      I1 => \count_value_i_reg[0]_0\(0),
-      I2 => rd_en,
-      I3 => ram_empty_i,
-      O => \^enb\
-    );
 end STRUCTURE;
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
@@ -23571,16 +23600,16 @@ use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3\ is
   port (
     ram_empty_i0 : out STD_LOGIC;
-    Q : out STD_LOGIC_VECTOR ( 6 downto 0 );
-    enb : in STD_LOGIC;
+    Q : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    \gen_pntr_flags_cc.ram_empty_i_reg\ : in STD_LOGIC;
     leaving_empty0 : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
+    ram_wr_en_pf : in STD_LOGIC;
     ram_empty_i : in STD_LOGIC;
     wr_en : in STD_LOGIC;
     \count_value_i_reg[5]_0\ : in STD_LOGIC;
-    \count_value_i_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \count_value_i_reg[7]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     rst_d1 : in STD_LOGIC;
-    \gen_pntr_flags_cc.ram_empty_i_reg\ : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    \gen_pntr_flags_cc.ram_empty_i_reg_0\ : in STD_LOGIC_VECTOR ( 7 downto 0 );
     wr_clk : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
@@ -23588,7 +23617,7 @@ entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3\ is
 end \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3\ is
-  signal \^q\ : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal \^q\ : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \count_value_i[0]_i_1_n_0\ : STD_LOGIC;
   signal \count_value_i[1]_i_1_n_0\ : STD_LOGIC;
   signal \count_value_i[2]_i_1_n_0\ : STD_LOGIC;
@@ -23597,16 +23626,18 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
   signal \count_value_i[5]_i_1__0_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_1__0_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_2__0_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_1__0_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_2__0_n_0\ : STD_LOGIC;
   signal \gen_pntr_flags_cc.ram_empty_i_i_3_n_0\ : STD_LOGIC;
   signal \gen_pntr_flags_cc.ram_empty_i_i_4_n_0\ : STD_LOGIC;
   signal going_empty1 : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[1]_i_1\ : label is "soft_lutpair26";
-  attribute SOFT_HLUTNM of \count_value_i[2]_i_1\ : label is "soft_lutpair26";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1\ : label is "soft_lutpair25";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1\ : label is "soft_lutpair25";
+  attribute SOFT_HLUTNM of \count_value_i[1]_i_1\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \count_value_i[2]_i_1\ : label is "soft_lutpair28";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1\ : label is "soft_lutpair27";
 begin
-  Q(6 downto 0) <= \^q\(6 downto 0);
+  Q(7 downto 0) <= \^q\(7 downto 0);
 \count_value_i[0]_i_1\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
@@ -23690,10 +23721,34 @@ begin
       I0 => \^q\(1),
       I1 => wr_en,
       I2 => \count_value_i_reg[5]_0\,
-      I3 => \count_value_i_reg[6]_0\(0),
+      I3 => \count_value_i_reg[7]_0\(0),
       I4 => rst_d1,
       I5 => \^q\(0),
       O => \count_value_i[6]_i_2__0_n_0\
+    );
+\count_value_i[7]_i_1__0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F80"
+    )
+        port map (
+      I0 => \^q\(5),
+      I1 => \count_value_i[7]_i_2__0_n_0\,
+      I2 => \^q\(6),
+      I3 => \^q\(7),
+      O => \count_value_i[7]_i_1__0_n_0\
+    );
+\count_value_i[7]_i_2__0\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"8000000000000000"
+    )
+        port map (
+      I0 => \^q\(4),
+      I1 => \^q\(2),
+      I2 => \^q\(0),
+      I3 => ram_wr_en_pf,
+      I4 => \^q\(1),
+      I5 => \^q\(3),
+      O => \count_value_i[7]_i_2__0_n_0\
     );
 \count_value_i_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -23701,10 +23756,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[0]_i_1_n_0\,
       Q => \^q\(0),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[1]\: unisim.vcomponents.FDRE
     generic map(
@@ -23712,10 +23767,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[1]_i_1_n_0\,
       Q => \^q\(1),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[2]\: unisim.vcomponents.FDRE
     generic map(
@@ -23723,10 +23778,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[2]_i_1_n_0\,
       Q => \^q\(2),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[3]\: unisim.vcomponents.FDRE
     generic map(
@@ -23734,10 +23789,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[3]_i_1_n_0\,
       Q => \^q\(3),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[4]\: unisim.vcomponents.FDRE
     generic map(
@@ -23745,10 +23800,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[4]_i_1_n_0\,
       Q => \^q\(4),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[5]\: unisim.vcomponents.FDRE
     generic map(
@@ -23756,10 +23811,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[5]_i_1__0_n_0\,
       Q => \^q\(5),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
     );
 \count_value_i_reg[6]\: unisim.vcomponents.FDRE
     generic map(
@@ -23767,32 +23822,45 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[6]_i_1__0_n_0\,
       Q => \^q\(6),
-      R => \count_value_i_reg[6]_0\(0)
+      R => \count_value_i_reg[7]_0\(0)
+    );
+\count_value_i_reg[7]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => wr_clk,
+      CE => ram_wr_en_pf,
+      D => \count_value_i[7]_i_1__0_n_0\,
+      Q => \^q\(7),
+      R => \count_value_i_reg[7]_0\(0)
     );
 \gen_pntr_flags_cc.ram_empty_i_i_1\: unisim.vcomponents.LUT5
     generic map(
       INIT => X"0FFF0088"
     )
         port map (
-      I0 => enb,
+      I0 => \gen_pntr_flags_cc.ram_empty_i_reg\,
       I1 => going_empty1,
       I2 => leaving_empty0,
-      I3 => E(0),
+      I3 => ram_wr_en_pf,
       I4 => ram_empty_i,
       O => ram_empty_i0
     );
-\gen_pntr_flags_cc.ram_empty_i_i_2\: unisim.vcomponents.LUT4
+\gen_pntr_flags_cc.ram_empty_i_i_2\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"9000"
+      INIT => X"9009000000000000"
     )
         port map (
-      I0 => \^q\(6),
-      I1 => \gen_pntr_flags_cc.ram_empty_i_reg\(6),
-      I2 => \gen_pntr_flags_cc.ram_empty_i_i_3_n_0\,
-      I3 => \gen_pntr_flags_cc.ram_empty_i_i_4_n_0\,
+      I0 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(7),
+      I1 => \^q\(7),
+      I2 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(6),
+      I3 => \^q\(6),
+      I4 => \gen_pntr_flags_cc.ram_empty_i_i_3_n_0\,
+      I5 => \gen_pntr_flags_cc.ram_empty_i_i_4_n_0\,
       O => going_empty1
     );
 \gen_pntr_flags_cc.ram_empty_i_i_3\: unisim.vcomponents.LUT6
@@ -23801,10 +23869,10 @@ begin
     )
         port map (
       I0 => \^q\(3),
-      I1 => \gen_pntr_flags_cc.ram_empty_i_reg\(3),
-      I2 => \gen_pntr_flags_cc.ram_empty_i_reg\(5),
+      I1 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(3),
+      I2 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(5),
       I3 => \^q\(5),
-      I4 => \gen_pntr_flags_cc.ram_empty_i_reg\(4),
+      I4 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(4),
       I5 => \^q\(4),
       O => \gen_pntr_flags_cc.ram_empty_i_i_3_n_0\
     );
@@ -23814,10 +23882,10 @@ begin
     )
         port map (
       I0 => \^q\(0),
-      I1 => \gen_pntr_flags_cc.ram_empty_i_reg\(0),
-      I2 => \gen_pntr_flags_cc.ram_empty_i_reg\(2),
+      I1 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(0),
+      I2 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(2),
       I3 => \^q\(2),
-      I4 => \gen_pntr_flags_cc.ram_empty_i_reg\(1),
+      I4 => \gen_pntr_flags_cc.ram_empty_i_reg_0\(1),
       I5 => \^q\(1),
       O => \gen_pntr_flags_cc.ram_empty_i_i_4_n_0\
     );
@@ -23828,12 +23896,12 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7\ is
   port (
-    Q : out STD_LOGIC_VECTOR ( 6 downto 0 );
-    \count_value_i_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    Q : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    \FSM_sequential_gen_fwft.curr_fwft_state_reg[1]\ : out STD_LOGIC;
+    \count_value_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     rd_en : in STD_LOGIC;
     ram_empty_i : in STD_LOGIC;
-    \count_value_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \count_value_i_reg[0]_1\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     wr_clk : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
@@ -23841,7 +23909,8 @@ entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7\ is
 end \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7\ is
-  signal \^q\ : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\ : STD_LOGIC;
+  signal \^q\ : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \count_value_i[0]_i_1__2_n_0\ : STD_LOGIC;
   signal \count_value_i[1]_i_1__2_n_0\ : STD_LOGIC;
   signal \count_value_i[2]_i_1__2_n_0\ : STD_LOGIC;
@@ -23850,19 +23919,22 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
   signal \count_value_i[5]_i_1__2_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_1__2_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_2__2_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_1__2_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_2__2_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__2\ : label is "soft_lutpair24";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__2\ : label is "soft_lutpair24";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__2\ : label is "soft_lutpair26";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__2\ : label is "soft_lutpair26";
 begin
-  Q(6 downto 0) <= \^q\(6 downto 0);
+  \FSM_sequential_gen_fwft.curr_fwft_state_reg[1]\ <= \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\;
+  Q(7 downto 0) <= \^q\(7 downto 0);
 \count_value_i[0]_i_1__2\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"10EF"
     )
         port map (
       I0 => rd_en,
-      I1 => \count_value_i_reg[1]_0\(0),
-      I2 => \count_value_i_reg[1]_0\(1),
+      I1 => \count_value_i_reg[0]_0\(0),
+      I2 => \count_value_i_reg[0]_0\(1),
       I3 => \^q\(0),
       O => \count_value_i[0]_i_1__2_n_0\
     );
@@ -23871,8 +23943,8 @@ begin
       INIT => X"02FFFD00"
     )
         port map (
-      I0 => \count_value_i_reg[1]_0\(1),
-      I1 => \count_value_i_reg[1]_0\(0),
+      I0 => \count_value_i_reg[0]_0\(1),
+      I1 => \count_value_i_reg[0]_0\(0),
       I2 => rd_en,
       I3 => \^q\(0),
       I4 => \^q\(1),
@@ -23942,12 +24014,36 @@ begin
     )
         port map (
       I0 => \^q\(1),
-      I1 => \count_value_i_reg[1]_0\(1),
-      I2 => \count_value_i_reg[1]_0\(0),
+      I1 => \count_value_i_reg[0]_0\(1),
+      I2 => \count_value_i_reg[0]_0\(0),
       I3 => rd_en,
       I4 => ram_empty_i,
       I5 => \^q\(0),
       O => \count_value_i[6]_i_2__2_n_0\
+    );
+\count_value_i[7]_i_1__2\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F80"
+    )
+        port map (
+      I0 => \^q\(5),
+      I1 => \count_value_i[7]_i_2__2_n_0\,
+      I2 => \^q\(6),
+      I3 => \^q\(7),
+      O => \count_value_i[7]_i_1__2_n_0\
+    );
+\count_value_i[7]_i_2__2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"8000000000000000"
+    )
+        port map (
+      I0 => \^q\(4),
+      I1 => \^q\(2),
+      I2 => \^q\(0),
+      I3 => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
+      I4 => \^q\(1),
+      I5 => \^q\(3),
+      O => \count_value_i[7]_i_2__2_n_0\
     );
 \count_value_i_reg[0]\: unisim.vcomponents.FDSE
     generic map(
@@ -23955,10 +24051,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[0]_i_1__2_n_0\,
       Q => \^q\(0),
-      S => \count_value_i_reg[0]_0\(0)
+      S => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[1]\: unisim.vcomponents.FDRE
     generic map(
@@ -23966,10 +24062,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[1]_i_1__2_n_0\,
       Q => \^q\(1),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[2]\: unisim.vcomponents.FDRE
     generic map(
@@ -23977,10 +24073,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[2]_i_1__2_n_0\,
       Q => \^q\(2),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[3]\: unisim.vcomponents.FDRE
     generic map(
@@ -23988,10 +24084,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[3]_i_1__2_n_0\,
       Q => \^q\(3),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[4]\: unisim.vcomponents.FDRE
     generic map(
@@ -23999,10 +24095,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[4]_i_1__2_n_0\,
       Q => \^q\(4),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[5]\: unisim.vcomponents.FDRE
     generic map(
@@ -24010,10 +24106,10 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[5]_i_1__2_n_0\,
       Q => \^q\(5),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
     );
 \count_value_i_reg[6]\: unisim.vcomponents.FDRE
     generic map(
@@ -24021,10 +24117,32 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
       D => \count_value_i[6]_i_1__2_n_0\,
       Q => \^q\(6),
-      R => \count_value_i_reg[0]_0\(0)
+      R => \count_value_i_reg[0]_1\(0)
+    );
+\count_value_i_reg[7]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => wr_clk,
+      CE => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\,
+      D => \count_value_i[7]_i_1__2_n_0\,
+      Q => \^q\(7),
+      R => \count_value_i_reg[0]_1\(0)
+    );
+\gen_sdpram.xpm_memory_base_inst_i_2\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"00FD"
+    )
+        port map (
+      I0 => \count_value_i_reg[0]_0\(1),
+      I1 => \count_value_i_reg[0]_0\(0),
+      I2 => rd_en,
+      I3 => ram_empty_i,
+      O => \^fsm_sequential_gen_fwft.curr_fwft_state_reg[1]\
     );
 end STRUCTURE;
 library IEEE;
@@ -24033,12 +24151,12 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4\ is
   port (
-    Q : out STD_LOGIC_VECTOR ( 6 downto 0 );
+    Q : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    ram_wr_en_pf : in STD_LOGIC;
     wr_en : in STD_LOGIC;
     \count_value_i_reg[5]_0\ : in STD_LOGIC;
     \count_value_i_reg[0]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     rst_d1 : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
     wr_clk : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
@@ -24046,7 +24164,7 @@ entity \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4\ is
 end \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4\ is
-  signal \^q\ : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal \^q\ : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \count_value_i[0]_i_1__0_n_0\ : STD_LOGIC;
   signal \count_value_i[1]_i_1__0_n_0\ : STD_LOGIC;
   signal \count_value_i[2]_i_1__0_n_0\ : STD_LOGIC;
@@ -24055,13 +24173,15 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
   signal \count_value_i[5]_i_1_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_1_n_0\ : STD_LOGIC;
   signal \count_value_i[6]_i_2_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_1_n_0\ : STD_LOGIC;
+  signal \count_value_i[7]_i_2_n_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__0\ : label is "soft_lutpair28";
-  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__0\ : label is "soft_lutpair28";
-  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__0\ : label is "soft_lutpair27";
-  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__0\ : label is "soft_lutpair27";
+  attribute SOFT_HLUTNM of \count_value_i[1]_i_1__0\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \count_value_i[2]_i_1__0\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \count_value_i[3]_i_1__0\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \count_value_i[4]_i_1__0\ : label is "soft_lutpair29";
 begin
-  Q(6 downto 0) <= \^q\(6 downto 0);
+  Q(7 downto 0) <= \^q\(7 downto 0);
 \count_value_i[0]_i_1__0\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
@@ -24150,13 +24270,37 @@ begin
       I5 => \^q\(0),
       O => \count_value_i[6]_i_2_n_0\
     );
+\count_value_i[7]_i_1\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"7F80"
+    )
+        port map (
+      I0 => \^q\(5),
+      I1 => \count_value_i[7]_i_2_n_0\,
+      I2 => \^q\(6),
+      I3 => \^q\(7),
+      O => \count_value_i[7]_i_1_n_0\
+    );
+\count_value_i[7]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"8000000000000000"
+    )
+        port map (
+      I0 => \^q\(4),
+      I1 => \^q\(2),
+      I2 => \^q\(0),
+      I3 => ram_wr_en_pf,
+      I4 => \^q\(1),
+      I5 => \^q\(3),
+      O => \count_value_i[7]_i_2_n_0\
+    );
 \count_value_i_reg[0]\: unisim.vcomponents.FDSE
     generic map(
       INIT => '1'
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[0]_i_1__0_n_0\,
       Q => \^q\(0),
       S => \count_value_i_reg[0]_0\(0)
@@ -24167,7 +24311,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[1]_i_1__0_n_0\,
       Q => \^q\(1),
       R => \count_value_i_reg[0]_0\(0)
@@ -24178,7 +24322,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[2]_i_1__0_n_0\,
       Q => \^q\(2),
       R => \count_value_i_reg[0]_0\(0)
@@ -24189,7 +24333,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[3]_i_1__0_n_0\,
       Q => \^q\(3),
       R => \count_value_i_reg[0]_0\(0)
@@ -24200,7 +24344,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[4]_i_1__0_n_0\,
       Q => \^q\(4),
       R => \count_value_i_reg[0]_0\(0)
@@ -24211,7 +24355,7 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[5]_i_1_n_0\,
       Q => \^q\(5),
       R => \count_value_i_reg[0]_0\(0)
@@ -24222,9 +24366,20 @@ begin
     )
         port map (
       C => wr_clk,
-      CE => E(0),
+      CE => ram_wr_en_pf,
       D => \count_value_i[6]_i_1_n_0\,
       Q => \^q\(6),
+      R => \count_value_i_reg[0]_0\(0)
+    );
+\count_value_i_reg[7]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => wr_clk,
+      CE => ram_wr_en_pf,
+      D => \count_value_i[7]_i_1_n_0\,
+      Q => \^q\(7),
       R => \count_value_i_reg[0]_0\(0)
     );
 end STRUCTURE;
@@ -24434,11 +24589,11 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_xpm_fifo_rst_5 is
   port (
-    E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    ram_wr_en_pf : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     rst : in STD_LOGIC;
     wr_en : in STD_LOGIC;
-    \count_value_i_reg[6]\ : in STD_LOGIC;
+    \count_value_i_reg[7]\ : in STD_LOGIC;
     rst_d1 : in STD_LOGIC;
     wr_clk : in STD_LOGIC
   );
@@ -24502,10 +24657,10 @@ begin
     )
         port map (
       I0 => wr_en,
-      I1 => \count_value_i_reg[6]\,
+      I1 => \count_value_i_reg[7]\,
       I2 => \^q\(0),
       I3 => rst_d1,
-      O => E(0)
+      O => ram_wr_en_pf
     );
 \power_on_rst_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -24543,10 +24698,10 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
     regcea : in STD_LOGIC;
     wea : in STD_LOGIC_VECTOR ( 0 to 0 );
     addra : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    dina : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    dina : in STD_LOGIC_VECTOR ( 9 downto 0 );
     injectsbiterra : in STD_LOGIC;
     injectdbiterra : in STD_LOGIC;
-    douta : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    douta : out STD_LOGIC_VECTOR ( 9 downto 0 );
     sbiterra : out STD_LOGIC;
     dbiterra : out STD_LOGIC;
     clkb : in STD_LOGIC;
@@ -24555,10 +24710,10 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
     regceb : in STD_LOGIC;
     web : in STD_LOGIC_VECTOR ( 0 to 0 );
     addrb : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    dinb : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    dinb : in STD_LOGIC_VECTOR ( 9 downto 0 );
     injectsbiterrb : in STD_LOGIC;
     injectdbiterrb : in STD_LOGIC;
-    doutb : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    doutb : out STD_LOGIC_VECTOR ( 9 downto 0 );
     sbiterrb : out STD_LOGIC;
     dbiterrb : out STD_LOGIC
   );
@@ -24569,9 +24724,9 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
   attribute AUTO_SLEEP_TIME : integer;
   attribute AUTO_SLEEP_TIME of design_1_axi_dma_0_0_xpm_memory_base : entity is 0;
   attribute BYTE_WRITE_WIDTH_A : integer;
-  attribute BYTE_WRITE_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute BYTE_WRITE_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute BYTE_WRITE_WIDTH_B : integer;
-  attribute BYTE_WRITE_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute BYTE_WRITE_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute CASCADE_HEIGHT : integer;
   attribute CASCADE_HEIGHT of design_1_axi_dma_0_0_xpm_memory_base : entity is 0;
   attribute CLOCKING_MODE : integer;
@@ -24595,7 +24750,7 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
   attribute MEMORY_PRIMITIVE : integer;
   attribute MEMORY_PRIMITIVE of design_1_axi_dma_0_0_xpm_memory_base : entity is 0;
   attribute MEMORY_SIZE : integer;
-  attribute MEMORY_SIZE of design_1_axi_dma_0_0_xpm_memory_base : entity is 144;
+  attribute MEMORY_SIZE of design_1_axi_dma_0_0_xpm_memory_base : entity is 160;
   attribute MEMORY_TYPE : integer;
   attribute MEMORY_TYPE of design_1_axi_dma_0_0_xpm_memory_base : entity is 1;
   attribute MESSAGE_CONTROL : integer;
@@ -24617,17 +24772,17 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
   attribute P_MEMORY_PRIMITIVE : string;
   attribute P_MEMORY_PRIMITIVE of design_1_axi_dma_0_0_xpm_memory_base : entity is "auto";
   attribute P_MIN_WIDTH_DATA : integer;
-  attribute P_MIN_WIDTH_DATA of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_MIN_WIDTH_DATA of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_MIN_WIDTH_DATA_A : integer;
-  attribute P_MIN_WIDTH_DATA_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_MIN_WIDTH_DATA_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_MIN_WIDTH_DATA_B : integer;
-  attribute P_MIN_WIDTH_DATA_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_MIN_WIDTH_DATA_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_MIN_WIDTH_DATA_ECC : integer;
-  attribute P_MIN_WIDTH_DATA_ECC of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_MIN_WIDTH_DATA_ECC of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_MIN_WIDTH_DATA_LDW : integer;
   attribute P_MIN_WIDTH_DATA_LDW of design_1_axi_dma_0_0_xpm_memory_base : entity is 4;
   attribute P_MIN_WIDTH_DATA_SHFT : integer;
-  attribute P_MIN_WIDTH_DATA_SHFT of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_MIN_WIDTH_DATA_SHFT of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_NUM_COLS_WRITE_A : integer;
   attribute P_NUM_COLS_WRITE_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 1;
   attribute P_NUM_COLS_WRITE_B : integer;
@@ -24675,15 +24830,15 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
   attribute P_WIDTH_ADDR_WRITE_B : integer;
   attribute P_WIDTH_ADDR_WRITE_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 4;
   attribute P_WIDTH_COL_WRITE_A : integer;
-  attribute P_WIDTH_COL_WRITE_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_WIDTH_COL_WRITE_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute P_WIDTH_COL_WRITE_B : integer;
-  attribute P_WIDTH_COL_WRITE_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute P_WIDTH_COL_WRITE_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute RAM_DECOMP : string;
   attribute RAM_DECOMP of design_1_axi_dma_0_0_xpm_memory_base : entity is "auto";
   attribute READ_DATA_WIDTH_A : integer;
-  attribute READ_DATA_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute READ_DATA_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute READ_DATA_WIDTH_B : integer;
-  attribute READ_DATA_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute READ_DATA_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute READ_LATENCY_A : integer;
   attribute READ_LATENCY_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 2;
   attribute READ_LATENCY_B : integer;
@@ -24709,9 +24864,9 @@ entity design_1_axi_dma_0_0_xpm_memory_base is
   attribute WAKEUP_TIME : integer;
   attribute WAKEUP_TIME of design_1_axi_dma_0_0_xpm_memory_base : entity is 0;
   attribute WRITE_DATA_WIDTH_A : integer;
-  attribute WRITE_DATA_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute WRITE_DATA_WIDTH_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute WRITE_DATA_WIDTH_B : integer;
-  attribute WRITE_DATA_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 9;
+  attribute WRITE_DATA_WIDTH_B of design_1_axi_dma_0_0_xpm_memory_base : entity is 10;
   attribute WRITE_MODE_A : integer;
   attribute WRITE_MODE_A of design_1_axi_dma_0_0_xpm_memory_base : entity is 2;
   attribute WRITE_MODE_B : integer;
@@ -24730,12 +24885,11 @@ end design_1_axi_dma_0_0_xpm_memory_base;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_xpm_memory_base is
   signal \<const0>\ : STD_LOGIC;
-  signal \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg\ : STD_LOGIC_VECTOR ( 8 downto 0 );
-  signal \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\ : STD_LOGIC_VECTOR ( 8 downto 0 );
-  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOE_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 to 1 );
-  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOF_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOG_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOH_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg\ : STD_LOGIC_VECTOR ( 9 downto 0 );
+  signal \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\ : STD_LOGIC_VECTOR ( 9 downto 0 );
+  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOF_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOG_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOH_UNCONNECTED\ : STD_LOGIC_VECTOR ( 1 downto 0 );
   attribute dram_emb_xdc : string;
   attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[0]\ : label is "no";
   attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[1]\ : label is "no";
@@ -24746,29 +24900,31 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_memory_base is
   attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[6]\ : label is "no";
   attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[7]\ : label is "no";
   attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[8]\ : label is "no";
+  attribute dram_emb_xdc of \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[9]\ : label is "no";
   attribute METHODOLOGY_DRC_VIOS : string;
-  attribute METHODOLOGY_DRC_VIOS of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is "";
+  attribute METHODOLOGY_DRC_VIOS of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is "";
   attribute RTL_RAM_BITS : integer;
-  attribute RTL_RAM_BITS of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 144;
+  attribute RTL_RAM_BITS of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 160;
   attribute RTL_RAM_NAME : string;
-  attribute RTL_RAM_NAME of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is "xpm_memory_base/gen_wr_a.gen_word_narrow.mem_reg";
+  attribute RTL_RAM_NAME of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is "xpm_memory_base/gen_wr_a.gen_word_narrow.mem_reg";
   attribute RTL_RAM_STYLE : string;
-  attribute RTL_RAM_STYLE of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is "auto";
+  attribute RTL_RAM_STYLE of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is "auto";
   attribute RTL_RAM_TYPE : string;
-  attribute RTL_RAM_TYPE of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is "RAM_SDP";
+  attribute RTL_RAM_TYPE of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is "RAM_SDP";
   attribute ram_addr_begin : integer;
-  attribute ram_addr_begin of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 0;
+  attribute ram_addr_begin of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 0;
   attribute ram_addr_end : integer;
-  attribute ram_addr_end of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 15;
+  attribute ram_addr_end of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 15;
   attribute ram_offset : integer;
-  attribute ram_offset of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 0;
+  attribute ram_offset of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 0;
   attribute ram_slice_begin : integer;
-  attribute ram_slice_begin of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 0;
+  attribute ram_slice_begin of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 0;
   attribute ram_slice_end : integer;
-  attribute ram_slice_end of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\ : label is 8;
+  attribute ram_slice_end of \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\ : label is 9;
 begin
   dbiterra <= \<const0>\;
   dbiterrb <= \<const0>\;
+  douta(9) <= \<const0>\;
   douta(8) <= \<const0>\;
   douta(7) <= \<const0>\;
   douta(6) <= \<const0>\;
@@ -24883,6 +25039,17 @@ GND: unisim.vcomponents.GND
       Q => doutb(8),
       R => rstb
     );
+\gen_rd_b.gen_doutb_pipe.gen_stage.doutb_pipe_reg[0][9]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => clka,
+      CE => regceb,
+      D => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg\(9),
+      Q => doutb(9),
+      R => rstb
+    );
 \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[0]\: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -24982,7 +25149,18 @@ GND: unisim.vcomponents.GND
       Q => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg\(8),
       R => '0'
     );
-\gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8\: unisim.vcomponents.RAM32M16
+\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[9]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => clka,
+      CE => enb,
+      D => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(9),
+      Q => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg\(9),
+      R => '0'
+    );
+\gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9\: unisim.vcomponents.RAM32M16
     generic map(
       INIT_A => X"0000000000000000",
       INIT_B => X"0000000000000000",
@@ -25014,8 +25192,7 @@ GND: unisim.vcomponents.GND
       DIB(1 downto 0) => dina(3 downto 2),
       DIC(1 downto 0) => dina(5 downto 4),
       DID(1 downto 0) => dina(7 downto 6),
-      DIE(1) => '0',
-      DIE(0) => dina(8),
+      DIE(1 downto 0) => dina(9 downto 8),
       DIF(1 downto 0) => B"00",
       DIG(1 downto 0) => B"00",
       DIH(1 downto 0) => B"00",
@@ -25023,11 +25200,10 @@ GND: unisim.vcomponents.GND
       DOB(1 downto 0) => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(3 downto 2),
       DOC(1 downto 0) => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(5 downto 4),
       DOD(1 downto 0) => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(7 downto 6),
-      DOE(1) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOE_UNCONNECTED\(1),
-      DOE(0) => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(8),
-      DOF(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOF_UNCONNECTED\(1 downto 0),
-      DOG(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOG_UNCONNECTED\(1 downto 0),
-      DOH(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOH_UNCONNECTED\(1 downto 0),
+      DOE(1 downto 0) => \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0\(9 downto 8),
+      DOF(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOF_UNCONNECTED\(1 downto 0),
+      DOG(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOG_UNCONNECTED\(1 downto 0),
+      DOH(1 downto 0) => \NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOH_UNCONNECTED\(1 downto 0),
       WCLK => clka,
       WE => wea(0)
     );
@@ -25044,7 +25220,7 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
     ena : in STD_LOGIC;
     regcea : in STD_LOGIC;
     wea : in STD_LOGIC_VECTOR ( 0 to 0 );
-    addra : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    addra : in STD_LOGIC_VECTOR ( 7 downto 0 );
     dina : in STD_LOGIC_VECTOR ( 37 downto 0 );
     injectsbiterra : in STD_LOGIC;
     injectdbiterra : in STD_LOGIC;
@@ -25056,7 +25232,7 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
     enb : in STD_LOGIC;
     regceb : in STD_LOGIC;
     web : in STD_LOGIC_VECTOR ( 0 to 0 );
-    addrb : in STD_LOGIC_VECTOR ( 6 downto 0 );
+    addrb : in STD_LOGIC_VECTOR ( 7 downto 0 );
     dinb : in STD_LOGIC_VECTOR ( 37 downto 0 );
     injectsbiterrb : in STD_LOGIC;
     injectdbiterrb : in STD_LOGIC;
@@ -25065,9 +25241,9 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
     dbiterrb : out STD_LOGIC
   );
   attribute ADDR_WIDTH_A : integer;
-  attribute ADDR_WIDTH_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute ADDR_WIDTH_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute ADDR_WIDTH_B : integer;
-  attribute ADDR_WIDTH_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute ADDR_WIDTH_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute AUTO_SLEEP_TIME : integer;
   attribute AUTO_SLEEP_TIME of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 0;
   attribute BYTE_WRITE_WIDTH_A : integer;
@@ -25097,7 +25273,7 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
   attribute MEMORY_PRIMITIVE : integer;
   attribute MEMORY_PRIMITIVE of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 2;
   attribute MEMORY_SIZE : integer;
-  attribute MEMORY_SIZE of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 4864;
+  attribute MEMORY_SIZE of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 9728;
   attribute MEMORY_TYPE : integer;
   attribute MEMORY_TYPE of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 1;
   attribute MESSAGE_CONTROL : integer;
@@ -25113,7 +25289,7 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
   attribute P_ENABLE_BYTE_WRITE_B : integer;
   attribute P_ENABLE_BYTE_WRITE_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 0;
   attribute P_MAX_DEPTH_DATA : integer;
-  attribute P_MAX_DEPTH_DATA of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 128;
+  attribute P_MAX_DEPTH_DATA of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 256;
   attribute P_MEMORY_OPT : string;
   attribute P_MEMORY_OPT of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is "yes";
   attribute P_MEMORY_PRIMITIVE : string;
@@ -25169,13 +25345,13 @@ entity \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ is
   attribute P_WIDTH_ADDR_LSB_WRITE_COLL_B : integer;
   attribute P_WIDTH_ADDR_LSB_WRITE_COLL_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 1;
   attribute P_WIDTH_ADDR_READ_A : integer;
-  attribute P_WIDTH_ADDR_READ_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute P_WIDTH_ADDR_READ_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute P_WIDTH_ADDR_READ_B : integer;
-  attribute P_WIDTH_ADDR_READ_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute P_WIDTH_ADDR_READ_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute P_WIDTH_ADDR_WRITE_A : integer;
-  attribute P_WIDTH_ADDR_WRITE_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute P_WIDTH_ADDR_WRITE_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute P_WIDTH_ADDR_WRITE_B : integer;
-  attribute P_WIDTH_ADDR_WRITE_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 7;
+  attribute P_WIDTH_ADDR_WRITE_B of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 8;
   attribute P_WIDTH_COL_WRITE_A : integer;
   attribute P_WIDTH_COL_WRITE_A of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\ : entity is 38;
   attribute P_WIDTH_COL_WRITE_B : integer;
@@ -25274,7 +25450,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_memory_base__parameterized0\
   attribute RDADDR_COLLISION_HWCONFIG : string;
   attribute RDADDR_COLLISION_HWCONFIG of \gen_wr_a.gen_word_narrow.mem_reg\ : label is "DELAYED_WRITE";
   attribute RTL_RAM_BITS : integer;
-  attribute RTL_RAM_BITS of \gen_wr_a.gen_word_narrow.mem_reg\ : label is 4864;
+  attribute RTL_RAM_BITS of \gen_wr_a.gen_word_narrow.mem_reg\ : label is 9728;
   attribute RTL_RAM_NAME : string;
   attribute RTL_RAM_NAME of \gen_wr_a.gen_word_narrow.mem_reg\ : label is "xpm_memory_base/gen_wr_a.gen_word_narrow.mem_reg";
   attribute RTL_RAM_STYLE : string;
@@ -25513,11 +25689,11 @@ GND: unisim.vcomponents.GND
       WRITE_WIDTH_B => 72
     )
         port map (
-      ADDRARDADDR(14 downto 13) => B"00",
-      ADDRARDADDR(12 downto 6) => addrb(6 downto 0),
+      ADDRARDADDR(14) => '0',
+      ADDRARDADDR(13 downto 6) => addrb(7 downto 0),
       ADDRARDADDR(5 downto 0) => B"111111",
-      ADDRBWRADDR(14 downto 13) => B"00",
-      ADDRBWRADDR(12 downto 6) => addra(6 downto 0),
+      ADDRBWRADDR(14) => '0',
+      ADDRBWRADDR(13 downto 6) => addra(7 downto 0),
       ADDRBWRADDR(5 downto 0) => B"111111",
       ADDRENA => '1',
       ADDRENB => '1',
@@ -25592,30 +25768,29 @@ entity design_1_axi_dma_0_0_axi_datamover_cmd_status is
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg\ : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ : out STD_LOGIC;
     sig_stat2wsc_status_ready : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ : out STD_LOGIC;
+    sts_received_i_reg : out STD_LOGIC;
     s2mm_decerr_i : out STD_LOGIC;
     s2mm_slverr_i : out STD_LOGIC;
     s2mm_interr_i : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    sts_received_i_reg_0 : out STD_LOGIC_VECTOR ( 22 downto 0 );
     sig_calc_error_reg_reg : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 56 downto 0 );
+    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     s2mm_sts_received : in STD_LOGIC;
     sig_cmd_stat_rst_int_reg_n : in STD_LOGIC;
-    sig_wsc2stat_status_valid : in STD_LOGIC;
-    m_axis_s2mm_sts_tready : in STD_LOGIC;
     s_axis_s2mm_cmd_tvalid_split : in STD_LOGIC;
     sig_psm_halt : in STD_LOGIC;
     sig_input_reg_empty : in STD_LOGIC;
+    sig_wsc2stat_status_valid : in STD_LOGIC;
+    m_axis_s2mm_sts_tready : in STD_LOGIC;
     sig_calc_error_reg_reg_0 : in STD_LOGIC;
     sig_calc_error_reg_reg_1 : in STD_LOGIC;
     sig_calc_error_reg_reg_2 : in STD_LOGIC;
     sig_calc_error_reg_reg_3 : in STD_LOGIC;
     sig_calc_error_reg_reg_4 : in STD_LOGIC;
     sig_calc2dm_calc_err : in STD_LOGIC;
-    smpl_dma_overflow : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 56 downto 0 );
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\ : in STD_LOGIC_VECTOR ( 27 downto 0 )
   );
@@ -25630,10 +25805,8 @@ begin
 \GEN_INCLUDE_STATUS_FIFO.I_STS_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0\
      port map (
       SR(0) => SR(0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0\(22 downto 0) => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\,
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(0) => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\(0),
       \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1\(27 downto 0) => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(27 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\,
       \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0\ => sig_stat2wsc_status_ready,
       \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0\ => \USE_SINGLE_REG.sig_regfifo_full_reg_reg\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
@@ -25646,7 +25819,8 @@ begin
       sig_init_done => sig_init_done,
       sig_init_done_reg_0 => I_CMD_FIFO_n_2,
       sig_wsc2stat_status_valid => sig_wsc2stat_status_valid,
-      smpl_dma_overflow => smpl_dma_overflow
+      sts_received_i_reg => sts_received_i_reg,
+      sts_received_i_reg_0(22 downto 0) => sts_received_i_reg_0(22 downto 0)
     );
 I_CMD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_fifo
      port map (
@@ -25682,9 +25856,6 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1\ is
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
     \addr_i_reg[3]\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_1 : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_2 : out STD_LOGIC;
     m_axi_s2mm_bready : out STD_LOGIC;
     sig_coelsc_decerr_reg0 : out STD_LOGIC;
     sig_coelsc_slverr_reg0 : out STD_LOGIC;
@@ -25697,15 +25868,13 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1\ is
     m_axi_s2mm_aclk : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \out\ : in STD_LOGIC;
-    \addr_i_reg[3]_1\ : in STD_LOGIC;
-    \addr_i_reg[1]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \addr_i_reg[2]\ : in STD_LOGIC;
+    \addr_i_reg[0]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     sig_coelsc_reg_empty : in STD_LOGIC;
     m_axi_s2mm_bvalid : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_init_reg2 : in STD_LOGIC;
     sig_init_done : in STD_LOGIC;
-    sig_init_done_0 : in STD_LOGIC;
-    sig_init_done_2 : in STD_LOGIC;
-    sig_init_done_1 : in STD_LOGIC;
     m_axi_s2mm_bready_0 : in STD_LOGIC;
     \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -25722,21 +25891,16 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1\ is
 end \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1\ is
-  signal \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\ : STD_LOGIC;
   signal sig_inhibit_rdy_n : STD_LOGIC;
   signal sig_inhibit_rdy_n_i_1_n_0 : STD_LOGIC;
-  signal sig_init_done_3 : STD_LOGIC;
+  signal sig_init_done_0 : STD_LOGIC;
   signal \sig_init_done_i_1__4_n_0\ : STD_LOGIC;
   signal \^sig_init_reg_reg_0\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of sig_child_error_reg_i_1 : label is "soft_lutpair113";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__0\ : label is "soft_lutpair110";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__1\ : label is "soft_lutpair110";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__2\ : label is "soft_lutpair111";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__3\ : label is "soft_lutpair111";
-  attribute SOFT_HLUTNM of \sig_init_done_i_1__4\ : label is "soft_lutpair112";
-  attribute SOFT_HLUTNM of \sig_input_addr_reg[31]_i_1\ : label is "soft_lutpair113";
-  attribute SOFT_HLUTNM of \sig_realigner_btt2[22]_i_1\ : label is "soft_lutpair112";
+  attribute SOFT_HLUTNM of sig_child_error_reg_i_1 : label is "soft_lutpair114";
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__2\ : label is "soft_lutpair113";
+  attribute SOFT_HLUTNM of \sig_init_done_i_1__4\ : label is "soft_lutpair113";
+  attribute SOFT_HLUTNM of \sig_realigner_btt2[22]_i_1\ : label is "soft_lutpair114";
 begin
   sig_init_reg_reg_0 <= \^sig_init_reg_reg_0\;
 \USE_SRL_FIFO.I_SYNC_FIFO\: entity work.design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
@@ -25747,10 +25911,10 @@ begin
       \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg\(0) => \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg\(0),
       \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg\(2 downto 0) => \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg\(2 downto 0),
       Q(3 downto 0) => Q(3 downto 0),
-      \addr_i_reg[1]_0\(0) => \addr_i_reg[1]\(0),
+      \addr_i_reg[0]_0\(0) => \addr_i_reg[0]\(0),
+      \addr_i_reg[2]_0\ => \addr_i_reg[2]\,
       \addr_i_reg[3]_0\(0) => \addr_i_reg[3]\(0),
       \addr_i_reg[3]_1\(0) => \addr_i_reg[3]_0\(0),
-      \addr_i_reg[3]_2\ => \addr_i_reg[3]_1\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_bready => m_axi_s2mm_bready,
       m_axi_s2mm_bready_0 => m_axi_s2mm_bready_0,
@@ -25776,7 +25940,7 @@ sig_inhibit_rdy_n_i_1: unisim.vcomponents.LUT2
       INIT => X"E"
     )
         port map (
-      I0 => sig_init_done_3,
+      I0 => sig_init_done_0,
       I1 => sig_inhibit_rdy_n,
       O => sig_inhibit_rdy_n_i_1_n_0
     );
@@ -25791,59 +25955,26 @@ sig_inhibit_rdy_n_reg: unisim.vcomponents.FDRE
       Q => sig_inhibit_rdy_n,
       R => \addr_i_reg[3]_0\(0)
     );
-\sig_init_done_i_1__0\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"2000"
-    )
-        port map (
-      I0 => sig_mmap_rst_reg_n,
-      I1 => sig_init_done,
-      I2 => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      I3 => \^sig_init_reg_reg_0\,
-      O => sig_mmap_rst_reg_n_reg
-    );
-\sig_init_done_i_1__1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"2000"
-    )
-        port map (
-      I0 => sig_mmap_rst_reg_n,
-      I1 => sig_init_done_0,
-      I2 => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      I3 => \^sig_init_reg_reg_0\,
-      O => sig_mmap_rst_reg_n_reg_0
-    );
 \sig_init_done_i_1__2\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"2000"
+      INIT => X"0080"
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => sig_init_done_2,
-      I2 => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      I3 => \^sig_init_reg_reg_0\,
-      O => sig_mmap_rst_reg_n_reg_1
-    );
-\sig_init_done_i_1__3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"2000"
-    )
-        port map (
-      I0 => sig_mmap_rst_reg_n,
-      I1 => sig_init_done_1,
-      I2 => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      I3 => \^sig_init_reg_reg_0\,
-      O => sig_mmap_rst_reg_n_reg_2
+      I1 => \^sig_init_reg_reg_0\,
+      I2 => sig_init_reg2,
+      I3 => sig_init_done,
+      O => sig_mmap_rst_reg_n_reg
     );
 \sig_init_done_i_1__4\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"2000"
+      INIT => X"0080"
     )
         port map (
       I0 => sig_mmap_rst_reg_n,
-      I1 => sig_init_done_3,
-      I2 => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      I3 => \^sig_init_reg_reg_0\,
+      I1 => \^sig_init_reg_reg_0\,
+      I2 => sig_init_reg2,
+      I3 => sig_init_done_0,
       O => \sig_init_done_i_1__4_n_0\
     );
 sig_init_done_reg: unisim.vcomponents.FDRE
@@ -25854,19 +25985,8 @@ sig_init_done_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => \sig_init_done_i_1__4_n_0\,
-      Q => sig_init_done_3,
+      Q => sig_init_done_0,
       R => '0'
-    );
-sig_init_reg2_reg: unisim.vcomponents.FDSE
-    generic map(
-      INIT => '0'
-    )
-        port map (
-      C => m_axi_s2mm_aclk,
-      CE => '1',
-      D => \^sig_init_reg_reg_0\,
-      Q => \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2\,
-      S => \addr_i_reg[3]_0\(0)
     );
 sig_init_reg_reg: unisim.vcomponents.FDRE
     generic map(
@@ -25916,6 +26036,7 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\ is
   port (
+    FIFO_Full_reg : out STD_LOGIC;
     sig_init_done : out STD_LOGIC;
     Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_push_coelsc_reg : out STD_LOGIC;
@@ -25925,14 +26046,14 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\ is
     \out\ : out STD_LOGIC_VECTOR ( 25 downto 0 );
     \addr_i_reg[3]\ : out STD_LOGIC;
     sig_coelsc_interr_reg0 : out STD_LOGIC;
-    sig_data2wsc_cmd_cmplt_reg : out STD_LOGIC;
+    p_0_in : out STD_LOGIC;
     \addr_i_reg[3]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     sig_init_done_reg_0 : in STD_LOGIC;
     sig_data2wsc_valid : in STD_LOGIC;
     \sig_wdc_statcnt_reg[3]\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     sig_coelsc_reg_empty : in STD_LOGIC;
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \in\ : in STD_LOGIC_VECTOR ( 25 downto 0 )
   );
@@ -25941,30 +26062,31 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\ is
 end \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\;
 
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\ is
-  signal sig_inhibit_rdy_n : STD_LOGIC;
   signal sig_inhibit_rdy_n_i_1_n_0 : STD_LOGIC;
+  signal \^sig_inhibit_rdy_n_reg_0\ : STD_LOGIC;
   signal \^sig_init_done\ : STD_LOGIC;
 begin
+  sig_inhibit_rdy_n_reg_0 <= \^sig_inhibit_rdy_n_reg_0\;
   sig_init_done <= \^sig_init_done\;
 \USE_SRL_FIFO.I_SYNC_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0\
      port map (
       D(2 downto 0) => D(2 downto 0),
       E(0) => E(0),
+      FIFO_Full_reg_0 => FIFO_Full_reg,
+      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\(0) => \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\(0),
       \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\(0) => \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\(0),
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\(0) => \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\(0),
       Q(0) => Q(0),
+      \addr_i_reg[0]_0\ => \^sig_inhibit_rdy_n_reg_0\,
       \addr_i_reg[3]_0\ => sig_push_coelsc_reg,
       \addr_i_reg[3]_1\ => \addr_i_reg[3]\,
       \addr_i_reg[3]_2\(0) => \addr_i_reg[3]_0\(0),
       \in\(25 downto 0) => \in\(25 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\(25 downto 0) => \out\(25 downto 0),
+      p_0_in => p_0_in,
       sig_coelsc_interr_reg0 => sig_coelsc_interr_reg0,
       sig_coelsc_reg_empty => sig_coelsc_reg_empty,
-      sig_data2wsc_cmd_cmplt_reg => sig_data2wsc_cmd_cmplt_reg,
       sig_data2wsc_valid => sig_data2wsc_valid,
-      sig_inhibit_rdy_n => sig_inhibit_rdy_n,
-      sig_inhibit_rdy_n_reg => sig_inhibit_rdy_n_reg_0,
       \sig_wdc_statcnt_reg[3]\(3 downto 0) => \sig_wdc_statcnt_reg[3]\(3 downto 0)
     );
 sig_inhibit_rdy_n_i_1: unisim.vcomponents.LUT2
@@ -25973,7 +26095,7 @@ sig_inhibit_rdy_n_i_1: unisim.vcomponents.LUT2
     )
         port map (
       I0 => \^sig_init_done\,
-      I1 => sig_inhibit_rdy_n,
+      I1 => \^sig_inhibit_rdy_n_reg_0\,
       O => sig_inhibit_rdy_n_i_1_n_0
     );
 sig_inhibit_rdy_n_reg: unisim.vcomponents.FDRE
@@ -25984,7 +26106,7 @@ sig_inhibit_rdy_n_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => sig_inhibit_rdy_n_i_1_n_0,
-      Q => sig_inhibit_rdy_n,
+      Q => \^sig_inhibit_rdy_n_reg_0\,
       R => \addr_i_reg[3]_0\(0)
     );
 sig_init_done_reg: unisim.vcomponents.FDRE
@@ -26110,43 +26232,16 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized4\ is
   port (
     FIFO_Full_reg : out STD_LOGIC;
     SR : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
-    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_inhibit_rdy_n : out STD_LOGIC;
-    sig_eop_halt_xfer_reg : out STD_LOGIC;
-    \out\ : out STD_LOGIC_VECTOR ( 7 downto 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_btt_eq_0_reg : out STD_LOGIC;
-    sig_btt_cntr0 : out STD_LOGIC;
-    sig_eop_sent1_out : out STD_LOGIC;
-    \GEN_INDET_BTT.lsig_set_absorb2tlast\ : out STD_LOGIC;
+    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     din : out STD_LOGIC_VECTOR ( 3 downto 0 );
-    ld_btt_cntr_reg1_reg : out STD_LOGIC;
+    \out\ : out STD_LOGIC_VECTOR ( 8 downto 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
     sig_eop_sent_reg : in STD_LOGIC;
-    wr_en : in STD_LOGIC;
+    \addr_i_reg[3]\ : in STD_LOGIC;
     slice_insert_valid : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]\ : in STD_LOGIC;
-    sig_eop_halt_xfer : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_0\ : in STD_LOGIC;
-    sig_btt_eq_0 : in STD_LOGIC;
-    sig_btt_eq_0_reg_0 : in STD_LOGIC;
-    sig_btt_eq_0_reg_1 : in STD_LOGIC;
-    sig_btt_eq_0_reg_2 : in STD_LOGIC;
-    E : in STD_LOGIC_VECTOR ( 0 to 0 );
-    \GEN_INDET_BTT.lsig_absorb2tlast\ : in STD_LOGIC;
-    full : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_1\ : in STD_LOGIC;
-    sig_strm_tlast : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_2\ : in STD_LOGIC;
     \gen_wr_a.gen_word_narrow.mem_reg\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
-    ld_btt_cntr_reg1 : in STD_LOGIC;
-    sig_sm_ld_dre_cmd : in STD_LOGIC;
-    sig_cmd_full : in STD_LOGIC;
-    CO : in STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_valid_fifo_ld12_out : in STD_LOGIC;
     \in\ : in STD_LOGIC_VECTOR ( 0 to 8 )
   );
   attribute ORIG_REF_NAME : string;
@@ -26166,46 +26261,19 @@ begin
   sig_inhibit_rdy_n <= \^sig_inhibit_rdy_n\;
 \USE_SRL_FIFO.I_SYNC_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2\
      port map (
-      CO(0) => CO(0),
-      E(0) => E(0),
       FIFO_Full_reg_0 => FIFO_Full_reg,
-      \GEN_INDET_BTT.lsig_absorb2tlast\ => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      \GEN_INDET_BTT.lsig_set_absorb2tlast\ => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
       Q(0) => Q(0),
       SS(0) => \^sr\(0),
       \addr_i_reg[1]_0\ => \^sig_inhibit_rdy_n\,
+      \addr_i_reg[3]_0\ => \addr_i_reg[3]\,
       din(3 downto 0) => din(3 downto 0),
-      full => full,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0) => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0),
       \gen_wr_a.gen_word_narrow.mem_reg\(3 downto 0) => \gen_wr_a.gen_word_narrow.mem_reg\(3 downto 0),
       \in\(0 to 8) => \in\(0 to 8),
-      ld_btt_cntr_reg1 => ld_btt_cntr_reg1,
-      ld_btt_cntr_reg1_reg => ld_btt_cntr_reg1_reg,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
-      \out\(7 downto 0) => \out\(7 downto 0),
-      sig_btt_cntr0 => sig_btt_cntr0,
-      \sig_btt_cntr_dup_reg[0]\ => \sig_btt_cntr_dup_reg[0]\,
-      \sig_btt_cntr_dup_reg[0]_0\ => \sig_btt_cntr_dup_reg[0]_0\,
-      \sig_btt_cntr_dup_reg[0]_1\ => \sig_btt_cntr_dup_reg[0]_1\,
-      \sig_btt_cntr_dup_reg[0]_2\ => \sig_btt_cntr_dup_reg[0]_2\,
-      sig_btt_eq_0 => sig_btt_eq_0,
-      sig_btt_eq_0_reg => sig_btt_eq_0_reg,
-      sig_btt_eq_0_reg_0 => sig_btt_eq_0_reg_0,
-      sig_btt_eq_0_reg_1 => sig_btt_eq_0_reg_1,
-      sig_btt_eq_0_reg_2 => sig_btt_eq_0_reg_2,
-      sig_clr_dbc_reg_reg(0) => sig_clr_dbc_reg_reg(0),
-      sig_cmd_full => sig_cmd_full,
-      sig_eop_halt_xfer => sig_eop_halt_xfer,
-      sig_eop_halt_xfer_reg => sig_eop_halt_xfer_reg,
-      sig_eop_sent1_out => sig_eop_sent1_out,
+      \out\(8 downto 0) => \out\(8 downto 0),
       sig_eop_sent_reg => sig_eop_sent_reg,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_sm_ld_dre_cmd => sig_sm_ld_dre_cmd,
-      sig_strm_tlast => sig_strm_tlast,
-      sig_valid_fifo_ld12_out => sig_valid_fifo_ld12_out,
-      slice_insert_valid => slice_insert_valid,
-      wr_en => wr_en
+      slice_insert_valid => slice_insert_valid
     );
 sig_inhibit_rdy_n_i_1: unisim.vcomponents.LUT2
     generic map(
@@ -26280,20 +26348,21 @@ use UNISIM.VCOMPONENTS.ALL;
 entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5\ is
   port (
     FIFO_Full_reg : out STD_LOGIC;
-    sig_init_done : out STD_LOGIC;
-    sig_inhibit_rdy_n_reg_0 : out STD_LOGIC;
+    sig_init_reg2 : out STD_LOGIC;
+    sel : out STD_LOGIC;
     sig_push_addr_reg1_out : out STD_LOGIC;
+    sig_inhibit_rdy_n_reg_0 : out STD_LOGIC;
     \addr_i_reg[2]\ : out STD_LOGIC;
-    sig_xfer_calc_err_reg_reg : out STD_LOGIC;
-    \out\ : out STD_LOGIC_VECTOR ( 39 downto 0 );
+    p_0_in : out STD_LOGIC;
+    \out\ : out STD_LOGIC_VECTOR ( 40 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
-    sig_init_done_reg_0 : in STD_LOGIC;
-    FIFO_Full_reg_0 : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
-    sig_mstr2addr_cmd_valid : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    \in\ : in STD_LOGIC_VECTOR ( 38 downto 0 )
+    sig_halt_reg : in STD_LOGIC;
+    FIFO_Full_reg_0 : in STD_LOGIC;
+    sig_mstr2addr_cmd_valid : in STD_LOGIC;
+    \in\ : in STD_LOGIC_VECTOR ( 39 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5\ : entity is "axi_datamover_fifo";
@@ -26302,10 +26371,12 @@ end \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5\;
 architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5\ is
   signal sig_inhibit_rdy_n_i_1_n_0 : STD_LOGIC;
   signal \^sig_inhibit_rdy_n_reg_0\ : STD_LOGIC;
-  signal \^sig_init_done\ : STD_LOGIC;
+  signal sig_init_done : STD_LOGIC;
+  signal \sig_init_done_i_1__3_n_0\ : STD_LOGIC;
+  signal \^sig_init_reg2\ : STD_LOGIC;
 begin
   sig_inhibit_rdy_n_reg_0 <= \^sig_inhibit_rdy_n_reg_0\;
-  sig_init_done <= \^sig_init_done\;
+  sig_init_reg2 <= \^sig_init_reg2\;
 \USE_SRL_FIFO.I_SYNC_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3\
      port map (
       FIFO_Full_reg_0 => FIFO_Full_reg,
@@ -26313,21 +26384,22 @@ begin
       SR(0) => SR(0),
       \addr_i_reg[0]_0\ => \^sig_inhibit_rdy_n_reg_0\,
       \addr_i_reg[2]_0\ => \addr_i_reg[2]\,
-      \in\(38 downto 0) => \in\(38 downto 0),
+      \in\(39 downto 0) => \in\(39 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
-      \out\(39 downto 0) => \out\(39 downto 0),
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
+      \out\(40 downto 0) => \out\(40 downto 0),
+      p_0_in => p_0_in,
+      sig_cmd2addr_valid_reg => sel,
+      sig_halt_reg => sig_halt_reg,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_mstr2addr_cmd_valid => sig_mstr2addr_cmd_valid,
-      sig_push_addr_reg1_out => sig_push_addr_reg1_out,
-      sig_xfer_calc_err_reg_reg => sig_xfer_calc_err_reg_reg
+      sig_push_addr_reg1_out => sig_push_addr_reg1_out
     );
 sig_inhibit_rdy_n_i_1: unisim.vcomponents.LUT2
     generic map(
       INIT => X"E"
     )
         port map (
-      I0 => \^sig_init_done\,
+      I0 => sig_init_done,
       I1 => \^sig_inhibit_rdy_n_reg_0\,
       O => sig_inhibit_rdy_n_i_1_n_0
     );
@@ -26342,6 +26414,17 @@ sig_inhibit_rdy_n_reg: unisim.vcomponents.FDRE
       Q => \^sig_inhibit_rdy_n_reg_0\,
       R => SR(0)
     );
+\sig_init_done_i_1__3\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"0080"
+    )
+        port map (
+      I0 => sig_mmap_rst_reg_n,
+      I1 => sig_init_reg,
+      I2 => \^sig_init_reg2\,
+      I3 => sig_init_done,
+      O => \sig_init_done_i_1__3_n_0\
+    );
 sig_init_done_reg: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -26349,9 +26432,20 @@ sig_init_done_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_init_done_reg_0,
-      Q => \^sig_init_done\,
+      D => \sig_init_done_i_1__3_n_0\,
+      Q => sig_init_done,
       R => '0'
+    );
+sig_init_reg2_reg: unisim.vcomponents.FDSE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => m_axi_s2mm_aclk,
+      CE => '1',
+      D => sig_init_reg,
+      Q => \^sig_init_reg2\,
+      S => SR(0)
     );
 end STRUCTURE;
 library IEEE;
@@ -26362,51 +26456,49 @@ entity \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6\ is
   port (
     FIFO_Full_reg : out STD_LOGIC;
     sig_init_done : out STD_LOGIC;
-    sig_first_dbeat_reg : out STD_LOGIC;
     sig_push_dqual_reg : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_inhibit_rdy_n_reg_0 : out STD_LOGIC;
+    sig_last_dbeat3_out : out STD_LOGIC;
+    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
     D : out STD_LOGIC_VECTOR ( 7 downto 0 );
     \out\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
     sig_single_dbeat2_out : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
-    sig_inhibit_rdy_n_reg_0 : out STD_LOGIC;
-    sig_m_valid_out_reg : out STD_LOGIC;
-    sig_halt_reg_dly3_reg : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
     \sig_addr_posted_cntr_reg[0]\ : out STD_LOGIC;
+    FIFO_Full_reg_0 : out STD_LOGIC;
     \sig_xfer_addr_reg_reg[0]\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
-    SR : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_last_dbeat3_out : out STD_LOGIC;
+    E : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
+    sig_first_dbeat_reg : out STD_LOGIC;
     \addr_i_reg[2]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     sig_init_done_reg_0 : in STD_LOGIC;
-    \sig_dbeat_cntr_reg[0]\ : in STD_LOGIC;
-    sig_first_dbeat_reg_0 : in STD_LOGIC;
+    sig_mstr2data_cmd_valid : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_last_dbeat_reg : in STD_LOGIC;
+    sig_next_cmd_cmplt_reg_reg : in STD_LOGIC;
     Q : in STD_LOGIC_VECTOR ( 7 downto 0 );
     \sig_dbeat_cntr_reg[6]\ : in STD_LOGIC;
     sig_ld_new_cmd_reg : in STD_LOGIC;
-    sig_mstr2data_cmd_valid : in STD_LOGIC;
     \sig_dbeat_cntr_reg[5]\ : in STD_LOGIC;
     \sig_dbeat_cntr_reg[4]\ : in STD_LOGIC;
     sig_dqual_reg_empty_reg : in STD_LOGIC;
     sig_dqual_reg_empty_reg_0 : in STD_LOGIC;
     sig_next_sequential_reg : in STD_LOGIC;
     sig_dqual_reg_empty : in STD_LOGIC;
-    sig_dqual_reg_empty_reg_1 : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
+    \sig_s_ready_dup_i_2__1\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
     sig_last_mmap_dbeat_reg : in STD_LOGIC;
-    sig_halt_reg_dly3 : in STD_LOGIC;
-    sig_dqual_reg_empty_reg_2 : in STD_LOGIC;
-    sig_s_ready_dup_i_2 : in STD_LOGIC;
-    sig_halt_cmplt_reg : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    \sig_s_ready_dup_i_3__0\ : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
+    sig_s_ready_dup_i_3 : in STD_LOGIC;
+    sig_dqual_reg_empty_reg_1 : in STD_LOGIC;
+    sig_s_ready_dup_i_3_0 : in STD_LOGIC;
     sig_wdc_status_going_full : in STD_LOGIC;
     sig_wsc2stat_status_valid : in STD_LOGIC;
     sig_stat2wsc_status_ready : in STD_LOGIC;
-    sig_next_cmd_cmplt_reg_reg : in STD_LOGIC;
-    sig_last_dbeat_reg : in STD_LOGIC;
-    sig_next_calc_error_reg_reg : in STD_LOGIC_VECTOR ( 9 downto 0 )
+    sig_csm_ld_xfer : in STD_LOGIC;
+    sig_first_dbeat_reg_0 : in STD_LOGIC;
+    sig_first_dbeat_reg_1 : in STD_LOGIC;
+    sig_next_calc_error_reg_reg : in STD_LOGIC_VECTOR ( 10 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of \design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6\ : entity is "axi_datamover_fifo";
@@ -26424,15 +26516,15 @@ begin
       D(7 downto 0) => D(7 downto 0),
       E(0) => E(0),
       FIFO_Full_reg_0 => FIFO_Full_reg,
+      FIFO_Full_reg_1 => FIFO_Full_reg_0,
       Q(7 downto 0) => Q(7 downto 0),
       SR(0) => SR(0),
-      \addr_i_reg[1]_0\ => \^sig_inhibit_rdy_n_reg_0\,
+      \addr_i_reg[0]_0\ => \^sig_inhibit_rdy_n_reg_0\,
       \addr_i_reg[2]_0\(0) => \addr_i_reg[2]\(0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\(2 downto 0) => \out\(2 downto 0),
       \sig_addr_posted_cntr_reg[0]\ => \sig_addr_posted_cntr_reg[0]\,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
-      \sig_dbeat_cntr_reg[0]\ => \sig_dbeat_cntr_reg[0]\,
+      sig_csm_ld_xfer => sig_csm_ld_xfer,
       \sig_dbeat_cntr_reg[4]\ => \sig_dbeat_cntr_reg[4]\,
       \sig_dbeat_cntr_reg[5]\ => \sig_dbeat_cntr_reg[5]\,
       \sig_dbeat_cntr_reg[6]\ => \sig_dbeat_cntr_reg[6]\,
@@ -26440,27 +26532,25 @@ begin
       sig_dqual_reg_empty_reg => sig_dqual_reg_empty_reg,
       sig_dqual_reg_empty_reg_0 => sig_dqual_reg_empty_reg_0,
       sig_dqual_reg_empty_reg_1 => sig_dqual_reg_empty_reg_1,
-      sig_dqual_reg_empty_reg_2 => sig_dqual_reg_empty_reg_2,
       sig_first_dbeat_reg => sig_first_dbeat_reg,
       sig_first_dbeat_reg_0 => sig_first_dbeat_reg_0,
-      sig_halt_cmplt_reg(2 downto 0) => sig_halt_cmplt_reg(2 downto 0),
-      sig_halt_reg_dly3 => sig_halt_reg_dly3,
-      sig_halt_reg_dly3_reg => sig_halt_reg_dly3_reg,
+      sig_first_dbeat_reg_1 => sig_first_dbeat_reg_1,
+      sig_halt_reg => sig_halt_reg,
       sig_last_dbeat3_out => sig_last_dbeat3_out,
-      sig_last_dbeat_reg => sig_last_dbeat_reg,
+      sig_last_dbeat_reg => sig_push_dqual_reg,
+      sig_last_dbeat_reg_0 => sig_last_dbeat_reg,
       sig_last_mmap_dbeat_reg => sig_last_mmap_dbeat_reg,
       sig_ld_new_cmd_reg => sig_ld_new_cmd_reg,
-      sig_m_valid_out_reg => sig_m_valid_out_reg,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_mmap_rst_reg_n_reg => sig_mmap_rst_reg_n_reg,
       sig_mmap_rst_reg_n_reg_0 => sig_mmap_rst_reg_n_reg_0,
       sig_mstr2data_cmd_valid => sig_mstr2data_cmd_valid,
-      sig_next_calc_error_reg_reg(9 downto 0) => sig_next_calc_error_reg_reg(9 downto 0),
+      sig_next_calc_error_reg_reg(10 downto 0) => sig_next_calc_error_reg_reg(10 downto 0),
       sig_next_cmd_cmplt_reg_reg => sig_next_cmd_cmplt_reg_reg,
       sig_next_sequential_reg => sig_next_sequential_reg,
-      sig_s_ready_dup_i_2 => sig_s_ready_dup_i_2,
-      \sig_s_ready_dup_i_3__0_0\ => \sig_s_ready_dup_i_3__0\,
-      sig_s_ready_out_reg => sig_push_dqual_reg,
+      \sig_s_ready_dup_i_2__1\(2 downto 0) => \sig_s_ready_dup_i_2__1\(2 downto 0),
+      sig_s_ready_dup_i_3_0 => sig_s_ready_dup_i_3,
+      sig_s_ready_dup_i_3_1 => sig_s_ready_dup_i_3_0,
       sig_single_dbeat2_out => sig_single_dbeat2_out,
       sig_stat2wsc_status_ready => sig_stat2wsc_status_ready,
       sig_wdc_status_going_full => sig_wdc_status_going_full,
@@ -26505,23 +26595,20 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_dma_reg_module is
   port (
-    s_axi_lite_wready : out STD_LOGIC;
+    s_axi_lite_awready : out STD_LOGIC;
     s_axi_lite_arready : out STD_LOGIC;
-    dma_interr_reg : out STD_LOGIC;
-    dma_slverr_reg : out STD_LOGIC;
-    dma_decerr_reg : out STD_LOGIC;
     s2mm_length_wren : out STD_LOGIC;
     s_axi_lite_bvalid : out STD_LOGIC;
     \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg\ : out STD_LOGIC;
     \dmacr_i_reg[0]\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     s2mm_dmasr : out STD_LOGIC;
-    idle_reg : out STD_LOGIC;
+    idle : out STD_LOGIC;
     s2mm_introut : out STD_LOGIC;
     soft_reset : out STD_LOGIC;
     soft_reset_re0 : out STD_LOGIC;
     s2mm_halted_set0 : out STD_LOGIC;
-    Q : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    Q : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]\ : out STD_LOGIC_VECTOR ( 31 downto 0 );
     \dmacr_i_reg[3]\ : out STD_LOGIC;
     s_axi_lite_rdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     s_axi_lite_aclk : in STD_LOGIC;
@@ -26530,11 +26617,8 @@ entity design_1_axi_dma_0_0_axi_dma_reg_module is
     s_axi_lite_wvalid : in STD_LOGIC;
     s_axi_lite_arvalid : in STD_LOGIC;
     \dmacr_i_reg[4]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
-    dma_interr_reg_0 : in STD_LOGIC;
-    dma_slverr_reg_0 : in STD_LOGIC;
-    dma_decerr_reg_0 : in STD_LOGIC;
     halted_reg : in STD_LOGIC;
-    idle_reg_0 : in STD_LOGIC;
+    idle_reg : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     s_axi_lite_wdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s2mm_stop : in STD_LOGIC;
@@ -26547,8 +26631,12 @@ entity design_1_axi_dma_0_0_axi_dma_reg_module is
     s_axi_lite_bready : in STD_LOGIC;
     s_axi_lite_rready : in STD_LOGIC;
     s_axi_lite_awaddr : in STD_LOGIC_VECTOR ( 4 downto 0 );
-    s_axi_lite_araddr : in STD_LOGIC_VECTOR ( 9 downto 0 );
     soft_reset_clr : in STD_LOGIC;
+    s_axi_lite_araddr : in STD_LOGIC_VECTOR ( 9 downto 0 );
+    smpl_dma_overflow : in STD_LOGIC;
+    dma_interr_reg : in STD_LOGIC;
+    s2mm_smpl_slverr_set : in STD_LOGIC;
+    s2mm_smpl_decerr_set : in STD_LOGIC;
     axi_dma_tstvec : in STD_LOGIC_VECTOR ( 0 to 0 );
     D : in STD_LOGIC_VECTOR ( 22 downto 0 )
   );
@@ -26560,26 +26648,20 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_reg_module is
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10\ : STD_LOGIC;
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11\ : STD_LOGIC;
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12\ : STD_LOGIC;
+  signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13\ : STD_LOGIC;
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14\ : STD_LOGIC;
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15\ : STD_LOGIC;
-  signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16\ : STD_LOGIC;
   signal \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7\ : STD_LOGIC;
-  signal \^gen_reg_for_smpl.buffer_length_i_reg[22]\ : STD_LOGIC_VECTOR ( 22 downto 0 );
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93\ : STD_LOGIC;
+  signal \^gen_reg_for_smpl.buffer_address_i_reg[31]\ : STD_LOGIC_VECTOR ( 31 downto 0 );
+  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10\ : STD_LOGIC;
+  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5\ : STD_LOGIC;
+  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6\ : STD_LOGIC;
   signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95\ : STD_LOGIC;
-  signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96\ : STD_LOGIC;
-  signal \^q\ : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal axi2ip_rdaddr : STD_LOGIC_VECTOR ( 2 to 2 );
+  signal \^q\ : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal axi2ip_wrce : STD_LOGIC_VECTOR ( 12 to 12 );
   signal buffer_length_wren0 : STD_LOGIC;
-  signal \^dma_decerr_reg\ : STD_LOGIC;
-  signal \^dma_slverr_reg\ : STD_LOGIC;
+  signal \dmacr_i_reg__0\ : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal \^idle\ : STD_LOGIC;
   signal ip2axi_rddata1_out : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal p_0_in : STD_LOGIC_VECTOR ( 7 to 7 );
   signal p_0_in1_in : STD_LOGIC;
@@ -26592,54 +26674,47 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_reg_module is
   signal strm_valid_int_cdc_to : STD_LOGIC;
   attribute async_reg of strm_valid_int_cdc_to : signal is "true";
 begin
-  \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]\(22 downto 0) <= \^gen_reg_for_smpl.buffer_length_i_reg[22]\(22 downto 0);
-  Q(31 downto 0) <= \^q\(31 downto 0);
-  dma_decerr_reg <= \^dma_decerr_reg\;
-  dma_slverr_reg <= \^dma_slverr_reg\;
+  \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]\(31 downto 0) <= \^gen_reg_for_smpl.buffer_address_i_reg[31]\(31 downto 0);
+  Q(22 downto 0) <= \^q\(22 downto 0);
+  idle <= \^idle\;
   soft_reset <= \^soft_reset\;
 \GEN_AXI_LITE_IF.AXI_LITE_IF_I\: entity work.design_1_axi_dma_0_0_axi_dma_lite_if
      port map (
-      D(19 downto 11) => ip2axi_rddata1_out(31 downto 23),
-      D(10 downto 9) => ip2axi_rddata1_out(15 downto 14),
-      D(8 downto 3) => ip2axi_rddata1_out(12 downto 7),
-      D(2) => ip2axi_rddata1_out(4),
-      D(1 downto 0) => ip2axi_rddata1_out(1 downto 0),
+      D(18 downto 10) => ip2axi_rddata1_out(31 downto 23),
+      D(9 downto 8) => ip2axi_rddata1_out(15 downto 14),
+      D(7 downto 2) => ip2axi_rddata1_out(12 downto 7),
+      D(1) => ip2axi_rddata1_out(4),
+      D(0) => ip2axi_rddata1_out(0),
       E(0) => p_1_in,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0\(0) => axi2ip_rdaddr(2),
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11\,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14\,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15\,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10\,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12\,
-      \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(11 downto 5) => \^gen_reg_for_smpl.buffer_length_i_reg[22]\(22 downto 16),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(4) => \^gen_reg_for_smpl.buffer_length_i_reg[22]\(13),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(3 downto 2) => \^gen_reg_for_smpl.buffer_length_i_reg[22]\(6 downto 5),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(1 downto 0) => \^gen_reg_for_smpl.buffer_length_i_reg[22]\(3 downto 2),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(6) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(5) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(4) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(3) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(2) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(1) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14\,
+      \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(12 downto 6) => \^gen_reg_for_smpl.buffer_address_i_reg[31]\(22 downto 16),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(5) => \^gen_reg_for_smpl.buffer_address_i_reg[31]\(13),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(4 downto 3) => \^gen_reg_for_smpl.buffer_address_i_reg[31]\(6 downto 5),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0\(2 downto 0) => \^gen_reg_for_smpl.buffer_address_i_reg[31]\(3 downto 1),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1\(6 downto 0) => \dmacr_i_reg__0\(6 downto 0),
       \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0\ => \^soft_reset\,
       \GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0\(0) => s2mm_dmacr(3),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\ => \^dma_slverr_reg\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0\ => \^dma_decerr_reg\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0\ => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0\ => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5\,
       \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0\ => \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg\,
       \GEN_SYNC_WRITE.axi2ip_wrce_reg[12]_0\(0) => axi2ip_wrce(12),
       \GEN_SYNC_WRITE.axi2ip_wrce_reg[22]_0\(0) => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7\,
       \GEN_SYNC_WRITE.rdy_reg_0\ => \GEN_SYNC_WRITE.rdy_reg\,
-      Q(11 downto 5) => \^q\(22 downto 16),
-      Q(4) => \^q\(13),
-      Q(3 downto 2) => \^q\(6 downto 5),
-      Q(1 downto 0) => \^q\(3 downto 2),
+      Q(12 downto 6) => \^q\(22 downto 16),
+      Q(5) => \^q\(13),
+      Q(4 downto 3) => \^q\(6 downto 5),
+      Q(2 downto 0) => \^q\(3 downto 1),
       SR(0) => SR(0),
       SS(0) => p_0_in(7),
       buffer_length_wren0 => buffer_length_wren0,
-      \dmacr_i_reg[23]\ => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11\,
+      \dmacr_i_reg[23]\ => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10\,
+      idle => \^idle\,
       \out\ => \out\,
       p_0_in1_in => p_0_in1_in,
       s2mm_bytes_rcvd_wren => s2mm_bytes_rcvd_wren,
@@ -26648,6 +26723,7 @@ begin
       s_axi_lite_arready => s_axi_lite_arready,
       s_axi_lite_arvalid => s_axi_lite_arvalid,
       s_axi_lite_awaddr(4 downto 0) => s_axi_lite_awaddr(4 downto 0),
+      s_axi_lite_awready => s_axi_lite_awready,
       s_axi_lite_awvalid => s_axi_lite_awvalid,
       s_axi_lite_bready => s_axi_lite_bready,
       s_axi_lite_bvalid => s_axi_lite_bvalid,
@@ -26655,55 +26731,44 @@ begin
       s_axi_lite_rready => s_axi_lite_rready,
       s_axi_lite_wdata(16) => s_axi_lite_wdata(23),
       s_axi_lite_wdata(15 downto 0) => s_axi_lite_wdata(15 downto 0),
-      s_axi_lite_wready => s_axi_lite_wready,
       s_axi_lite_wvalid => s_axi_lite_wvalid
     );
 \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER\: entity work.design_1_axi_dma_0_0_axi_dma_register_s2mm
      port map (
-      D(19 downto 11) => ip2axi_rddata1_out(31 downto 23),
-      D(10 downto 9) => ip2axi_rddata1_out(15 downto 14),
-      D(8 downto 3) => ip2axi_rddata1_out(12 downto 7),
-      D(2) => ip2axi_rddata1_out(4),
-      D(1 downto 0) => ip2axi_rddata1_out(1 downto 0),
+      D(18 downto 10) => ip2axi_rddata1_out(31 downto 23),
+      D(9 downto 8) => ip2axi_rddata1_out(15 downto 14),
+      D(7 downto 2) => ip2axi_rddata1_out(12 downto 7),
+      D(1) => ip2axi_rddata1_out(4),
+      D(0) => ip2axi_rddata1_out(0),
       E(0) => axi2ip_wrce(12),
-      \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(0) => p_1_in,
-      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(22 downto 0) => \^gen_reg_for_smpl.buffer_length_i_reg[22]\(22 downto 0),
-      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(0) => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7\,
-      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2\(22 downto 0) => D(22 downto 0),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12\,
+      \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0\(31 downto 0) => \^gen_reg_for_smpl.buffer_address_i_reg[31]\(31 downto 0),
+      \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1\(0) => p_1_in,
+      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0\(0) => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7\,
+      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1\(22 downto 0) => D(22 downto 0),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10\,
       \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0\(0) => axi2ip_rdaddr(2),
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16\,
-      \GEN_SYNC_READ.s_axi_lite_rdata_reg[7]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10\,
-      Q(31 downto 0) => \^q\(31 downto 0),
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15\,
+      \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0\ => \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14\,
+      Q(22 downto 0) => \^q\(22 downto 0),
       SS(0) => p_0_in(7),
       axi_dma_tstvec(0) => axi_dma_tstvec(0),
       buffer_length_wren0 => buffer_length_wren0,
-      dma_decerr_reg_0 => \^dma_decerr_reg\,
-      dma_decerr_reg_1 => dma_decerr_reg_0,
+      dma_decerr_reg_0 => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5\,
       dma_interr_reg_0 => dma_interr_reg,
-      dma_interr_reg_1 => dma_interr_reg_0,
       dma_s2mm_error => dma_s2mm_error,
-      dma_slverr_reg_0 => \^dma_slverr_reg\,
-      dma_slverr_reg_1 => dma_slverr_reg_0,
+      dma_slverr_reg_0 => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6\,
       \dmacr_i_reg[0]_0\ => \dmacr_i_reg[0]\(0),
-      \dmacr_i_reg[13]_0\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89\,
-      \dmacr_i_reg[22]_0\(6) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90\,
-      \dmacr_i_reg[22]_0\(5) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91\,
-      \dmacr_i_reg[22]_0\(4) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92\,
-      \dmacr_i_reg[22]_0\(3) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93\,
-      \dmacr_i_reg[22]_0\(2) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94\,
-      \dmacr_i_reg[22]_0\(1) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95\,
-      \dmacr_i_reg[22]_0\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96\,
+      \dmacr_i_reg[13]_0\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94\,
+      \dmacr_i_reg[22]_0\(6 downto 0) => \dmacr_i_reg__0\(6 downto 0),
       \dmacr_i_reg[2]_0\ => \^soft_reset\,
       \dmacr_i_reg[3]_0\ => \dmacr_i_reg[3]\,
       \dmacr_i_reg[3]_1\(0) => s2mm_dmacr(3),
       \dmacr_i_reg[4]_0\(0) => \dmacr_i_reg[4]\(0),
       halted_reg_0 => halted_reg,
+      idle => \^idle\,
       idle_reg_0 => idle_reg,
-      idle_reg_1 => idle_reg_0,
       \out\ => \out\,
       p_0_in1_in => p_0_in1_in,
       s2mm_all_idle => s2mm_all_idle,
@@ -26712,10 +26777,13 @@ begin
       s2mm_halted_set0 => s2mm_halted_set0,
       s2mm_introut => s2mm_introut,
       s2mm_length_wren => s2mm_length_wren,
+      s2mm_smpl_decerr_set => s2mm_smpl_decerr_set,
+      s2mm_smpl_slverr_set => s2mm_smpl_slverr_set,
       s2mm_stop => s2mm_stop,
       s_axi_lite_aclk => s_axi_lite_aclk,
       s_axi_lite_wdata(31 downto 0) => s_axi_lite_wdata(31 downto 0),
-      s_axi_lite_wdata_16_sp_1 => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11\,
+      s_axi_lite_wdata_16_sp_1 => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10\,
+      smpl_dma_overflow => smpl_dma_overflow,
       soft_reset_clr => soft_reset_clr,
       soft_reset_d1 => soft_reset_d1,
       soft_reset_re0 => soft_reset_re0
@@ -26761,7 +26829,7 @@ entity design_1_axi_dma_0_0_axi_dma_rst_module is
     soft_reset_re0 : in STD_LOGIC;
     s2mm_halt_cmplt : in STD_LOGIC;
     s2mm_stop : in STD_LOGIC;
-    sig_s_h_halt_reg : in STD_LOGIC
+    sig_rst2all_stop_request : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_rst_module : entity is "axi_dma_rst_module";
@@ -26820,7 +26888,7 @@ begin
       s2mm_stop => s2mm_stop,
       s2mm_sts_reset_out_n => s2mm_sts_reset_out_n,
       s_axi_lite_aclk => s_axi_lite_aclk,
-      sig_s_h_halt_reg => sig_s_h_halt_reg,
+      sig_rst2all_stop_request => sig_rst2all_stop_request,
       soft_reset => soft_reset,
       soft_reset_clr => \^soft_reset_clr\,
       soft_reset_d1 => soft_reset_d1,
@@ -26864,8 +26932,10 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_dma_s2mm_mngr is
   port (
+    s2mm_smpl_slverr_set : out STD_LOGIC;
+    s2mm_smpl_decerr_set : out STD_LOGIC;
     s2mm_bytes_rcvd_wren : out STD_LOGIC;
-    smpl_dma_overflow : out STD_LOGIC;
+    \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg\ : out STD_LOGIC;
     s2mm_all_idle : out STD_LOGIC;
     s2mm_stop : out STD_LOGIC;
     s_axis_s2mm_cmd_tvalid_split : out STD_LOGIC;
@@ -26876,34 +26946,29 @@ entity design_1_axi_dma_0_0_axi_dma_s2mm_mngr is
     s2mm_halted_set_reg : out STD_LOGIC;
     \GNE_SYNC_RESET.scndry_resetn_reg\ : out STD_LOGIC;
     D : out STD_LOGIC_VECTOR ( 22 downto 0 );
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\ : out STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg\ : out STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg\ : out STD_LOGIC;
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\ : out STD_LOGIC_VECTOR ( 56 downto 0 );
+    smpl_dma_overflow : out STD_LOGIC;
     halted1 : in STD_LOGIC;
-    s_axi_lite_aclk : in STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.s2mm_done_reg\ : in STD_LOGIC;
-    s2mm_decerr_i : in STD_LOGIC;
-    s2mm_slverr_i : in STD_LOGIC;
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\ : in STD_LOGIC;
-    s2mm_interr_i : in STD_LOGIC;
     s2mm_dmacr : in STD_LOGIC_VECTOR ( 0 to 0 );
+    s_axi_lite_aclk : in STD_LOGIC;
+    s2mm_slverr_i : in STD_LOGIC;
+    s2mm_decerr_i : in STD_LOGIC;
+    \INDETERMINATE_BTT_MODE.s2mm_done_reg\ : in STD_LOGIC;
+    s2mm_interr_i : in STD_LOGIC;
     s2mm_halted_set0 : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     soft_reset : in STD_LOGIC;
     s2mm_dmasr : in STD_LOGIC;
     s2mm_length_wren : in STD_LOGIC;
-    idle_reg : in STD_LOGIC;
+    idle : in STD_LOGIC;
     m_axis_s2mm_sts_tvalid_int : in STD_LOGIC;
     s_axi_lite_wdata : in STD_LOGIC_VECTOR ( 22 downto 0 );
     s_axis_s2mm_cmd_tready : in STD_LOGIC;
-    dma_interr_reg : in STD_LOGIC;
-    dma_slverr_reg : in STD_LOGIC;
-    dma_decerr_reg : in STD_LOGIC;
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\ : in STD_LOGIC_VECTOR ( 22 downto 0 );
     Q : in STD_LOGIC_VECTOR ( 31 downto 0 );
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]\ : in STD_LOGIC;
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]\ : in STD_LOGIC_VECTOR ( 22 downto 0 );
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\ : in STD_LOGIC_VECTOR ( 22 downto 0 )
+    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_dma_s2mm_mngr : entity is "axi_dma_s2mm_mngr";
@@ -26912,9 +26977,9 @@ end design_1_axi_dma_0_0_axi_dma_s2mm_mngr;
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma_s2mm_mngr is
   signal \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_6\ : STD_LOGIC;
   signal \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7\ : STD_LOGIC;
-  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5\ : STD_LOGIC;
-  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8\ : STD_LOGIC;
-  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9\ : STD_LOGIC;
+  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10\ : STD_LOGIC;
+  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11\ : STD_LOGIC;
+  signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7\ : STD_LOGIC;
   signal cmnds_queued : STD_LOGIC;
   signal \^dma_s2mm_error\ : STD_LOGIC;
   signal \^s2mm_all_idle\ : STD_LOGIC;
@@ -26934,17 +26999,17 @@ begin
 \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM\: entity work.design_1_axi_dma_0_0_axi_dma_smple_sm
      port map (
       D(1) => smpl_ns(1),
-      D(0) => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8\,
+      D(0) => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10\,
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]_0\(22 downto 0) => \GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]\(22 downto 0),
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]_0\ => \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]\,
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_0\(56 downto 0) => \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\(56 downto 0),
-      \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_1\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9\,
+      \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_1\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11\,
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_2\(31 downto 0) => Q(31 downto 0),
       \GEN_CMD_BTT_LESS_23.cmnd_wr_i_reg_0\ => \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7\,
       \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg\ => \^s_axis_s2mm_cmd_tvalid_split\,
       Q(1 downto 0) => smpl_cs(1 downto 0),
       cmnds_queued => cmnds_queued,
-      cmnds_queued_reg_0 => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5\,
+      cmnds_queued_reg_0 => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7\,
       halted1 => halted1,
       m_axis_s2mm_sts_tvalid_int => m_axis_s2mm_sts_tvalid_int,
       \out\ => \out\,
@@ -26965,24 +27030,19 @@ begin
 \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS\: entity work.design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
      port map (
       D(1) => smpl_ns(1),
-      D(0) => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8\,
+      D(0) => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10\,
       \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0\ => \^s_axis_s2mm_cmd_tvalid_split\,
       \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1\ => \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7\,
-      \GNE_SYNC_RESET.scndry_resetn_reg\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5\,
-      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\ => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\,
-      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1\ => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\,
+      \GNE_SYNC_RESET.scndry_resetn_reg\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7\,
+      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\(0) => \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\(0),
       \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0\(22 downto 0) => D(22 downto 0),
       \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1\(22 downto 0) => \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(22 downto 0),
-      \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0\ => \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg\,
       \INDETERMINATE_BTT_MODE.s2mm_done_reg_0\ => s2mm_bytes_rcvd_wren,
       \INDETERMINATE_BTT_MODE.s2mm_done_reg_1\ => \INDETERMINATE_BTT_MODE.s2mm_done_reg\,
-      \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0\ => \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg\,
+      \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0\ => \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg\,
       Q(1 downto 0) => smpl_cs(1 downto 0),
       cmnds_queued => cmnds_queued,
-      dma_decerr_reg => dma_decerr_reg,
-      dma_interr_reg => dma_interr_reg,
-      dma_slverr_reg => dma_slverr_reg,
-      \dmacr_i_reg[2]\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9\,
+      \dmacr_i_reg[2]\ => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11\,
       halted1 => halted1,
       m_axis_s2mm_sts_tready => m_axis_s2mm_sts_tready,
       m_axis_s2mm_sts_tvalid_int => m_axis_s2mm_sts_tvalid_int,
@@ -26992,6 +27052,8 @@ begin
       s2mm_error_reg_0 => \^dma_s2mm_error\,
       s2mm_interr_i => s2mm_interr_i,
       s2mm_slverr_i => s2mm_slverr_i,
+      s2mm_smpl_decerr_set => s2mm_smpl_decerr_set,
+      s2mm_smpl_slverr_set => s2mm_smpl_slverr_set,
       s2mm_stop_i => s2mm_stop_i,
       s_axi_lite_aclk => s_axi_lite_aclk,
       s_axi_lite_wdata(22 downto 0) => s_axi_lite_wdata(22 downto 0),
@@ -27007,7 +27069,7 @@ begin
       axi_dma_tstvec(0) => axi_dma_tstvec(0),
       dma_s2mm_error => \^dma_s2mm_error\,
       halted1 => halted1,
-      idle_reg => idle_reg,
+      idle => idle,
       \out\ => \out\,
       s2mm_all_idle => \^s2mm_all_idle\,
       s2mm_dmacr(0) => s2mm_dmacr(0),
@@ -27037,7 +27099,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_base is
     rst : in STD_LOGIC;
     wr_clk : in STD_LOGIC;
     wr_en : in STD_LOGIC;
-    din : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    din : in STD_LOGIC_VECTOR ( 9 downto 0 );
     full : out STD_LOGIC;
     full_n : out STD_LOGIC;
     prog_full : out STD_LOGIC;
@@ -27048,7 +27110,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_base is
     wr_ack : out STD_LOGIC;
     rd_clk : in STD_LOGIC;
     rd_en : in STD_LOGIC;
-    dout : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    dout : out STD_LOGIC_VECTOR ( 9 downto 0 );
     empty : out STD_LOGIC;
     prog_empty : out STD_LOGIC;
     rd_data_count : out STD_LOGIC_VECTOR ( 4 downto 0 );
@@ -27108,7 +27170,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_base is
   attribute FIFO_READ_LATENCY : integer;
   attribute FIFO_READ_LATENCY of design_1_axi_dma_0_0_xpm_fifo_base : entity is 0;
   attribute FIFO_SIZE : integer;
-  attribute FIFO_SIZE of design_1_axi_dma_0_0_xpm_fifo_base : entity is 144;
+  attribute FIFO_SIZE of design_1_axi_dma_0_0_xpm_fifo_base : entity is 160;
   attribute FIFO_WRITE_DEPTH : integer;
   attribute FIFO_WRITE_DEPTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 16;
   attribute FULL_RESET_VALUE : integer;
@@ -27144,7 +27206,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_base is
   attribute RD_PNTR_WIDTH : integer;
   attribute RD_PNTR_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 4;
   attribute READ_DATA_WIDTH : integer;
-  attribute READ_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 9;
+  attribute READ_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 10;
   attribute READ_MODE : integer;
   attribute READ_MODE of design_1_axi_dma_0_0_xpm_fifo_base : entity is 1;
   attribute READ_MODE_LL : integer;
@@ -27164,7 +27226,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_base is
   attribute WIDTH_RATIO : integer;
   attribute WIDTH_RATIO of design_1_axi_dma_0_0_xpm_fifo_base : entity is 1;
   attribute WRITE_DATA_WIDTH : integer;
-  attribute WRITE_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 9;
+  attribute WRITE_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 10;
   attribute WR_DATA_COUNT_WIDTH : integer;
   attribute WR_DATA_COUNT_WIDTH of design_1_axi_dma_0_0_xpm_fifo_base : entity is 5;
   attribute WR_DC_WIDTH_EXT : integer;
@@ -27228,14 +27290,14 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   signal \NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_gen_sdpram.xpm_memory_base_inst_sbiterra_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_gen_sdpram.xpm_memory_base_inst_sbiterrb_UNCONNECTED\ : STD_LOGIC;
-  signal \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\ : STD_LOGIC_VECTOR ( 8 downto 0 );
+  signal \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\ : STD_LOGIC_VECTOR ( 9 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1\ : label is "soft_lutpair42";
-  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1\ : label is "soft_lutpair42";
+  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1\ : label is "soft_lutpair44";
+  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1\ : label is "soft_lutpair44";
   attribute FSM_ENCODED_STATES : string;
   attribute FSM_ENCODED_STATES of \FSM_sequential_gen_fwft.curr_fwft_state_reg[0]\ : label is "invalid:00,stage1_valid:01,both_stages_valid:10,stage2_valid:11";
   attribute FSM_ENCODED_STATES of \FSM_sequential_gen_fwft.curr_fwft_state_reg[1]\ : label is "invalid:00,stage1_valid:01,both_stages_valid:10,stage2_valid:11";
-  attribute SOFT_HLUTNM of \gen_fwft.empty_fwft_i_i_1\ : label is "soft_lutpair41";
+  attribute SOFT_HLUTNM of \gen_fwft.empty_fwft_i_i_1\ : label is "soft_lutpair43";
   attribute ADDR_WIDTH_A : integer;
   attribute ADDR_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 4;
   attribute ADDR_WIDTH_B : integer;
@@ -27243,9 +27305,9 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute AUTO_SLEEP_TIME : integer;
   attribute AUTO_SLEEP_TIME of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute BYTE_WRITE_WIDTH_A : integer;
-  attribute BYTE_WRITE_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute BYTE_WRITE_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute BYTE_WRITE_WIDTH_B : integer;
-  attribute BYTE_WRITE_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute BYTE_WRITE_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute CASCADE_HEIGHT of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute CLOCKING_MODE : integer;
   attribute CLOCKING_MODE of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
@@ -27268,7 +27330,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute MEMORY_PRIMITIVE : integer;
   attribute MEMORY_PRIMITIVE of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute MEMORY_SIZE : integer;
-  attribute MEMORY_SIZE of \gen_sdpram.xpm_memory_base_inst\ : label is 144;
+  attribute MEMORY_SIZE of \gen_sdpram.xpm_memory_base_inst\ : label is 160;
   attribute MEMORY_TYPE : integer;
   attribute MEMORY_TYPE of \gen_sdpram.xpm_memory_base_inst\ : label is 1;
   attribute MESSAGE_CONTROL : integer;
@@ -27288,17 +27350,17 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute P_MEMORY_PRIMITIVE : string;
   attribute P_MEMORY_PRIMITIVE of \gen_sdpram.xpm_memory_base_inst\ : label is "auto";
   attribute P_MIN_WIDTH_DATA : integer;
-  attribute P_MIN_WIDTH_DATA of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_MIN_WIDTH_DATA of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_MIN_WIDTH_DATA_A : integer;
-  attribute P_MIN_WIDTH_DATA_A of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_MIN_WIDTH_DATA_A of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_MIN_WIDTH_DATA_B : integer;
-  attribute P_MIN_WIDTH_DATA_B of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_MIN_WIDTH_DATA_B of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_MIN_WIDTH_DATA_ECC : integer;
-  attribute P_MIN_WIDTH_DATA_ECC of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_MIN_WIDTH_DATA_ECC of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_MIN_WIDTH_DATA_LDW : integer;
   attribute P_MIN_WIDTH_DATA_LDW of \gen_sdpram.xpm_memory_base_inst\ : label is 4;
   attribute P_MIN_WIDTH_DATA_SHFT : integer;
-  attribute P_MIN_WIDTH_DATA_SHFT of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_MIN_WIDTH_DATA_SHFT of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_NUM_COLS_WRITE_A : integer;
   attribute P_NUM_COLS_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 1;
   attribute P_NUM_COLS_WRITE_B : integer;
@@ -27346,15 +27408,15 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute P_WIDTH_ADDR_WRITE_B : integer;
   attribute P_WIDTH_ADDR_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 4;
   attribute P_WIDTH_COL_WRITE_A : integer;
-  attribute P_WIDTH_COL_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_WIDTH_COL_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute P_WIDTH_COL_WRITE_B : integer;
-  attribute P_WIDTH_COL_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute P_WIDTH_COL_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute RAM_DECOMP : string;
   attribute RAM_DECOMP of \gen_sdpram.xpm_memory_base_inst\ : label is "auto";
   attribute READ_DATA_WIDTH_A : integer;
-  attribute READ_DATA_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute READ_DATA_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute READ_DATA_WIDTH_B : integer;
-  attribute READ_DATA_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute READ_DATA_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute READ_LATENCY_A : integer;
   attribute READ_LATENCY_A of \gen_sdpram.xpm_memory_base_inst\ : label is 2;
   attribute READ_LATENCY_B : integer;
@@ -27377,9 +27439,9 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute VERSION of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute WAKEUP_TIME of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute WRITE_DATA_WIDTH_A : integer;
-  attribute WRITE_DATA_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute WRITE_DATA_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute WRITE_DATA_WIDTH_B : integer;
-  attribute WRITE_DATA_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 9;
+  attribute WRITE_DATA_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 10;
   attribute WRITE_MODE_A : integer;
   attribute WRITE_MODE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 2;
   attribute WRITE_MODE_B : integer;
@@ -27391,7 +27453,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_base is
   attribute rsta_loop_iter of \gen_sdpram.xpm_memory_base_inst\ : label is 12;
   attribute rstb_loop_iter : integer;
   attribute rstb_loop_iter of \gen_sdpram.xpm_memory_base_inst\ : label is 12;
-  attribute SOFT_HLUTNM of \gen_sdpram.xpm_memory_base_inst_i_3\ : label is "soft_lutpair41";
+  attribute SOFT_HLUTNM of \gen_sdpram.xpm_memory_base_inst_i_3\ : label is "soft_lutpair43";
 begin
   almost_empty <= \<const0>\;
   almost_full <= \<const0>\;
@@ -27524,10 +27586,10 @@ GND: unisim.vcomponents.GND
       clkb => '0',
       dbiterra => \NLW_gen_sdpram.xpm_memory_base_inst_dbiterra_UNCONNECTED\,
       dbiterrb => \NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED\,
-      dina(8 downto 0) => din(8 downto 0),
-      dinb(8 downto 0) => B"000000000",
-      douta(8 downto 0) => \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\(8 downto 0),
-      doutb(8 downto 0) => dout(8 downto 0),
+      dina(9 downto 0) => din(9 downto 0),
+      dinb(9 downto 0) => B"0000000000",
+      douta(9 downto 0) => \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\(9 downto 0),
+      doutb(9 downto 0) => dout(9 downto 0),
       ena => '0',
       enb => rdp_inst_n_8,
       injectdbiterra => '0',
@@ -27695,7 +27757,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
     full : out STD_LOGIC;
     full_n : out STD_LOGIC;
     prog_full : out STD_LOGIC;
-    wr_data_count : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    wr_data_count : out STD_LOGIC_VECTOR ( 8 downto 0 );
     overflow : out STD_LOGIC;
     wr_rst_busy : out STD_LOGIC;
     almost_full : out STD_LOGIC;
@@ -27705,7 +27767,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
     dout : out STD_LOGIC_VECTOR ( 37 downto 0 );
     empty : out STD_LOGIC;
     prog_empty : out STD_LOGIC;
-    rd_data_count : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    rd_data_count : out STD_LOGIC_VECTOR ( 8 downto 0 );
     underflow : out STD_LOGIC;
     rd_rst_busy : out STD_LOGIC;
     almost_empty : out STD_LOGIC;
@@ -27758,13 +27820,13 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
   attribute FIFO_MEM_TYPE : integer;
   attribute FIFO_MEM_TYPE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 2;
   attribute FIFO_READ_DEPTH : integer;
-  attribute FIFO_READ_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 128;
+  attribute FIFO_READ_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 256;
   attribute FIFO_READ_LATENCY : integer;
   attribute FIFO_READ_LATENCY of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 0;
   attribute FIFO_SIZE : integer;
-  attribute FIFO_SIZE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 4864;
+  attribute FIFO_SIZE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 9728;
   attribute FIFO_WRITE_DEPTH : integer;
-  attribute FIFO_WRITE_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 128;
+  attribute FIFO_WRITE_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 256;
   attribute FULL_RESET_VALUE : integer;
   attribute FULL_RESET_VALUE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 1;
   attribute FULL_RST_VAL : string;
@@ -27774,13 +27836,13 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
   attribute PE_THRESH_ADJ : integer;
   attribute PE_THRESH_ADJ of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
   attribute PE_THRESH_MAX : integer;
-  attribute PE_THRESH_MAX of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 123;
+  attribute PE_THRESH_MAX of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 251;
   attribute PE_THRESH_MIN : integer;
   attribute PE_THRESH_MIN of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 5;
   attribute PF_THRESH_ADJ : integer;
   attribute PF_THRESH_ADJ of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
   attribute PF_THRESH_MAX : integer;
-  attribute PF_THRESH_MAX of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 123;
+  attribute PF_THRESH_MAX of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 251;
   attribute PF_THRESH_MIN : integer;
   attribute PF_THRESH_MIN of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 5;
   attribute PROG_EMPTY_THRESH : integer;
@@ -27788,15 +27850,15 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
   attribute PROG_FULL_THRESH : integer;
   attribute PROG_FULL_THRESH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 10;
   attribute RD_DATA_COUNT_WIDTH : integer;
-  attribute RD_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
+  attribute RD_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 9;
   attribute RD_DC_WIDTH_EXT : integer;
-  attribute RD_DC_WIDTH_EXT of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
+  attribute RD_DC_WIDTH_EXT of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 9;
   attribute RD_LATENCY : integer;
   attribute RD_LATENCY of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 2;
   attribute RD_MODE : integer;
   attribute RD_MODE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 1;
   attribute RD_PNTR_WIDTH : integer;
-  attribute RD_PNTR_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 7;
+  attribute RD_PNTR_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
   attribute READ_DATA_WIDTH : integer;
   attribute READ_DATA_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 38;
   attribute READ_MODE : integer;
@@ -27820,13 +27882,13 @@ entity \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ is
   attribute WRITE_DATA_WIDTH : integer;
   attribute WRITE_DATA_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 38;
   attribute WR_DATA_COUNT_WIDTH : integer;
-  attribute WR_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
+  attribute WR_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 9;
   attribute WR_DC_WIDTH_EXT : integer;
-  attribute WR_DC_WIDTH_EXT of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
+  attribute WR_DC_WIDTH_EXT of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 9;
   attribute WR_DEPTH_LOG : integer;
-  attribute WR_DEPTH_LOG of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 7;
+  attribute WR_DEPTH_LOG of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
   attribute WR_PNTR_WIDTH : integer;
-  attribute WR_PNTR_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 7;
+  attribute WR_PNTR_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 8;
   attribute WR_RD_RATIO : integer;
   attribute WR_RD_RATIO of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ : entity is 0;
   attribute WR_WIDTH_LOG : integer;
@@ -27858,8 +27920,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   signal ram_empty_i : STD_LOGIC;
   signal ram_empty_i0 : STD_LOGIC;
   signal ram_wr_en_pf : STD_LOGIC;
-  signal rd_pntr_ext : STD_LOGIC_VECTOR ( 6 downto 0 );
-  signal rdp_inst_n_8 : STD_LOGIC;
+  signal rd_pntr_ext : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal rdp_inst_n_9 : STD_LOGIC;
   signal rdpp1_inst_n_0 : STD_LOGIC;
   signal rdpp1_inst_n_1 : STD_LOGIC;
@@ -27868,8 +27929,10 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   signal rdpp1_inst_n_4 : STD_LOGIC;
   signal rdpp1_inst_n_5 : STD_LOGIC;
   signal rdpp1_inst_n_6 : STD_LOGIC;
+  signal rdpp1_inst_n_7 : STD_LOGIC;
+  signal rdpp1_inst_n_8 : STD_LOGIC;
   signal rst_d1 : STD_LOGIC;
-  signal wr_pntr_ext : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal wr_pntr_ext : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal wrpp1_inst_n_0 : STD_LOGIC;
   signal wrpp1_inst_n_1 : STD_LOGIC;
   signal wrpp1_inst_n_2 : STD_LOGIC;
@@ -27877,6 +27940,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   signal wrpp1_inst_n_4 : STD_LOGIC;
   signal wrpp1_inst_n_5 : STD_LOGIC;
   signal wrpp1_inst_n_6 : STD_LOGIC;
+  signal wrpp1_inst_n_7 : STD_LOGIC;
   signal xpm_fifo_rst_inst_n_1 : STD_LOGIC;
   signal \NLW_gen_sdpram.xpm_memory_base_inst_dbiterra_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED\ : STD_LOGIC;
@@ -27884,16 +27948,16 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   signal \NLW_gen_sdpram.xpm_memory_base_inst_sbiterrb_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\ : STD_LOGIC_VECTOR ( 37 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1\ : label is "soft_lutpair30";
-  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1\ : label is "soft_lutpair30";
+  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1\ : label is "soft_lutpair32";
+  attribute SOFT_HLUTNM of \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1\ : label is "soft_lutpair32";
   attribute FSM_ENCODED_STATES : string;
   attribute FSM_ENCODED_STATES of \FSM_sequential_gen_fwft.curr_fwft_state_reg[0]\ : label is "invalid:00,stage1_valid:01,both_stages_valid:10,stage2_valid:11";
   attribute FSM_ENCODED_STATES of \FSM_sequential_gen_fwft.curr_fwft_state_reg[1]\ : label is "invalid:00,stage1_valid:01,both_stages_valid:10,stage2_valid:11";
-  attribute SOFT_HLUTNM of \gen_fwft.empty_fwft_i_i_1\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \gen_fwft.empty_fwft_i_i_1\ : label is "soft_lutpair31";
   attribute ADDR_WIDTH_A : integer;
-  attribute ADDR_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute ADDR_WIDTH_A of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute ADDR_WIDTH_B : integer;
-  attribute ADDR_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute ADDR_WIDTH_B of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute AUTO_SLEEP_TIME : integer;
   attribute AUTO_SLEEP_TIME of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute BYTE_WRITE_WIDTH_A : integer;
@@ -27934,7 +27998,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   attribute MEMORY_PRIMITIVE : integer;
   attribute MEMORY_PRIMITIVE of \gen_sdpram.xpm_memory_base_inst\ : label is 2;
   attribute MEMORY_SIZE : integer;
-  attribute MEMORY_SIZE of \gen_sdpram.xpm_memory_base_inst\ : label is 4864;
+  attribute MEMORY_SIZE of \gen_sdpram.xpm_memory_base_inst\ : label is 9728;
   attribute MEMORY_TYPE : integer;
   attribute MEMORY_TYPE of \gen_sdpram.xpm_memory_base_inst\ : label is 1;
   attribute MESSAGE_CONTROL : integer;
@@ -27948,7 +28012,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   attribute P_ENABLE_BYTE_WRITE_B : integer;
   attribute P_ENABLE_BYTE_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 0;
   attribute P_MAX_DEPTH_DATA : integer;
-  attribute P_MAX_DEPTH_DATA of \gen_sdpram.xpm_memory_base_inst\ : label is 128;
+  attribute P_MAX_DEPTH_DATA of \gen_sdpram.xpm_memory_base_inst\ : label is 256;
   attribute P_MEMORY_OPT : string;
   attribute P_MEMORY_OPT of \gen_sdpram.xpm_memory_base_inst\ : label is "yes";
   attribute P_MEMORY_PRIMITIVE : string;
@@ -28004,13 +28068,13 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   attribute P_WIDTH_ADDR_LSB_WRITE_COLL_B : integer;
   attribute P_WIDTH_ADDR_LSB_WRITE_COLL_B of \gen_sdpram.xpm_memory_base_inst\ : label is 1;
   attribute P_WIDTH_ADDR_READ_A : integer;
-  attribute P_WIDTH_ADDR_READ_A of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute P_WIDTH_ADDR_READ_A of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute P_WIDTH_ADDR_READ_B : integer;
-  attribute P_WIDTH_ADDR_READ_B of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute P_WIDTH_ADDR_READ_B of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute P_WIDTH_ADDR_WRITE_A : integer;
-  attribute P_WIDTH_ADDR_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute P_WIDTH_ADDR_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute P_WIDTH_ADDR_WRITE_B : integer;
-  attribute P_WIDTH_ADDR_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 7;
+  attribute P_WIDTH_ADDR_WRITE_B of \gen_sdpram.xpm_memory_base_inst\ : label is 8;
   attribute P_WIDTH_COL_WRITE_A : integer;
   attribute P_WIDTH_COL_WRITE_A of \gen_sdpram.xpm_memory_base_inst\ : label is 38;
   attribute P_WIDTH_COL_WRITE_B : integer;
@@ -28057,7 +28121,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_base__parameterized0\ i
   attribute rsta_loop_iter of \gen_sdpram.xpm_memory_base_inst\ : label is 40;
   attribute rstb_loop_iter : integer;
   attribute rstb_loop_iter of \gen_sdpram.xpm_memory_base_inst\ : label is 40;
-  attribute SOFT_HLUTNM of \gen_sdpram.xpm_memory_base_inst_i_3\ : label is "soft_lutpair29";
+  attribute SOFT_HLUTNM of \gen_sdpram.xpm_memory_base_inst_i_3\ : label is "soft_lutpair31";
 begin
   almost_empty <= \<const0>\;
   almost_full <= \<const0>\;
@@ -28069,6 +28133,7 @@ begin
   overflow <= \<const0>\;
   prog_empty <= \<const0>\;
   prog_full <= \<const0>\;
+  rd_data_count(8) <= \<const0>\;
   rd_data_count(7) <= \<const0>\;
   rd_data_count(6) <= \<const0>\;
   rd_data_count(5) <= \<const0>\;
@@ -28081,6 +28146,7 @@ begin
   sbiterr <= \<const0>\;
   underflow <= \<const0>\;
   wr_ack <= \<const0>\;
+  wr_data_count(8) <= \<const0>\;
   wr_data_count(7) <= \<const0>\;
   wr_data_count(6) <= \<const0>\;
   wr_data_count(5) <= \<const0>\;
@@ -28166,7 +28232,7 @@ GND: unisim.vcomponents.GND
         port map (
       C => wr_clk,
       CE => '1',
-      D => rdp_inst_n_8,
+      D => rdp_inst_n_9,
       Q => \^full\,
       S => xpm_fifo_rst_inst_n_1
     );
@@ -28183,8 +28249,8 @@ GND: unisim.vcomponents.GND
     );
 \gen_sdpram.xpm_memory_base_inst\: entity work.\design_1_axi_dma_0_0_xpm_memory_base__parameterized0\
      port map (
-      addra(6 downto 0) => wr_pntr_ext(6 downto 0),
-      addrb(6 downto 0) => rd_pntr_ext(6 downto 0),
+      addra(7 downto 0) => wr_pntr_ext(7 downto 0),
+      addrb(7 downto 0) => rd_pntr_ext(7 downto 0),
       clka => wr_clk,
       clkb => '0',
       dbiterra => \NLW_gen_sdpram.xpm_memory_base_inst_dbiterra_UNCONNECTED\,
@@ -28194,7 +28260,7 @@ GND: unisim.vcomponents.GND
       douta(37 downto 0) => \NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED\(37 downto 0),
       doutb(37 downto 0) => dout(37 downto 0),
       ena => '0',
-      enb => rdp_inst_n_9,
+      enb => rdpp1_inst_n_8,
       injectdbiterra => '0',
       injectdbiterrb => '0',
       injectsbiterra => '0',
@@ -28221,39 +28287,41 @@ GND: unisim.vcomponents.GND
     );
 rdp_inst: entity work.\design_1_axi_dma_0_0_xpm_counter_updn__parameterized6\
      port map (
-      E(0) => ram_wr_en_pf,
-      Q(6 downto 0) => rd_pntr_ext(6 downto 0),
+      Q(7 downto 0) => rd_pntr_ext(7 downto 0),
       clr_full => clr_full,
-      \count_value_i_reg[0]_0\(1 downto 0) => curr_fwft_state(1 downto 0),
+      \count_value_i_reg[0]_0\ => rdpp1_inst_n_8,
       \count_value_i_reg[0]_1\(0) => xpm_fifo_rst_inst_n_1,
-      enb => rdp_inst_n_9,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => rdp_inst_n_8,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(6 downto 0) => wr_pntr_ext(6 downto 0),
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(6) => wrpp1_inst_n_0,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(5) => wrpp1_inst_n_1,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(4) => wrpp1_inst_n_2,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(3) => wrpp1_inst_n_3,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(2) => wrpp1_inst_n_4,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(1) => wrpp1_inst_n_5,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(0) => wrpp1_inst_n_6,
+      \count_value_i_reg[1]_0\(1 downto 0) => curr_fwft_state(1 downto 0),
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => rdp_inst_n_9,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(7 downto 0) => wr_pntr_ext(7 downto 0),
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(7) => wrpp1_inst_n_0,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(6) => wrpp1_inst_n_1,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(5) => wrpp1_inst_n_2,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(4) => wrpp1_inst_n_3,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(3) => wrpp1_inst_n_4,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(2) => wrpp1_inst_n_5,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(1) => wrpp1_inst_n_6,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1\(0) => wrpp1_inst_n_7,
       \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2\ => \^full\,
       leaving_empty0 => leaving_empty0,
       ram_empty_i => ram_empty_i,
+      ram_wr_en_pf => ram_wr_en_pf,
       rd_en => rd_en,
       wr_clk => wr_clk
     );
 rdpp1_inst: entity work.\design_1_axi_dma_0_0_xpm_counter_updn__parameterized7\
      port map (
-      E(0) => rdp_inst_n_9,
-      Q(6) => rdpp1_inst_n_0,
-      Q(5) => rdpp1_inst_n_1,
-      Q(4) => rdpp1_inst_n_2,
-      Q(3) => rdpp1_inst_n_3,
-      Q(2) => rdpp1_inst_n_4,
-      Q(1) => rdpp1_inst_n_5,
-      Q(0) => rdpp1_inst_n_6,
-      \count_value_i_reg[0]_0\(0) => xpm_fifo_rst_inst_n_1,
-      \count_value_i_reg[1]_0\(1 downto 0) => curr_fwft_state(1 downto 0),
+      \FSM_sequential_gen_fwft.curr_fwft_state_reg[1]\ => rdpp1_inst_n_8,
+      Q(7) => rdpp1_inst_n_0,
+      Q(6) => rdpp1_inst_n_1,
+      Q(5) => rdpp1_inst_n_2,
+      Q(4) => rdpp1_inst_n_3,
+      Q(3) => rdpp1_inst_n_4,
+      Q(2) => rdpp1_inst_n_5,
+      Q(1) => rdpp1_inst_n_6,
+      Q(0) => rdpp1_inst_n_7,
+      \count_value_i_reg[0]_0\(1 downto 0) => curr_fwft_state(1 downto 0),
+      \count_value_i_reg[0]_1\(0) => xpm_fifo_rst_inst_n_1,
       ram_empty_i => ram_empty_i,
       rd_en => rd_en,
       wr_clk => wr_clk
@@ -28268,46 +28336,48 @@ rst_d1_inst: entity work.design_1_axi_dma_0_0_xpm_fifo_reg_bit_2
     );
 wrp_inst: entity work.\design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3\
      port map (
-      E(0) => ram_wr_en_pf,
-      Q(6 downto 0) => wr_pntr_ext(6 downto 0),
+      Q(7 downto 0) => wr_pntr_ext(7 downto 0),
       \count_value_i_reg[5]_0\ => \^full\,
-      \count_value_i_reg[6]_0\(0) => xpm_fifo_rst_inst_n_1,
-      enb => rdp_inst_n_9,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(6) => rdpp1_inst_n_0,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(5) => rdpp1_inst_n_1,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(4) => rdpp1_inst_n_2,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(3) => rdpp1_inst_n_3,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(2) => rdpp1_inst_n_4,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(1) => rdpp1_inst_n_5,
-      \gen_pntr_flags_cc.ram_empty_i_reg\(0) => rdpp1_inst_n_6,
+      \count_value_i_reg[7]_0\(0) => xpm_fifo_rst_inst_n_1,
+      \gen_pntr_flags_cc.ram_empty_i_reg\ => rdpp1_inst_n_8,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(7) => rdpp1_inst_n_0,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(6) => rdpp1_inst_n_1,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(5) => rdpp1_inst_n_2,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(4) => rdpp1_inst_n_3,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(3) => rdpp1_inst_n_4,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(2) => rdpp1_inst_n_5,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(1) => rdpp1_inst_n_6,
+      \gen_pntr_flags_cc.ram_empty_i_reg_0\(0) => rdpp1_inst_n_7,
       leaving_empty0 => leaving_empty0,
       ram_empty_i => ram_empty_i,
       ram_empty_i0 => ram_empty_i0,
+      ram_wr_en_pf => ram_wr_en_pf,
       rst_d1 => rst_d1,
       wr_clk => wr_clk,
       wr_en => wr_en
     );
 wrpp1_inst: entity work.\design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4\
      port map (
-      E(0) => ram_wr_en_pf,
-      Q(6) => wrpp1_inst_n_0,
-      Q(5) => wrpp1_inst_n_1,
-      Q(4) => wrpp1_inst_n_2,
-      Q(3) => wrpp1_inst_n_3,
-      Q(2) => wrpp1_inst_n_4,
-      Q(1) => wrpp1_inst_n_5,
-      Q(0) => wrpp1_inst_n_6,
+      Q(7) => wrpp1_inst_n_0,
+      Q(6) => wrpp1_inst_n_1,
+      Q(5) => wrpp1_inst_n_2,
+      Q(4) => wrpp1_inst_n_3,
+      Q(3) => wrpp1_inst_n_4,
+      Q(2) => wrpp1_inst_n_5,
+      Q(1) => wrpp1_inst_n_6,
+      Q(0) => wrpp1_inst_n_7,
       \count_value_i_reg[0]_0\(0) => xpm_fifo_rst_inst_n_1,
       \count_value_i_reg[5]_0\ => \^full\,
+      ram_wr_en_pf => ram_wr_en_pf,
       rst_d1 => rst_d1,
       wr_clk => wr_clk,
       wr_en => wr_en
     );
 xpm_fifo_rst_inst: entity work.design_1_axi_dma_0_0_xpm_fifo_rst_5
      port map (
-      E(0) => ram_wr_en_pf,
       Q(0) => xpm_fifo_rst_inst_n_1,
-      \count_value_i_reg[6]\ => \^full\,
+      \count_value_i_reg[7]\ => \^full\,
+      ram_wr_en_pf => ram_wr_en_pf,
       rst => rst,
       rst_d1 => rst_d1,
       wr_clk => wr_clk,
@@ -28327,26 +28397,27 @@ entity design_1_axi_dma_0_0_axi_datamover_addr_cntl is
     m_axi_s2mm_awsize : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awburst : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awvalid : out STD_LOGIC;
-    sig_init_done : out STD_LOGIC;
+    sig_init_reg2 : out STD_LOGIC;
+    \USE_SRL_FIFO.sig_wr_fifo\ : out STD_LOGIC;
     sig_inhibit_rdy_n : out STD_LOGIC;
     m_axi_s2mm_awaddr : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 4 downto 0 );
+    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 5 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
-    sig_init_done_reg : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
-    sig_mstr2addr_cmd_valid : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
+    sig_mstr2addr_cmd_valid : in STD_LOGIC;
     m_axi_s2mm_awready : in STD_LOGIC;
-    \in\ : in STD_LOGIC_VECTOR ( 38 downto 0 )
+    \in\ : in STD_LOGIC_VECTOR ( 39 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_addr_cntl : entity is "axi_datamover_addr_cntl";
 end design_1_axi_dma_0_0_axi_datamover_addr_cntl;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_addr_cntl is
-  signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4\ : STD_LOGIC;
   signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\ : STD_LOGIC;
+  signal p_0_in : STD_LOGIC;
   signal \^sig_addr2wsc_calc_error\ : STD_LOGIC;
   signal \^sig_addr_reg_empty\ : STD_LOGIC;
   signal sig_addr_reg_full : STD_LOGIC;
@@ -28375,21 +28446,22 @@ begin
       FIFO_Full_reg => FIFO_Full_reg,
       FIFO_Full_reg_0 => \^sig_addr_reg_empty\,
       SR(0) => SR(0),
-      \addr_i_reg[2]\ => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4\,
-      \in\(38 downto 0) => \in\(38 downto 0),
+      \addr_i_reg[2]\ => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\,
+      \in\(39 downto 0) => \in\(39 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
-      \out\(39) => sig_aq_fifo_data_out(50),
-      \out\(38) => sig_aq_fifo_data_out(47),
-      \out\(37) => sig_aq_fifo_data_out(45),
-      \out\(36 downto 0) => sig_aq_fifo_data_out(40 downto 4),
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
+      \out\(40) => sig_aq_fifo_data_out(50),
+      \out\(39) => sig_aq_fifo_data_out(47),
+      \out\(38) => sig_aq_fifo_data_out(45),
+      \out\(37 downto 0) => sig_aq_fifo_data_out(41 downto 4),
+      p_0_in => p_0_in,
+      sel => \USE_SRL_FIFO.sig_wr_fifo\,
+      sig_halt_reg => sig_halt_reg,
       sig_inhibit_rdy_n_reg_0 => sig_inhibit_rdy_n,
-      sig_init_done => sig_init_done,
-      sig_init_done_reg_0 => sig_init_done_reg,
+      sig_init_reg => sig_init_reg,
+      sig_init_reg2 => sig_init_reg2,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_mstr2addr_cmd_valid => sig_mstr2addr_cmd_valid,
-      sig_push_addr_reg1_out => sig_push_addr_reg1_out,
-      sig_xfer_calc_err_reg_reg => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\
+      sig_push_addr_reg1_out => sig_push_addr_reg1_out
     );
 sig_addr_reg_empty_reg: unisim.vcomponents.FDSE
     generic map(
@@ -28420,7 +28492,7 @@ sig_addr_valid_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_push_addr_reg1_out,
-      D => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\,
+      D => p_0_in,
       Q => m_axi_s2mm_awvalid,
       R => sig_next_addr_reg0
     );
@@ -28864,6 +28936,17 @@ sig_calc_error_reg_reg: unisim.vcomponents.FDRE
       Q => m_axi_s2mm_awlen(4),
       R => sig_next_addr_reg0
     );
+\sig_next_len_reg_reg[5]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => m_axi_s2mm_aclk,
+      CE => sig_push_addr_reg1_out,
+      D => sig_aq_fifo_data_out(41),
+      Q => m_axi_s2mm_awlen(5),
+      R => sig_next_addr_reg0
+    );
 \sig_next_size_reg_reg[1]\: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -28882,7 +28965,7 @@ sig_posted_to_axi_2_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4\,
+      D => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\,
       Q => sig_posted_to_axi_2,
       R => '0'
     );
@@ -28893,7 +28976,7 @@ sig_posted_to_axi_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4\,
+      D => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5\,
       Q => sig_posted_to_axi,
       R => '0'
     );
@@ -28908,17 +28991,18 @@ entity design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
     sig_s_ready_dup3_reg : out STD_LOGIC;
     sig_scatter2drc_cmd_ready : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
-    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    \sig_mssa_index_reg_out_reg[1]\ : out STD_LOGIC;
-    \sig_byte_cntr_reg[0]\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[1]\ : out STD_LOGIC;
     sig_eop_halt_xfer_reg_0 : out STD_LOGIC;
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
+    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_eop_halt_xfer_reg_1 : out STD_LOGIC;
     din : out STD_LOGIC_VECTOR ( 36 downto 0 );
+    sig_eop_halt_xfer_reg_2 : out STD_LOGIC;
+    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
+    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_m_valid_out_reg : out STD_LOGIC;
+    sig_m_valid_out_reg_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    \sig_strb_reg_out_reg[0]\ : out STD_LOGIC;
+    \sig_strb_reg_out_reg[1]\ : out STD_LOGIC;
+    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
     \sig_next_strt_offset_reg[0]_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
     \FSM_sequential_sig_cmdcntl_sm_state_reg[2]\ : out STD_LOGIC;
     \sig_strb_skid_reg_reg[1]\ : out STD_LOGIC;
@@ -28928,24 +29012,23 @@ entity design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
     skid2dre_wlast : in STD_LOGIC;
     sig_curr_eof_reg_reg_0 : in STD_LOGIC_VECTOR ( 23 downto 0 );
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    \sig_strb_reg_out_reg[3]\ : in STD_LOGIC;
-    wr_en : in STD_LOGIC;
+    \sig_data_reg_out_reg[31]\ : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
+    sig_s_ready_dup4_reg : in STD_LOGIC;
+    sig_eop_sent_reg_reg_0 : in STD_LOGIC;
     \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ : in STD_LOGIC;
     sig_need_cmd_flush : in STD_LOGIC;
     sig_sm_pop_cmd_fifo : in STD_LOGIC;
-    \sig_byte_cntr_reg[3]\ : in STD_LOGIC;
-    Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    sig_clr_dbc_reg : in STD_LOGIC;
     full : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]_0\ : in STD_LOGIC;
-    sig_m_valid_out_reg : in STD_LOGIC;
-    sig_init_reg : in STD_LOGIC;
+    \sig_byte_cntr_reg[7]\ : in STD_LOGIC;
     sig_sm_ld_dre_cmd : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 0 to 0 );
     \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
     \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_0\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     \sig_strb_skid_reg_reg[3]\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \sig_data_skid_reg_reg[31]\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    \sig_mssa_index_reg_out_reg[1]_0\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
+    \sig_mssa_index_reg_out_reg[1]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter : entity is "axi_datamover_s2mm_scatter";
@@ -28953,24 +29036,21 @@ end design_1_axi_dma_0_0_axi_datamover_s2mm_scatter;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
   signal \GEN_INDET_BTT.lsig_absorb2tlast\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_set_absorb2tlast\ : STD_LOGIC;
-  signal I_MSSAI_SKID_BUF_n_12 : STD_LOGIC;
-  signal I_MSSAI_SKID_BUF_n_13 : STD_LOGIC;
+  signal I_MSSAI_SKID_BUF_n_4 : STD_LOGIC;
+  signal I_MSSAI_SKID_BUF_n_5 : STD_LOGIC;
+  signal I_MSSAI_SKID_BUF_n_54 : STD_LOGIC;
   signal I_TSTRB_FIFO_n_0 : STD_LOGIC;
-  signal I_TSTRB_FIFO_n_16 : STD_LOGIC;
-  signal I_TSTRB_FIFO_n_24 : STD_LOGIC;
-  signal I_TSTRB_FIFO_n_4 : STD_LOGIC;
+  signal \^q\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal SLICE_INSERTION_n_10 : STD_LOGIC;
   signal SLICE_INSERTION_n_7 : STD_LOGIC;
   signal SLICE_INSERTION_n_8 : STD_LOGIC;
   signal SLICE_INSERTION_n_9 : STD_LOGIC;
-  signal \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : STD_LOGIC;
   signal ld_btt_cntr_reg1 : STD_LOGIC;
   signal ld_btt_cntr_reg10 : STD_LOGIC;
   signal ld_btt_cntr_reg2 : STD_LOGIC;
   signal ld_btt_cntr_reg3 : STD_LOGIC;
   signal ld_btt_cntr_reg30 : STD_LOGIC;
-  signal \p_0_in__1\ : STD_LOGIC_VECTOR ( 1 to 1 );
+  signal \p_0_in__0\ : STD_LOGIC_VECTOR ( 1 to 1 );
   signal sel0 : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal sig_btt_cntr0 : STD_LOGIC;
   signal sig_btt_cntr02_out : STD_LOGIC;
@@ -29085,9 +29165,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
   signal sig_curr_eof_reg : STD_LOGIC;
   signal sig_curr_strt_offset : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal sig_curr_strt_offset0 : STD_LOGIC;
-  signal sig_eop_halt_xfer : STD_LOGIC;
   signal sig_eop_halt_xfer_i_1_n_0 : STD_LOGIC;
-  signal \^sig_eop_halt_xfer_reg_0\ : STD_LOGIC;
+  signal \^sig_eop_halt_xfer_reg_1\ : STD_LOGIC;
   signal sig_eop_sent1_out : STD_LOGIC;
   signal sig_eop_sent_reg : STD_LOGIC;
   signal sig_eop_sent_reg0 : STD_LOGIC;
@@ -29097,19 +29176,17 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
   signal \sig_fifo_mssai[0]_i_1_n_0\ : STD_LOGIC;
   signal sig_inhibit_rdy_n : STD_LOGIC;
   signal sig_ld_cmd : STD_LOGIC;
+  signal \^sig_m_valid_out_reg\ : STD_LOGIC;
   signal sig_max_first_increment0 : STD_LOGIC_VECTOR ( 1 to 1 );
   signal sig_max_first_increment0_in : STD_LOGIC_VECTOR ( 1 to 1 );
   signal \sig_max_first_increment[2]_i_1_n_0\ : STD_LOGIC;
   signal \sig_max_first_increment_reg_n_0_[0]\ : STD_LOGIC;
   signal \sig_max_first_increment_reg_n_0_[1]\ : STD_LOGIC;
   signal \sig_max_first_increment_reg_n_0_[2]\ : STD_LOGIC;
-  signal \^sig_mssa_index_reg_out_reg[1]\ : STD_LOGIC;
   signal sig_next_strt_offset_reg : STD_LOGIC_VECTOR ( 1 to 1 );
   signal \^sig_next_strt_offset_reg[0]_0\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal \^sig_scatter2drc_cmd_ready\ : STD_LOGIC;
-  signal sig_strm_tlast : STD_LOGIC;
   signal sig_strm_tstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal sig_strm_tvalid : STD_LOGIC;
   signal sig_tstrb_fifo_data_out : STD_LOGIC_VECTOR ( 8 downto 0 );
   signal sig_tstrb_fifo_rdy : STD_LOGIC;
   signal sig_valid_fifo_ld12_out : STD_LOGIC;
@@ -29121,7 +29198,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
   signal \NLW_sig_btt_lteq_max_first_incr0_carry__0_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 4 );
   signal \NLW_sig_btt_lteq_max_first_incr0_carry__0_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 0 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_btt_cntr[20]_i_1\ : label is "soft_lutpair73";
+  attribute SOFT_HLUTNM of \sig_btt_cntr[9]_i_1\ : label is "soft_lutpair77";
   attribute KEEP : string;
   attribute KEEP of \sig_btt_cntr_dup_reg[0]\ : label is "yes";
   attribute equivalent_register_removal of \sig_btt_cntr_dup_reg[0]\ : label is "no";
@@ -29196,16 +29273,16 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_scatter is
   attribute equivalent_register_removal of \sig_btt_cntr_reg[7]\ : label is "no";
   attribute equivalent_register_removal of \sig_btt_cntr_reg[8]\ : label is "no";
   attribute equivalent_register_removal of \sig_btt_cntr_reg[9]\ : label is "no";
-  attribute SOFT_HLUTNM of sig_btt_eq_0_i_5 : label is "soft_lutpair73";
+  attribute SOFT_HLUTNM of sig_btt_eq_0_i_5 : label is "soft_lutpair77";
   attribute COMPARATOR_THRESHOLD : integer;
   attribute COMPARATOR_THRESHOLD of sig_btt_lteq_max_first_incr0_carry : label is 11;
   attribute COMPARATOR_THRESHOLD of \sig_btt_lteq_max_first_incr0_carry__0\ : label is 11;
-  attribute SOFT_HLUTNM of \sig_fifo_mssai[1]_i_2\ : label is "soft_lutpair74";
-  attribute SOFT_HLUTNM of \sig_next_strt_offset[1]_i_1\ : label is "soft_lutpair74";
+  attribute SOFT_HLUTNM of \sig_fifo_mssai[1]_i_2\ : label is "soft_lutpair78";
+  attribute SOFT_HLUTNM of \sig_next_strt_offset[1]_i_1\ : label is "soft_lutpair78";
 begin
-  \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ <= \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\;
-  sig_eop_halt_xfer_reg_0 <= \^sig_eop_halt_xfer_reg_0\;
-  \sig_mssa_index_reg_out_reg[1]\ <= \^sig_mssa_index_reg_out_reg[1]\;
+  Q(0) <= \^q\(0);
+  sig_eop_halt_xfer_reg_1 <= \^sig_eop_halt_xfer_reg_1\;
+  sig_m_valid_out_reg <= \^sig_m_valid_out_reg\;
   \sig_next_strt_offset_reg[0]_0\(0) <= \^sig_next_strt_offset_reg[0]_0\(0);
   sig_scatter2drc_cmd_ready <= \^sig_scatter2drc_cmd_ready\;
 \FSM_sequential_sig_cmdcntl_sm_state[1]_i_4\: unisim.vcomponents.LUT4
@@ -29226,70 +29303,74 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => I_MSSAI_SKID_BUF_n_13,
+      D => I_MSSAI_SKID_BUF_n_4,
       Q => \GEN_INDET_BTT.lsig_absorb2tlast\,
       R => '0'
     );
 I_MSSAI_SKID_BUF: entity work.design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
      port map (
+      CO(0) => sig_btt_lteq_max_first_incr,
       E(0) => E(0),
       \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\,
-      \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg\ => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
       \GEN_INDET_BTT.lsig_absorb2tlast\ => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      \GEN_INDET_BTT.lsig_set_absorb2tlast\ => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
-      Q(1 downto 0) => Q(1 downto 0),
+      Q(0) => \^q\(0),
       SR(0) => SR(0),
       din(32) => din(36),
       din(31 downto 0) => din(31 downto 0),
       full => full,
-      \gen_wr_a.gen_word_narrow.mem_reg\(7) => sig_tstrb_fifo_data_out(8),
-      \gen_wr_a.gen_word_narrow.mem_reg\(6 downto 0) => sig_tstrb_fifo_data_out(6 downto 0),
-      \gen_wr_a.gen_word_narrow.mem_reg_0\(0) => I_TSTRB_FIFO_n_4,
+      \gen_wr_a.gen_word_narrow.mem_reg\(8 downto 0) => sig_tstrb_fifo_data_out(8 downto 0),
+      \gen_wr_a.gen_word_narrow.mem_reg_0\ => \^sig_eop_halt_xfer_reg_1\,
+      ld_btt_cntr_reg1 => ld_btt_cntr_reg1,
+      ld_btt_cntr_reg1_reg => I_MSSAI_SKID_BUF_n_54,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => \out\,
-      \sig_byte_cntr_reg[0]\ => \sig_byte_cntr_reg[0]\,
-      \sig_byte_cntr_reg[3]\ => \sig_byte_cntr_reg[3]\,
-      sig_cmd_empty_reg => \^sig_eop_halt_xfer_reg_0\,
+      sig_btt_cntr0 => sig_btt_cntr0,
+      sig_btt_eq_0 => sig_btt_eq_0,
+      sig_btt_eq_0_reg => I_MSSAI_SKID_BUF_n_5,
+      sig_btt_eq_0_reg_0 => sig_btt_eq_0_i_2_n_0,
+      sig_btt_eq_0_reg_1 => sig_btt_eq_0_i_3_n_0,
+      sig_btt_eq_0_reg_2 => sig_btt_eq_0_i_4_n_0,
+      sig_btt_eq_0_reg_3(0) => sig_btt_cntr02_out,
+      \sig_byte_cntr_reg[7]\ => \sig_byte_cntr_reg[7]\,
+      sig_clr_dbc_reg => sig_clr_dbc_reg,
+      sig_clr_dbc_reg_reg(0) => sig_clr_dbc_reg_reg(0),
+      sig_cmd_full => sig_cmd_full,
       sig_cmd_full0 => sig_cmd_full0,
+      \sig_data_reg_out_reg[31]_0\ => \sig_data_reg_out_reg[31]\,
       \sig_data_skid_reg_reg[31]_0\(31 downto 0) => \sig_data_skid_reg_reg[31]\(31 downto 0),
-      sig_eop_halt_xfer => sig_eop_halt_xfer,
+      sig_eop_halt_xfer_reg => sig_eop_halt_xfer_reg_0,
+      sig_eop_halt_xfer_reg_0 => sig_eop_halt_xfer_reg_2,
+      sig_eop_sent1_out => sig_eop_sent1_out,
+      sig_eop_sent_reg_reg => sig_eop_sent_reg_reg_0,
       sig_init_reg => sig_init_reg,
-      sig_m_valid_out_reg_0 => sig_strm_tvalid,
-      sig_m_valid_out_reg_1 => sig_m_valid_out_reg,
+      sig_m_valid_out_reg_0 => \^sig_m_valid_out_reg\,
+      sig_m_valid_out_reg_1(0) => sig_m_valid_out_reg_0(0),
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg => sig_mmap_rst_reg_n_reg,
-      sig_mmap_rst_reg_n_reg_0 => I_MSSAI_SKID_BUF_n_13,
-      \sig_mssa_index_reg_out_reg[0]_0\ => I_MSSAI_SKID_BUF_n_12,
-      \sig_mssa_index_reg_out_reg[1]_0\ => \^sig_mssa_index_reg_out_reg[1]\,
-      \sig_mssa_index_reg_out_reg[1]_1\(1 downto 0) => \sig_mssa_index_reg_out_reg[1]_0\(1 downto 0),
+      sig_mmap_rst_reg_n_reg => I_MSSAI_SKID_BUF_n_4,
+      sig_mmap_rst_reg_n_reg_0 => sig_mmap_rst_reg_n_reg,
+      \sig_mssa_index_reg_out_reg[1]_0\(1 downto 0) => \sig_mssa_index_reg_out_reg[1]\(1 downto 0),
       sig_need_cmd_flush => sig_need_cmd_flush,
       sig_s_ready_dup3_reg_0 => sig_s_ready_dup3_reg,
-      sig_s_ready_dup4_reg_0 => \sig_btt_cntr_dup_reg[0]_0\,
+      sig_s_ready_dup4_reg_0 => sig_s_ready_dup4_reg,
+      sig_sm_ld_dre_cmd => sig_sm_ld_dre_cmd,
       sig_sm_pop_cmd_fifo => sig_sm_pop_cmd_fifo,
       \sig_strb_reg_out_reg[0]_0\ => \sig_strb_reg_out_reg[0]\,
       \sig_strb_reg_out_reg[0]_1\ => \sig_strb_reg_out_reg[0]_0\,
       \sig_strb_reg_out_reg[1]_0\ => \sig_strb_reg_out_reg[1]\,
       \sig_strb_reg_out_reg[3]_0\(3 downto 0) => sig_strm_tstrb(3 downto 0),
-      \sig_strb_reg_out_reg[3]_1\ => \sig_strb_reg_out_reg[3]\,
       \sig_strb_skid_reg_reg[1]_0\ => \sig_strb_skid_reg_reg[1]\,
       \sig_strb_skid_reg_reg[2]_0\ => \sig_strb_skid_reg_reg[2]\,
       \sig_strb_skid_reg_reg[3]_0\(3 downto 0) => \sig_strb_skid_reg_reg[3]\(3 downto 0),
-      sig_strm_tlast => sig_strm_tlast,
+      sig_valid_fifo_ld12_out => sig_valid_fifo_ld12_out,
       skid2dre_wlast => skid2dre_wlast
     );
 I_TSTRB_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterized4\
      port map (
-      CO(0) => sig_btt_lteq_max_first_incr,
-      E(0) => sig_btt_cntr02_out,
       FIFO_Full_reg => I_TSTRB_FIFO_n_0,
-      \GEN_INDET_BTT.lsig_absorb2tlast\ => \GEN_INDET_BTT.lsig_absorb2tlast\,
-      \GEN_INDET_BTT.lsig_set_absorb2tlast\ => \GEN_INDET_BTT.lsig_set_absorb2tlast\,
-      Q(0) => I_TSTRB_FIFO_n_4,
+      Q(0) => \^q\(0),
       SR(0) => sig_eop_sent_reg0,
+      \addr_i_reg[3]\ => \^sig_m_valid_out_reg\,
       din(3 downto 0) => din(35 downto 32),
-      full => full,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0) => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0),
       \gen_wr_a.gen_word_narrow.mem_reg\(3 downto 0) => sig_strm_tstrb(3 downto 0),
       \in\(0) => slice_insert_data(8),
       \in\(1) => slice_insert_data(7),
@@ -29300,34 +29381,12 @@ I_TSTRB_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterize
       \in\(6) => slice_insert_data(2),
       \in\(7) => slice_insert_data(1),
       \in\(8) => slice_insert_data(0),
-      ld_btt_cntr_reg1 => ld_btt_cntr_reg1,
-      ld_btt_cntr_reg1_reg => I_TSTRB_FIFO_n_24,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
-      \out\(7) => sig_tstrb_fifo_data_out(8),
-      \out\(6 downto 0) => sig_tstrb_fifo_data_out(6 downto 0),
-      sig_btt_cntr0 => sig_btt_cntr0,
-      \sig_btt_cntr_dup_reg[0]\ => \^sig_mssa_index_reg_out_reg[1]\,
-      \sig_btt_cntr_dup_reg[0]_0\ => sig_strm_tvalid,
-      \sig_btt_cntr_dup_reg[0]_1\ => \sig_btt_cntr_dup_reg[0]_0\,
-      \sig_btt_cntr_dup_reg[0]_2\ => I_MSSAI_SKID_BUF_n_12,
-      sig_btt_eq_0 => sig_btt_eq_0,
-      sig_btt_eq_0_reg => I_TSTRB_FIFO_n_16,
-      sig_btt_eq_0_reg_0 => sig_btt_eq_0_i_2_n_0,
-      sig_btt_eq_0_reg_1 => sig_btt_eq_0_i_3_n_0,
-      sig_btt_eq_0_reg_2 => sig_btt_eq_0_i_4_n_0,
-      sig_clr_dbc_reg_reg(0) => sig_clr_dbc_reg_reg(0),
-      sig_cmd_full => sig_cmd_full,
-      sig_eop_halt_xfer => sig_eop_halt_xfer,
-      sig_eop_halt_xfer_reg => \^sig_eop_halt_xfer_reg_0\,
-      sig_eop_sent1_out => sig_eop_sent1_out,
+      \out\(8 downto 0) => sig_tstrb_fifo_data_out(8 downto 0),
       sig_eop_sent_reg => sig_eop_sent_reg,
       sig_inhibit_rdy_n => sig_inhibit_rdy_n,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_sm_ld_dre_cmd => sig_sm_ld_dre_cmd,
-      sig_strm_tlast => sig_strm_tlast,
-      sig_valid_fifo_ld12_out => sig_valid_fifo_ld12_out,
-      slice_insert_valid => slice_insert_valid,
-      wr_en => wr_en
+      slice_insert_valid => slice_insert_valid
     );
 SLICE_INSERTION: entity work.design_1_axi_dma_0_0_axi_datamover_slice
      port map (
@@ -29399,7 +29458,7 @@ ld_btt_cntr_reg1_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => I_TSTRB_FIFO_n_24,
+      D => I_MSSAI_SKID_BUF_n_54,
       Q => ld_btt_cntr_reg1,
       R => '0'
     );
@@ -29568,13 +29627,13 @@ ld_btt_cntr_reg3_reg: unisim.vcomponents.FDRE
     );
 \sig_btt_cntr[20]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"BA8A"
+      INIT => X"FB08"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(20),
-      I1 => sig_cmd_full,
-      I2 => sig_sm_ld_dre_cmd,
-      I3 => sig_curr_eof_reg_reg_0(20),
+      I0 => sig_curr_eof_reg_reg_0(20),
+      I1 => sig_sm_ld_dre_cmd,
+      I2 => sig_cmd_full,
+      I3 => sig_btt_cntr_prv0(20),
       O => sel0(20)
     );
 \sig_btt_cntr[21]_i_1\: unisim.vcomponents.LUT4
@@ -29678,13 +29737,13 @@ ld_btt_cntr_reg3_reg: unisim.vcomponents.FDRE
     );
 \sig_btt_cntr[9]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FB08"
+      INIT => X"BA8A"
     )
         port map (
-      I0 => sig_curr_eof_reg_reg_0(9),
-      I1 => sig_sm_ld_dre_cmd,
-      I2 => sig_cmd_full,
-      I3 => sig_btt_cntr_prv0(9),
+      I0 => sig_btt_cntr_prv0(9),
+      I1 => sig_cmd_full,
+      I2 => sig_sm_ld_dre_cmd,
+      I3 => sig_curr_eof_reg_reg_0(9),
       O => sel0(9)
     );
 \sig_btt_cntr_dup_reg[0]\: unisim.vcomponents.FDRE
@@ -30501,12 +30560,12 @@ sig_btt_eq_0_i_10: unisim.vcomponents.LUT6
       INIT => X"0500050505330505"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(21),
-      I1 => sig_curr_eof_reg_reg_0(21),
-      I2 => sig_btt_cntr_prv0(18),
+      I0 => sig_btt_cntr_prv0(4),
+      I1 => sig_curr_eof_reg_reg_0(4),
+      I2 => sig_btt_cntr_prv0(15),
       I3 => sig_cmd_full,
       I4 => sig_sm_ld_dre_cmd,
-      I5 => sig_curr_eof_reg_reg_0(18),
+      I5 => sig_curr_eof_reg_reg_0(15),
       O => sig_btt_eq_0_i_10_n_0
     );
 sig_btt_eq_0_i_2: unisim.vcomponents.LUT6
@@ -30515,11 +30574,11 @@ sig_btt_eq_0_i_2: unisim.vcomponents.LUT6
     )
         port map (
       I0 => sig_btt_eq_0_i_5_n_0,
-      I1 => sel0(3),
+      I1 => sel0(5),
       I2 => sel0(7),
       I3 => sig_btt_eq_0_i_6_n_0,
-      I4 => sel0(6),
-      I5 => sel0(2),
+      I4 => sel0(11),
+      I5 => sel0(22),
       O => sig_btt_eq_0_i_2_n_0
     );
 sig_btt_eq_0_i_3: unisim.vcomponents.LUT6
@@ -30527,10 +30586,10 @@ sig_btt_eq_0_i_3: unisim.vcomponents.LUT6
       INIT => X"0001000000000000"
     )
         port map (
-      I0 => sel0(8),
-      I1 => sel0(12),
-      I2 => sel0(19),
-      I3 => sel0(17),
+      I0 => sel0(20),
+      I1 => sel0(1),
+      I2 => sel0(10),
+      I3 => sel0(8),
       I4 => sig_btt_eq_0_i_7_n_0,
       I5 => sig_btt_eq_0_i_8_n_0,
       O => sig_btt_eq_0_i_3_n_0
@@ -30540,10 +30599,10 @@ sig_btt_eq_0_i_4: unisim.vcomponents.LUT6
       INIT => X"0001000000000000"
     )
         port map (
-      I0 => sel0(5),
-      I1 => sel0(9),
+      I0 => sel0(14),
+      I1 => sel0(18),
       I2 => sel0(16),
-      I3 => sel0(10),
+      I3 => sel0(19),
       I4 => sig_btt_eq_0_i_9_n_0,
       I5 => sig_btt_eq_0_i_10_n_0,
       O => sig_btt_eq_0_i_4_n_0
@@ -30553,10 +30612,10 @@ sig_btt_eq_0_i_5: unisim.vcomponents.LUT4
       INIT => X"04F7"
     )
         port map (
-      I0 => sig_curr_eof_reg_reg_0(20),
+      I0 => sig_curr_eof_reg_reg_0(9),
       I1 => sig_sm_ld_dre_cmd,
       I2 => sig_cmd_full,
-      I3 => sig_btt_cntr_prv0(20),
+      I3 => sig_btt_cntr_prv0(9),
       O => sig_btt_eq_0_i_5_n_0
     );
 sig_btt_eq_0_i_6: unisim.vcomponents.LUT6
@@ -30564,12 +30623,12 @@ sig_btt_eq_0_i_6: unisim.vcomponents.LUT6
       INIT => X"0500050505330505"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(4),
-      I1 => sig_curr_eof_reg_reg_0(4),
-      I2 => sig_btt_cntr_prv0(14),
+      I0 => sig_btt_cntr_prv0(3),
+      I1 => sig_curr_eof_reg_reg_0(3),
+      I2 => sig_btt_cntr_prv0(6),
       I3 => sig_cmd_full,
       I4 => sig_sm_ld_dre_cmd,
-      I5 => sig_curr_eof_reg_reg_0(14),
+      I5 => sig_curr_eof_reg_reg_0(6),
       O => sig_btt_eq_0_i_6_n_0
     );
 sig_btt_eq_0_i_7: unisim.vcomponents.LUT6
@@ -30577,12 +30636,12 @@ sig_btt_eq_0_i_7: unisim.vcomponents.LUT6
       INIT => X"0500050505330505"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(1),
-      I1 => sig_curr_eof_reg_reg_0(1),
-      I2 => sig_btt_cntr_prv0(22),
+      I0 => sig_btt_cntr_prv0(0),
+      I1 => sig_curr_eof_reg_reg_0(0),
+      I2 => sig_btt_cntr_prv0(21),
       I3 => sig_cmd_full,
       I4 => sig_sm_ld_dre_cmd,
-      I5 => sig_curr_eof_reg_reg_0(22),
+      I5 => sig_curr_eof_reg_reg_0(21),
       O => sig_btt_eq_0_i_7_n_0
     );
 sig_btt_eq_0_i_8: unisim.vcomponents.LUT6
@@ -30590,12 +30649,12 @@ sig_btt_eq_0_i_8: unisim.vcomponents.LUT6
       INIT => X"0500050505330505"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(15),
-      I1 => sig_curr_eof_reg_reg_0(15),
-      I2 => sig_btt_cntr_prv0(0),
+      I0 => sig_btt_cntr_prv0(13),
+      I1 => sig_curr_eof_reg_reg_0(13),
+      I2 => sig_btt_cntr_prv0(2),
       I3 => sig_cmd_full,
       I4 => sig_sm_ld_dre_cmd,
-      I5 => sig_curr_eof_reg_reg_0(0),
+      I5 => sig_curr_eof_reg_reg_0(2),
       O => sig_btt_eq_0_i_8_n_0
     );
 sig_btt_eq_0_i_9: unisim.vcomponents.LUT6
@@ -30603,12 +30662,12 @@ sig_btt_eq_0_i_9: unisim.vcomponents.LUT6
       INIT => X"0500050505330505"
     )
         port map (
-      I0 => sig_btt_cntr_prv0(11),
-      I1 => sig_curr_eof_reg_reg_0(11),
-      I2 => sig_btt_cntr_prv0(13),
+      I0 => sig_btt_cntr_prv0(17),
+      I1 => sig_curr_eof_reg_reg_0(17),
+      I2 => sig_btt_cntr_prv0(12),
       I3 => sig_cmd_full,
       I4 => sig_sm_ld_dre_cmd,
-      I5 => sig_curr_eof_reg_reg_0(13),
+      I5 => sig_curr_eof_reg_reg_0(12),
       O => sig_btt_eq_0_i_9_n_0
     );
 sig_btt_eq_0_reg: unisim.vcomponents.FDRE
@@ -30618,7 +30677,7 @@ sig_btt_eq_0_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => I_TSTRB_FIFO_n_16,
+      D => I_MSSAI_SKID_BUF_n_5,
       Q => sig_btt_eq_0,
       R => '0'
     );
@@ -30821,7 +30880,7 @@ sig_eop_halt_xfer_i_1: unisim.vcomponents.LUT3
     )
         port map (
       I0 => sig_valid_fifo_ld12_out,
-      I1 => sig_eop_halt_xfer,
+      I1 => \^sig_eop_halt_xfer_reg_1\,
       I2 => sig_btt_cntr0,
       O => sig_eop_halt_xfer_i_1_n_0
     );
@@ -30833,7 +30892,7 @@ sig_eop_halt_xfer_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => sig_eop_halt_xfer_i_1_n_0,
-      Q => sig_eop_halt_xfer,
+      Q => \^sig_eop_halt_xfer_reg_1\,
       R => '0'
     );
 sig_eop_sent_reg_reg: unisim.vcomponents.FDRE
@@ -30968,7 +31027,7 @@ sig_eop_sent_reg_reg: unisim.vcomponents.FDRE
       I1 => sig_curr_eof_reg_reg_0(0),
       I2 => sig_next_strt_offset_reg(1),
       I3 => sig_curr_eof_reg_reg_0(1),
-      O => \p_0_in__1\(1)
+      O => \p_0_in__0\(1)
     );
 \sig_next_strt_offset_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -30988,7 +31047,7 @@ sig_eop_sent_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_ld_cmd,
-      D => \p_0_in__1\(1),
+      D => \p_0_in__0\(1),
       Q => sig_next_strt_offset_reg(1),
       R => sig_eop_sent_reg0
     );
@@ -30999,49 +31058,54 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_wr_status_cntl is
   port (
+    FIFO_Full_reg : out STD_LOGIC;
+    sig_wsc2stat_status_valid : out STD_LOGIC;
     \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\ : out STD_LOGIC_VECTOR ( 27 downto 0 );
+    sig_wdc_status_going_full : out STD_LOGIC;
     sig_init_reg : out STD_LOGIC;
-    sig_data2addr_stop_req : out STD_LOGIC;
+    sig_halt_reg : out STD_LOGIC;
     sig_halt_reg_dly2 : out STD_LOGIC;
     sig_halt_reg_dly3 : out STD_LOGIC;
-    sig_wsc2stat_status_valid : out STD_LOGIC;
-    sig_wdc_status_going_full : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_0 : out STD_LOGIC;
-    sig_mmap_rst_reg_n_reg_1 : out STD_LOGIC;
-    sig_inhibit_rdy_n_reg : out STD_LOGIC;
+    sig_inhibit_rdy_n : out STD_LOGIC;
     \sig_addr_posted_cntr_reg[3]_0\ : out STD_LOGIC;
+    sig_next_calc_error_reg_reg : out STD_LOGIC;
     m_axi_s2mm_bready : out STD_LOGIC;
     sig_input_cache_type_reg0 : out STD_LOGIC;
     sig_init_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
     SR : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_init_reg_reg_0 : out STD_LOGIC;
+    sig_halt_reg_reg_0 : out STD_LOGIC;
+    sig_m_valid_dup_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_halt_reg_reg_1 : out STD_LOGIC;
     sig_halt_reg_dly3_reg_0 : out STD_LOGIC;
     sig_sready_stop_reg_reg : out STD_LOGIC;
-    m_axi_s2mm_aclk : in STD_LOGIC;
     \addr_i_reg[3]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
+    m_axi_s2mm_aclk : in STD_LOGIC;
+    sig_halt_reg_reg_2 : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     m_axi_s2mm_bvalid : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    sig_init_done : in STD_LOGIC;
-    sig_init_done_0 : in STD_LOGIC;
-    sig_init_done_1 : in STD_LOGIC;
+    sig_init_reg2 : in STD_LOGIC;
     sig_data2wsc_valid : in STD_LOGIC;
-    sig_addr_reg_empty : in STD_LOGIC;
+    sig_halt_cmplt_reg : in STD_LOGIC;
+    sig_next_calc_error_reg : in STD_LOGIC;
     sig_addr2wsc_calc_error : in STD_LOGIC;
     sig_psm_pop_input_cmd : in STD_LOGIC;
     \sig_realigner_btt2_reg[22]\ : in STD_LOGIC;
     sig_csm_pop_child_cmd : in STD_LOGIC;
     sig_mvalid_stop : in STD_LOGIC;
-    sig_m_valid_dup_reg : in STD_LOGIC;
-    sig_stop_request : in STD_LOGIC;
     sig_m_valid_dup_reg_0 : in STD_LOGIC;
+    sig_stop_request : in STD_LOGIC;
     sig_m_valid_dup_reg_1 : in STD_LOGIC;
+    sig_m_valid_dup_reg_2 : in STD_LOGIC;
+    sig_dqual_reg_empty_reg : in STD_LOGIC;
+    sig_dqual_reg_empty_reg_0 : in STD_LOGIC;
+    sig_dqual_reg_empty_reg_1 : in STD_LOGIC;
+    sig_last_reg_out_reg : in STD_LOGIC;
     sig_s_ready_dup_reg : in STD_LOGIC;
     sig_stat2wsc_status_ready : in STD_LOGIC;
     m_axi_s2mm_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    \in\ : in STD_LOGIC_VECTOR ( 25 downto 0 );
-    sig_s_h_halt_reg : in STD_LOGIC
+    \in\ : in STD_LOGIC_VECTOR ( 25 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_wr_status_cntl : entity is "axi_datamover_wr_status_cntl";
@@ -31049,22 +31113,22 @@ end design_1_axi_dma_0_0_axi_datamover_wr_status_cntl;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wr_status_cntl is
   signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8\ : STD_LOGIC;
   signal \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\ : STD_LOGIC_VECTOR ( 27 downto 0 );
   signal \GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out\ : STD_LOGIC_VECTOR ( 29 downto 4 );
   signal I_WRESP_STATUS_FIFO_n_1 : STD_LOGIC;
-  signal I_WRESP_STATUS_FIFO_n_17 : STD_LOGIC;
+  signal I_WRESP_STATUS_FIFO_n_14 : STD_LOGIC;
   signal I_WRESP_STATUS_FIFO_n_2 : STD_LOGIC;
   signal I_WRESP_STATUS_FIFO_n_3 : STD_LOGIC;
   signal I_WRESP_STATUS_FIFO_n_4 : STD_LOGIC;
   signal I_WRESP_STATUS_FIFO_n_5 : STD_LOGIC;
-  signal I_WRESP_STATUS_FIFO_n_8 : STD_LOGIC;
+  signal I_WRESP_STATUS_FIFO_n_6 : STD_LOGIC;
+  signal p_0_in : STD_LOGIC;
   signal \sig_addr_posted_cntr[0]_i_1_n_0\ : STD_LOGIC;
   signal sig_addr_posted_cntr_reg : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_coelsc_decerr_reg0 : STD_LOGIC;
@@ -31072,47 +31136,54 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wr_status_cntl is
   signal sig_coelsc_reg_empty : STD_LOGIC;
   signal sig_coelsc_slverr_reg0 : STD_LOGIC;
   signal sig_coelsc_tag_reg0 : STD_LOGIC;
-  signal \^sig_data2addr_stop_req\ : STD_LOGIC;
+  signal sig_halt_cmplt_i_5_n_0 : STD_LOGIC;
+  signal \^sig_halt_reg\ : STD_LOGIC;
   signal sig_halt_reg_dly1 : STD_LOGIC;
   signal \^sig_halt_reg_dly2\ : STD_LOGIC;
   signal \^sig_halt_reg_dly3\ : STD_LOGIC;
-  signal sig_halt_reg_i_1_n_0 : STD_LOGIC;
-  signal sig_init_done_2 : STD_LOGIC;
+  signal \^sig_halt_reg_reg_1\ : STD_LOGIC;
+  signal sig_init_done : STD_LOGIC;
   signal sig_push_coelsc_reg : STD_LOGIC;
   signal sig_statcnt_gt_eq_thres : STD_LOGIC;
   signal \sig_wdc_statcnt[0]_i_1_n_0\ : STD_LOGIC;
   signal sig_wdc_statcnt_reg : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal \^sig_wsc2stat_status_valid\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of sig_m_valid_dup_i_2 : label is "soft_lutpair114";
-  attribute SOFT_HLUTNM of sig_sready_stop_reg_i_1 : label is "soft_lutpair114";
+  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[0]_i_1\ : label is "soft_lutpair117";
+  attribute SOFT_HLUTNM of sig_halt_cmplt_i_4 : label is "soft_lutpair117";
+  attribute SOFT_HLUTNM of sig_m_valid_dup_i_2 : label is "soft_lutpair115";
+  attribute SOFT_HLUTNM of sig_next_calc_error_reg_i_4 : label is "soft_lutpair116";
+  attribute SOFT_HLUTNM of \sig_s_ready_dup_i_2__1\ : label is "soft_lutpair116";
+  attribute SOFT_HLUTNM of sig_sready_stop_reg_i_1 : label is "soft_lutpair115";
 begin
   \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(27 downto 0) <= \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\(27 downto 0);
-  sig_data2addr_stop_req <= \^sig_data2addr_stop_req\;
+  sig_halt_reg <= \^sig_halt_reg\;
   sig_halt_reg_dly2 <= \^sig_halt_reg_dly2\;
   sig_halt_reg_dly3 <= \^sig_halt_reg_dly3\;
+  sig_halt_reg_reg_1 <= \^sig_halt_reg_reg_1\;
   sig_wsc2stat_status_valid <= \^sig_wsc2stat_status_valid\;
 \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2\
      port map (
-      D(2) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
-      D(1) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6\,
-      D(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7\,
-      E(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\,
+      D(2) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6\,
+      D(1) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7\,
+      D(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8\,
+      E(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
+      FIFO_Full_reg => FIFO_Full_reg,
+      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg\(0) => I_WRESP_STATUS_FIFO_n_5,
       \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\(0) => \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\(0),
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg\(0) => I_WRESP_STATUS_FIFO_n_5,
-      Q(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1\,
-      \addr_i_reg[3]\ => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34\,
+      Q(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2\,
+      \addr_i_reg[3]\ => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35\,
       \addr_i_reg[3]_0\(0) => \addr_i_reg[3]\(0),
       \in\(25 downto 0) => \in\(25 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\(25 downto 0) => \GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out\(29 downto 4),
+      p_0_in => p_0_in,
       sig_coelsc_interr_reg0 => sig_coelsc_interr_reg0,
       sig_coelsc_reg_empty => sig_coelsc_reg_empty,
-      sig_data2wsc_cmd_cmplt_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36\,
       sig_data2wsc_valid => sig_data2wsc_valid,
-      sig_inhibit_rdy_n_reg_0 => sig_inhibit_rdy_n_reg,
-      sig_init_done => sig_init_done_2,
-      sig_init_done_reg_0 => I_WRESP_STATUS_FIFO_n_8,
+      sig_inhibit_rdy_n_reg_0 => sig_inhibit_rdy_n,
+      sig_init_done => sig_init_done,
+      sig_init_done_reg_0 => I_WRESP_STATUS_FIFO_n_6,
       sig_push_coelsc_reg => sig_push_coelsc_reg,
       \sig_wdc_statcnt_reg[3]\(3 downto 0) => sig_wdc_statcnt_reg(3 downto 0)
     );
@@ -31391,16 +31462,6 @@ begin
       Q => \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\(27),
       R => sig_coelsc_tag_reg0
     );
-\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"8F"
-    )
-        port map (
-      I0 => \^sig_wsc2stat_status_valid\,
-      I1 => sig_stat2wsc_status_ready,
-      I2 => sig_mmap_rst_reg_n,
-      O => sig_coelsc_tag_reg0
-    );
 \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -31419,9 +31480,19 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_push_coelsc_reg,
-      D => I_WRESP_STATUS_FIFO_n_17,
+      D => I_WRESP_STATUS_FIFO_n_14,
       Q => \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\(3),
       S => sig_coelsc_tag_reg0
+    );
+\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_1\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"8F"
+    )
+        port map (
+      I0 => \^sig_wsc2stat_status_valid\,
+      I1 => sig_stat2wsc_status_ready,
+      I2 => sig_mmap_rst_reg_n,
+      O => sig_coelsc_tag_reg0
     );
 \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_reg\: unisim.vcomponents.FDSE
     generic map(
@@ -31430,7 +31501,7 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_push_coelsc_reg,
-      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36\,
+      D => p_0_in,
       Q => sig_coelsc_reg_empty,
       S => sig_coelsc_tag_reg0
     );
@@ -31462,18 +31533,18 @@ I_WRESP_STATUS_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__param
       D(1) => I_WRESP_STATUS_FIFO_n_2,
       D(0) => I_WRESP_STATUS_FIFO_n_3,
       E(0) => I_WRESP_STATUS_FIFO_n_4,
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\ => I_WRESP_STATUS_FIFO_n_17,
+      \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg\ => I_WRESP_STATUS_FIFO_n_14,
       \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg\(0) => \GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out\(4),
       \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg\(2 downto 0) => \^gen_enable_indet_btt.sig_coelsc_eop_reg_0\(2 downto 0),
       Q(3 downto 0) => sig_addr_posted_cntr_reg(3 downto 0),
       SR(0) => SR(0),
-      \addr_i_reg[1]\(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1\,
+      \addr_i_reg[0]\(0) => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2\,
+      \addr_i_reg[2]\ => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35\,
       \addr_i_reg[3]\(0) => I_WRESP_STATUS_FIFO_n_5,
       \addr_i_reg[3]_0\(0) => \addr_i_reg[3]\(0),
-      \addr_i_reg[3]_1\ => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_bready => m_axi_s2mm_bready,
-      m_axi_s2mm_bready_0 => \^sig_data2addr_stop_req\,
+      m_axi_s2mm_bready_0 => \^sig_halt_reg\,
       m_axi_s2mm_bresp(1 downto 0) => m_axi_s2mm_bresp(1 downto 0),
       m_axi_s2mm_bvalid => m_axi_s2mm_bvalid,
       \out\ => \out\,
@@ -31482,19 +31553,14 @@ I_WRESP_STATUS_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__param
       sig_coelsc_slverr_reg0 => sig_coelsc_slverr_reg0,
       sig_csm_pop_child_cmd => sig_csm_pop_child_cmd,
       sig_init_done => sig_init_done,
-      sig_init_done_0 => sig_init_done_0,
-      sig_init_done_1 => sig_init_done_1,
-      sig_init_done_2 => sig_init_done_2,
+      sig_init_reg2 => sig_init_reg2,
       sig_init_reg_reg_0 => sig_init_reg,
       sig_init_reg_reg_1(0) => sig_init_reg_reg(0),
       sig_init_reg_reg_2 => sig_init_reg_reg_0,
       sig_input_cache_type_reg0 => sig_input_cache_type_reg0,
-      sig_m_valid_dup_reg => sig_m_valid_dup_reg,
+      sig_m_valid_dup_reg => sig_m_valid_dup_reg_0,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg => sig_mmap_rst_reg_n_reg,
-      sig_mmap_rst_reg_n_reg_0 => sig_mmap_rst_reg_n_reg_0,
-      sig_mmap_rst_reg_n_reg_1 => I_WRESP_STATUS_FIFO_n_8,
-      sig_mmap_rst_reg_n_reg_2 => sig_mmap_rst_reg_n_reg_1,
+      sig_mmap_rst_reg_n_reg => I_WRESP_STATUS_FIFO_n_6,
       sig_mvalid_stop => sig_mvalid_stop,
       sig_mvalid_stop_set => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set\,
       sig_psm_pop_input_cmd => sig_psm_pop_input_cmd,
@@ -31552,18 +31618,50 @@ I_WRESP_STATUS_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__param
       Q => sig_addr_posted_cntr_reg(3),
       R => \addr_i_reg[3]\(0)
     );
+\sig_data_reg_out[34]_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => \^sig_halt_reg_reg_1\,
+      I1 => sig_last_reg_out_reg,
+      O => sig_m_valid_dup_reg(0)
+    );
 sig_halt_cmplt_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0010001000010000"
+      INIT => X"FFFFAEFFAEAEAEAE"
+    )
+        port map (
+      I0 => sig_halt_cmplt_i_5_n_0,
+      I1 => sig_halt_cmplt_reg,
+      I2 => sig_next_calc_error_reg,
+      I3 => sig_addr_posted_cntr_reg(0),
+      I4 => sig_addr_posted_cntr_reg(1),
+      I5 => sig_addr2wsc_calc_error,
+      O => sig_next_calc_error_reg_reg
+    );
+sig_halt_cmplt_i_4: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
     )
         port map (
       I0 => sig_addr_posted_cntr_reg(3),
       I1 => sig_addr_posted_cntr_reg(2),
       I2 => sig_addr_posted_cntr_reg(0),
       I3 => sig_addr_posted_cntr_reg(1),
-      I4 => sig_addr_reg_empty,
-      I5 => sig_addr2wsc_calc_error,
       O => \sig_addr_posted_cntr_reg[3]_0\
+    );
+sig_halt_cmplt_i_5: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"F7F7F777"
+    )
+        port map (
+      I0 => \^sig_halt_reg_dly3\,
+      I1 => \^sig_halt_reg\,
+      I2 => sig_addr2wsc_calc_error,
+      I3 => sig_addr_posted_cntr_reg(2),
+      I4 => sig_addr_posted_cntr_reg(3),
+      O => sig_halt_cmplt_i_5_n_0
     );
 sig_halt_reg_dly1_reg: unisim.vcomponents.FDRE
     generic map(
@@ -31572,7 +31670,7 @@ sig_halt_reg_dly1_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \^sig_data2addr_stop_req\,
+      D => \^sig_halt_reg\,
       Q => sig_halt_reg_dly1,
       R => \addr_i_reg[3]\(0)
     );
@@ -31598,15 +31696,6 @@ sig_halt_reg_dly3_reg: unisim.vcomponents.FDRE
       Q => \^sig_halt_reg_dly3\,
       R => \addr_i_reg[3]\(0)
     );
-sig_halt_reg_i_1: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"E"
-    )
-        port map (
-      I0 => sig_s_h_halt_reg,
-      I1 => \^sig_data2addr_stop_req\,
-      O => sig_halt_reg_i_1_n_0
-    );
 sig_halt_reg_reg: unisim.vcomponents.FDRE
     generic map(
       INIT => '0'
@@ -31614,8 +31703,8 @@ sig_halt_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => sig_halt_reg_i_1_n_0,
-      Q => \^sig_data2addr_stop_req\,
+      D => sig_halt_reg_reg_2,
+      Q => \^sig_halt_reg\,
       R => \addr_i_reg[3]\(0)
     );
 sig_m_valid_dup_i_2: unisim.vcomponents.LUT5
@@ -31626,9 +31715,20 @@ sig_m_valid_dup_i_2: unisim.vcomponents.LUT5
       I0 => \^sig_halt_reg_dly3\,
       I1 => \^sig_halt_reg_dly2\,
       I2 => sig_stop_request,
-      I3 => sig_m_valid_dup_reg_0,
-      I4 => sig_m_valid_dup_reg_1,
+      I3 => sig_m_valid_dup_reg_1,
+      I4 => sig_m_valid_dup_reg_2,
       O => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set\
+    );
+sig_next_calc_error_reg_i_4: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"00E0"
+    )
+        port map (
+      I0 => \^sig_halt_reg\,
+      I1 => sig_dqual_reg_empty_reg,
+      I2 => sig_dqual_reg_empty_reg_0,
+      I3 => sig_dqual_reg_empty_reg_1,
+      O => sig_halt_reg_reg_0
     );
 \sig_s_ready_dup_i_1__2\: unisim.vcomponents.LUT5
     generic map(
@@ -31641,6 +31741,16 @@ sig_m_valid_dup_i_2: unisim.vcomponents.LUT5
       I3 => sig_stop_request,
       I4 => sig_s_ready_dup_reg,
       O => sig_halt_reg_dly3_reg_0
+    );
+\sig_s_ready_dup_i_2__1\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"AE"
+    )
+        port map (
+      I0 => \^sig_halt_reg\,
+      I1 => sig_dqual_reg_empty_reg_0,
+      I2 => sig_dqual_reg_empty_reg_1,
+      O => \^sig_halt_reg_reg_1\
     );
 sig_sready_stop_reg_i_1: unisim.vcomponents.LUT3
     generic map(
@@ -31666,7 +31776,7 @@ sig_sready_stop_reg_i_1: unisim.vcomponents.LUT3
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\,
+      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
       D => \sig_wdc_statcnt[0]_i_1_n_0\,
       Q => sig_wdc_statcnt_reg(0),
       R => \addr_i_reg[3]\(0)
@@ -31677,8 +31787,8 @@ sig_sready_stop_reg_i_1: unisim.vcomponents.LUT3
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\,
-      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7\,
+      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
+      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8\,
       Q => sig_wdc_statcnt_reg(1),
       R => \addr_i_reg[3]\(0)
     );
@@ -31688,8 +31798,8 @@ sig_sready_stop_reg_i_1: unisim.vcomponents.LUT3
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\,
-      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6\,
+      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
+      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7\,
       Q => sig_wdc_statcnt_reg(2),
       R => \addr_i_reg[3]\(0)
     );
@@ -31699,8 +31809,8 @@ sig_sready_stop_reg_i_1: unisim.vcomponents.LUT3
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4\,
-      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
+      CE => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5\,
+      D => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6\,
       Q => sig_wdc_statcnt_reg(3),
       R => \addr_i_reg[3]\(0)
     );
@@ -31736,49 +31846,62 @@ entity design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
     sig_data2wsc_valid : out STD_LOGIC;
     \in\ : out STD_LOGIC_VECTOR ( 25 downto 0 );
     sig_next_cmd_cmplt_reg : out STD_LOGIC;
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg\ : out STD_LOGIC;
     sig_next_strt_strb_reg : out STD_LOGIC_VECTOR ( 3 downto 0 );
     sig_init_done : out STD_LOGIC;
-    sig_halt_reg_reg : out STD_LOGIC;
-    sig_m_valid_out_reg : out STD_LOGIC;
     sig_inhibit_rdy_n : out STD_LOGIC;
+    sig_halt_reg_reg : out STD_LOGIC;
     \sig_addr_posted_cntr_reg[0]_0\ : out STD_LOGIC;
+    \sig_addr_posted_cntr_reg[0]_1\ : out STD_LOGIC;
     sig_last_skid_mux_out : out STD_LOGIC;
     sig_data2skid_wlast : out STD_LOGIC;
+    FIFO_Full_reg_0 : out STD_LOGIC;
     sig_first_dbeat_reg_0 : out STD_LOGIC_VECTOR ( 3 downto 0 );
     sig_single_dbeat_reg_0 : out STD_LOGIC;
     \addr_i_reg[2]\ : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
+    E : in STD_LOGIC_VECTOR ( 0 to 0 );
     \GEN_INDET_BTT.lsig_eop_reg_reg_0\ : in STD_LOGIC_VECTOR ( 4 downto 0 );
     \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ : in STD_LOGIC;
     sig_init_done_reg : in STD_LOGIC;
+    sig_data2wsc_cmd_cmplt_reg_0 : in STD_LOGIC;
+    sig_inhibit_rdy_n_0 : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    sig_data2addr_stop_req : in STD_LOGIC;
-    sig_dqual_reg_empty_reg_0 : in STD_LOGIC;
-    \out\ : in STD_LOGIC;
     sig_mstr2data_cmd_valid : in STD_LOGIC;
+    \out\ : in STD_LOGIC;
+    sig_halt_reg : in STD_LOGIC;
     \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\ : in STD_LOGIC;
-    sig_halt_reg_dly3 : in STD_LOGIC;
+    sig_dqual_reg_empty_reg_0 : in STD_LOGIC;
+    \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\ : in STD_LOGIC;
     sig_wdc_status_going_full : in STD_LOGIC;
     sig_wsc2stat_status_valid : in STD_LOGIC;
     sig_stat2wsc_status_ready : in STD_LOGIC;
     sig_last_reg_out_reg : in STD_LOGIC;
     sig_last_skid_reg : in STD_LOGIC;
+    sig_csm_ld_xfer : in STD_LOGIC;
     \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\ : in STD_LOGIC_VECTOR ( 2 downto 0 );
-    sig_data2wsc_cmd_cmplt_reg_0 : in STD_LOGIC;
-    sig_next_calc_error_reg_reg_0 : in STD_LOGIC_VECTOR ( 9 downto 0 )
+    sig_next_calc_error_reg_reg_0 : in STD_LOGIC_VECTOR ( 10 downto 0 );
+    \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1\ : in STD_LOGIC_VECTOR ( 2 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl : entity is "axi_datamover_wrdata_cntl";
 end design_1_axi_dma_0_0_axi_datamover_wrdata_cntl;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13\ : STD_LOGIC;
   signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18\ : STD_LOGIC;
-  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2\ : STD_LOGIC;
-  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23\ : STD_LOGIC;
   signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\ : STD_LOGIC;
   signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\ : STD_LOGIC;
-  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4\ : STD_LOGIC;
-  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8\ : STD_LOGIC;
+  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_2_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_3_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_4_n_0\ : STD_LOGIC;
@@ -31787,8 +31910,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_7_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_8_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[15]_i_9_n_0\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0\ : STD_LOGIC;
@@ -31800,9 +31923,6 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_12_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_13_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_6_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_7_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr[7]_i_8_n_0\ : STD_LOGIC;
@@ -31823,19 +31943,19 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_7\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_8\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_9\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_2\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_3\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_4\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_5\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_6\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_7\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_2\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_3\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_4\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_5\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_6\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_7\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_0\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_1\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10\ : STD_LOGIC;
@@ -31852,26 +31972,24 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_7\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_8\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_9\ : STD_LOGIC;
-  signal \GEN_INDET_BTT.lsig_end_of_cmd_reg\ : STD_LOGIC;
+  signal \^gen_indet_btt.lsig_end_of_cmd_reg\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_eop_reg\ : STD_LOGIC;
   signal \^in\ : STD_LOGIC_VECTOR ( 25 downto 0 );
-  signal p_1_in : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal sig_addr_posted_cntr : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal \sig_addr_posted_cntr[0]_i_1__0_n_0\ : STD_LOGIC;
   signal \sig_addr_posted_cntr[1]_i_1__0_n_0\ : STD_LOGIC;
   signal \sig_addr_posted_cntr[2]_i_1__0_n_0\ : STD_LOGIC;
   signal \sig_addr_posted_cntr[2]_i_2_n_0\ : STD_LOGIC;
+  signal \^sig_addr_posted_cntr_reg[0]_0\ : STD_LOGIC;
   signal sig_clr_dqual_reg : STD_LOGIC;
   signal sig_cmd_fifo_data_out : STD_LOGIC_VECTOR ( 26 downto 24 );
+  signal \^sig_data2wsc_valid\ : STD_LOGIC;
   signal sig_dbeat_cntr : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \sig_dbeat_cntr[4]_i_2_n_0\ : STD_LOGIC;
   signal \sig_dbeat_cntr[5]_i_2_n_0\ : STD_LOGIC;
   signal \sig_dbeat_cntr[7]_i_3_n_0\ : STD_LOGIC;
-  signal \sig_dbeat_cntr[7]_i_4_n_0\ : STD_LOGIC;
   signal sig_dqual_reg_empty : STD_LOGIC;
   signal sig_first_dbeat_reg_n_0 : STD_LOGIC;
-  signal sig_good_strm_dbeat9_out : STD_LOGIC;
-  signal \^sig_halt_reg_reg\ : STD_LOGIC;
   signal sig_last_dbeat3_out : STD_LOGIC;
   signal sig_last_dbeat_i_4_n_0 : STD_LOGIC;
   signal sig_last_dbeat_i_5_n_0 : STD_LOGIC;
@@ -31880,8 +31998,8 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal sig_last_mmap_dbeat_reg : STD_LOGIC;
   signal sig_last_reg_out_i_2_n_0 : STD_LOGIC;
   signal sig_ld_new_cmd_reg : STD_LOGIC;
-  signal \^sig_m_valid_out_reg\ : STD_LOGIC;
   signal \^sig_next_calc_error_reg\ : STD_LOGIC;
+  signal sig_next_calc_error_reg_i_3_n_0 : STD_LOGIC;
   signal \^sig_next_cmd_cmplt_reg\ : STD_LOGIC;
   signal sig_next_sequential_reg : STD_LOGIC;
   signal \^sig_next_strt_strb_reg\ : STD_LOGIC_VECTOR ( 3 downto 0 );
@@ -31893,54 +32011,60 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_wrdata_cntl is
   signal sig_sfhalt_next_strt_strb : STD_LOGIC_VECTOR ( 2 to 2 );
   signal sig_single_dbeat2_out : STD_LOGIC;
   signal sig_single_dbeat_reg_n_0 : STD_LOGIC;
-  signal \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 6 );
-  signal \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 to 7 );
+  signal \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 6 );
+  signal \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 to 7 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \data_reg[5][0]_srl6_i_1\ : label is "soft_lutpair104";
-  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[1]_i_1__0\ : label is "soft_lutpair102";
-  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[2]_i_2\ : label is "soft_lutpair102";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[4]_i_2\ : label is "soft_lutpair100";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[5]_i_2\ : label is "soft_lutpair100";
-  attribute SOFT_HLUTNM of \sig_dbeat_cntr[7]_i_3\ : label is "soft_lutpair105";
-  attribute SOFT_HLUTNM of sig_last_mmap_dbeat_reg_i_1 : label is "soft_lutpair105";
-  attribute SOFT_HLUTNM of \sig_last_reg_out_i_1__1\ : label is "soft_lutpair103";
-  attribute SOFT_HLUTNM of \sig_last_skid_reg_i_1__0\ : label is "soft_lutpair103";
-  attribute SOFT_HLUTNM of sig_push_err2wsc_i_1 : label is "soft_lutpair104";
-  attribute SOFT_HLUTNM of \sig_strb_reg_out[3]_i_3__0\ : label is "soft_lutpair101";
-  attribute SOFT_HLUTNM of \sig_strb_skid_reg[0]_i_1__0\ : label is "soft_lutpair101";
+  attribute SOFT_HLUTNM of \data_reg[5][0]_srl6_i_1\ : label is "soft_lutpair107";
+  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[0]_i_1__0\ : label is "soft_lutpair108";
+  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[1]_i_1__0\ : label is "soft_lutpair105";
+  attribute SOFT_HLUTNM of \sig_addr_posted_cntr[2]_i_2\ : label is "soft_lutpair105";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[4]_i_2\ : label is "soft_lutpair103";
+  attribute SOFT_HLUTNM of \sig_dbeat_cntr[5]_i_2\ : label is "soft_lutpair103";
+  attribute SOFT_HLUTNM of sig_halt_cmplt_i_6 : label is "soft_lutpair108";
+  attribute SOFT_HLUTNM of \sig_last_reg_out_i_1__1\ : label is "soft_lutpair106";
+  attribute SOFT_HLUTNM of \sig_last_skid_reg_i_1__0\ : label is "soft_lutpair106";
+  attribute SOFT_HLUTNM of sig_push_err2wsc_i_1 : label is "soft_lutpair107";
+  attribute SOFT_HLUTNM of \sig_strb_reg_out[3]_i_3\ : label is "soft_lutpair104";
+  attribute SOFT_HLUTNM of \sig_strb_skid_reg[0]_i_1__0\ : label is "soft_lutpair104";
 begin
+  \GEN_INDET_BTT.lsig_end_of_cmd_reg\ <= \^gen_indet_btt.lsig_end_of_cmd_reg\;
   \in\(25 downto 0) <= \^in\(25 downto 0);
-  sig_halt_reg_reg <= \^sig_halt_reg_reg\;
-  sig_m_valid_out_reg <= \^sig_m_valid_out_reg\;
+  \sig_addr_posted_cntr_reg[0]_0\ <= \^sig_addr_posted_cntr_reg[0]_0\;
+  sig_data2wsc_valid <= \^sig_data2wsc_valid\;
   sig_next_calc_error_reg <= \^sig_next_calc_error_reg\;
   sig_next_cmd_cmplt_reg <= \^sig_next_cmd_cmplt_reg\;
   sig_next_strt_strb_reg(3 downto 0) <= \^sig_next_strt_strb_reg\(3 downto 0);
 \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO\: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6\
      port map (
-      D(7 downto 0) => p_1_in(7 downto 0),
-      E(0) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
+      D(7) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6\,
+      D(6) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7\,
+      D(5) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8\,
+      D(4) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9\,
+      D(3) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10\,
+      D(2) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11\,
+      D(1) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12\,
+      D(0) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13\,
+      E(0) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
       FIFO_Full_reg => FIFO_Full_reg,
+      FIFO_Full_reg_0 => FIFO_Full_reg_0,
       Q(7 downto 0) => sig_dbeat_cntr(7 downto 0),
       SR(0) => sig_clr_dqual_reg,
       \addr_i_reg[2]\(0) => \addr_i_reg[2]\(0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\(2 downto 0) => sig_cmd_fifo_data_out(26 downto 24),
-      \sig_addr_posted_cntr_reg[0]\ => \sig_addr_posted_cntr_reg[0]_0\,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
-      \sig_dbeat_cntr_reg[0]\ => \sig_dbeat_cntr[7]_i_3_n_0\,
+      \sig_addr_posted_cntr_reg[0]\ => \^sig_addr_posted_cntr_reg[0]_0\,
+      sig_csm_ld_xfer => sig_csm_ld_xfer,
       \sig_dbeat_cntr_reg[4]\ => \sig_dbeat_cntr[4]_i_2_n_0\,
       \sig_dbeat_cntr_reg[5]\ => \sig_dbeat_cntr[5]_i_2_n_0\,
-      \sig_dbeat_cntr_reg[6]\ => \sig_dbeat_cntr[7]_i_4_n_0\,
+      \sig_dbeat_cntr_reg[6]\ => \sig_dbeat_cntr[7]_i_3_n_0\,
       sig_dqual_reg_empty => sig_dqual_reg_empty,
       sig_dqual_reg_empty_reg => sig_dqual_reg_empty_reg_0,
       sig_dqual_reg_empty_reg_0 => sig_last_dbeat_reg_n_0,
-      sig_dqual_reg_empty_reg_1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      sig_dqual_reg_empty_reg_2 => \^sig_next_calc_error_reg\,
-      sig_first_dbeat_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2\,
-      sig_first_dbeat_reg_0 => sig_first_dbeat_reg_n_0,
-      sig_halt_cmplt_reg(2 downto 0) => sig_addr_posted_cntr(2 downto 0),
-      sig_halt_reg_dly3 => sig_halt_reg_dly3,
-      sig_halt_reg_dly3_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21\,
+      sig_dqual_reg_empty_reg_1 => \^sig_next_calc_error_reg\,
+      sig_first_dbeat_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26\,
+      sig_first_dbeat_reg_0 => sig_last_reg_out_i_2_n_0,
+      sig_first_dbeat_reg_1 => sig_first_dbeat_reg_n_0,
+      sig_halt_reg => sig_halt_reg,
       sig_inhibit_rdy_n_reg_0 => sig_inhibit_rdy_n,
       sig_init_done => sig_init_done,
       sig_init_done_reg_0 => sig_init_done_reg,
@@ -31948,111 +32072,111 @@ begin
       sig_last_dbeat_reg => sig_last_dbeat_i_4_n_0,
       sig_last_mmap_dbeat_reg => sig_last_mmap_dbeat_reg,
       sig_ld_new_cmd_reg => sig_ld_new_cmd_reg,
-      sig_m_valid_out_reg => \^sig_m_valid_out_reg\,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4\,
-      sig_mmap_rst_reg_n_reg_0 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18\,
+      sig_mmap_rst_reg_n_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18\,
+      sig_mmap_rst_reg_n_reg_0 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\,
       sig_mstr2data_cmd_valid => sig_mstr2data_cmd_valid,
-      sig_next_calc_error_reg_reg(9 downto 0) => sig_next_calc_error_reg_reg_0(9 downto 0),
-      sig_next_cmd_cmplt_reg_reg => sig_last_reg_out_i_2_n_0,
+      sig_next_calc_error_reg_reg(10 downto 0) => sig_next_calc_error_reg_reg_0(10 downto 0),
+      sig_next_cmd_cmplt_reg_reg => sig_next_calc_error_reg_i_3_n_0,
       sig_next_sequential_reg => sig_next_sequential_reg,
       sig_push_dqual_reg => sig_push_dqual_reg,
-      sig_s_ready_dup_i_2 => \^sig_next_strt_strb_reg\(3),
-      \sig_s_ready_dup_i_3__0\ => \out\,
+      \sig_s_ready_dup_i_2__1\(2 downto 0) => sig_addr_posted_cntr(2 downto 0),
+      sig_s_ready_dup_i_3 => \^sig_next_strt_strb_reg\(3),
+      sig_s_ready_dup_i_3_0 => \out\,
       sig_single_dbeat2_out => sig_single_dbeat2_out,
       sig_stat2wsc_status_ready => sig_stat2wsc_status_ready,
       sig_wdc_status_going_full => sig_wdc_status_going_full,
       sig_wsc2stat_status_valid => sig_wsc2stat_status_valid,
       \sig_xfer_addr_reg_reg[0]\(2) => sig_sfhalt_next_strt_strb(2),
-      \sig_xfer_addr_reg_reg[0]\(1) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
-      \sig_xfer_addr_reg_reg[0]\(0) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\
+      \sig_xfer_addr_reg_reg[0]\(1) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22\,
+      \sig_xfer_addr_reg_reg[0]\(0) => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_2\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(17),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(17),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_2_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_3\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(16),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(16),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_3_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_4\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(15),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(15),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_4_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_5\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(14),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(14),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_5_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_6\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(13),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(13),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_6_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_7\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(12),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(12),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_7_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_8\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(11),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(11),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_8_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[15]_i_9\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(10),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(10),
       O => \GEN_INDET_BTT.lsig_byte_cntr[15]_i_9_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1\: unisim.vcomponents.LUT2
@@ -32060,229 +32184,187 @@ begin
       INIT => X"B"
     )
         port map (
-      I0 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => sig_mmap_rst_reg_n,
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
-\GEN_INDET_BTT.lsig_byte_cntr[22]_i_10\: unisim.vcomponents.LUT4
+\GEN_INDET_BTT.lsig_byte_cntr[22]_i_3\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(18),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
-      O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0\
-    );
-\GEN_INDET_BTT.lsig_byte_cntr[22]_i_2\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"4"
-    )
-        port map (
-      I0 => \^sig_halt_reg_reg\,
-      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      O => sig_good_strm_dbeat9_out
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(24),
+      O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(24),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(23),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(23),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(22),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(22),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(21),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_7\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(21),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(20),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_8\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(20),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(19),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[22]_i_9\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(19),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(18),
       O => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0FF"
+      INIT => X"2AFF"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
-      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
+      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
       I3 => sig_mmap_rst_reg_n,
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_10\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(5),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(5),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_10_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_11\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"4F0FB0F0"
+      INIT => X"80FF7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(4),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(4),
       I4 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(2),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_11_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_12\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"4F0FB0F0"
+      INIT => X"80FF7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(3),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(3),
       I4 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(1),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_12_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_13\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"4F0FB0F0"
+      INIT => X"80FF7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(2),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(2),
       I4 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(0),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_13_n_0\
     );
-\GEN_INDET_BTT.lsig_byte_cntr[7]_i_3\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"B0F0"
-    )
-        port map (
-      I0 => \^sig_halt_reg_reg\,
-      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(2),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
-      O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0\
-    );
-\GEN_INDET_BTT.lsig_byte_cntr[7]_i_4\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"B0F0"
-    )
-        port map (
-      I0 => \^sig_halt_reg_reg\,
-      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(1),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
-      O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0\
-    );
-\GEN_INDET_BTT.lsig_byte_cntr[7]_i_5\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"B0F0"
-    )
-        port map (
-      I0 => \^sig_halt_reg_reg\,
-      I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(0),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
-      O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0\
-    );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_6\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(9),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(9),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_6_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_7\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(8),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(8),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_7_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_8\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(7),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(7),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_8_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr[7]_i_9\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"B0F0"
+      INIT => X"7F00"
     )
         port map (
-      I0 => \^sig_halt_reg_reg\,
+      I0 => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       I1 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
-      I2 => \^in\(6),
-      I3 => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\,
+      I3 => \^in\(6),
       O => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_9_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr_reg[0]\: unisim.vcomponents.FDRE
@@ -32291,7 +32373,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_15\,
       Q => \^in\(2),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32302,7 +32384,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_13\,
       Q => \^in\(12),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32313,7 +32395,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_12\,
       Q => \^in\(13),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32324,7 +32406,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_11\,
       Q => \^in\(14),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32335,7 +32417,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_10\,
       Q => \^in\(15),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32346,7 +32428,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_9\,
       Q => \^in\(16),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32357,7 +32439,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_8\,
       Q => \^in\(17),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32398,8 +32480,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15\,
       Q => \^in\(18),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32409,8 +32491,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14\,
       Q => \^in\(19),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32420,8 +32502,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13\,
       Q => \^in\(20),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32431,8 +32513,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12\,
       Q => \^in\(21),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32442,7 +32524,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_14\,
       Q => \^in\(3),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32453,8 +32535,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11\,
       Q => \^in\(22),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32464,8 +32546,8 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10\,
       Q => \^in\(23),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
@@ -32475,39 +32557,39 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
-      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9\,
+      CE => E(0),
+      D => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9\,
       Q => \^in\(24),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
     );
-\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3\: unisim.vcomponents.CARRY8
+\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2\: unisim.vcomponents.CARRY8
      port map (
       CI => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_0\,
       CI_TOP => '0',
-      CO(7 downto 6) => \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_CO_UNCONNECTED\(7 downto 6),
-      CO(5) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_2\,
-      CO(4) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_3\,
-      CO(3) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_4\,
-      CO(2) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_5\,
-      CO(1) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_6\,
-      CO(0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_7\,
+      CO(7 downto 6) => \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_CO_UNCONNECTED\(7 downto 6),
+      CO(5) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_2\,
+      CO(4) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_3\,
+      CO(3) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_4\,
+      CO(2) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_5\,
+      CO(1) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_6\,
+      CO(0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_7\,
       DI(7 downto 0) => B"00000000",
-      O(7) => \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_O_UNCONNECTED\(7),
-      O(6) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9\,
-      O(5) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10\,
-      O(4) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11\,
-      O(3) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12\,
-      O(2) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13\,
-      O(1) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14\,
-      O(0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15\,
+      O(7) => \NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_O_UNCONNECTED\(7),
+      O(6) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9\,
+      O(5) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10\,
+      O(4) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11\,
+      O(3) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12\,
+      O(2) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13\,
+      O(1) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14\,
+      O(0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15\,
       S(7) => '0',
-      S(6) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0\,
-      S(5) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0\,
-      S(4) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0\,
-      S(3) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0\,
-      S(2) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0\,
-      S(1) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0\,
-      S(0) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0\
+      S(6) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0\,
+      S(5) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0\,
+      S(4) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0\,
+      S(3) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0\,
+      S(2) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0\,
+      S(1) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0\,
+      S(0) => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0\
     );
 \GEN_INDET_BTT.lsig_byte_cntr_reg[2]\: unisim.vcomponents.FDRE
     generic map(
@@ -32515,7 +32597,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_13\,
       Q => \^in\(4),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32526,7 +32608,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_12\,
       Q => \^in\(5),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32537,7 +32619,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_11\,
       Q => \^in\(6),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32548,7 +32630,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10\,
       Q => \^in\(7),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32559,7 +32641,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_9\,
       Q => \^in\(8),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32570,7 +32652,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_8\,
       Q => \^in\(9),
       R => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0\
@@ -32588,9 +32670,7 @@ begin
       CO(1) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_6\,
       CO(0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_7\,
       DI(7 downto 3) => B"00000",
-      DI(2) => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0\,
-      DI(1) => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0\,
-      DI(0) => \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0\,
+      DI(2 downto 0) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1\(2 downto 0),
       O(7) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_8\,
       O(6) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_9\,
       O(5) => \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10\,
@@ -32614,7 +32694,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_15\,
       Q => \^in\(10),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32625,7 +32705,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_14\,
       Q => \^in\(11),
       R => \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0\
@@ -32636,9 +32716,9 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_end_of_cmd_reg0\,
-      Q => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
+      Q => \^gen_indet_btt.lsig_end_of_cmd_reg\,
       R => \addr_i_reg[2]\(0)
     );
 \GEN_INDET_BTT.lsig_eop_reg_reg\: unisim.vcomponents.FDRE
@@ -32647,7 +32727,7 @@ begin
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => sig_good_strm_dbeat9_out,
+      CE => E(0),
       D => \GEN_INDET_BTT.lsig_eop_reg_reg_0\(4),
       Q => \GEN_INDET_BTT.lsig_eop_reg\,
       R => \addr_i_reg[2]\(0)
@@ -32783,17 +32863,7 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
       I4 => sig_dbeat_cntr(4),
       O => \sig_dbeat_cntr[5]_i_2_n_0\
     );
-\sig_dbeat_cntr[7]_i_3\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"DF"
-    )
-        port map (
-      I0 => sig_dqual_reg_empty_reg_0,
-      I1 => \^sig_m_valid_out_reg\,
-      I2 => sig_last_reg_out_i_2_n_0,
-      O => \sig_dbeat_cntr[7]_i_3_n_0\
-    );
-\sig_dbeat_cntr[7]_i_4\: unisim.vcomponents.LUT6
+\sig_dbeat_cntr[7]_i_3\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"FFFFFFFFFFFFFFFE"
     )
@@ -32804,7 +32874,7 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
       I3 => sig_dbeat_cntr(1),
       I4 => sig_dbeat_cntr(3),
       I5 => sig_dbeat_cntr(5),
-      O => \sig_dbeat_cntr[7]_i_4_n_0\
+      O => \sig_dbeat_cntr[7]_i_3_n_0\
     );
 \sig_dbeat_cntr_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -32812,8 +32882,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(0),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13\,
       Q => sig_dbeat_cntr(0),
       R => \addr_i_reg[2]\(0)
     );
@@ -32823,8 +32893,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(1),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12\,
       Q => sig_dbeat_cntr(1),
       R => \addr_i_reg[2]\(0)
     );
@@ -32834,8 +32904,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(2),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11\,
       Q => sig_dbeat_cntr(2),
       R => \addr_i_reg[2]\(0)
     );
@@ -32845,8 +32915,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(3),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10\,
       Q => sig_dbeat_cntr(3),
       R => \addr_i_reg[2]\(0)
     );
@@ -32856,8 +32926,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(4),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9\,
       Q => sig_dbeat_cntr(4),
       R => \addr_i_reg[2]\(0)
     );
@@ -32867,8 +32937,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(5),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8\,
       Q => sig_dbeat_cntr(5),
       R => \addr_i_reg[2]\(0)
     );
@@ -32878,8 +32948,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(6),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7\,
       Q => sig_dbeat_cntr(6),
       R => \addr_i_reg[2]\(0)
     );
@@ -32889,8 +32959,8 @@ sig_data2wsc_cmd_cmplt_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5\,
-      D => p_1_in(7),
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6\,
       Q => sig_dbeat_cntr(7),
       R => \addr_i_reg[2]\(0)
     );
@@ -32912,19 +32982,30 @@ sig_first_dbeat_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26\,
       Q => sig_first_dbeat_reg_n_0,
       R => '0'
     );
-sig_last_dbeat_i_4: unisim.vcomponents.LUT4
+sig_halt_cmplt_i_6: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"0008"
+      INIT => X"FE"
     )
         port map (
-      I0 => sig_last_dbeat_i_5_n_0,
-      I1 => sig_dbeat_cntr(0),
-      I2 => sig_dbeat_cntr(1),
-      I3 => sig_dbeat_cntr(2),
+      I0 => sig_addr_posted_cntr(0),
+      I1 => sig_addr_posted_cntr(1),
+      I2 => sig_addr_posted_cntr(2),
+      O => \sig_addr_posted_cntr_reg[0]_1\
+    );
+sig_last_dbeat_i_4: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"10000000"
+    )
+        port map (
+      I0 => sig_dbeat_cntr(2),
+      I1 => sig_dbeat_cntr(1),
+      I2 => sig_dbeat_cntr(0),
+      I3 => sig_last_dbeat_i_5_n_0,
+      I4 => sig_dqual_reg_empty_reg_0,
       O => sig_last_dbeat_i_4_n_0
     );
 sig_last_dbeat_i_5: unisim.vcomponents.LUT6
@@ -32946,19 +33027,17 @@ sig_last_dbeat_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4\,
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\,
       D => sig_last_dbeat3_out,
       Q => sig_last_dbeat_reg_n_0,
       R => '0'
     );
-sig_last_mmap_dbeat_reg_i_1: unisim.vcomponents.LUT3
+sig_last_mmap_dbeat_reg_i_1: unisim.vcomponents.LUT1
     generic map(
-      INIT => X"04"
+      INIT => X"1"
     )
         port map (
-      I0 => \^sig_m_valid_out_reg\,
-      I1 => sig_dqual_reg_empty_reg_0,
-      I2 => sig_last_reg_out_i_2_n_0,
+      I0 => sig_next_calc_error_reg_i_3_n_0,
       O => sig_last_mmap_dbeat
     );
 sig_last_mmap_dbeat_reg_reg: unisim.vcomponents.FDRE
@@ -32989,7 +33068,7 @@ sig_last_reg_out_i_2: unisim.vcomponents.LUT3
     )
         port map (
       I0 => sig_dbeat_cntr(6),
-      I1 => \sig_dbeat_cntr[7]_i_4_n_0\,
+      I1 => \sig_dbeat_cntr[7]_i_3_n_0\,
       I2 => sig_dbeat_cntr(7),
       O => sig_last_reg_out_i_2_n_0
     );
@@ -33012,6 +33091,15 @@ sig_ld_new_cmd_reg_reg: unisim.vcomponents.FDRE
       D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18\,
       Q => sig_ld_new_cmd_reg,
       R => '0'
+    );
+sig_next_calc_error_reg_i_3: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => sig_last_reg_out_i_2_n_0,
+      I1 => sig_dqual_reg_empty_reg_0,
+      O => sig_next_calc_error_reg_i_3_n_0
     );
 sig_next_calc_error_reg_reg: unisim.vcomponents.FDRE
     generic map(
@@ -33053,7 +33141,7 @@ sig_next_sequential_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_push_dqual_reg,
-      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23\,
       Q => \^sig_next_strt_strb_reg\(0),
       R => sig_clr_dqual_reg
     );
@@ -33064,7 +33152,7 @@ sig_next_sequential_reg_reg: unisim.vcomponents.FDRE
         port map (
       C => m_axi_s2mm_aclk,
       CE => sig_push_dqual_reg,
-      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24\,
+      D => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22\,
       Q => \^sig_next_strt_strb_reg\(1),
       R => sig_clr_dqual_reg
     );
@@ -33114,26 +33202,24 @@ sig_push_err2wsc_reg: unisim.vcomponents.FDRE
     );
 sig_push_to_wsc_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"000000FBFFFFFFFF"
+      INIT => X"00000800FFFFFFFF"
     )
         port map (
-      I0 => \^sig_m_valid_out_reg\,
-      I1 => sig_dqual_reg_empty_reg_0,
-      I2 => sig_last_reg_out_i_2_n_0,
-      I3 => sig_data2wsc_cmd_cmplt_reg_0,
+      I0 => sig_next_calc_error_reg_i_3_n_0,
+      I1 => \^sig_data2wsc_valid\,
+      I2 => sig_data2wsc_cmd_cmplt_reg_0,
+      I3 => sig_inhibit_rdy_n_0,
       I4 => sig_push_err2wsc,
       I5 => sig_mmap_rst_reg_n,
       O => sig_push_to_wsc0
     );
-sig_push_to_wsc_i_2: unisim.vcomponents.LUT4
+sig_push_to_wsc_i_2: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"F0F4"
+      INIT => X"B"
     )
         port map (
-      I0 => \^sig_m_valid_out_reg\,
-      I1 => sig_dqual_reg_empty_reg_0,
-      I2 => sig_push_err2wsc,
-      I3 => sig_last_reg_out_i_2_n_0,
+      I0 => sig_push_err2wsc,
+      I1 => sig_next_calc_error_reg_i_3_n_0,
       O => sig_set_push2wsc
     );
 sig_push_to_wsc_reg: unisim.vcomponents.FDRE
@@ -33144,18 +33230,18 @@ sig_push_to_wsc_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => sig_set_push2wsc,
       D => '1',
-      Q => sig_data2wsc_valid,
+      Q => \^sig_data2wsc_valid\,
       R => sig_push_to_wsc0
     );
-sig_s_ready_dup_i_2: unisim.vcomponents.LUT3
+\sig_s_ready_dup_i_2__0\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"23"
+      INIT => X"AB"
     )
         port map (
-      I0 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21\,
-      I1 => sig_data2addr_stop_req,
-      I2 => sig_dqual_reg_empty_reg_0,
-      O => \^sig_halt_reg_reg\
+      I0 => \^sig_addr_posted_cntr_reg[0]_0\,
+      I1 => sig_halt_reg,
+      I2 => \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\,
+      O => sig_halt_reg_reg
     );
 sig_single_dbeat_reg: unisim.vcomponents.FDRE
     generic map(
@@ -33163,12 +33249,12 @@ sig_single_dbeat_reg: unisim.vcomponents.FDRE
     )
         port map (
       C => m_axi_s2mm_aclk,
-      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4\,
+      CE => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25\,
       D => sig_single_dbeat2_out,
       Q => sig_single_dbeat_reg_n_0,
       R => '0'
     );
-\sig_strb_reg_out[3]_i_3__0\: unisim.vcomponents.LUT2
+\sig_strb_reg_out[3]_i_3\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"1"
     )
@@ -33185,7 +33271,7 @@ sig_single_dbeat_reg: unisim.vcomponents.FDRE
       I0 => sig_first_dbeat_reg_n_0,
       I1 => sig_single_dbeat_reg_n_0,
       I2 => \^sig_next_strt_strb_reg\(0),
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \GEN_INDET_BTT.lsig_eop_reg_reg_0\(0),
       O => sig_first_dbeat_reg_0(0)
     );
@@ -33197,7 +33283,7 @@ sig_single_dbeat_reg: unisim.vcomponents.FDRE
       I0 => sig_first_dbeat_reg_n_0,
       I1 => sig_single_dbeat_reg_n_0,
       I2 => \^sig_next_strt_strb_reg\(1),
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \GEN_INDET_BTT.lsig_eop_reg_reg_0\(1),
       O => sig_first_dbeat_reg_0(1)
     );
@@ -33209,7 +33295,7 @@ sig_single_dbeat_reg: unisim.vcomponents.FDRE
       I0 => sig_first_dbeat_reg_n_0,
       I1 => sig_single_dbeat_reg_n_0,
       I2 => \^sig_next_strt_strb_reg\(2),
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \GEN_INDET_BTT.lsig_eop_reg_reg_0\(2),
       O => sig_first_dbeat_reg_0(2)
     );
@@ -33221,7 +33307,7 @@ sig_single_dbeat_reg: unisim.vcomponents.FDRE
       I0 => sig_first_dbeat_reg_n_0,
       I1 => sig_single_dbeat_reg_n_0,
       I2 => \^sig_next_strt_strb_reg\(3),
-      I3 => sig_data2addr_stop_req,
+      I3 => sig_halt_reg,
       I4 => \GEN_INDET_BTT.lsig_eop_reg_reg_0\(3),
       O => sig_first_dbeat_reg_0(3)
     );
@@ -33236,7 +33322,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_sync is
     rst : in STD_LOGIC;
     wr_clk : in STD_LOGIC;
     wr_en : in STD_LOGIC;
-    din : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    din : in STD_LOGIC_VECTOR ( 9 downto 0 );
     full : out STD_LOGIC;
     prog_full : out STD_LOGIC;
     wr_data_count : out STD_LOGIC_VECTOR ( 4 downto 0 );
@@ -33245,7 +33331,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_sync is
     almost_full : out STD_LOGIC;
     wr_ack : out STD_LOGIC;
     rd_en : in STD_LOGIC;
-    dout : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    dout : out STD_LOGIC_VECTOR ( 9 downto 0 );
     empty : out STD_LOGIC;
     prog_empty : out STD_LOGIC;
     rd_data_count : out STD_LOGIC_VECTOR ( 4 downto 0 );
@@ -33295,7 +33381,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_sync is
   attribute RD_DATA_COUNT_WIDTH : integer;
   attribute RD_DATA_COUNT_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 5;
   attribute READ_DATA_WIDTH : integer;
-  attribute READ_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 9;
+  attribute READ_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 10;
   attribute READ_MODE : string;
   attribute READ_MODE of design_1_axi_dma_0_0_xpm_fifo_sync : entity is "fwft";
   attribute SIM_ASSERT_CHK : integer;
@@ -33305,7 +33391,7 @@ entity design_1_axi_dma_0_0_xpm_fifo_sync is
   attribute WAKEUP_TIME : integer;
   attribute WAKEUP_TIME of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 0;
   attribute WRITE_DATA_WIDTH : integer;
-  attribute WRITE_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 9;
+  attribute WRITE_DATA_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 10;
   attribute WR_DATA_COUNT_WIDTH : integer;
   attribute WR_DATA_COUNT_WIDTH of design_1_axi_dma_0_0_xpm_fifo_sync : entity is 5;
   attribute XPM_MODULE : string;
@@ -33373,7 +33459,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_sync is
   attribute FIFO_READ_DEPTH of xpm_fifo_base_inst : label is 16;
   attribute FIFO_READ_LATENCY of xpm_fifo_base_inst : label is 0;
   attribute FIFO_SIZE : integer;
-  attribute FIFO_SIZE of xpm_fifo_base_inst : label is 144;
+  attribute FIFO_SIZE of xpm_fifo_base_inst : label is 160;
   attribute FIFO_WRITE_DEPTH of xpm_fifo_base_inst : label is 16;
   attribute FULL_RESET_VALUE of xpm_fifo_base_inst : label is 1;
   attribute FULL_RST_VAL : string;
@@ -33402,7 +33488,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_sync is
   attribute RD_MODE of xpm_fifo_base_inst : label is 1;
   attribute RD_PNTR_WIDTH : integer;
   attribute RD_PNTR_WIDTH of xpm_fifo_base_inst : label is 4;
-  attribute READ_DATA_WIDTH of xpm_fifo_base_inst : label is 9;
+  attribute READ_DATA_WIDTH of xpm_fifo_base_inst : label is 10;
   attribute READ_MODE_integer : integer;
   attribute READ_MODE_integer of xpm_fifo_base_inst : label is 1;
   attribute READ_MODE_LL : integer;
@@ -33418,7 +33504,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_xpm_fifo_sync is
   attribute WAKEUP_TIME of xpm_fifo_base_inst : label is 0;
   attribute WIDTH_RATIO : integer;
   attribute WIDTH_RATIO of xpm_fifo_base_inst : label is 1;
-  attribute WRITE_DATA_WIDTH of xpm_fifo_base_inst : label is 9;
+  attribute WRITE_DATA_WIDTH of xpm_fifo_base_inst : label is 10;
   attribute WR_DATA_COUNT_WIDTH of xpm_fifo_base_inst : label is 5;
   attribute WR_DC_WIDTH_EXT : integer;
   attribute WR_DC_WIDTH_EXT of xpm_fifo_base_inst : label is 5;
@@ -33467,8 +33553,8 @@ xpm_fifo_base_inst: entity work.design_1_axi_dma_0_0_xpm_fifo_base
       almost_full => NLW_xpm_fifo_base_inst_almost_full_UNCONNECTED,
       data_valid => NLW_xpm_fifo_base_inst_data_valid_UNCONNECTED,
       dbiterr => NLW_xpm_fifo_base_inst_dbiterr_UNCONNECTED,
-      din(8 downto 0) => din(8 downto 0),
-      dout(8 downto 0) => dout(8 downto 0),
+      din(9 downto 0) => din(9 downto 0),
+      dout(9 downto 0) => dout(9 downto 0),
       empty => empty,
       full => full,
       full_n => NLW_xpm_fifo_base_inst_full_n_UNCONNECTED,
@@ -33505,7 +33591,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ is
     din : in STD_LOGIC_VECTOR ( 37 downto 0 );
     full : out STD_LOGIC;
     prog_full : out STD_LOGIC;
-    wr_data_count : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    wr_data_count : out STD_LOGIC_VECTOR ( 8 downto 0 );
     overflow : out STD_LOGIC;
     wr_rst_busy : out STD_LOGIC;
     almost_full : out STD_LOGIC;
@@ -33514,7 +33600,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ is
     dout : out STD_LOGIC_VECTOR ( 37 downto 0 );
     empty : out STD_LOGIC;
     prog_empty : out STD_LOGIC;
-    rd_data_count : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    rd_data_count : out STD_LOGIC_VECTOR ( 8 downto 0 );
     underflow : out STD_LOGIC;
     rd_rst_busy : out STD_LOGIC;
     almost_empty : out STD_LOGIC;
@@ -33539,7 +33625,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ is
   attribute FIFO_READ_LATENCY : integer;
   attribute FIFO_READ_LATENCY of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 0;
   attribute FIFO_WRITE_DEPTH : integer;
-  attribute FIFO_WRITE_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 128;
+  attribute FIFO_WRITE_DEPTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 256;
   attribute FULL_RESET_VALUE : integer;
   attribute FULL_RESET_VALUE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 1;
   attribute ORIG_REF_NAME : string;
@@ -33559,7 +33645,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ is
   attribute P_WAKEUP_TIME : integer;
   attribute P_WAKEUP_TIME of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 2;
   attribute RD_DATA_COUNT_WIDTH : integer;
-  attribute RD_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 8;
+  attribute RD_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 9;
   attribute READ_DATA_WIDTH : integer;
   attribute READ_DATA_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 38;
   attribute READ_MODE : string;
@@ -33573,7 +33659,7 @@ entity \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ is
   attribute WRITE_DATA_WIDTH : integer;
   attribute WRITE_DATA_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 38;
   attribute WR_DATA_COUNT_WIDTH : integer;
-  attribute WR_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 8;
+  attribute WR_DATA_COUNT_WIDTH of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is 9;
   attribute XPM_MODULE : string;
   attribute XPM_MODULE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ : entity is "TRUE";
   attribute keep_hierarchy : string;
@@ -33595,8 +33681,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ i
   signal NLW_xpm_fifo_base_inst_underflow_UNCONNECTED : STD_LOGIC;
   signal NLW_xpm_fifo_base_inst_wr_ack_UNCONNECTED : STD_LOGIC;
   signal NLW_xpm_fifo_base_inst_wr_rst_busy_UNCONNECTED : STD_LOGIC;
-  signal NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
-  signal NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED : STD_LOGIC_VECTOR ( 8 downto 0 );
+  signal NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED : STD_LOGIC_VECTOR ( 8 downto 0 );
   attribute CASCADE_HEIGHT of xpm_fifo_base_inst : label is 0;
   attribute CDC_DEST_SYNC_FF : integer;
   attribute CDC_DEST_SYNC_FF of xpm_fifo_base_inst : label is 2;
@@ -33637,11 +33723,11 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ i
   attribute FIFO_MEM_TYPE : integer;
   attribute FIFO_MEM_TYPE of xpm_fifo_base_inst : label is 2;
   attribute FIFO_READ_DEPTH : integer;
-  attribute FIFO_READ_DEPTH of xpm_fifo_base_inst : label is 128;
+  attribute FIFO_READ_DEPTH of xpm_fifo_base_inst : label is 256;
   attribute FIFO_READ_LATENCY of xpm_fifo_base_inst : label is 0;
   attribute FIFO_SIZE : integer;
-  attribute FIFO_SIZE of xpm_fifo_base_inst : label is 4864;
-  attribute FIFO_WRITE_DEPTH of xpm_fifo_base_inst : label is 128;
+  attribute FIFO_SIZE of xpm_fifo_base_inst : label is 9728;
+  attribute FIFO_WRITE_DEPTH of xpm_fifo_base_inst : label is 256;
   attribute FULL_RESET_VALUE of xpm_fifo_base_inst : label is 1;
   attribute FULL_RST_VAL : string;
   attribute FULL_RST_VAL of xpm_fifo_base_inst : label is "1'b1";
@@ -33649,26 +33735,26 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ i
   attribute PE_THRESH_ADJ : integer;
   attribute PE_THRESH_ADJ of xpm_fifo_base_inst : label is 8;
   attribute PE_THRESH_MAX : integer;
-  attribute PE_THRESH_MAX of xpm_fifo_base_inst : label is 123;
+  attribute PE_THRESH_MAX of xpm_fifo_base_inst : label is 251;
   attribute PE_THRESH_MIN : integer;
   attribute PE_THRESH_MIN of xpm_fifo_base_inst : label is 5;
   attribute PF_THRESH_ADJ : integer;
   attribute PF_THRESH_ADJ of xpm_fifo_base_inst : label is 8;
   attribute PF_THRESH_MAX : integer;
-  attribute PF_THRESH_MAX of xpm_fifo_base_inst : label is 123;
+  attribute PF_THRESH_MAX of xpm_fifo_base_inst : label is 251;
   attribute PF_THRESH_MIN : integer;
   attribute PF_THRESH_MIN of xpm_fifo_base_inst : label is 5;
   attribute PROG_EMPTY_THRESH of xpm_fifo_base_inst : label is 10;
   attribute PROG_FULL_THRESH of xpm_fifo_base_inst : label is 10;
-  attribute RD_DATA_COUNT_WIDTH of xpm_fifo_base_inst : label is 8;
+  attribute RD_DATA_COUNT_WIDTH of xpm_fifo_base_inst : label is 9;
   attribute RD_DC_WIDTH_EXT : integer;
-  attribute RD_DC_WIDTH_EXT of xpm_fifo_base_inst : label is 8;
+  attribute RD_DC_WIDTH_EXT of xpm_fifo_base_inst : label is 9;
   attribute RD_LATENCY : integer;
   attribute RD_LATENCY of xpm_fifo_base_inst : label is 2;
   attribute RD_MODE : integer;
   attribute RD_MODE of xpm_fifo_base_inst : label is 1;
   attribute RD_PNTR_WIDTH : integer;
-  attribute RD_PNTR_WIDTH of xpm_fifo_base_inst : label is 7;
+  attribute RD_PNTR_WIDTH of xpm_fifo_base_inst : label is 8;
   attribute READ_DATA_WIDTH of xpm_fifo_base_inst : label is 38;
   attribute READ_MODE_integer : integer;
   attribute READ_MODE_integer of xpm_fifo_base_inst : label is 1;
@@ -33686,13 +33772,13 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\ i
   attribute WIDTH_RATIO : integer;
   attribute WIDTH_RATIO of xpm_fifo_base_inst : label is 1;
   attribute WRITE_DATA_WIDTH of xpm_fifo_base_inst : label is 38;
-  attribute WR_DATA_COUNT_WIDTH of xpm_fifo_base_inst : label is 8;
+  attribute WR_DATA_COUNT_WIDTH of xpm_fifo_base_inst : label is 9;
   attribute WR_DC_WIDTH_EXT : integer;
-  attribute WR_DC_WIDTH_EXT of xpm_fifo_base_inst : label is 8;
+  attribute WR_DC_WIDTH_EXT of xpm_fifo_base_inst : label is 9;
   attribute WR_DEPTH_LOG : integer;
-  attribute WR_DEPTH_LOG of xpm_fifo_base_inst : label is 7;
+  attribute WR_DEPTH_LOG of xpm_fifo_base_inst : label is 8;
   attribute WR_PNTR_WIDTH : integer;
-  attribute WR_PNTR_WIDTH of xpm_fifo_base_inst : label is 7;
+  attribute WR_PNTR_WIDTH of xpm_fifo_base_inst : label is 8;
   attribute WR_RD_RATIO : integer;
   attribute WR_RD_RATIO of xpm_fifo_base_inst : label is 0;
   attribute WR_WIDTH_LOG : integer;
@@ -33714,6 +33800,7 @@ begin
   overflow <= \<const0>\;
   prog_empty <= \<const0>\;
   prog_full <= \<const0>\;
+  rd_data_count(8) <= \<const0>\;
   rd_data_count(7) <= \<const0>\;
   rd_data_count(6) <= \<const0>\;
   rd_data_count(5) <= \<const0>\;
@@ -33726,6 +33813,7 @@ begin
   sbiterr <= \<const0>\;
   underflow <= \<const0>\;
   wr_ack <= \<const0>\;
+  wr_data_count(8) <= \<const0>\;
   wr_data_count(7) <= \<const0>\;
   wr_data_count(6) <= \<const0>\;
   wr_data_count(5) <= \<const0>\;
@@ -33756,7 +33844,7 @@ xpm_fifo_base_inst: entity work.\design_1_axi_dma_0_0_xpm_fifo_base__parameteriz
       prog_empty => NLW_xpm_fifo_base_inst_prog_empty_UNCONNECTED,
       prog_full => NLW_xpm_fifo_base_inst_prog_full_UNCONNECTED,
       rd_clk => '0',
-      rd_data_count(7 downto 0) => NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED(7 downto 0),
+      rd_data_count(8 downto 0) => NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED(8 downto 0),
       rd_en => rd_en,
       rd_rst_busy => NLW_xpm_fifo_base_inst_rd_rst_busy_UNCONNECTED,
       rst => rst,
@@ -33765,7 +33853,7 @@ xpm_fifo_base_inst: entity work.\design_1_axi_dma_0_0_xpm_fifo_base__parameteriz
       underflow => NLW_xpm_fifo_base_inst_underflow_UNCONNECTED,
       wr_ack => NLW_xpm_fifo_base_inst_wr_ack_UNCONNECTED,
       wr_clk => wr_clk,
-      wr_data_count(7 downto 0) => NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED(7 downto 0),
+      wr_data_count(8 downto 0) => NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED(8 downto 0),
       wr_en => wr_en,
       wr_rst_busy => NLW_xpm_fifo_base_inst_wr_rst_busy_UNCONNECTED
     );
@@ -33782,15 +33870,16 @@ entity design_1_axi_dma_0_0_axi_datamover_s2mm_realign is
     sig_init_done : out STD_LOGIC;
     E : out STD_LOGIC_VECTOR ( 0 to 0 );
     sig_inhibit_rdy_n : out STD_LOGIC;
-    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
     sig_dre2ibtt_eop : out STD_LOGIC;
-    \sig_byte_cntr_reg[0]\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
-    \sig_strb_reg_out_reg[1]\ : out STD_LOGIC;
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\ : out STD_LOGIC_VECTOR ( 0 to 0 );
+    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_eop_halt_xfer : out STD_LOGIC;
     din : out STD_LOGIC_VECTOR ( 36 downto 0 );
+    sig_clr_dbc_reg_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_m_valid_out_reg : out STD_LOGIC;
+    sig_m_valid_out_reg_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    \sig_strb_reg_out_reg[0]\ : out STD_LOGIC;
+    \sig_strb_reg_out_reg[1]\ : out STD_LOGIC;
+    \sig_strb_reg_out_reg[0]_0\ : out STD_LOGIC;
     \sig_strb_skid_reg_reg[1]\ : out STD_LOGIC;
     \sig_strb_skid_reg_reg[2]\ : out STD_LOGIC;
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -33798,15 +33887,14 @@ entity design_1_axi_dma_0_0_axi_datamover_s2mm_realign is
     skid2dre_wlast : in STD_LOGIC;
     sig_init_done_reg : in STD_LOGIC;
     sig_mmap_rst_reg_n : in STD_LOGIC;
-    \sig_strb_reg_out_reg[3]\ : in STD_LOGIC;
+    \sig_data_reg_out_reg[31]\ : in STD_LOGIC;
     sig_mstr2dre_cmd_valid : in STD_LOGIC;
-    wr_en : in STD_LOGIC;
-    \sig_byte_cntr_reg[3]\ : in STD_LOGIC;
-    Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
-    full : in STD_LOGIC;
-    \sig_btt_cntr_dup_reg[0]\ : in STD_LOGIC;
-    sig_m_valid_out_reg : in STD_LOGIC;
     sig_init_reg : in STD_LOGIC;
+    sig_s_ready_dup4_reg : in STD_LOGIC;
+    sig_eop_sent_reg_reg : in STD_LOGIC;
+    sig_clr_dbc_reg : in STD_LOGIC;
+    full : in STD_LOGIC;
+    \sig_byte_cntr_reg[7]\ : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 3 downto 0 );
     \in\ : in STD_LOGIC_VECTOR ( 25 downto 0 );
     \sig_data_skid_reg_reg[31]\ : in STD_LOGIC_VECTOR ( 31 downto 0 );
@@ -33818,12 +33906,12 @@ end design_1_axi_dma_0_0_axi_datamover_s2mm_realign;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_realign is
   signal \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ : STD_LOGIC;
-  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12\ : STD_LOGIC;
-  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52\ : STD_LOGIC;
-  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6\ : STD_LOGIC;
+  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44\ : STD_LOGIC;
+  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45\ : STD_LOGIC;
+  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53\ : STD_LOGIC;
   signal I_DRE_CNTL_FIFO_n_2 : STD_LOGIC;
   signal I_DRE_CNTL_FIFO_n_4 : STD_LOGIC;
-  signal \p_0_in__1\ : STD_LOGIC_VECTOR ( 0 to 0 );
+  signal \p_0_in__0\ : STD_LOGIC_VECTOR ( 0 to 0 );
   signal sig_cmd_fifo_data_out : STD_LOGIC_VECTOR ( 30 downto 6 );
   signal sig_cmdcntl_sm_state : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal sig_cmdcntl_sm_state_ns : STD_LOGIC_VECTOR ( 2 downto 0 );
@@ -33891,66 +33979,66 @@ begin
         port map (
       C => m_axi_s2mm_aclk,
       CE => '1',
-      D => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6\,
+      D => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45\,
       Q => sig_need_cmd_flush,
       R => '0'
     );
 \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER\: entity work.design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
      port map (
-      D(0) => \p_0_in__1\(0),
+      D(0) => \p_0_in__0\(0),
       E(0) => E(0),
       \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2\(1) => sig_cmdcntl_sm_state(2),
       \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2\(0) => sig_cmdcntl_sm_state(0),
       \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_0\(0) => I_DRE_CNTL_FIFO_n_2,
-      \FSM_sequential_sig_cmdcntl_sm_state_reg[2]\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52\,
+      \FSM_sequential_sig_cmdcntl_sm_state_reg[2]\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53\,
       \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\,
-      Q(1 downto 0) => Q(1 downto 0),
+      Q(0) => Q(0),
       SR(0) => SR(0),
       din(36 downto 0) => din(36 downto 0),
       full => full,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0) => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => \out\,
-      \sig_btt_cntr_dup_reg[0]_0\ => \sig_btt_cntr_dup_reg[0]\,
-      \sig_byte_cntr_reg[0]\ => \sig_byte_cntr_reg[0]\,
-      \sig_byte_cntr_reg[3]\ => \sig_byte_cntr_reg[3]\,
+      \sig_byte_cntr_reg[7]\ => \sig_byte_cntr_reg[7]\,
+      sig_clr_dbc_reg => sig_clr_dbc_reg,
       sig_clr_dbc_reg_reg(0) => sig_clr_dbc_reg_reg(0),
       sig_curr_eof_reg_reg_0(23) => sig_cmd_fifo_data_out(30),
       sig_curr_eof_reg_reg_0(22 downto 0) => sig_cmd_fifo_data_out(28 downto 6),
+      \sig_data_reg_out_reg[31]\ => \sig_data_reg_out_reg[31]\,
       \sig_data_skid_reg_reg[31]\(31 downto 0) => \sig_data_skid_reg_reg[31]\(31 downto 0),
-      sig_eop_halt_xfer_reg_0 => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12\,
+      sig_eop_halt_xfer_reg_0 => sig_dre2ibtt_eop,
+      sig_eop_halt_xfer_reg_1 => sig_eop_halt_xfer,
+      sig_eop_halt_xfer_reg_2 => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44\,
+      sig_eop_sent_reg_reg_0 => sig_eop_sent_reg_reg,
       sig_init_reg => sig_init_reg,
       sig_m_valid_out_reg => sig_m_valid_out_reg,
+      sig_m_valid_out_reg_0(0) => sig_m_valid_out_reg_0(0),
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6\,
-      \sig_mssa_index_reg_out_reg[1]\ => sig_dre2ibtt_eop,
-      \sig_mssa_index_reg_out_reg[1]_0\(1 downto 0) => \sig_mssa_index_reg_out_reg[1]\(1 downto 0),
+      sig_mmap_rst_reg_n_reg => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45\,
+      \sig_mssa_index_reg_out_reg[1]\(1 downto 0) => \sig_mssa_index_reg_out_reg[1]\(1 downto 0),
       sig_need_cmd_flush => sig_need_cmd_flush,
       \sig_next_strt_offset_reg[0]_0\(0) => sig_next_strt_offset_reg(0),
       sig_s_ready_dup3_reg => sig_s_ready_dup3_reg,
+      sig_s_ready_dup4_reg => sig_s_ready_dup4_reg,
       sig_scatter2drc_cmd_ready => sig_scatter2drc_cmd_ready,
       sig_sm_ld_dre_cmd => sig_sm_ld_dre_cmd,
       sig_sm_pop_cmd_fifo => sig_sm_pop_cmd_fifo,
       \sig_strb_reg_out_reg[0]\ => \sig_strb_reg_out_reg[0]\,
       \sig_strb_reg_out_reg[0]_0\ => \sig_strb_reg_out_reg[0]_0\,
       \sig_strb_reg_out_reg[1]\ => \sig_strb_reg_out_reg[1]\,
-      \sig_strb_reg_out_reg[3]\ => \sig_strb_reg_out_reg[3]\,
       \sig_strb_skid_reg_reg[1]\ => \sig_strb_skid_reg_reg[1]\,
       \sig_strb_skid_reg_reg[2]\ => \sig_strb_skid_reg_reg[2]\,
       \sig_strb_skid_reg_reg[3]\(3 downto 0) => D(3 downto 0),
-      skid2dre_wlast => skid2dre_wlast,
-      wr_en => wr_en
+      skid2dre_wlast => skid2dre_wlast
     );
 I_DRE_CNTL_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_fifo__parameterized3\
      port map (
-      D(0) => \p_0_in__1\(0),
+      D(0) => \p_0_in__0\(0),
       FIFO_Full_reg => FIFO_Full_reg,
       \FSM_sequential_sig_cmdcntl_sm_state_reg[0]\(2 downto 0) => sig_cmdcntl_sm_state_ns(2 downto 0),
-      \FSM_sequential_sig_cmdcntl_sm_state_reg[1]\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52\,
+      \FSM_sequential_sig_cmdcntl_sm_state_reg[1]\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53\,
       \FSM_sequential_sig_cmdcntl_sm_state_reg[2]\(2 downto 0) => sig_cmdcntl_sm_state(2 downto 0),
       \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\ => \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause\,
-      \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_reg\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12\,
+      \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_reg\ => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44\,
       Q(0) => I_DRE_CNTL_FIFO_n_2,
       SR(0) => SR(0),
       \in\(25 downto 0) => \in\(25 downto 0),
@@ -34010,20 +34098,31 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_sfifo_autord is
   port (
-    dout : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    dout : out STD_LOGIC_VECTOR ( 9 downto 0 );
     empty : out STD_LOGIC;
     sig_child_qual_first_of_2_reg : out STD_LOGIC;
+    DI : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    sig_mmap_rst_reg_n_reg : out STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_clr_dbeat_cntr0_out : out STD_LOGIC;
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
     \gwdc.wr_data_count_i_reg[3]\ : out STD_LOGIC;
-    DI : out STD_LOGIC_VECTOR ( 6 downto 0 );
-    D : out STD_LOGIC_VECTOR ( 4 downto 0 );
+    D : out STD_LOGIC_VECTOR ( 5 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     wr_en : in STD_LOGIC;
-    din : in STD_LOGIC_VECTOR ( 8 downto 0 );
+    din : in STD_LOGIC_VECTOR ( 9 downto 0 );
     rd_en : in STD_LOGIC;
     sig_child_qual_first_of_2 : in STD_LOGIC;
     sig_csm_pop_child_cmd : in STD_LOGIC;
-    \sig_xfer_len_reg_reg[1]\ : in STD_LOGIC_VECTOR ( 1 downto 0 )
+    sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_clr_dbc_reg_reg : in STD_LOGIC;
+    Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    sig_clr_dbc_reg_reg_0 : in STD_LOGIC;
+    sig_clr_dbc_reg_reg_1 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    \sig_xfer_len_reg_reg[1]\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    full : in STD_LOGIC;
+    sig_clr_dbc_reg_reg_2 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_eop_halt_xfer : in STD_LOGIC
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_sfifo_autord : entity is "axi_datamover_sfifo_autord";
@@ -34035,10 +34134,15 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_sfifo_autord is
   signal \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4\ : STD_LOGIC;
   signal \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5\ : STD_LOGIC;
   signal \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6\ : STD_LOGIC;
-  signal \^dout\ : STD_LOGIC_VECTOR ( 8 downto 0 );
+  signal \^dout\ : STD_LOGIC_VECTOR ( 9 downto 0 );
+  signal \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : STD_LOGIC;
+  signal \^gwdc.wr_data_count_i_reg[3]\ : STD_LOGIC;
+  signal \^sig_clr_dbeat_cntr0_out\ : STD_LOGIC;
   signal sig_xd_fifo_full : STD_LOGIC;
   signal \sig_xfer_len_reg[4]_i_2_n_0\ : STD_LOGIC;
   signal \sig_xfer_len_reg[4]_i_3_n_0\ : STD_LOGIC;
+  signal \sig_xfer_len_reg[5]_i_2_n_0\ : STD_LOGIC;
+  signal \sig_xfer_len_reg[5]_i_3_n_0\ : STD_LOGIC;
   signal \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_empty_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_full_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_data_valid_UNCONNECTED\ : STD_LOGIC;
@@ -34087,7 +34191,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_sfifo_autord is
   attribute RD_DATA_COUNT_WIDTH : integer;
   attribute RD_DATA_COUNT_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 5;
   attribute READ_DATA_WIDTH : integer;
-  attribute READ_DATA_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 9;
+  attribute READ_DATA_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 10;
   attribute READ_MODE : integer;
   attribute READ_MODE of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 0;
   attribute SIM_ASSERT_CHK : integer;
@@ -34097,37 +34201,29 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_sfifo_autord is
   attribute WAKEUP_TIME : integer;
   attribute WAKEUP_TIME of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 0;
   attribute WRITE_DATA_WIDTH : integer;
-  attribute WRITE_DATA_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 9;
+  attribute WRITE_DATA_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 10;
   attribute WR_DATA_COUNT_WIDTH : integer;
   attribute WR_DATA_COUNT_WIDTH of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 5;
   attribute XPM_MODULE : string;
   attribute XPM_MODULE of \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is "TRUE";
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_xfer_len_reg[3]_i_1\ : label is "soft_lutpair43";
-  attribute SOFT_HLUTNM of \sig_xfer_len_reg[4]_i_1\ : label is "soft_lutpair43";
+  attribute SOFT_HLUTNM of \sig_xfer_len_reg[2]_i_1\ : label is "soft_lutpair46";
+  attribute SOFT_HLUTNM of \sig_xfer_len_reg[3]_i_1\ : label is "soft_lutpair46";
+  attribute SOFT_HLUTNM of \sig_xfer_len_reg[4]_i_2\ : label is "soft_lutpair45";
+  attribute SOFT_HLUTNM of \sig_xfer_len_reg[4]_i_3\ : label is "soft_lutpair45";
 begin
-  dout(8 downto 0) <= \^dout\(8 downto 0);
-\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_12\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"FFFFFFFF20000000"
-    )
-        port map (
-      I0 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_3\,
-      I1 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_2\,
-      I2 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4\,
-      I3 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5\,
-      I4 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6\,
-      I5 => sig_xd_fifo_full,
-      O => \gwdc.wr_data_count_i_reg[3]\
-    );
+  dout(9 downto 0) <= \^dout\(9 downto 0);
+  \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ <= \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\;
+  \gwdc.wr_data_count_i_reg[3]\ <= \^gwdc.wr_data_count_i_reg[3]\;
+  sig_clr_dbeat_cntr0_out <= \^sig_clr_dbeat_cntr0_out\;
 \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO\: entity work.design_1_axi_dma_0_0_xpm_fifo_sync
      port map (
       almost_empty => \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_empty_UNCONNECTED\,
       almost_full => \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_full_UNCONNECTED\,
       data_valid => \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_data_valid_UNCONNECTED\,
       dbiterr => \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_dbiterr_UNCONNECTED\,
-      din(8 downto 0) => din(8 downto 0),
-      dout(8 downto 0) => \^dout\(8 downto 0),
+      din(9 downto 0) => din(9 downto 0),
+      dout(9 downto 0) => \^dout\(9 downto 0),
       empty => empty,
       full => sig_xd_fifo_full,
       injectdbiterr => '0',
@@ -34157,11 +34253,20 @@ begin
       INIT => X"2"
     )
         port map (
+      I0 => \^dout\(7),
+      I1 => sig_csm_pop_child_cmd,
+      O => DI(7)
+    );
+\i__carry_i_2\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"2"
+    )
+        port map (
       I0 => \^dout\(6),
       I1 => sig_csm_pop_child_cmd,
       O => DI(6)
     );
-\i__carry_i_2\: unisim.vcomponents.LUT2
+\i__carry_i_3\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34170,7 +34275,7 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(5)
     );
-\i__carry_i_3\: unisim.vcomponents.LUT2
+\i__carry_i_4\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34179,7 +34284,7 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(4)
     );
-\i__carry_i_4\: unisim.vcomponents.LUT2
+\i__carry_i_5\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34188,7 +34293,7 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(3)
     );
-\i__carry_i_5\: unisim.vcomponents.LUT2
+\i__carry_i_6\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34197,7 +34302,7 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(2)
     );
-\i__carry_i_6\: unisim.vcomponents.LUT2
+\i__carry_i_7\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34206,7 +34311,7 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(1)
     );
-\i__carry_i_7\: unisim.vcomponents.LUT2
+\i__carry_i_8\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
@@ -34215,14 +34320,60 @@ begin
       I1 => sig_csm_pop_child_cmd,
       O => DI(0)
     );
+\sig_btt_cntr[22]_i_5__0\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"FFFE"
+    )
+        port map (
+      I0 => \^gwdc.wr_data_count_i_reg[3]\,
+      I1 => full,
+      I2 => sig_clr_dbc_reg_reg_2(0),
+      I3 => sig_eop_halt_xfer,
+      O => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\
+    );
+\sig_btt_cntr[22]_i_6\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"FFFFFFFF20000000"
+    )
+        port map (
+      I0 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_3\,
+      I1 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_2\,
+      I2 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4\,
+      I3 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5\,
+      I4 => \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6\,
+      I5 => sig_xd_fifo_full,
+      O => \^gwdc.wr_data_count_i_reg[3]\
+    );
+\sig_burst_dbeat_cntr[4]_i_1\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => \^sig_clr_dbeat_cntr0_out\,
+      I1 => sig_mmap_rst_reg_n,
+      O => sig_mmap_rst_reg_n_reg(0)
+    );
+sig_clr_dbc_reg_i_1: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0040FFFF00400040"
+    )
+        port map (
+      I0 => sig_clr_dbc_reg_reg,
+      I1 => Q(1),
+      I2 => Q(0),
+      I3 => sig_clr_dbc_reg_reg_0,
+      I4 => \^gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
+      I5 => sig_clr_dbc_reg_reg_1(0),
+      O => \^sig_clr_dbeat_cntr0_out\
+    );
 sig_xfer_is_seq_reg_i_1: unisim.vcomponents.LUT3
     generic map(
       INIT => X"2F"
     )
         port map (
       I0 => sig_child_qual_first_of_2,
-      I1 => \^dout\(8),
-      I2 => \^dout\(7),
+      I1 => \^dout\(9),
+      I2 => \^dout\(8),
       O => sig_child_qual_first_of_2_reg
     );
 \sig_xfer_len_reg[0]_i_1\: unisim.vcomponents.LUT5
@@ -34239,53 +34390,7 @@ sig_xfer_is_seq_reg_i_1: unisim.vcomponents.LUT3
     );
 \sig_xfer_len_reg[1]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"777FFFFE88800001"
-    )
-        port map (
-      I0 => \^dout\(2),
-      I1 => \^dout\(1),
-      I2 => \^dout\(0),
-      I3 => \sig_xfer_len_reg_reg[1]\(0),
-      I4 => \sig_xfer_len_reg_reg[1]\(1),
-      I5 => \^dout\(3),
-      O => D(1)
-    );
-\sig_xfer_len_reg[2]_i_1\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"96"
-    )
-        port map (
-      I0 => \sig_xfer_len_reg[4]_i_3_n_0\,
-      I1 => \^dout\(4),
-      I2 => \sig_xfer_len_reg[4]_i_2_n_0\,
-      O => D(2)
-    );
-\sig_xfer_len_reg[3]_i_1\: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"D2B4"
-    )
-        port map (
-      I0 => \^dout\(4),
-      I1 => \sig_xfer_len_reg[4]_i_3_n_0\,
-      I2 => \^dout\(5),
-      I3 => \sig_xfer_len_reg[4]_i_2_n_0\,
-      O => D(3)
-    );
-\sig_xfer_len_reg[4]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"CC6CC9CC"
-    )
-        port map (
-      I0 => \sig_xfer_len_reg[4]_i_2_n_0\,
-      I1 => \^dout\(6),
-      I2 => \^dout\(4),
-      I3 => \sig_xfer_len_reg[4]_i_3_n_0\,
-      I4 => \^dout\(5),
-      O => D(4)
-    );
-\sig_xfer_len_reg[4]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"DFF77FFFFFFFFFFE"
+      INIT => X"666AAAAAAAAAAAA9"
     )
         port map (
       I0 => \^dout\(3),
@@ -34294,9 +34399,95 @@ sig_xfer_is_seq_reg_i_1: unisim.vcomponents.LUT3
       I3 => \^dout\(0),
       I4 => \^dout\(1),
       I5 => \^dout\(2),
+      O => D(1)
+    );
+\sig_xfer_len_reg[2]_i_1\: unisim.vcomponents.LUT4
+    generic map(
+      INIT => X"E718"
+    )
+        port map (
+      I0 => \sig_xfer_len_reg[4]_i_3_n_0\,
+      I1 => \^dout\(3),
+      I2 => \sig_xfer_len_reg[4]_i_2_n_0\,
+      I3 => \^dout\(4),
+      O => D(2)
+    );
+\sig_xfer_len_reg[3]_i_1\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"DF20FB04"
+    )
+        port map (
+      I0 => \^dout\(4),
+      I1 => \sig_xfer_len_reg[4]_i_2_n_0\,
+      I2 => \^dout\(3),
+      I3 => \^dout\(5),
+      I4 => \sig_xfer_len_reg[4]_i_3_n_0\,
+      O => D(3)
+    );
+\sig_xfer_len_reg[4]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"F7FF0800FFEF0010"
+    )
+        port map (
+      I0 => \^dout\(5),
+      I1 => \^dout\(3),
+      I2 => \sig_xfer_len_reg[4]_i_2_n_0\,
+      I3 => \^dout\(4),
+      I4 => \^dout\(6),
+      I5 => \sig_xfer_len_reg[4]_i_3_n_0\,
+      O => D(4)
+    );
+\sig_xfer_len_reg[4]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"157FFFFF"
+    )
+        port map (
+      I0 => \sig_xfer_len_reg_reg[1]\(1),
+      I1 => \sig_xfer_len_reg_reg[1]\(0),
+      I2 => \^dout\(0),
+      I3 => \^dout\(1),
+      I4 => \^dout\(2),
       O => \sig_xfer_len_reg[4]_i_2_n_0\
     );
-\sig_xfer_len_reg[4]_i_3\: unisim.vcomponents.LUT6
+\sig_xfer_len_reg[4]_i_3\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"D7FFFF7E"
+    )
+        port map (
+      I0 => \^dout\(2),
+      I1 => \sig_xfer_len_reg_reg[1]\(1),
+      I2 => \^dout\(1),
+      I3 => \sig_xfer_len_reg_reg[1]\(0),
+      I4 => \^dout\(0),
+      O => \sig_xfer_len_reg[4]_i_3_n_0\
+    );
+\sig_xfer_len_reg[5]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"CC9CCCCCCCCCC6CC"
+    )
+        port map (
+      I0 => \sig_xfer_len_reg[5]_i_2_n_0\,
+      I1 => \^dout\(7),
+      I2 => \^dout\(5),
+      I3 => \sig_xfer_len_reg[5]_i_3_n_0\,
+      I4 => \^dout\(4),
+      I5 => \^dout\(6),
+      O => D(5)
+    );
+\sig_xfer_len_reg[5]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"2008800000000001"
+    )
+        port map (
+      I0 => \^dout\(3),
+      I1 => \sig_xfer_len_reg_reg[1]\(1),
+      I2 => \sig_xfer_len_reg_reg[1]\(0),
+      I3 => \^dout\(0),
+      I4 => \^dout\(1),
+      I5 => \^dout\(2),
+      O => \sig_xfer_len_reg[5]_i_2_n_0\
+    );
+\sig_xfer_len_reg[5]_i_3\: unisim.vcomponents.LUT6
     generic map(
       INIT => X"57777FFFFFFFFFFF"
     )
@@ -34307,7 +34498,7 @@ sig_xfer_is_seq_reg_i_1: unisim.vcomponents.LUT3
       I3 => \sig_xfer_len_reg_reg[1]\(0),
       I4 => \sig_xfer_len_reg_reg[1]\(1),
       I5 => \^dout\(3),
-      O => \sig_xfer_len_reg[4]_i_3_n_0\
+      O => \sig_xfer_len_reg[5]_i_3_n_0\
     );
 end STRUCTURE;
 library IEEE;
@@ -34319,8 +34510,8 @@ entity \design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0\ is
     full : out STD_LOGIC;
     dout : out STD_LOGIC_VECTOR ( 37 downto 0 );
     empty : out STD_LOGIC;
-    D : out STD_LOGIC_VECTOR ( 2 downto 0 );
     \gen_wr_a.gen_word_narrow.mem_reg\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
+    D : out STD_LOGIC_VECTOR ( 2 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -34347,8 +34538,8 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_sfifo_autord__para
   signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_underflow_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_ack_UNCONNECTED\ : STD_LOGIC;
   signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_rst_busy_UNCONNECTED\ : STD_LOGIC;
-  signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 0 );
-  signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED\ : STD_LOGIC_VECTOR ( 8 downto 0 );
+  signal \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED\ : STD_LOGIC_VECTOR ( 8 downto 0 );
   attribute CASCADE_HEIGHT : integer;
   attribute CASCADE_HEIGHT of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 0;
   attribute DOUT_RESET_VALUE : string;
@@ -34364,7 +34555,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_sfifo_autord__para
   attribute FIFO_READ_LATENCY : integer;
   attribute FIFO_READ_LATENCY of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 0;
   attribute FIFO_WRITE_DEPTH : integer;
-  attribute FIFO_WRITE_DEPTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 128;
+  attribute FIFO_WRITE_DEPTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 256;
   attribute FULL_RESET_VALUE : integer;
   attribute FULL_RESET_VALUE of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 1;
   attribute PROG_EMPTY_THRESH : integer;
@@ -34382,7 +34573,7 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_sfifo_autord__para
   attribute P_WAKEUP_TIME : integer;
   attribute P_WAKEUP_TIME of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 2;
   attribute RD_DATA_COUNT_WIDTH : integer;
-  attribute RD_DATA_COUNT_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 8;
+  attribute RD_DATA_COUNT_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 9;
   attribute READ_DATA_WIDTH : integer;
   attribute READ_DATA_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 38;
   attribute READ_MODE : integer;
@@ -34396,14 +34587,14 @@ architecture STRUCTURE of \design_1_axi_dma_0_0_axi_datamover_sfifo_autord__para
   attribute WRITE_DATA_WIDTH : integer;
   attribute WRITE_DATA_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 38;
   attribute WR_DATA_COUNT_WIDTH : integer;
-  attribute WR_DATA_COUNT_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 8;
+  attribute WR_DATA_COUNT_WIDTH of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is 9;
   attribute XPM_MODULE : string;
   attribute XPM_MODULE of \BLK_MEM.I_SYNC_FIFOGEN_FIFO\ : label is "TRUE";
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_data_reg_out[33]_i_1\ : label is "soft_lutpair31";
-  attribute SOFT_HLUTNM of \sig_data_skid_reg[32]_i_1\ : label is "soft_lutpair32";
-  attribute SOFT_HLUTNM of \sig_data_skid_reg[33]_i_1\ : label is "soft_lutpair31";
-  attribute SOFT_HLUTNM of \sig_data_skid_reg[34]_i_1\ : label is "soft_lutpair32";
+  attribute SOFT_HLUTNM of \sig_data_reg_out[33]_i_1\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \sig_data_skid_reg[32]_i_1\ : label is "soft_lutpair34";
+  attribute SOFT_HLUTNM of \sig_data_skid_reg[33]_i_1\ : label is "soft_lutpair33";
+  attribute SOFT_HLUTNM of \sig_data_skid_reg[34]_i_1\ : label is "soft_lutpair34";
 begin
   dout(37 downto 0) <= \^dout\(37 downto 0);
 \BLK_MEM.I_SYNC_FIFOGEN_FIFO\: entity work.\design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1\
@@ -34421,7 +34612,7 @@ begin
       overflow => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_overflow_UNCONNECTED\,
       prog_empty => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_prog_empty_UNCONNECTED\,
       prog_full => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_prog_full_UNCONNECTED\,
-      rd_data_count(7 downto 0) => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED\(7 downto 0),
+      rd_data_count(8 downto 0) => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED\(8 downto 0),
       rd_en => rd_en,
       rd_rst_busy => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_rst_busy_UNCONNECTED\,
       rst => SR(0),
@@ -34430,7 +34621,7 @@ begin
       underflow => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_underflow_UNCONNECTED\,
       wr_ack => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_ack_UNCONNECTED\,
       wr_clk => m_axi_s2mm_aclk,
-      wr_data_count(7 downto 0) => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED\(7 downto 0),
+      wr_data_count(8 downto 0) => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED\(8 downto 0),
       wr_en => E(0),
       wr_rst_busy => \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_rst_busy_UNCONNECTED\
     );
@@ -34445,7 +34636,7 @@ begin
       I3 => \^dout\(32),
       I4 => \out\,
       I5 => Q(0),
-      O => \gen_wr_a.gen_word_narrow.mem_reg\(0)
+      O => D(0)
     );
 \sig_data_reg_out[33]_i_1\: unisim.vcomponents.LUT5
     generic map(
@@ -34457,7 +34648,7 @@ begin
       I2 => \^dout\(33),
       I3 => \out\,
       I4 => Q(1),
-      O => \gen_wr_a.gen_word_narrow.mem_reg\(1)
+      O => D(1)
     );
 \sig_data_reg_out[34]_i_2\: unisim.vcomponents.LUT6
     generic map(
@@ -34470,7 +34661,7 @@ begin
       I3 => \^dout\(32),
       I4 => \out\,
       I5 => Q(2),
-      O => \gen_wr_a.gen_word_narrow.mem_reg\(2)
+      O => D(2)
     );
 \sig_data_skid_reg[32]_i_1\: unisim.vcomponents.LUT4
     generic map(
@@ -34481,7 +34672,7 @@ begin
       I1 => \^dout\(32),
       I2 => \^dout\(33),
       I3 => \^dout\(34),
-      O => D(0)
+      O => \gen_wr_a.gen_word_narrow.mem_reg\(0)
     );
 \sig_data_skid_reg[33]_i_1\: unisim.vcomponents.LUT3
     generic map(
@@ -34491,7 +34682,7 @@ begin
       I0 => \^dout\(35),
       I1 => \^dout\(32),
       I2 => \^dout\(33),
-      O => D(1)
+      O => \gen_wr_a.gen_word_narrow.mem_reg\(1)
     );
 \sig_data_skid_reg[34]_i_1\: unisim.vcomponents.LUT4
     generic map(
@@ -34502,7 +34693,7 @@ begin
       I1 => \^dout\(32),
       I2 => \^dout\(35),
       I3 => \^dout\(34),
-      O => D(2)
+      O => \gen_wr_a.gen_word_narrow.mem_reg\(2)
     );
 end STRUCTURE;
 library IEEE;
@@ -34511,18 +34702,20 @@ library UNISIM;
 use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_indet_btt is
   port (
-    dout : out STD_LOGIC_VECTOR ( 8 downto 0 );
+    dout : out STD_LOGIC_VECTOR ( 9 downto 0 );
     empty : out STD_LOGIC;
-    wr_en : out STD_LOGIC;
-    Q : out STD_LOGIC_VECTOR ( 1 downto 0 );
+    sig_clr_dbc_reg : out STD_LOGIC;
     full : out STD_LOGIC;
     \out\ : out STD_LOGIC;
+    sig_m_valid_out_reg : out STD_LOGIC;
     sig_child_qual_first_of_2_reg : out STD_LOGIC;
-    sig_clr_dbc_reg_reg_0 : out STD_LOGIC;
+    DI : out STD_LOGIC_VECTOR ( 7 downto 0 );
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ : out STD_LOGIC;
     \gwdc.wr_data_count_i_reg[3]\ : out STD_LOGIC;
-    DI : out STD_LOGIC_VECTOR ( 6 downto 0 );
-    D : out STD_LOGIC_VECTOR ( 4 downto 0 );
+    sig_m_valid_out_reg_0 : out STD_LOGIC_VECTOR ( 0 to 0 );
+    D : out STD_LOGIC_VECTOR ( 5 downto 0 );
     \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ : out STD_LOGIC;
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\ : out STD_LOGIC_VECTOR ( 2 downto 0 );
     \sig_data_reg_out_reg[34]\ : out STD_LOGIC_VECTOR ( 34 downto 0 );
     \sig_strb_reg_out_reg[4]\ : out STD_LOGIC_VECTOR ( 4 downto 0 );
     SR : in STD_LOGIC_VECTOR ( 0 to 0 );
@@ -34531,71 +34724,77 @@ entity design_1_axi_dma_0_0_axi_datamover_indet_btt is
     E : in STD_LOGIC_VECTOR ( 0 to 0 );
     sig_dre2ibtt_eop : in STD_LOGIC;
     din : in STD_LOGIC_VECTOR ( 36 downto 0 );
+    sig_last_reg_out_reg : in STD_LOGIC_VECTOR ( 0 to 0 );
     sig_child_qual_first_of_2 : in STD_LOGIC;
-    \sig_byte_cntr_reg[3]_0\ : in STD_LOGIC;
-    \sig_byte_cntr_reg[2]_0\ : in STD_LOGIC;
-    \sig_byte_cntr_reg[1]_0\ : in STD_LOGIC;
-    \sig_byte_cntr_reg[0]_0\ : in STD_LOGIC;
-    sig_clr_dbc_reg_reg_1 : in STD_LOGIC;
-    sig_mmap_rst_reg_n : in STD_LOGIC;
-    sig_s_ready_out_reg : in STD_LOGIC;
-    sig_init_reg : in STD_LOGIC;
     sig_csm_pop_child_cmd : in STD_LOGIC;
-    \sig_xfer_len_reg_reg[1]\ : in STD_LOGIC_VECTOR ( 1 downto 0 );
+    sig_mmap_rst_reg_n : in STD_LOGIC;
+    sig_clr_dbc_reg_reg_0 : in STD_LOGIC;
+    \sig_byte_cntr_reg[2]_0\ : in STD_LOGIC;
+    \sig_byte_cntr_reg[2]_1\ : in STD_LOGIC;
+    \sig_byte_cntr_reg[0]_0\ : in STD_LOGIC;
+    \GEN_INDET_BTT.lsig_eop_reg_reg\ : in STD_LOGIC;
+    sig_init_reg : in STD_LOGIC;
+    Q : in STD_LOGIC_VECTOR ( 1 downto 0 );
     sig_next_cmd_cmplt_reg : in STD_LOGIC;
-    \sig_byte_cntr_reg[6]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
+    sig_clr_dbc_reg_reg_1 : in STD_LOGIC_VECTOR ( 0 to 0 );
+    sig_eop_halt_xfer : in STD_LOGIC;
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg\ : in STD_LOGIC;
+    \sig_byte_cntr_reg[7]_0\ : in STD_LOGIC_VECTOR ( 0 to 0 )
   );
   attribute ORIG_REF_NAME : string;
   attribute ORIG_REF_NAME of design_1_axi_dma_0_0_axi_datamover_indet_btt : entity is "axi_datamover_indet_btt";
 end design_1_axi_dma_0_0_axi_datamover_indet_btt;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_indet_btt is
-  signal \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6\ : STD_LOGIC;
   signal I_DATA_FIFO_n_39 : STD_LOGIC;
-  signal I_DATA_FIFO_n_43 : STD_LOGIC;
-  signal I_DATA_FIFO_n_44 : STD_LOGIC;
-  signal I_DATA_FIFO_n_45 : STD_LOGIC;
-  signal \^q\ : STD_LOGIC_VECTOR ( 1 downto 0 );
-  signal p_0_in : STD_LOGIC_VECTOR ( 3 downto 0 );
+  signal \^full\ : STD_LOGIC;
   signal p_0_in5_in : STD_LOGIC;
+  signal \p_0_in__1\ : STD_LOGIC_VECTOR ( 4 downto 0 );
   signal sig_burst_dbeat_cntr0 : STD_LOGIC;
-  signal sig_burst_dbeat_cntr_reg : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal sig_byte_cntr : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal sig_burst_dbeat_cntr_reg : STD_LOGIC_VECTOR ( 4 downto 0 );
+  signal sig_byte_cntr : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal \sig_byte_cntr[2]_i_3_n_0\ : STD_LOGIC;
-  signal \sig_byte_cntr[6]_i_4_n_0\ : STD_LOGIC;
-  signal sig_byte_cntr_reg : STD_LOGIC_VECTOR ( 6 downto 2 );
-  signal \^sig_clr_dbc_reg_reg_0\ : STD_LOGIC;
+  signal \sig_byte_cntr[6]_i_2_n_0\ : STD_LOGIC;
+  signal \sig_byte_cntr[7]_i_3_n_0\ : STD_LOGIC;
+  signal \sig_byte_cntr[7]_i_4_n_0\ : STD_LOGIC;
+  signal \sig_byte_cntr[7]_i_5_n_0\ : STD_LOGIC;
+  signal sig_byte_cntr_reg : STD_LOGIC_VECTOR ( 7 downto 0 );
+  signal \^sig_clr_dbc_reg\ : STD_LOGIC;
+  signal sig_clr_dbc_reg_i_2_n_0 : STD_LOGIC;
   signal sig_clr_dbeat_cntr0_out : STD_LOGIC;
   signal sig_data_fifo_data_out : STD_LOGIC_VECTOR ( 37 downto 0 );
+  signal sig_data_skid_mux_out : STD_LOGIC_VECTOR ( 34 downto 32 );
+  signal sig_data_skid_reg : STD_LOGIC_VECTOR ( 34 downto 32 );
   signal sig_dre2ibtt_eop_reg : STD_LOGIC;
   signal sig_dre2ibtt_tlast_reg : STD_LOGIC;
   signal sig_pop_data_fifo : STD_LOGIC;
   signal sig_stbs2wdc_asserted : STD_LOGIC_VECTOR ( 2 downto 0 );
-  signal \^wr_en\ : STD_LOGIC;
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[0]_i_1\ : label is "soft_lutpair48";
-  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[1]_i_1\ : label is "soft_lutpair48";
-  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[2]_i_1\ : label is "soft_lutpair47";
-  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[3]_i_2\ : label is "soft_lutpair47";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[1]_i_1\ : label is "soft_lutpair45";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[2]_i_1\ : label is "soft_lutpair46";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[2]_i_3\ : label is "soft_lutpair45";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[3]_i_1\ : label is "soft_lutpair44";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[4]_i_1\ : label is "soft_lutpair44";
-  attribute SOFT_HLUTNM of \sig_byte_cntr[6]_i_4\ : label is "soft_lutpair46";
+  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[0]_i_1\ : label is "soft_lutpair53";
+  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[1]_i_1\ : label is "soft_lutpair53";
+  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[2]_i_1\ : label is "soft_lutpair52";
+  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[3]_i_1\ : label is "soft_lutpair48";
+  attribute SOFT_HLUTNM of \sig_burst_dbeat_cntr[4]_i_2\ : label is "soft_lutpair48";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[1]_i_1\ : label is "soft_lutpair50";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[2]_i_3\ : label is "soft_lutpair49";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[3]_i_1\ : label is "soft_lutpair51";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[4]_i_1\ : label is "soft_lutpair47";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[5]_i_1\ : label is "soft_lutpair47";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[6]_i_2\ : label is "soft_lutpair49";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[7]_i_3\ : label is "soft_lutpair50";
+  attribute SOFT_HLUTNM of \sig_byte_cntr[7]_i_5\ : label is "soft_lutpair51";
+  attribute SOFT_HLUTNM of sig_clr_dbc_reg_i_2 : label is "soft_lutpair52";
 begin
-  Q(1 downto 0) <= \^q\(1 downto 0);
-  sig_clr_dbc_reg_reg_0 <= \^sig_clr_dbc_reg_reg_0\;
-  wr_en <= \^wr_en\;
+  full <= \^full\;
+  sig_clr_dbc_reg <= \^sig_clr_dbc_reg\;
 \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF\: entity work.\design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0\
      port map (
-      D(2 downto 0) => sig_stbs2wdc_asserted(2 downto 0),
+      D(2 downto 0) => sig_data_skid_mux_out(34 downto 32),
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
       \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg0\,
-      Q(2) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4\,
-      Q(1) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5\,
-      Q(0) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6\,
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(2 downto 0) => \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(2 downto 0),
+      \GEN_INDET_BTT.lsig_eop_reg_reg\ => \GEN_INDET_BTT.lsig_eop_reg_reg\,
+      Q(2 downto 0) => sig_data_skid_reg(34 downto 32),
       SR(0) => SR(0),
       dout(37 downto 0) => sig_data_fifo_data_out(37 downto 0),
       empty => I_DATA_FIFO_n_39,
@@ -34603,55 +34802,61 @@ begin
       \out\ => p_0_in5_in,
       rd_en => sig_pop_data_fifo,
       \sig_data_reg_out_reg[34]_0\(34 downto 0) => \sig_data_reg_out_reg[34]\(34 downto 0),
-      \sig_data_reg_out_reg[34]_1\(2) => I_DATA_FIFO_n_43,
-      \sig_data_reg_out_reg[34]_1\(1) => I_DATA_FIFO_n_44,
-      \sig_data_reg_out_reg[34]_1\(0) => I_DATA_FIFO_n_45,
+      \sig_data_skid_reg_reg[34]_0\(2 downto 0) => sig_stbs2wdc_asserted(2 downto 0),
       sig_init_reg => sig_init_reg,
-      sig_m_valid_out_reg_0 => \out\,
+      sig_last_reg_out_reg_0(0) => sig_last_reg_out_reg(0),
+      sig_m_valid_dup_reg_0 => \out\,
+      sig_m_valid_out_reg_0 => sig_m_valid_out_reg,
+      sig_m_valid_out_reg_1(0) => sig_m_valid_out_reg_0(0),
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_next_cmd_cmplt_reg => sig_next_cmd_cmplt_reg,
-      sig_s_ready_out_reg_0 => sig_s_ready_out_reg,
       \sig_strb_reg_out_reg[4]_0\(4 downto 0) => \sig_strb_reg_out_reg[4]\(4 downto 0)
     );
 I_DATA_FIFO: entity work.\design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0\
      port map (
-      D(2 downto 0) => sig_stbs2wdc_asserted(2 downto 0),
+      D(2 downto 0) => sig_data_skid_mux_out(34 downto 32),
       E(0) => E(0),
-      Q(2) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4\,
-      Q(1) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5\,
-      Q(0) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6\,
+      Q(2 downto 0) => sig_data_skid_reg(34 downto 32),
       SR(0) => SR(0),
       din(37) => sig_dre2ibtt_eop,
       din(36 downto 0) => din(36 downto 0),
       dout(37 downto 0) => sig_data_fifo_data_out(37 downto 0),
       empty => I_DATA_FIFO_n_39,
-      full => full,
-      \gen_wr_a.gen_word_narrow.mem_reg\(2) => I_DATA_FIFO_n_43,
-      \gen_wr_a.gen_word_narrow.mem_reg\(1) => I_DATA_FIFO_n_44,
-      \gen_wr_a.gen_word_narrow.mem_reg\(0) => I_DATA_FIFO_n_45,
+      full => \^full\,
+      \gen_wr_a.gen_word_narrow.mem_reg\(2 downto 0) => sig_stbs2wdc_asserted(2 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => p_0_in5_in,
       rd_en => sig_pop_data_fifo
     );
 I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
      port map (
-      D(4 downto 0) => D(4 downto 0),
-      DI(6 downto 0) => DI(6 downto 0),
+      D(5 downto 0) => D(5 downto 0),
+      DI(7 downto 0) => DI(7 downto 0),
+      Q(1 downto 0) => sig_burst_dbeat_cntr_reg(4 downto 3),
       SR(0) => SR(0),
-      din(8) => sig_dre2ibtt_eop_reg,
-      din(7) => sig_dre2ibtt_tlast_reg,
-      din(6 downto 2) => sig_byte_cntr_reg(6 downto 2),
-      din(1 downto 0) => \^q\(1 downto 0),
-      dout(8 downto 0) => dout(8 downto 0),
+      din(9) => sig_dre2ibtt_eop_reg,
+      din(8) => sig_dre2ibtt_tlast_reg,
+      din(7 downto 0) => sig_byte_cntr_reg(7 downto 0),
+      dout(9 downto 0) => dout(9 downto 0),
       empty => empty,
+      full => \^full\,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\,
       \gwdc.wr_data_count_i_reg[3]\ => \gwdc.wr_data_count_i_reg[3]\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       rd_en => rd_en,
       sig_child_qual_first_of_2 => sig_child_qual_first_of_2,
       sig_child_qual_first_of_2_reg => sig_child_qual_first_of_2_reg,
+      sig_clr_dbc_reg_reg => sig_clr_dbc_reg_reg_0,
+      sig_clr_dbc_reg_reg_0 => sig_clr_dbc_reg_i_2_n_0,
+      sig_clr_dbc_reg_reg_1(0) => din(36),
+      sig_clr_dbc_reg_reg_2(0) => sig_clr_dbc_reg_reg_1(0),
+      sig_clr_dbeat_cntr0_out => sig_clr_dbeat_cntr0_out,
       sig_csm_pop_child_cmd => sig_csm_pop_child_cmd,
-      \sig_xfer_len_reg_reg[1]\(1 downto 0) => \sig_xfer_len_reg_reg[1]\(1 downto 0),
-      wr_en => \^wr_en\
+      sig_eop_halt_xfer => sig_eop_halt_xfer,
+      sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
+      sig_mmap_rst_reg_n_reg(0) => sig_burst_dbeat_cntr0,
+      \sig_xfer_len_reg_reg[1]\(1 downto 0) => Q(1 downto 0),
+      wr_en => \^sig_clr_dbc_reg\
     );
 \sig_burst_dbeat_cntr[0]_i_1\: unisim.vcomponents.LUT1
     generic map(
@@ -34659,7 +34864,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
     )
         port map (
       I0 => sig_burst_dbeat_cntr_reg(0),
-      O => p_0_in(0)
+      O => \p_0_in__1\(0)
     );
 \sig_burst_dbeat_cntr[1]_i_1\: unisim.vcomponents.LUT2
     generic map(
@@ -34668,7 +34873,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         port map (
       I0 => sig_burst_dbeat_cntr_reg(0),
       I1 => sig_burst_dbeat_cntr_reg(1),
-      O => p_0_in(1)
+      O => \p_0_in__1\(1)
     );
 \sig_burst_dbeat_cntr[2]_i_1\: unisim.vcomponents.LUT3
     generic map(
@@ -34678,18 +34883,9 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       I0 => sig_burst_dbeat_cntr_reg(1),
       I1 => sig_burst_dbeat_cntr_reg(0),
       I2 => sig_burst_dbeat_cntr_reg(2),
-      O => p_0_in(2)
+      O => \p_0_in__1\(2)
     );
-\sig_burst_dbeat_cntr[3]_i_1\: unisim.vcomponents.LUT2
-    generic map(
-      INIT => X"B"
-    )
-        port map (
-      I0 => sig_clr_dbeat_cntr0_out,
-      I1 => sig_mmap_rst_reg_n,
-      O => sig_burst_dbeat_cntr0
-    );
-\sig_burst_dbeat_cntr[3]_i_2\: unisim.vcomponents.LUT4
+\sig_burst_dbeat_cntr[3]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"7F80"
     )
@@ -34698,7 +34894,19 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       I1 => sig_burst_dbeat_cntr_reg(0),
       I2 => sig_burst_dbeat_cntr_reg(1),
       I3 => sig_burst_dbeat_cntr_reg(3),
-      O => p_0_in(3)
+      O => \p_0_in__1\(3)
+    );
+\sig_burst_dbeat_cntr[4]_i_2\: unisim.vcomponents.LUT5
+    generic map(
+      INIT => X"7FFF8000"
+    )
+        port map (
+      I0 => sig_burst_dbeat_cntr_reg(3),
+      I1 => sig_burst_dbeat_cntr_reg(1),
+      I2 => sig_burst_dbeat_cntr_reg(0),
+      I3 => sig_burst_dbeat_cntr_reg(2),
+      I4 => sig_burst_dbeat_cntr_reg(4),
+      O => \p_0_in__1\(4)
     );
 \sig_burst_dbeat_cntr_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -34707,7 +34915,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         port map (
       C => m_axi_s2mm_aclk,
       CE => E(0),
-      D => p_0_in(0),
+      D => \p_0_in__1\(0),
       Q => sig_burst_dbeat_cntr_reg(0),
       R => sig_burst_dbeat_cntr0
     );
@@ -34718,7 +34926,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         port map (
       C => m_axi_s2mm_aclk,
       CE => E(0),
-      D => p_0_in(1),
+      D => \p_0_in__1\(1),
       Q => sig_burst_dbeat_cntr_reg(1),
       R => sig_burst_dbeat_cntr0
     );
@@ -34729,7 +34937,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         port map (
       C => m_axi_s2mm_aclk,
       CE => E(0),
-      D => p_0_in(2),
+      D => \p_0_in__1\(2),
       Q => sig_burst_dbeat_cntr_reg(2),
       R => sig_burst_dbeat_cntr0
     );
@@ -34740,8 +34948,19 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         port map (
       C => m_axi_s2mm_aclk,
       CE => E(0),
-      D => p_0_in(3),
+      D => \p_0_in__1\(3),
       Q => sig_burst_dbeat_cntr_reg(3),
+      R => sig_burst_dbeat_cntr0
+    );
+\sig_burst_dbeat_cntr_reg[4]\: unisim.vcomponents.FDRE
+    generic map(
+      INIT => '0'
+    )
+        port map (
+      C => m_axi_s2mm_aclk,
+      CE => E(0),
+      D => \p_0_in__1\(4),
+      Q => sig_burst_dbeat_cntr_reg(4),
       R => sig_burst_dbeat_cntr0
     );
 \sig_byte_cntr[0]_i_1\: unisim.vcomponents.LUT3
@@ -34749,113 +34968,144 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       INIT => X"2D"
     )
         port map (
-      I0 => \^q\(0),
-      I1 => \^sig_clr_dbc_reg_reg_0\,
+      I0 => sig_byte_cntr_reg(0),
+      I1 => \sig_byte_cntr[6]_i_2_n_0\,
       I2 => \sig_byte_cntr_reg[0]_0\,
       O => sig_byte_cntr(0)
     );
-\sig_byte_cntr[1]_i_1\: unisim.vcomponents.LUT5
+\sig_byte_cntr[1]_i_1\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"CEFD3102"
+      INIT => X"E619"
     )
         port map (
-      I0 => \^q\(0),
-      I1 => \^sig_clr_dbc_reg_reg_0\,
-      I2 => \sig_byte_cntr_reg[0]_0\,
-      I3 => \^q\(1),
-      I4 => \sig_byte_cntr_reg[1]_0\,
+      I0 => sig_byte_cntr_reg(1),
+      I1 => \sig_byte_cntr[2]_i_3_n_0\,
+      I2 => \sig_byte_cntr[6]_i_2_n_0\,
+      I3 => \sig_byte_cntr_reg[2]_0\,
       O => sig_byte_cntr(1)
     );
-\sig_byte_cntr[2]_i_1\: unisim.vcomponents.LUT4
+\sig_byte_cntr[2]_i_1\: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"9A65"
+      INIT => X"F9F50A39060AF5C6"
     )
         port map (
-      I0 => \sig_byte_cntr_reg[2]_0\,
-      I1 => \^sig_clr_dbc_reg_reg_0\,
-      I2 => sig_byte_cntr_reg(2),
-      I3 => \sig_byte_cntr[2]_i_3_n_0\,
+      I0 => sig_byte_cntr_reg(2),
+      I1 => sig_byte_cntr_reg(1),
+      I2 => \sig_byte_cntr[6]_i_2_n_0\,
+      I3 => \sig_byte_cntr_reg[2]_0\,
+      I4 => \sig_byte_cntr[2]_i_3_n_0\,
+      I5 => \sig_byte_cntr_reg[2]_1\,
       O => sig_byte_cntr(2)
     );
-\sig_byte_cntr[2]_i_3\: unisim.vcomponents.LUT5
+\sig_byte_cntr[2]_i_3\: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"FF77FF17"
+      INIT => X"FF5D"
     )
         port map (
-      I0 => \^q\(1),
-      I1 => \sig_byte_cntr_reg[1]_0\,
-      I2 => \^q\(0),
-      I3 => \^sig_clr_dbc_reg_reg_0\,
-      I4 => \sig_byte_cntr_reg[0]_0\,
+      I0 => sig_byte_cntr_reg(0),
+      I1 => \^sig_clr_dbc_reg\,
+      I2 => sig_clr_dbc_reg_reg_0,
+      I3 => \sig_byte_cntr_reg[0]_0\,
       O => \sig_byte_cntr[2]_i_3_n_0\
     );
-\sig_byte_cntr[3]_i_1\: unisim.vcomponents.LUT4
+\sig_byte_cntr[3]_i_1\: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"D2"
+    )
+        port map (
+      I0 => sig_byte_cntr_reg(3),
+      I1 => \sig_byte_cntr[6]_i_2_n_0\,
+      I2 => \sig_byte_cntr[7]_i_4_n_0\,
+      O => sig_byte_cntr(3)
+    );
+\sig_byte_cntr[4]_i_1\: unisim.vcomponents.LUT4
     generic map(
       INIT => X"0708"
     )
         port map (
-      I0 => \sig_byte_cntr_reg[3]_0\,
-      I1 => sig_byte_cntr_reg(2),
-      I2 => \^sig_clr_dbc_reg_reg_0\,
-      I3 => sig_byte_cntr_reg(3),
-      O => sig_byte_cntr(3)
-    );
-\sig_byte_cntr[4]_i_1\: unisim.vcomponents.LUT5
-    generic map(
-      INIT => X"00006AAA"
-    )
-        port map (
-      I0 => sig_byte_cntr_reg(4),
-      I1 => \sig_byte_cntr_reg[3]_0\,
-      I2 => sig_byte_cntr_reg(3),
-      I3 => sig_byte_cntr_reg(2),
-      I4 => \^sig_clr_dbc_reg_reg_0\,
+      I0 => \sig_byte_cntr[7]_i_4_n_0\,
+      I1 => sig_byte_cntr_reg(3),
+      I2 => \sig_byte_cntr[6]_i_2_n_0\,
+      I3 => sig_byte_cntr_reg(4),
       O => sig_byte_cntr(4)
     );
-\sig_byte_cntr[5]_i_1\: unisim.vcomponents.LUT6
+\sig_byte_cntr[5]_i_1\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"1222222222222222"
-    )
-        port map (
-      I0 => sig_byte_cntr_reg(5),
-      I1 => \^sig_clr_dbc_reg_reg_0\,
-      I2 => sig_byte_cntr_reg(2),
-      I3 => sig_byte_cntr_reg(3),
-      I4 => \sig_byte_cntr_reg[3]_0\,
-      I5 => sig_byte_cntr_reg(4),
-      O => sig_byte_cntr(5)
-    );
-\sig_byte_cntr[6]_i_2\: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"00007FFF00008000"
-    )
-        port map (
-      I0 => sig_byte_cntr_reg(4),
-      I1 => \sig_byte_cntr_reg[3]_0\,
-      I2 => \sig_byte_cntr[6]_i_4_n_0\,
-      I3 => sig_byte_cntr_reg(5),
-      I4 => \^sig_clr_dbc_reg_reg_0\,
-      I5 => sig_byte_cntr_reg(6),
-      O => sig_byte_cntr(6)
-    );
-\sig_byte_cntr[6]_i_4\: unisim.vcomponents.LUT3
-    generic map(
-      INIT => X"08"
+      INIT => X"007F0080"
     )
         port map (
       I0 => sig_byte_cntr_reg(3),
-      I1 => sig_byte_cntr_reg(2),
-      I2 => \^sig_clr_dbc_reg_reg_0\,
-      O => \sig_byte_cntr[6]_i_4_n_0\
+      I1 => \sig_byte_cntr[7]_i_4_n_0\,
+      I2 => sig_byte_cntr_reg(4),
+      I3 => \sig_byte_cntr[6]_i_2_n_0\,
+      I4 => sig_byte_cntr_reg(5),
+      O => sig_byte_cntr(5)
     );
-\sig_byte_cntr[6]_i_5\: unisim.vcomponents.LUT2
+\sig_byte_cntr[6]_i_1\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"000000006AAAAAAA"
+    )
+        port map (
+      I0 => sig_byte_cntr_reg(6),
+      I1 => sig_byte_cntr_reg(3),
+      I2 => \sig_byte_cntr[7]_i_4_n_0\,
+      I3 => sig_byte_cntr_reg(4),
+      I4 => sig_byte_cntr_reg(5),
+      I5 => \sig_byte_cntr[6]_i_2_n_0\,
+      O => sig_byte_cntr(6)
+    );
+\sig_byte_cntr[6]_i_2\: unisim.vcomponents.LUT2
     generic map(
       INIT => X"2"
     )
         port map (
-      I0 => \^wr_en\,
-      I1 => sig_clr_dbc_reg_reg_1,
-      O => \^sig_clr_dbc_reg_reg_0\
+      I0 => \^sig_clr_dbc_reg\,
+      I1 => sig_clr_dbc_reg_reg_0,
+      O => \sig_byte_cntr[6]_i_2_n_0\
+    );
+\sig_byte_cntr[7]_i_2\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"800000007FFFFFFF"
+    )
+        port map (
+      I0 => \sig_byte_cntr[7]_i_3_n_0\,
+      I1 => sig_byte_cntr_reg(4),
+      I2 => \sig_byte_cntr[7]_i_4_n_0\,
+      I3 => sig_byte_cntr_reg(3),
+      I4 => sig_byte_cntr_reg(6),
+      I5 => \sig_byte_cntr[7]_i_5_n_0\,
+      O => sig_byte_cntr(7)
+    );
+\sig_byte_cntr[7]_i_3\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"2"
+    )
+        port map (
+      I0 => sig_byte_cntr_reg(5),
+      I1 => \sig_byte_cntr[6]_i_2_n_0\,
+      O => \sig_byte_cntr[7]_i_3_n_0\
+    );
+\sig_byte_cntr[7]_i_4\: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"0E0A0F0E00000000"
+    )
+        port map (
+      I0 => \sig_byte_cntr_reg[2]_1\,
+      I1 => sig_byte_cntr_reg(1),
+      I2 => \sig_byte_cntr[6]_i_2_n_0\,
+      I3 => \sig_byte_cntr_reg[2]_0\,
+      I4 => \sig_byte_cntr[2]_i_3_n_0\,
+      I5 => sig_byte_cntr_reg(2),
+      O => \sig_byte_cntr[7]_i_4_n_0\
+    );
+\sig_byte_cntr[7]_i_5\: unisim.vcomponents.LUT2
+    generic map(
+      INIT => X"B"
+    )
+        port map (
+      I0 => \sig_byte_cntr[6]_i_2_n_0\,
+      I1 => sig_byte_cntr_reg(7),
+      O => \sig_byte_cntr[7]_i_5_n_0\
     );
 \sig_byte_cntr_reg[0]\: unisim.vcomponents.FDRE
     generic map(
@@ -34865,8 +35115,8 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       C => m_axi_s2mm_aclk,
       CE => E(0),
       D => sig_byte_cntr(0),
-      Q => \^q\(0),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      Q => sig_byte_cntr_reg(0),
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[1]\: unisim.vcomponents.FDRE
     generic map(
@@ -34876,8 +35126,8 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       C => m_axi_s2mm_aclk,
       CE => E(0),
       D => sig_byte_cntr(1),
-      Q => \^q\(1),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      Q => sig_byte_cntr_reg(1),
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[2]\: unisim.vcomponents.FDRE
     generic map(
@@ -34888,7 +35138,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       CE => E(0),
       D => sig_byte_cntr(2),
       Q => sig_byte_cntr_reg(2),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[3]\: unisim.vcomponents.FDRE
     generic map(
@@ -34899,7 +35149,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       CE => E(0),
       D => sig_byte_cntr(3),
       Q => sig_byte_cntr_reg(3),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[4]\: unisim.vcomponents.FDRE
     generic map(
@@ -34910,7 +35160,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       CE => E(0),
       D => sig_byte_cntr(4),
       Q => sig_byte_cntr_reg(4),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[5]\: unisim.vcomponents.FDRE
     generic map(
@@ -34921,7 +35171,7 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       CE => E(0),
       D => sig_byte_cntr(5),
       Q => sig_byte_cntr_reg(5),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
 \sig_byte_cntr_reg[6]\: unisim.vcomponents.FDRE
     generic map(
@@ -34932,20 +35182,28 @@ I_XD_FIFO: entity work.design_1_axi_dma_0_0_axi_datamover_sfifo_autord
       CE => E(0),
       D => sig_byte_cntr(6),
       Q => sig_byte_cntr_reg(6),
-      R => \sig_byte_cntr_reg[6]_0\(0)
+      R => \sig_byte_cntr_reg[7]_0\(0)
     );
-sig_clr_dbc_reg_i_1: unisim.vcomponents.LUT6
+\sig_byte_cntr_reg[7]\: unisim.vcomponents.FDRE
     generic map(
-      INIT => X"0000FFFF00008000"
+      INIT => '0'
     )
         port map (
-      I0 => sig_burst_dbeat_cntr_reg(3),
-      I1 => sig_burst_dbeat_cntr_reg(2),
-      I2 => sig_burst_dbeat_cntr_reg(0),
-      I3 => sig_burst_dbeat_cntr_reg(1),
-      I4 => sig_clr_dbc_reg_reg_1,
-      I5 => din(36),
-      O => sig_clr_dbeat_cntr0_out
+      C => m_axi_s2mm_aclk,
+      CE => E(0),
+      D => sig_byte_cntr(7),
+      Q => sig_byte_cntr_reg(7),
+      R => \sig_byte_cntr_reg[7]_0\(0)
+    );
+sig_clr_dbc_reg_i_2: unisim.vcomponents.LUT3
+    generic map(
+      INIT => X"7F"
+    )
+        port map (
+      I0 => sig_burst_dbeat_cntr_reg(1),
+      I1 => sig_burst_dbeat_cntr_reg(0),
+      I2 => sig_burst_dbeat_cntr_reg(2),
+      O => sig_clr_dbc_reg_i_2_n_0
     );
 sig_clr_dbc_reg_reg: unisim.vcomponents.FDRE
     generic map(
@@ -34955,7 +35213,7 @@ sig_clr_dbc_reg_reg: unisim.vcomponents.FDRE
       C => m_axi_s2mm_aclk,
       CE => '1',
       D => sig_clr_dbeat_cntr0_out,
-      Q => \^wr_en\,
+      Q => \^sig_clr_dbc_reg\,
       R => SR(0)
     );
 sig_dre2ibtt_eop_reg_reg: unisim.vcomponents.FDRE
@@ -34988,40 +35246,39 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
   port (
     s_axis_s2mm_tready : out STD_LOGIC;
-    m_axi_s2mm_wvalid : out STD_LOGIC;
-    sig_s_h_halt_reg : out STD_LOGIC;
     m_axi_s2mm_awsize : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awburst : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awvalid : out STD_LOGIC;
+    m_axi_s2mm_wvalid : out STD_LOGIC;
     m_axi_s2mm_wlast : out STD_LOGIC;
+    sig_rst2all_stop_request : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg\ : out STD_LOGIC;
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ : out STD_LOGIC;
+    sts_received_i_reg : out STD_LOGIC;
     s2mm_decerr_i : out STD_LOGIC;
     s2mm_slverr_i : out STD_LOGIC;
     s2mm_interr_i : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    sts_received_i_reg_0 : out STD_LOGIC_VECTOR ( 22 downto 0 );
     m_axi_s2mm_bready : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ : out STD_LOGIC;
-    s2mm_halt_cmplt : out STD_LOGIC;
     m_axi_s2mm_awaddr : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 4 downto 0 );
+    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 5 downto 0 );
     m_axi_s2mm_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     m_axi_s2mm_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    s2mm_halt_cmplt : out STD_LOGIC;
+    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_aclk : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     sig_s_h_halt_reg_reg : in STD_LOGIC;
     s2mm_sts_received : in STD_LOGIC;
-    m_axis_s2mm_sts_tready : in STD_LOGIC;
     s_axis_s2mm_cmd_tvalid_split : in STD_LOGIC;
+    m_axis_s2mm_sts_tready : in STD_LOGIC;
     m_axi_s2mm_bvalid : in STD_LOGIC;
     s_axis_s2mm_tlast : in STD_LOGIC;
     s_axis_s2mm_tkeep : in STD_LOGIC_VECTOR ( 3 downto 0 );
     m_axi_s2mm_wready : in STD_LOGIC;
     s_axis_s2mm_tvalid : in STD_LOGIC;
-    m_axi_s2mm_awready : in STD_LOGIC;
     s_axis_s2mm_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    smpl_dma_overflow : in STD_LOGIC;
+    m_axi_s2mm_awready : in STD_LOGIC;
     m_axi_s2mm_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     D : in STD_LOGIC_VECTOR ( 56 downto 0 )
   );
@@ -35030,46 +35287,18 @@ entity design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
 end design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap;
 
 architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44\ : STD_LOGIC;
-  signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45\ : STD_LOGIC;
+  signal \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in\ : STD_LOGIC;
+  signal \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en\ : STD_LOGIC;
   signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6\ : STD_LOGIC;
   signal \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7\ : STD_LOGIC;
+  signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo\ : STD_LOGIC;
   signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n\ : STD_LOGIC;
-  signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done\ : STD_LOGIC;
+  signal \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2\ : STD_LOGIC;
   signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n\ : STD_LOGIC;
   signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done\ : STD_LOGIC;
-  signal \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT.sig_coelsc_eop\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17\ : STD_LOGIC;
@@ -35080,97 +35309,69 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24\ : STD_LOGIC;
+  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35\ : STD_LOGIC;
   signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65\ : STD_LOGIC;
-  signal \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9\ : STD_LOGIC;
-  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76\ : STD_LOGIC;
-  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77\ : STD_LOGIC;
-  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81\ : STD_LOGIC;
-  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82\ : STD_LOGIC;
+  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78\ : STD_LOGIC;
+  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79\ : STD_LOGIC;
   signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83\ : STD_LOGIC;
   signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84\ : STD_LOGIC;
+  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85\ : STD_LOGIC;
+  signal \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86\ : STD_LOGIC;
   signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1\ : STD_LOGIC;
-  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10\ : STD_LOGIC;
-  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11\ : STD_LOGIC;
-  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12\ : STD_LOGIC;
   signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2\ : STD_LOGIC;
+  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47\ : STD_LOGIC;
+  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49\ : STD_LOGIC;
+  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50\ : STD_LOGIC;
   signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51\ : STD_LOGIC;
   signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52\ : STD_LOGIC;
+  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53\ : STD_LOGIC;
   signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7\ : STD_LOGIC;
-  signal \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9\ : STD_LOGIC;
   signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out\ : STD_LOGIC_VECTOR ( 1 downto 0 );
+  signal \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer\ : STD_LOGIC;
+  signal \GEN_INDET_BTT.lsig_end_of_cmd_reg\ : STD_LOGIC;
   signal \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ : STD_LOGIC;
   signal I_ADDR_CNTL_n_1 : STD_LOGIC;
   signal I_CMD_STATUS_n_31 : STD_LOGIC;
   signal \I_DRE_CNTL_FIFO/sig_inhibit_rdy_n\ : STD_LOGIC;
   signal \I_DRE_CNTL_FIFO/sig_init_done\ : STD_LOGIC;
+  signal I_RESET_n_5 : STD_LOGIC;
+  signal I_RESET_n_6 : STD_LOGIC;
+  signal I_RESET_n_9 : STD_LOGIC;
   signal I_WR_DATA_CNTL_n_0 : STD_LOGIC;
-  signal I_WR_DATA_CNTL_n_35 : STD_LOGIC;
-  signal I_WR_DATA_CNTL_n_36 : STD_LOGIC;
+  signal I_WR_DATA_CNTL_n_37 : STD_LOGIC;
   signal I_WR_DATA_CNTL_n_38 : STD_LOGIC;
-  signal I_WR_DATA_CNTL_n_45 : STD_LOGIC;
-  signal I_WR_STATUS_CNTLR_n_34 : STD_LOGIC;
-  signal I_WR_STATUS_CNTLR_n_35 : STD_LOGIC;
+  signal I_WR_DATA_CNTL_n_39 : STD_LOGIC;
+  signal I_WR_DATA_CNTL_n_42 : STD_LOGIC;
+  signal I_WR_DATA_CNTL_n_47 : STD_LOGIC;
+  signal I_WR_STATUS_CNTLR_n_0 : STD_LOGIC;
   signal I_WR_STATUS_CNTLR_n_36 : STD_LOGIC;
   signal I_WR_STATUS_CNTLR_n_37 : STD_LOGIC;
-  signal I_WR_STATUS_CNTLR_n_38 : STD_LOGIC;
-  signal I_WR_STATUS_CNTLR_n_41 : STD_LOGIC;
+  signal I_WR_STATUS_CNTLR_n_40 : STD_LOGIC;
+  signal I_WR_STATUS_CNTLR_n_42 : STD_LOGIC;
   signal I_WR_STATUS_CNTLR_n_43 : STD_LOGIC;
-  signal I_WR_STATUS_CNTLR_n_44 : STD_LOGIC;
   signal I_WR_STATUS_CNTLR_n_45 : STD_LOGIC;
+  signal I_WR_STATUS_CNTLR_n_46 : STD_LOGIC;
+  signal I_WR_STATUS_CNTLR_n_47 : STD_LOGIC;
   signal dre2skid_wready : STD_LOGIC;
   signal p_0_in2_in : STD_LOGIC;
   signal p_0_in3_in : STD_LOGIC;
-  signal s2mm_strm_eop : STD_LOGIC;
   signal sig_addr2data_addr_posted : STD_LOGIC;
   signal sig_addr2wsc_calc_error : STD_LOGIC;
   signal sig_addr_reg_empty : STD_LOGIC;
   signal sig_byte_cntr0 : STD_LOGIC;
-  signal sig_byte_cntr_reg : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal sig_calc2dm_calc_err : STD_LOGIC;
   signal sig_child_addr_cntr_lsh_reg : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal sig_child_qual_first_of_2 : STD_LOGIC;
   signal sig_child_tag_reg0 : STD_LOGIC;
   signal sig_clr_dbc_reg : STD_LOGIC;
   signal sig_cmd2mstr_cmd_valid : STD_LOGIC;
-  signal sig_cmd2mstr_command : STD_LOGIC_VECTOR ( 22 downto 0 );
-  signal sig_cmd_addr_slice : STD_LOGIC_VECTOR ( 31 downto 0 );
-  signal sig_cmd_eof_slice : STD_LOGIC;
+  signal sig_cmd2mstr_command : STD_LOGIC_VECTOR ( 66 downto 0 );
   signal sig_cmd_stat_rst_int : STD_LOGIC;
   signal sig_cmd_stat_rst_int_reg_n : STD_LOGIC;
-  signal sig_cmd_type_slice : STD_LOGIC;
+  signal sig_csm_ld_xfer : STD_LOGIC;
   signal sig_csm_pop_child_cmd : STD_LOGIC;
-  signal sig_data2addr_stop_req : STD_LOGIC;
   signal sig_data2skid_wlast : STD_LOGIC;
   signal sig_data2skid_wstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_data2wsc_bytes_rcvd : STD_LOGIC_VECTOR ( 22 downto 0 );
@@ -35185,9 +35386,13 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
   signal sig_dre2ibtt_tlast : STD_LOGIC;
   signal sig_dre2ibtt_tstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_good_strm_dbeat1_out : STD_LOGIC;
+  signal sig_good_strm_dbeat9_out : STD_LOGIC;
+  signal sig_halt_reg : STD_LOGIC;
   signal sig_halt_reg_dly2 : STD_LOGIC;
   signal sig_halt_reg_dly3 : STD_LOGIC;
+  signal sig_ibtt2wdc_eop : STD_LOGIC;
   signal sig_ibtt2wdc_stbs_asserted : STD_LOGIC_VECTOR ( 2 downto 0 );
+  signal sig_ibtt2wdc_tdata : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal sig_ibtt2wdc_tstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal sig_ibtt2wdc_tvalid : STD_LOGIC;
   signal sig_input_cache_type_reg0 : STD_LOGIC;
@@ -35202,7 +35407,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
   signal sig_mstr2data_calc_error : STD_LOGIC;
   signal sig_mstr2data_cmd_last : STD_LOGIC;
   signal sig_mstr2data_cmd_valid : STD_LOGIC;
-  signal sig_mstr2data_len : STD_LOGIC_VECTOR ( 4 downto 0 );
+  signal sig_mstr2data_len : STD_LOGIC_VECTOR ( 5 downto 0 );
   signal sig_mstr2data_saddr_lsb : STD_LOGIC_VECTOR ( 1 downto 0 );
   signal sig_mstr2data_sequential : STD_LOGIC;
   signal sig_mstr2dre_btt : STD_LOGIC_VECTOR ( 22 downto 0 );
@@ -35217,25 +35422,23 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap is
   signal sig_pop_xd_fifo : STD_LOGIC;
   signal sig_psm_halt : STD_LOGIC;
   signal sig_psm_pop_input_cmd : STD_LOGIC;
-  signal \^sig_s_h_halt_reg\ : STD_LOGIC;
   signal sig_sf2pcc_cmd_cmplt : STD_LOGIC;
   signal sig_sf2pcc_packet_eop : STD_LOGIC;
-  signal sig_sf2pcc_xfer_bytes : STD_LOGIC_VECTOR ( 6 downto 0 );
+  signal sig_sf2pcc_xfer_bytes : STD_LOGIC_VECTOR ( 7 downto 0 );
   signal sig_skid2data_wready : STD_LOGIC;
   signal sig_stat2wsc_status_ready : STD_LOGIC;
   signal sig_stop_request : STD_LOGIC;
   signal sig_stream_rst : STD_LOGIC;
   signal sig_stream_rst_reg_n : STD_LOGIC;
   signal sig_wdc_status_going_full : STD_LOGIC;
-  signal sig_wsc2stat_status : STD_LOGIC_VECTOR ( 30 downto 7 );
-  signal sig_wsc2stat_status_0 : STD_LOGIC_VECTOR ( 6 downto 4 );
+  signal sig_wsc2stat_status : STD_LOGIC_VECTOR ( 34 downto 4 );
   signal sig_wsc2stat_status_valid : STD_LOGIC;
-  signal sig_xfer_len : STD_LOGIC_VECTOR ( 4 downto 0 );
+  signal sig_xfer_len : STD_LOGIC_VECTOR ( 5 downto 0 );
+  signal skid2dre_wdata : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal skid2dre_wlast : STD_LOGIC;
   signal skid2dre_wstrb : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal skid2dre_wvalid : STD_LOGIC;
 begin
-  sig_s_h_halt_reg <= \^sig_s_h_halt_reg\;
 \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF\: entity work.design_1_axi_dma_0_0_axi_datamover_skid_buf
      port map (
       D(1 downto 0) => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out\(1 downto 0),
@@ -35249,162 +35452,110 @@ begin
       s_axis_s2mm_tlast => s_axis_s2mm_tlast,
       s_axis_s2mm_tready => s_axis_s2mm_tready,
       s_axis_s2mm_tvalid => s_axis_s2mm_tvalid,
-      \sig_data_reg_out_reg[31]_0\(31) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14\,
-      \sig_data_reg_out_reg[31]_0\(30) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15\,
-      \sig_data_reg_out_reg[31]_0\(29) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16\,
-      \sig_data_reg_out_reg[31]_0\(28) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17\,
-      \sig_data_reg_out_reg[31]_0\(27) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18\,
-      \sig_data_reg_out_reg[31]_0\(26) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19\,
-      \sig_data_reg_out_reg[31]_0\(25) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20\,
-      \sig_data_reg_out_reg[31]_0\(24) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21\,
-      \sig_data_reg_out_reg[31]_0\(23) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22\,
-      \sig_data_reg_out_reg[31]_0\(22) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23\,
-      \sig_data_reg_out_reg[31]_0\(21) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24\,
-      \sig_data_reg_out_reg[31]_0\(20) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25\,
-      \sig_data_reg_out_reg[31]_0\(19) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26\,
-      \sig_data_reg_out_reg[31]_0\(18) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27\,
-      \sig_data_reg_out_reg[31]_0\(17) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28\,
-      \sig_data_reg_out_reg[31]_0\(16) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29\,
-      \sig_data_reg_out_reg[31]_0\(15) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30\,
-      \sig_data_reg_out_reg[31]_0\(14) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31\,
-      \sig_data_reg_out_reg[31]_0\(13) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32\,
-      \sig_data_reg_out_reg[31]_0\(12) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33\,
-      \sig_data_reg_out_reg[31]_0\(11) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34\,
-      \sig_data_reg_out_reg[31]_0\(10) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35\,
-      \sig_data_reg_out_reg[31]_0\(9) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36\,
-      \sig_data_reg_out_reg[31]_0\(8) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37\,
-      \sig_data_reg_out_reg[31]_0\(7) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38\,
-      \sig_data_reg_out_reg[31]_0\(6) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39\,
-      \sig_data_reg_out_reg[31]_0\(5) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40\,
-      \sig_data_reg_out_reg[31]_0\(4) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41\,
-      \sig_data_reg_out_reg[31]_0\(3) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42\,
-      \sig_data_reg_out_reg[31]_0\(2) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43\,
-      \sig_data_reg_out_reg[31]_0\(1) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44\,
-      \sig_data_reg_out_reg[31]_0\(0) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45\,
+      \sig_data_reg_out_reg[31]_0\(31 downto 0) => skid2dre_wdata(31 downto 0),
       sig_halt_reg_dly2 => sig_halt_reg_dly2,
       sig_halt_reg_dly3 => sig_halt_reg_dly3,
-      sig_init_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
       sig_m_valid_dup_reg_0 => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6\,
-      sig_m_valid_dup_reg_1 => I_WR_STATUS_CNTLR_n_43,
+      sig_m_valid_dup_reg_1 => I_WR_STATUS_CNTLR_n_42,
       sig_m_valid_out_reg_0 => skid2dre_wvalid,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      \sig_mssa_index_reg_out_reg[0]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52\,
+      \sig_mssa_index_reg_out_reg[0]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53\,
       \sig_mssa_index_reg_out_reg[1]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1\,
-      \sig_mssa_index_reg_out_reg[1]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51\,
+      \sig_mssa_index_reg_out_reg[1]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52\,
       sig_mvalid_stop => sig_mvalid_stop,
       sig_mvalid_stop_reg_reg_0 => dre2skid_wready,
       sig_s_ready_dup_reg_0 => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7\,
-      sig_s_ready_dup_reg_1 => I_WR_STATUS_CNTLR_n_44,
-      sig_sready_stop_reg_reg_0 => I_WR_STATUS_CNTLR_n_45,
+      sig_s_ready_dup_reg_1 => I_WR_STATUS_CNTLR_n_46,
+      sig_sready_stop_reg_reg_0 => I_WR_STATUS_CNTLR_n_47,
       sig_stop_request => sig_stop_request,
       skid2dre_wlast => skid2dre_wlast
     );
 \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT\: entity work.design_1_axi_dma_0_0_axi_datamover_indet_btt
      port map (
-      D(4 downto 0) => sig_xfer_len(4 downto 0),
-      DI(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18\,
-      DI(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19\,
-      DI(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20\,
-      DI(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21\,
-      DI(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22\,
-      DI(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23\,
-      DI(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24\,
+      D(5 downto 0) => sig_xfer_len(5 downto 0),
+      DI(7) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16\,
+      DI(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17\,
+      DI(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18\,
+      DI(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19\,
+      DI(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20\,
+      DI(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21\,
+      DI(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22\,
+      DI(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23\,
       E(0) => sig_good_strm_dbeat1_out,
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
       \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg0\,
-      Q(1 downto 0) => sig_byte_cntr_reg(1 downto 0),
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34\,
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35\,
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg\(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36\,
+      \GEN_INDET_BTT.lsig_eop_reg_reg\ => I_WR_STATUS_CNTLR_n_45,
+      Q(1 downto 0) => sig_child_addr_cntr_lsh_reg(1 downto 0),
       SR(0) => sig_mmap_rst,
       din(36) => sig_dre2ibtt_tlast,
       din(35 downto 32) => sig_dre2ibtt_tstrb(3 downto 0),
       din(31 downto 0) => sig_dre2ibtt_tdata(31 downto 0),
-      dout(8) => sig_sf2pcc_packet_eop,
-      dout(7) => sig_sf2pcc_cmd_cmplt,
-      dout(6 downto 0) => sig_sf2pcc_xfer_bytes(6 downto 0),
-      empty => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9\,
+      dout(9) => sig_sf2pcc_packet_eop,
+      dout(8) => sig_sf2pcc_cmd_cmplt,
+      dout(7 downto 0) => sig_sf2pcc_xfer_bytes(7 downto 0),
+      empty => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10\,
       full => sig_data_fifo_full,
-      \gwdc.wr_data_count_i_reg[3]\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17\,
+      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24\,
+      \gwdc.wr_data_count_i_reg[3]\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
-      \out\ => sig_ibtt2wdc_tvalid,
+      \out\ => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in\,
       rd_en => sig_pop_xd_fifo,
-      \sig_byte_cntr_reg[0]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11\,
-      \sig_byte_cntr_reg[1]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12\,
-      \sig_byte_cntr_reg[2]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10\,
-      \sig_byte_cntr_reg[3]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9\,
-      \sig_byte_cntr_reg[6]_0\(0) => sig_byte_cntr0,
+      \sig_byte_cntr_reg[0]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51\,
+      \sig_byte_cntr_reg[2]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50\,
+      \sig_byte_cntr_reg[2]_1\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49\,
+      \sig_byte_cntr_reg[7]_0\(0) => sig_byte_cntr0,
       sig_child_qual_first_of_2 => sig_child_qual_first_of_2,
       sig_child_qual_first_of_2_reg => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15\,
-      sig_clr_dbc_reg_reg_0 => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16\,
-      sig_clr_dbc_reg_reg_1 => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7\,
+      sig_clr_dbc_reg => sig_clr_dbc_reg,
+      sig_clr_dbc_reg_reg_0 => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47\,
+      sig_clr_dbc_reg_reg_1(0) => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7\,
       sig_csm_pop_child_cmd => sig_csm_pop_child_cmd,
       \sig_data_reg_out_reg[34]\(34 downto 32) => sig_ibtt2wdc_stbs_asserted(2 downto 0),
-      \sig_data_reg_out_reg[34]\(31) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34\,
-      \sig_data_reg_out_reg[34]\(30) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35\,
-      \sig_data_reg_out_reg[34]\(29) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36\,
-      \sig_data_reg_out_reg[34]\(28) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37\,
-      \sig_data_reg_out_reg[34]\(27) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38\,
-      \sig_data_reg_out_reg[34]\(26) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39\,
-      \sig_data_reg_out_reg[34]\(25) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40\,
-      \sig_data_reg_out_reg[34]\(24) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41\,
-      \sig_data_reg_out_reg[34]\(23) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42\,
-      \sig_data_reg_out_reg[34]\(22) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43\,
-      \sig_data_reg_out_reg[34]\(21) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44\,
-      \sig_data_reg_out_reg[34]\(20) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45\,
-      \sig_data_reg_out_reg[34]\(19) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46\,
-      \sig_data_reg_out_reg[34]\(18) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47\,
-      \sig_data_reg_out_reg[34]\(17) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48\,
-      \sig_data_reg_out_reg[34]\(16) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49\,
-      \sig_data_reg_out_reg[34]\(15) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50\,
-      \sig_data_reg_out_reg[34]\(14) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51\,
-      \sig_data_reg_out_reg[34]\(13) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52\,
-      \sig_data_reg_out_reg[34]\(12) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53\,
-      \sig_data_reg_out_reg[34]\(11) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54\,
-      \sig_data_reg_out_reg[34]\(10) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55\,
-      \sig_data_reg_out_reg[34]\(9) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56\,
-      \sig_data_reg_out_reg[34]\(8) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57\,
-      \sig_data_reg_out_reg[34]\(7) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58\,
-      \sig_data_reg_out_reg[34]\(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59\,
-      \sig_data_reg_out_reg[34]\(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60\,
-      \sig_data_reg_out_reg[34]\(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61\,
-      \sig_data_reg_out_reg[34]\(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62\,
-      \sig_data_reg_out_reg[34]\(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63\,
-      \sig_data_reg_out_reg[34]\(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64\,
-      \sig_data_reg_out_reg[34]\(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65\,
+      \sig_data_reg_out_reg[34]\(31 downto 0) => sig_ibtt2wdc_tdata(31 downto 0),
       sig_dre2ibtt_eop => sig_dre2ibtt_eop,
-      sig_init_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\,
+      sig_eop_halt_xfer => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer\,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
+      sig_last_reg_out_reg(0) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en\,
+      sig_m_valid_out_reg => sig_ibtt2wdc_tvalid,
+      sig_m_valid_out_reg_0(0) => sig_good_strm_dbeat9_out,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_next_cmd_cmplt_reg => sig_next_cmd_cmplt_reg,
-      sig_s_ready_out_reg => I_WR_DATA_CNTL_n_35,
-      \sig_strb_reg_out_reg[4]\(4) => s2mm_strm_eop,
-      \sig_strb_reg_out_reg[4]\(3 downto 0) => sig_ibtt2wdc_tstrb(3 downto 0),
-      \sig_xfer_len_reg_reg[1]\(1 downto 0) => sig_child_addr_cntr_lsh_reg(1 downto 0),
-      wr_en => sig_clr_dbc_reg
+      \sig_strb_reg_out_reg[4]\(4) => sig_ibtt2wdc_eop,
+      \sig_strb_reg_out_reg[4]\(3 downto 0) => sig_ibtt2wdc_tstrb(3 downto 0)
     );
 \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC\: entity work.design_1_axi_dma_0_0_axi_datamover_ibttcc
      port map (
-      D(4 downto 0) => sig_xfer_len(4 downto 0),
-      DI(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18\,
-      DI(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19\,
-      DI(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20\,
-      DI(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21\,
-      DI(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22\,
-      DI(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23\,
-      DI(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24\,
-      Q(56 downto 25) => sig_cmd_addr_slice(31 downto 0),
-      Q(24) => sig_cmd_eof_slice,
-      Q(23) => sig_cmd_type_slice,
+      D(5 downto 0) => sig_xfer_len(5 downto 0),
+      DI(7) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16\,
+      DI(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17\,
+      DI(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18\,
+      DI(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19\,
+      DI(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20\,
+      DI(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21\,
+      DI(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22\,
+      DI(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23\,
+      Q(56 downto 25) => sig_cmd2mstr_command(66 downto 35),
+      Q(24) => sig_cmd2mstr_command(33),
+      Q(23) => sig_cmd2mstr_command(26),
       Q(22 downto 0) => sig_cmd2mstr_command(22 downto 0),
       SR(0) => sig_child_tag_reg0,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[19]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81\,
-      \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76\,
-      dout(8) => sig_sf2pcc_packet_eop,
-      dout(7) => sig_sf2pcc_cmd_cmplt,
-      dout(6 downto 0) => sig_sf2pcc_xfer_bytes(6 downto 0),
-      empty => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9\,
-      \in\(38) => sig_mstr2data_calc_error,
-      \in\(37) => sig_mstr2addr_burst(0),
-      \in\(36 downto 32) => sig_mstr2data_len(4 downto 0),
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84\,
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85\,
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[19]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86\,
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83\,
+      \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78\,
+      \USE_SRL_FIFO.sig_wr_fifo\ => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo\,
+      dout(9) => sig_sf2pcc_packet_eop,
+      dout(8) => sig_sf2pcc_cmd_cmplt,
+      dout(7 downto 0) => sig_sf2pcc_xfer_bytes(7 downto 0),
+      empty => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10\,
+      \in\(39) => sig_mstr2data_calc_error,
+      \in\(38) => sig_mstr2addr_burst(0),
+      \in\(37 downto 32) => sig_mstr2data_len(5 downto 0),
       \in\(31 downto 2) => sig_mstr2addr_addr(31 downto 2),
       \in\(1 downto 0) => sig_mstr2data_saddr_lsb(1 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
@@ -35413,14 +35564,16 @@ begin
       sig_calc_error_reg_reg_0 => I_CMD_STATUS_n_31,
       \sig_child_addr_cntr_lsh_reg[1]_0\(1 downto 0) => sig_child_addr_cntr_lsh_reg(1 downto 0),
       sig_child_qual_first_of_2 => sig_child_qual_first_of_2,
+      sig_cmd2addr_valid_reg_0 => I_ADDR_CNTL_n_1,
       sig_cmd2data_valid_reg_0 => I_WR_DATA_CNTL_n_0,
       sig_cmd2mstr_cmd_valid => sig_cmd2mstr_cmd_valid,
+      sig_csm_ld_xfer => sig_csm_ld_xfer,
       sig_csm_pop_child_cmd => sig_csm_pop_child_cmd,
-      sig_first_realigner_cmd_reg_0 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77\,
-      sig_inhibit_rdy_n => \I_DRE_CNTL_FIFO/sig_inhibit_rdy_n\,
+      sig_first_realigner_cmd_reg_0 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79\,
+      sig_inhibit_rdy_n => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n\,
       sig_inhibit_rdy_n_0 => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n\,
-      sig_inhibit_rdy_n_1 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n\,
-      sig_init_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\,
+      sig_inhibit_rdy_n_1 => \I_DRE_CNTL_FIFO/sig_inhibit_rdy_n\,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
       sig_input_cache_type_reg0 => sig_input_cache_type_reg0,
       sig_input_reg_empty => sig_input_reg_empty,
       sig_mstr2addr_cmd_valid => sig_mstr2addr_cmd_valid,
@@ -35433,126 +35586,93 @@ begin
       sig_realign_calc_err_reg_reg_0(23) => sig_mstr2dre_eof,
       sig_realign_calc_err_reg_reg_0(22 downto 0) => sig_mstr2dre_btt(22 downto 0),
       sig_realign_calc_err_reg_reg_1 => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2\,
-      \sig_realigner_btt2_reg[22]_0\(0) => I_WR_STATUS_CNTLR_n_41,
+      \sig_realigner_btt2_reg[22]_0\(0) => I_WR_STATUS_CNTLR_n_40,
       sig_xfer_cmd_cmplt_reg_reg_0(1) => sig_mstr2data_cmd_last,
       sig_xfer_cmd_cmplt_reg_reg_0(0) => sig_mstr2data_sequential,
       sig_xfer_is_seq_reg_reg_0 => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15\,
-      \sig_xfer_len_reg_reg[0]_0\ => I_ADDR_CNTL_n_1
+      \sig_xfer_len_reg_reg[0]_0\ => I_WR_DATA_CNTL_n_42
     );
 \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER\: entity work.design_1_axi_dma_0_0_axi_datamover_s2mm_realign
      port map (
       D(3 downto 0) => skid2dre_wstrb(3 downto 0),
       E(0) => sig_data_reg_out_en,
       FIFO_Full_reg => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2\,
-      Q(1 downto 0) => sig_byte_cntr_reg(1 downto 0),
+      Q(0) => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7\,
       SR(0) => sig_mmap_rst,
       din(36) => sig_dre2ibtt_tlast,
       din(35 downto 32) => sig_dre2ibtt_tstrb(3 downto 0),
       din(31 downto 0) => sig_dre2ibtt_tdata(31 downto 0),
       full => sig_data_fifo_full,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7\,
-      \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0\(0) => sig_good_strm_dbeat1_out,
       \in\(25) => sig_mstr2dre_calc_error,
       \in\(24) => sig_mstr2dre_cmd_cmplt,
       \in\(23) => sig_mstr2dre_eof,
       \in\(22 downto 0) => sig_mstr2dre_btt(22 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => dre2skid_wready,
-      \sig_btt_cntr_dup_reg[0]\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17\,
-      \sig_byte_cntr_reg[0]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9\,
-      \sig_byte_cntr_reg[3]\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16\,
+      \sig_byte_cntr_reg[7]\ => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25\,
+      sig_clr_dbc_reg => sig_clr_dbc_reg,
       sig_clr_dbc_reg_reg(0) => sig_byte_cntr0,
-      \sig_data_skid_reg_reg[31]\(31) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14\,
-      \sig_data_skid_reg_reg[31]\(30) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15\,
-      \sig_data_skid_reg_reg[31]\(29) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16\,
-      \sig_data_skid_reg_reg[31]\(28) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17\,
-      \sig_data_skid_reg_reg[31]\(27) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18\,
-      \sig_data_skid_reg_reg[31]\(26) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19\,
-      \sig_data_skid_reg_reg[31]\(25) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20\,
-      \sig_data_skid_reg_reg[31]\(24) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21\,
-      \sig_data_skid_reg_reg[31]\(23) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22\,
-      \sig_data_skid_reg_reg[31]\(22) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23\,
-      \sig_data_skid_reg_reg[31]\(21) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24\,
-      \sig_data_skid_reg_reg[31]\(20) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25\,
-      \sig_data_skid_reg_reg[31]\(19) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26\,
-      \sig_data_skid_reg_reg[31]\(18) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27\,
-      \sig_data_skid_reg_reg[31]\(17) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28\,
-      \sig_data_skid_reg_reg[31]\(16) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29\,
-      \sig_data_skid_reg_reg[31]\(15) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30\,
-      \sig_data_skid_reg_reg[31]\(14) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31\,
-      \sig_data_skid_reg_reg[31]\(13) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32\,
-      \sig_data_skid_reg_reg[31]\(12) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33\,
-      \sig_data_skid_reg_reg[31]\(11) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34\,
-      \sig_data_skid_reg_reg[31]\(10) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35\,
-      \sig_data_skid_reg_reg[31]\(9) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36\,
-      \sig_data_skid_reg_reg[31]\(8) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37\,
-      \sig_data_skid_reg_reg[31]\(7) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38\,
-      \sig_data_skid_reg_reg[31]\(6) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39\,
-      \sig_data_skid_reg_reg[31]\(5) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40\,
-      \sig_data_skid_reg_reg[31]\(4) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41\,
-      \sig_data_skid_reg_reg[31]\(3) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42\,
-      \sig_data_skid_reg_reg[31]\(2) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43\,
-      \sig_data_skid_reg_reg[31]\(1) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44\,
-      \sig_data_skid_reg_reg[31]\(0) => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45\,
+      \sig_data_reg_out_reg[31]\ => p_0_in2_in,
+      \sig_data_skid_reg_reg[31]\(31 downto 0) => skid2dre_wdata(31 downto 0),
       sig_dre2ibtt_eop => sig_dre2ibtt_eop,
+      sig_eop_halt_xfer => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer\,
+      sig_eop_sent_reg_reg => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24\,
       sig_inhibit_rdy_n => \I_DRE_CNTL_FIFO/sig_inhibit_rdy_n\,
       sig_init_done => \I_DRE_CNTL_FIFO/sig_init_done\,
-      sig_init_done_reg => I_WR_STATUS_CNTLR_n_34,
-      sig_init_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\,
-      sig_m_valid_out_reg => skid2dre_wvalid,
+      sig_init_done_reg => I_RESET_n_5,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
+      sig_m_valid_out_reg => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47\,
+      sig_m_valid_out_reg_0(0) => sig_good_strm_dbeat1_out,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       \sig_mssa_index_reg_out_reg[1]\(1 downto 0) => \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out\(1 downto 0),
       sig_mstr2dre_cmd_valid => sig_mstr2dre_cmd_valid,
       sig_s_ready_dup3_reg => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1\,
-      \sig_strb_reg_out_reg[0]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10\,
-      \sig_strb_reg_out_reg[0]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11\,
-      \sig_strb_reg_out_reg[1]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12\,
-      \sig_strb_reg_out_reg[3]\ => p_0_in2_in,
-      \sig_strb_skid_reg_reg[1]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51\,
-      \sig_strb_skid_reg_reg[2]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52\,
-      skid2dre_wlast => skid2dre_wlast,
-      wr_en => sig_clr_dbc_reg
+      sig_s_ready_dup4_reg => skid2dre_wvalid,
+      \sig_strb_reg_out_reg[0]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49\,
+      \sig_strb_reg_out_reg[0]_0\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51\,
+      \sig_strb_reg_out_reg[1]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50\,
+      \sig_strb_skid_reg_reg[1]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52\,
+      \sig_strb_skid_reg_reg[2]\ => \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53\,
+      skid2dre_wlast => skid2dre_wlast
     );
 I_ADDR_CNTL: entity work.design_1_axi_dma_0_0_axi_datamover_addr_cntl
      port map (
       FIFO_Full_reg => I_ADDR_CNTL_n_1,
       SR(0) => sig_mmap_rst,
-      \in\(38) => sig_mstr2data_calc_error,
-      \in\(37) => sig_mstr2addr_burst(0),
-      \in\(36 downto 32) => sig_mstr2data_len(4 downto 0),
+      \USE_SRL_FIFO.sig_wr_fifo\ => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo\,
+      \in\(39) => sig_mstr2data_calc_error,
+      \in\(38) => sig_mstr2addr_burst(0),
+      \in\(37 downto 32) => sig_mstr2data_len(5 downto 0),
       \in\(31 downto 2) => sig_mstr2addr_addr(31 downto 2),
       \in\(1 downto 0) => sig_mstr2data_saddr_lsb(1 downto 0),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_awaddr(31 downto 0) => m_axi_s2mm_awaddr(31 downto 0),
       m_axi_s2mm_awburst(0) => m_axi_s2mm_awburst(0),
-      m_axi_s2mm_awlen(4 downto 0) => m_axi_s2mm_awlen(4 downto 0),
+      m_axi_s2mm_awlen(5 downto 0) => m_axi_s2mm_awlen(5 downto 0),
       m_axi_s2mm_awready => m_axi_s2mm_awready,
       m_axi_s2mm_awsize(0) => m_axi_s2mm_awsize(0),
       m_axi_s2mm_awvalid => m_axi_s2mm_awvalid,
       \out\ => sig_addr2data_addr_posted,
       sig_addr2wsc_calc_error => sig_addr2wsc_calc_error,
       sig_addr_reg_empty => sig_addr_reg_empty,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
+      sig_halt_reg => sig_halt_reg,
       sig_inhibit_rdy_n => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n\,
-      sig_init_done => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done\,
-      sig_init_done_reg => I_WR_STATUS_CNTLR_n_36,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
+      sig_init_reg2 => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2\,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_mstr2addr_cmd_valid => sig_mstr2addr_cmd_valid
     );
 I_CMD_STATUS: entity work.design_1_axi_dma_0_0_axi_datamover_cmd_status
      port map (
       D(56 downto 0) => D(56 downto 0),
-      Q(56 downto 25) => sig_cmd_addr_slice(31 downto 0),
-      Q(24) => sig_cmd_eof_slice,
-      Q(23) => sig_cmd_type_slice,
+      Q(56 downto 25) => sig_cmd2mstr_command(66 downto 35),
+      Q(24) => sig_cmd2mstr_command(33),
+      Q(23) => sig_cmd2mstr_command(26),
       Q(22 downto 0) => sig_cmd2mstr_command(22 downto 0),
       SR(0) => sig_cmd_stat_rst_int,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0) => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(27) => \GEN_ENABLE_INDET_BTT.sig_coelsc_eop\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(26 downto 3) => sig_wsc2stat_status(30 downto 7),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(2 downto 0) => sig_wsc2stat_status_0(6 downto 4),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\,
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\(0) => Q(0),
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(27) => sig_wsc2stat_status(34),
+      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0\(26 downto 0) => sig_wsc2stat_status(30 downto 4),
       \USE_SINGLE_REG.sig_regfifo_empty_reg_reg\ => \USE_SINGLE_REG.sig_regfifo_empty_reg_reg\,
       \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ => \USE_SINGLE_REG.sig_regfifo_full_reg_reg\,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
@@ -35564,18 +35684,19 @@ I_CMD_STATUS: entity work.design_1_axi_dma_0_0_axi_datamover_cmd_status
       s_axis_s2mm_cmd_tvalid_split => s_axis_s2mm_cmd_tvalid_split,
       sig_calc2dm_calc_err => sig_calc2dm_calc_err,
       sig_calc_error_reg_reg => I_CMD_STATUS_n_31,
-      sig_calc_error_reg_reg_0 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83\,
-      sig_calc_error_reg_reg_1 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84\,
-      sig_calc_error_reg_reg_2 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81\,
-      sig_calc_error_reg_reg_3 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82\,
-      sig_calc_error_reg_reg_4 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76\,
+      sig_calc_error_reg_reg_0 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85\,
+      sig_calc_error_reg_reg_1 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86\,
+      sig_calc_error_reg_reg_2 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83\,
+      sig_calc_error_reg_reg_3 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84\,
+      sig_calc_error_reg_reg_4 => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78\,
       sig_cmd2mstr_cmd_valid => sig_cmd2mstr_cmd_valid,
       sig_cmd_stat_rst_int_reg_n => sig_cmd_stat_rst_int_reg_n,
       sig_input_reg_empty => sig_input_reg_empty,
       sig_psm_halt => sig_psm_halt,
       sig_stat2wsc_status_ready => sig_stat2wsc_status_ready,
       sig_wsc2stat_status_valid => sig_wsc2stat_status_valid,
-      smpl_dma_overflow => smpl_dma_overflow
+      sts_received_i_reg => sts_received_i_reg,
+      sts_received_i_reg_0(22 downto 0) => sts_received_i_reg_0(22 downto 0)
     );
 I_RESET: entity work.design_1_axi_dma_0_0_axi_datamover_reset
      port map (
@@ -35583,53 +35704,29 @@ I_RESET: entity work.design_1_axi_dma_0_0_axi_datamover_reset
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => \out\,
       s2mm_halt_cmplt => s2mm_halt_cmplt,
+      sig_addr2wsc_calc_error => sig_addr2wsc_calc_error,
+      sig_addr_reg_empty => sig_addr_reg_empty,
       sig_cmd_stat_rst_int_reg_n => sig_cmd_stat_rst_int_reg_n,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
-      sig_halt_cmplt_reg_0 => I_WR_STATUS_CNTLR_n_38,
-      sig_halt_cmplt_reg_1 => I_WR_DATA_CNTL_n_38,
-      sig_halt_reg_dly3 => sig_halt_reg_dly3,
+      sig_halt_cmplt_reg_0 => I_WR_STATUS_CNTLR_n_37,
+      sig_halt_cmplt_reg_1 => I_WR_STATUS_CNTLR_n_36,
+      sig_halt_reg => sig_halt_reg,
+      sig_init_done => \I_DRE_CNTL_FIFO/sig_init_done\,
+      sig_init_done_0 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done\,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
+      sig_init_reg2 => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2\,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg_0(0) => sig_mmap_rst,
-      sig_next_calc_error_reg => sig_next_calc_error_reg,
-      sig_s_h_halt_reg => \^sig_s_h_halt_reg\,
-      sig_s_h_halt_reg_reg_0 => sig_s_h_halt_reg_reg,
+      sig_mmap_rst_reg_n_reg_0 => I_RESET_n_5,
+      sig_mmap_rst_reg_n_reg_1 => I_RESET_n_6,
+      sig_mmap_rst_reg_n_reg_2(0) => sig_mmap_rst,
+      sig_rst2all_stop_request => sig_rst2all_stop_request,
+      sig_s_h_halt_reg_reg_0 => I_RESET_n_9,
+      sig_s_h_halt_reg_reg_1 => sig_s_h_halt_reg_reg,
       sig_stream_rst_reg_n => sig_stream_rst_reg_n,
       sig_stream_rst_reg_n_reg_0(0) => sig_stream_rst
     );
 I_S2MM_MMAP_SKID_BUF: entity work.design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
      port map (
-      D(31) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34\,
-      D(30) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35\,
-      D(29) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36\,
-      D(28) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37\,
-      D(27) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38\,
-      D(26) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39\,
-      D(25) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40\,
-      D(24) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41\,
-      D(23) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42\,
-      D(22) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43\,
-      D(21) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44\,
-      D(20) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45\,
-      D(19) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46\,
-      D(18) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47\,
-      D(17) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48\,
-      D(16) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49\,
-      D(15) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50\,
-      D(14) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51\,
-      D(13) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52\,
-      D(12) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53\,
-      D(11) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54\,
-      D(10) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55\,
-      D(9) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56\,
-      D(8) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57\,
-      D(7) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58\,
-      D(6) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59\,
-      D(5) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60\,
-      D(4) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61\,
-      D(3) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62\,
-      D(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63\,
-      D(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64\,
-      D(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65\,
+      D(31 downto 0) => sig_ibtt2wdc_tdata(31 downto 0),
       SR(0) => sig_stream_rst,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_wdata(31 downto 0) => m_axi_s2mm_wdata(31 downto 0),
@@ -35638,25 +35735,32 @@ I_S2MM_MMAP_SKID_BUF: entity work.design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
       m_axi_s2mm_wstrb(3 downto 0) => m_axi_s2mm_wstrb(3 downto 0),
       m_axi_s2mm_wvalid => m_axi_s2mm_wvalid,
       \out\ => p_0_in3_in,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
       sig_data2skid_wlast => sig_data2skid_wlast,
+      sig_halt_reg => sig_halt_reg,
       sig_last_skid_mux_out => sig_last_skid_mux_out,
       sig_last_skid_reg => sig_last_skid_reg,
-      sig_m_valid_out_reg_0 => I_WR_DATA_CNTL_n_36,
+      sig_m_valid_out_reg_0 => I_WR_DATA_CNTL_n_37,
       sig_next_strt_strb_reg(3 downto 0) => sig_next_strt_strb_reg(3 downto 0),
       sig_s_ready_out_reg_0 => sig_skid2data_wready,
-      \sig_strb_reg_out_reg[0]_0\ => I_WR_DATA_CNTL_n_45,
+      \sig_strb_reg_out_reg[0]_0\ => I_WR_DATA_CNTL_n_47,
       \sig_strb_reg_out_reg[3]_0\(3 downto 0) => sig_ibtt2wdc_tstrb(3 downto 0),
       \sig_strb_skid_reg_reg[3]_0\(3 downto 0) => sig_data2skid_wstrb(3 downto 0),
       sig_stream_rst_reg_n => sig_stream_rst_reg_n
     );
 I_WR_DATA_CNTL: entity work.design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
      port map (
+      E(0) => sig_good_strm_dbeat9_out,
       FIFO_Full_reg => I_WR_DATA_CNTL_n_0,
+      FIFO_Full_reg_0 => I_WR_DATA_CNTL_n_42,
       \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0\ => sig_ibtt2wdc_tvalid,
+      \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1\ => I_WR_STATUS_CNTLR_n_45,
       \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0\(2 downto 0) => sig_ibtt2wdc_stbs_asserted(2 downto 0),
+      \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1\(2) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34\,
+      \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1\(1) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35\,
+      \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1\(0) => \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36\,
+      \GEN_INDET_BTT.lsig_end_of_cmd_reg\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg\,
       \GEN_INDET_BTT.lsig_end_of_cmd_reg0\ => \GEN_INDET_BTT.lsig_end_of_cmd_reg0\,
-      \GEN_INDET_BTT.lsig_eop_reg_reg_0\(4) => s2mm_strm_eop,
+      \GEN_INDET_BTT.lsig_eop_reg_reg_0\(4) => sig_ibtt2wdc_eop,
       \GEN_INDET_BTT.lsig_eop_reg_reg_0\(3 downto 0) => sig_ibtt2wdc_tstrb(3 downto 0),
       \addr_i_reg[2]\(0) => sig_mmap_rst,
       \in\(25) => sig_data2wsc_eop,
@@ -35666,41 +35770,42 @@ I_WR_DATA_CNTL: entity work.design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       \out\ => sig_addr2data_addr_posted,
       \sig_addr_posted_cntr_reg[0]_0\ => I_WR_DATA_CNTL_n_38,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
+      \sig_addr_posted_cntr_reg[0]_1\ => I_WR_DATA_CNTL_n_39,
+      sig_csm_ld_xfer => sig_csm_ld_xfer,
       sig_data2skid_wlast => sig_data2skid_wlast,
-      sig_data2wsc_cmd_cmplt_reg_0 => I_WR_STATUS_CNTLR_n_37,
+      sig_data2wsc_cmd_cmplt_reg_0 => I_WR_STATUS_CNTLR_n_0,
       sig_data2wsc_valid => sig_data2wsc_valid,
-      sig_dqual_reg_empty_reg_0 => sig_skid2data_wready,
+      sig_dqual_reg_empty_reg_0 => I_WR_STATUS_CNTLR_n_43,
       sig_first_dbeat_reg_0(3 downto 0) => sig_data2skid_wstrb(3 downto 0),
-      sig_halt_reg_dly3 => sig_halt_reg_dly3,
-      sig_halt_reg_reg => I_WR_DATA_CNTL_n_35,
+      sig_halt_reg => sig_halt_reg,
+      sig_halt_reg_reg => I_WR_DATA_CNTL_n_37,
       sig_inhibit_rdy_n => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n\,
+      sig_inhibit_rdy_n_0 => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n\,
       sig_init_done => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done\,
-      sig_init_done_reg => I_WR_STATUS_CNTLR_n_35,
+      sig_init_done_reg => I_RESET_n_6,
       sig_last_reg_out_reg => p_0_in3_in,
       sig_last_skid_mux_out => sig_last_skid_mux_out,
       sig_last_skid_reg => sig_last_skid_reg,
-      sig_m_valid_out_reg => I_WR_DATA_CNTL_n_36,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
       sig_mstr2data_cmd_valid => sig_mstr2data_cmd_valid,
       sig_next_calc_error_reg => sig_next_calc_error_reg,
-      sig_next_calc_error_reg_reg_0(9) => sig_mstr2data_calc_error,
-      sig_next_calc_error_reg_reg_0(8) => sig_mstr2data_cmd_last,
-      sig_next_calc_error_reg_reg_0(7) => sig_mstr2data_sequential,
-      sig_next_calc_error_reg_reg_0(6 downto 2) => sig_mstr2data_len(4 downto 0),
+      sig_next_calc_error_reg_reg_0(10) => sig_mstr2data_calc_error,
+      sig_next_calc_error_reg_reg_0(9) => sig_mstr2data_cmd_last,
+      sig_next_calc_error_reg_reg_0(8) => sig_mstr2data_sequential,
+      sig_next_calc_error_reg_reg_0(7 downto 2) => sig_mstr2data_len(5 downto 0),
       sig_next_calc_error_reg_reg_0(1 downto 0) => sig_mstr2data_saddr_lsb(1 downto 0),
       sig_next_cmd_cmplt_reg => sig_next_cmd_cmplt_reg,
       sig_next_strt_strb_reg(3 downto 0) => sig_next_strt_strb_reg(3 downto 0),
-      sig_single_dbeat_reg_0 => I_WR_DATA_CNTL_n_45,
+      sig_single_dbeat_reg_0 => I_WR_DATA_CNTL_n_47,
       sig_stat2wsc_status_ready => sig_stat2wsc_status_ready,
       sig_wdc_status_going_full => sig_wdc_status_going_full,
       sig_wsc2stat_status_valid => sig_wsc2stat_status_valid
     );
 I_WR_STATUS_CNTLR: entity work.design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
      port map (
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(27) => \GEN_ENABLE_INDET_BTT.sig_coelsc_eop\,
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(26 downto 3) => sig_wsc2stat_status(30 downto 7),
-      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(2 downto 0) => sig_wsc2stat_status_0(6 downto 4),
+      FIFO_Full_reg => I_WR_STATUS_CNTLR_n_0,
+      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(27) => sig_wsc2stat_status(34),
+      \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0\(26 downto 0) => sig_wsc2stat_status(30 downto 4),
       SR(0) => sig_child_tag_reg0,
       \addr_i_reg[3]\(0) => sig_mmap_rst,
       \in\(25) => sig_data2wsc_eop,
@@ -35713,35 +35818,39 @@ I_WR_STATUS_CNTLR: entity work.design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
       m_axi_s2mm_bvalid => m_axi_s2mm_bvalid,
       \out\ => sig_addr2data_addr_posted,
       sig_addr2wsc_calc_error => sig_addr2wsc_calc_error,
-      \sig_addr_posted_cntr_reg[3]_0\ => I_WR_STATUS_CNTLR_n_38,
-      sig_addr_reg_empty => sig_addr_reg_empty,
+      \sig_addr_posted_cntr_reg[3]_0\ => I_WR_STATUS_CNTLR_n_36,
       sig_csm_pop_child_cmd => sig_csm_pop_child_cmd,
-      sig_data2addr_stop_req => sig_data2addr_stop_req,
       sig_data2wsc_valid => sig_data2wsc_valid,
+      sig_dqual_reg_empty_reg => sig_ibtt2wdc_tvalid,
+      sig_dqual_reg_empty_reg_0 => sig_skid2data_wready,
+      sig_dqual_reg_empty_reg_1 => I_WR_DATA_CNTL_n_38,
+      sig_halt_cmplt_reg => I_WR_DATA_CNTL_n_39,
+      sig_halt_reg => sig_halt_reg,
       sig_halt_reg_dly2 => sig_halt_reg_dly2,
       sig_halt_reg_dly3 => sig_halt_reg_dly3,
-      sig_halt_reg_dly3_reg_0 => I_WR_STATUS_CNTLR_n_44,
-      sig_inhibit_rdy_n_reg => I_WR_STATUS_CNTLR_n_37,
-      sig_init_done => \I_DRE_CNTL_FIFO/sig_init_done\,
-      sig_init_done_0 => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done\,
-      sig_init_done_1 => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done\,
-      sig_init_reg => \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg\,
-      sig_init_reg_reg(0) => I_WR_STATUS_CNTLR_n_41,
-      sig_init_reg_reg_0 => I_WR_STATUS_CNTLR_n_43,
+      sig_halt_reg_dly3_reg_0 => I_WR_STATUS_CNTLR_n_46,
+      sig_halt_reg_reg_0 => I_WR_STATUS_CNTLR_n_43,
+      sig_halt_reg_reg_1 => I_WR_STATUS_CNTLR_n_45,
+      sig_halt_reg_reg_2 => I_RESET_n_9,
+      sig_inhibit_rdy_n => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n\,
+      sig_init_reg => \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg\,
+      sig_init_reg2 => \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2\,
+      sig_init_reg_reg(0) => I_WR_STATUS_CNTLR_n_40,
+      sig_init_reg_reg_0 => I_WR_STATUS_CNTLR_n_42,
       sig_input_cache_type_reg0 => sig_input_cache_type_reg0,
-      sig_m_valid_dup_reg => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6\,
-      sig_m_valid_dup_reg_0 => dre2skid_wready,
-      sig_m_valid_dup_reg_1 => p_0_in2_in,
+      sig_last_reg_out_reg => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in\,
+      sig_m_valid_dup_reg(0) => \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en\,
+      sig_m_valid_dup_reg_0 => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6\,
+      sig_m_valid_dup_reg_1 => dre2skid_wready,
+      sig_m_valid_dup_reg_2 => p_0_in2_in,
       sig_mmap_rst_reg_n => sig_mmap_rst_reg_n,
-      sig_mmap_rst_reg_n_reg => I_WR_STATUS_CNTLR_n_34,
-      sig_mmap_rst_reg_n_reg_0 => I_WR_STATUS_CNTLR_n_35,
-      sig_mmap_rst_reg_n_reg_1 => I_WR_STATUS_CNTLR_n_36,
       sig_mvalid_stop => sig_mvalid_stop,
+      sig_next_calc_error_reg => sig_next_calc_error_reg,
+      sig_next_calc_error_reg_reg => I_WR_STATUS_CNTLR_n_37,
       sig_psm_pop_input_cmd => sig_psm_pop_input_cmd,
-      \sig_realigner_btt2_reg[22]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77\,
-      sig_s_h_halt_reg => \^sig_s_h_halt_reg\,
+      \sig_realigner_btt2_reg[22]\ => \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79\,
       sig_s_ready_dup_reg => \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7\,
-      sig_sready_stop_reg_reg => I_WR_STATUS_CNTLR_n_45,
+      sig_sready_stop_reg_reg => I_WR_STATUS_CNTLR_n_47,
       sig_stat2wsc_status_ready => sig_stat2wsc_status_ready,
       sig_stop_request => sig_stop_request,
       sig_wdc_status_going_full => sig_wdc_status_going_full,
@@ -35755,41 +35864,40 @@ use UNISIM.VCOMPONENTS.ALL;
 entity design_1_axi_dma_0_0_axi_datamover is
   port (
     s_axis_s2mm_tready : out STD_LOGIC;
-    m_axi_s2mm_wvalid : out STD_LOGIC;
-    sig_s_h_halt_reg : out STD_LOGIC;
     m_axi_s2mm_awsize : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awburst : out STD_LOGIC_VECTOR ( 0 to 0 );
     m_axi_s2mm_awvalid : out STD_LOGIC;
+    m_axi_s2mm_wvalid : out STD_LOGIC;
     m_axi_s2mm_wlast : out STD_LOGIC;
+    sig_rst2all_stop_request : out STD_LOGIC;
     s_axis_s2mm_cmd_tready : out STD_LOGIC;
     m_axis_s2mm_sts_tvalid_int : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ : out STD_LOGIC;
+    sts_received_i_reg : out STD_LOGIC;
+    Q : out STD_LOGIC_VECTOR ( 0 to 0 );
     s2mm_decerr_i : out STD_LOGIC;
     s2mm_slverr_i : out STD_LOGIC;
     s2mm_interr_i : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\ : out STD_LOGIC_VECTOR ( 22 downto 0 );
+    sts_received_i_reg_0 : out STD_LOGIC_VECTOR ( 22 downto 0 );
     m_axi_s2mm_bready : out STD_LOGIC;
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ : out STD_LOGIC;
-    s2mm_halt_cmplt : out STD_LOGIC;
     m_axi_s2mm_awaddr : out STD_LOGIC_VECTOR ( 31 downto 0 );
-    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 4 downto 0 );
+    m_axi_s2mm_awlen : out STD_LOGIC_VECTOR ( 5 downto 0 );
     m_axi_s2mm_wdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     m_axi_s2mm_wstrb : out STD_LOGIC_VECTOR ( 3 downto 0 );
+    s2mm_halt_cmplt : out STD_LOGIC;
     m_axi_s2mm_aclk : in STD_LOGIC;
     \out\ : in STD_LOGIC;
     sig_s_h_halt_reg_reg : in STD_LOGIC;
     s_axi_lite_aclk : in STD_LOGIC;
     s2mm_sts_received : in STD_LOGIC;
-    m_axis_s2mm_sts_tready : in STD_LOGIC;
     s_axis_s2mm_cmd_tvalid_split : in STD_LOGIC;
+    m_axis_s2mm_sts_tready : in STD_LOGIC;
     m_axi_s2mm_bvalid : in STD_LOGIC;
     s_axis_s2mm_tlast : in STD_LOGIC;
     s_axis_s2mm_tkeep : in STD_LOGIC_VECTOR ( 3 downto 0 );
     m_axi_s2mm_wready : in STD_LOGIC;
     s_axis_s2mm_tvalid : in STD_LOGIC;
-    m_axi_s2mm_awready : in STD_LOGIC;
     s_axis_s2mm_tdata : in STD_LOGIC_VECTOR ( 31 downto 0 );
-    smpl_dma_overflow : in STD_LOGIC;
+    m_axi_s2mm_awready : in STD_LOGIC;
     m_axi_s2mm_bresp : in STD_LOGIC_VECTOR ( 1 downto 0 );
     D : in STD_LOGIC_VECTOR ( 56 downto 0 )
   );
@@ -35802,15 +35910,13 @@ begin
 \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER\: entity work.design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
      port map (
       D(56 downto 0) => D(56 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0) => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ => \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\,
+      Q(0) => Q(0),
       \USE_SINGLE_REG.sig_regfifo_empty_reg_reg\ => s_axis_s2mm_cmd_tready,
       \USE_SINGLE_REG.sig_regfifo_full_reg_reg\ => m_axis_s2mm_sts_tvalid_int,
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_awaddr(31 downto 0) => m_axi_s2mm_awaddr(31 downto 0),
       m_axi_s2mm_awburst(0) => m_axi_s2mm_awburst(0),
-      m_axi_s2mm_awlen(4 downto 0) => m_axi_s2mm_awlen(4 downto 0),
+      m_axi_s2mm_awlen(5 downto 0) => m_axi_s2mm_awlen(5 downto 0),
       m_axi_s2mm_awready => m_axi_s2mm_awready,
       m_axi_s2mm_awsize(0) => m_axi_s2mm_awsize(0),
       m_axi_s2mm_awvalid => m_axi_s2mm_awvalid,
@@ -35835,9 +35941,10 @@ begin
       s_axis_s2mm_tlast => s_axis_s2mm_tlast,
       s_axis_s2mm_tready => s_axis_s2mm_tready,
       s_axis_s2mm_tvalid => s_axis_s2mm_tvalid,
-      sig_s_h_halt_reg => sig_s_h_halt_reg,
+      sig_rst2all_stop_request => sig_rst2all_stop_request,
       sig_s_h_halt_reg_reg => sig_s_h_halt_reg_reg,
-      smpl_dma_overflow => smpl_dma_overflow
+      sts_received_i_reg => sts_received_i_reg,
+      sts_received_i_reg_0(22 downto 0) => sts_received_i_reg_0(22 downto 0)
     );
 end STRUCTURE;
 library IEEE;
@@ -36014,7 +36121,7 @@ entity design_1_axi_dma_0_0_axi_dma is
   attribute C_PRMRY_IS_ACLK_ASYNC : integer;
   attribute C_PRMRY_IS_ACLK_ASYNC of design_1_axi_dma_0_0_axi_dma : entity is 0;
   attribute C_S2MM_BURST_SIZE : integer;
-  attribute C_S2MM_BURST_SIZE of design_1_axi_dma_0_0_axi_dma : entity is 16;
+  attribute C_S2MM_BURST_SIZE of design_1_axi_dma_0_0_axi_dma : entity is 32;
   attribute C_SG_INCLUDE_STSCNTRL_STRM : integer;
   attribute C_SG_INCLUDE_STSCNTRL_STRM of design_1_axi_dma_0_0_axi_dma : entity is 0;
   attribute C_SG_LENGTH_WIDTH : integer;
@@ -36044,32 +36151,50 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma is
   signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_slverr_i\ : STD_LOGIC;
   signal \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow\ : STD_LOGIC;
   signal \GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0\ : STD_LOGIC;
+  signal \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request\ : STD_LOGIC;
   signal \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1\ : STD_LOGIC;
-  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10\ : STD_LOGIC;
-  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34\ : STD_LOGIC;
-  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35\ : STD_LOGIC;
-  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36\ : STD_LOGIC;
-  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9\ : STD_LOGIC;
-  signal I_AXI_DMA_REG_MODULE_n_10 : STD_LOGIC;
-  signal I_AXI_DMA_REG_MODULE_n_2 : STD_LOGIC;
-  signal I_AXI_DMA_REG_MODULE_n_3 : STD_LOGIC;
-  signal I_AXI_DMA_REG_MODULE_n_4 : STD_LOGIC;
-  signal I_AXI_DMA_REG_MODULE_n_70 : STD_LOGIC;
-  signal I_PRMRY_DATAMOVER_n_37 : STD_LOGIC;
+  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11\ : STD_LOGIC;
+  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12\ : STD_LOGIC;
+  signal \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3\ : STD_LOGIC;
+  signal I_AXI_DMA_REG_MODULE_n_67 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_14 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_15 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_16 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_17 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_18 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_19 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_20 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_21 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_22 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_23 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_24 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_25 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_26 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_27 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_28 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_29 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_30 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_31 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_32 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_33 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_34 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_35 : STD_LOGIC;
+  signal I_PRMRY_DATAMOVER_n_36 : STD_LOGIC;
   signal I_PRMRY_DATAMOVER_n_9 : STD_LOGIC;
   signal I_RST_MODULE_n_10 : STD_LOGIC;
   signal I_RST_MODULE_n_9 : STD_LOGIC;
   signal \^axi_dma_tstvec\ : STD_LOGIC_VECTOR ( 5 downto 2 );
   signal axi_lite_reset_n : STD_LOGIC;
   signal dma_s2mm_error : STD_LOGIC;
+  signal idle : STD_LOGIC;
   signal m_axi_s2mm_aresetn : STD_LOGIC;
   signal \^m_axi_s2mm_awburst\ : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal \^m_axi_s2mm_awlen\ : STD_LOGIC_VECTOR ( 4 downto 0 );
+  signal \^m_axi_s2mm_awlen\ : STD_LOGIC_VECTOR ( 5 downto 0 );
   signal \^m_axi_s2mm_awsize\ : STD_LOGIC_VECTOR ( 1 to 1 );
   signal m_axi_sg_aresetn : STD_LOGIC;
+  signal m_axis_s2mm_sts_tdata_int : STD_LOGIC_VECTOR ( 34 to 34 );
   signal m_axis_s2mm_sts_tready : STD_LOGIC;
   signal m_axis_s2mm_sts_tvalid_int : STD_LOGIC;
-  signal p_1_in : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal p_2_in : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal s2mm_all_idle : STD_LOGIC;
   signal s2mm_bytes_rcvd_wren : STD_LOGIC;
@@ -36080,14 +36205,15 @@ architecture STRUCTURE of design_1_axi_dma_0_0_axi_dma is
   signal s2mm_length : STD_LOGIC_VECTOR ( 22 downto 0 );
   signal s2mm_length_wren : STD_LOGIC;
   signal s2mm_prmry_resetn : STD_LOGIC;
+  signal s2mm_smpl_decerr_set : STD_LOGIC;
+  signal s2mm_smpl_slverr_set : STD_LOGIC;
   signal s2mm_stop : STD_LOGIC;
   signal s2mm_sts_received : STD_LOGIC;
-  signal \^s_axi_lite_wready\ : STD_LOGIC;
+  signal \^s_axi_lite_awready\ : STD_LOGIC;
   signal s_axis_s2mm_cmd_tdata_split : STD_LOGIC_VECTOR ( 66 downto 0 );
   signal s_axis_s2mm_cmd_tready : STD_LOGIC;
   signal s_axis_s2mm_cmd_tvalid_split : STD_LOGIC;
   signal \^s_axis_s2mm_tready\ : STD_LOGIC;
-  signal sig_s_h_halt_reg : STD_LOGIC;
   signal soft_reset : STD_LOGIC;
   signal soft_reset_clr : STD_LOGIC;
   attribute dont_touch : string;
@@ -36190,8 +36316,7 @@ begin
   m_axi_s2mm_awcache(0) <= \<const0>\;
   m_axi_s2mm_awlen(7) <= \<const0>\;
   m_axi_s2mm_awlen(6) <= \<const0>\;
-  m_axi_s2mm_awlen(5) <= \<const0>\;
-  m_axi_s2mm_awlen(4 downto 0) <= \^m_axi_s2mm_awlen\(4 downto 0);
+  m_axi_s2mm_awlen(5 downto 0) <= \^m_axi_s2mm_awlen\(5 downto 0);
   m_axi_s2mm_awprot(2) <= \<const0>\;
   m_axi_s2mm_awprot(1) <= \<const0>\;
   m_axi_s2mm_awprot(0) <= \<const0>\;
@@ -36449,12 +36574,12 @@ begin
   mm2s_cntrl_reset_out_n <= \<const0>\;
   mm2s_introut <= \<const0>\;
   mm2s_prmry_reset_out_n <= \<const0>\;
-  s_axi_lite_awready <= \^s_axi_lite_wready\;
+  s_axi_lite_awready <= \^s_axi_lite_awready\;
   s_axi_lite_bresp(1) <= \<const0>\;
   s_axi_lite_bresp(0) <= \<const0>\;
   s_axi_lite_rresp(1) <= \<const0>\;
   s_axi_lite_rresp(0) <= \<const0>\;
-  s_axi_lite_wready <= \^s_axi_lite_wready\;
+  s_axi_lite_wready <= \^s_axi_lite_awready\;
   s_axis_s2mm_sts_tready <= \<const0>\;
   s_axis_s2mm_tready <= \^s_axis_s2mm_tready\;
 GND: unisim.vcomponents.GND
@@ -36465,26 +36590,43 @@ GND: unisim.vcomponents.GND
      port map (
       D(22 downto 0) => p_2_in(22 downto 0),
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]\(22 downto 0) => s2mm_length(22 downto 0),
-      \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]\ => I_AXI_DMA_REG_MODULE_n_70,
+      \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]\ => I_AXI_DMA_REG_MODULE_n_67,
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\(56 downto 25) => s_axis_s2mm_cmd_tdata_split(66 downto 35),
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\(24) => s_axis_s2mm_cmd_tdata_split(33),
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\(23) => s_axis_s2mm_cmd_tdata_split(26),
       \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]\(22 downto 0) => s_axis_s2mm_cmd_tdata_split(22 downto 0),
-      \GNE_SYNC_RESET.scndry_resetn_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10\,
-      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34\,
-      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0\ => I_PRMRY_DATAMOVER_n_37,
-      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(22 downto 0) => p_1_in(22 downto 0),
-      \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36\,
+      \GNE_SYNC_RESET.scndry_resetn_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12\,
+      \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg\(0) => m_axis_s2mm_sts_tdata_int(34),
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(22) => I_PRMRY_DATAMOVER_n_14,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(21) => I_PRMRY_DATAMOVER_n_15,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(20) => I_PRMRY_DATAMOVER_n_16,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(19) => I_PRMRY_DATAMOVER_n_17,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(18) => I_PRMRY_DATAMOVER_n_18,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(17) => I_PRMRY_DATAMOVER_n_19,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(16) => I_PRMRY_DATAMOVER_n_20,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(15) => I_PRMRY_DATAMOVER_n_21,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(14) => I_PRMRY_DATAMOVER_n_22,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(13) => I_PRMRY_DATAMOVER_n_23,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(12) => I_PRMRY_DATAMOVER_n_24,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(11) => I_PRMRY_DATAMOVER_n_25,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(10) => I_PRMRY_DATAMOVER_n_26,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(9) => I_PRMRY_DATAMOVER_n_27,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(8) => I_PRMRY_DATAMOVER_n_28,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(7) => I_PRMRY_DATAMOVER_n_29,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(6) => I_PRMRY_DATAMOVER_n_30,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(5) => I_PRMRY_DATAMOVER_n_31,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(4) => I_PRMRY_DATAMOVER_n_32,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(3) => I_PRMRY_DATAMOVER_n_33,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(2) => I_PRMRY_DATAMOVER_n_34,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(1) => I_PRMRY_DATAMOVER_n_35,
+      \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]\(0) => I_PRMRY_DATAMOVER_n_36,
       \INDETERMINATE_BTT_MODE.s2mm_done_reg\ => I_PRMRY_DATAMOVER_n_9,
-      \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35\,
+      \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg\ => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3\,
       Q(31 downto 0) => s2mm_da(31 downto 0),
       axi_dma_tstvec(0) => \^axi_dma_tstvec\(5),
-      dma_decerr_reg => I_AXI_DMA_REG_MODULE_n_4,
-      dma_interr_reg => I_AXI_DMA_REG_MODULE_n_2,
       dma_s2mm_error => dma_s2mm_error,
-      dma_slverr_reg => I_AXI_DMA_REG_MODULE_n_3,
       halted1 => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1\,
-      idle_reg => I_AXI_DMA_REG_MODULE_n_10,
+      idle => idle,
       m_axis_s2mm_sts_tready => m_axis_s2mm_sts_tready,
       m_axis_s2mm_sts_tvalid_int => m_axis_s2mm_sts_tvalid_int,
       \out\ => m_axi_sg_aresetn,
@@ -36494,10 +36636,12 @@ GND: unisim.vcomponents.GND
       s2mm_dmacr(0) => s2mm_dmacr(0),
       s2mm_dmasr => s2mm_dmasr,
       s2mm_halted_set0 => \GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0\,
-      s2mm_halted_set_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9\,
+      s2mm_halted_set_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11\,
       s2mm_interr_i => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_interr_i\,
       s2mm_length_wren => s2mm_length_wren,
       s2mm_slverr_i => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_slverr_i\,
+      s2mm_smpl_decerr_set => s2mm_smpl_decerr_set,
+      s2mm_smpl_slverr_set => s2mm_smpl_slverr_set,
       s2mm_stop => s2mm_stop,
       s2mm_sts_received => s2mm_sts_received,
       s_axi_lite_aclk => s_axi_lite_aclk,
@@ -36520,25 +36664,20 @@ GND: unisim.vcomponents.GND
 I_AXI_DMA_REG_MODULE: entity work.design_1_axi_dma_0_0_axi_dma_reg_module
      port map (
       D(22 downto 0) => p_2_in(22 downto 0),
-      \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]\(22 downto 0) => s2mm_length(22 downto 0),
+      \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]\(31 downto 0) => s2mm_da(31 downto 0),
       \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg\ => s_axi_lite_rvalid,
       \GEN_SYNC_WRITE.rdy_reg\ => axi_lite_reset_n,
-      Q(31 downto 0) => s2mm_da(31 downto 0),
+      Q(22 downto 0) => s2mm_length(22 downto 0),
       SR(0) => I_RST_MODULE_n_9,
       axi_dma_tstvec(0) => \^axi_dma_tstvec\(5),
-      dma_decerr_reg => I_AXI_DMA_REG_MODULE_n_4,
-      dma_decerr_reg_0 => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36\,
-      dma_interr_reg => I_AXI_DMA_REG_MODULE_n_2,
-      dma_interr_reg_0 => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34\,
+      dma_interr_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3\,
       dma_s2mm_error => dma_s2mm_error,
-      dma_slverr_reg => I_AXI_DMA_REG_MODULE_n_3,
-      dma_slverr_reg_0 => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35\,
       \dmacr_i_reg[0]\(0) => s2mm_dmacr(0),
-      \dmacr_i_reg[3]\ => I_AXI_DMA_REG_MODULE_n_70,
+      \dmacr_i_reg[3]\ => I_AXI_DMA_REG_MODULE_n_67,
       \dmacr_i_reg[4]\(0) => \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1\,
-      halted_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10\,
-      idle_reg => I_AXI_DMA_REG_MODULE_n_10,
-      idle_reg_0 => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9\,
+      halted_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12\,
+      idle => idle,
+      idle_reg => \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11\,
       \out\ => m_axi_sg_aresetn,
       s2mm_all_idle => s2mm_all_idle,
       s2mm_bytes_rcvd_wren => s2mm_bytes_rcvd_wren,
@@ -36547,20 +36686,23 @@ I_AXI_DMA_REG_MODULE: entity work.design_1_axi_dma_0_0_axi_dma_reg_module
       s2mm_halted_set0 => \GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0\,
       s2mm_introut => s2mm_introut,
       s2mm_length_wren => s2mm_length_wren,
+      s2mm_smpl_decerr_set => s2mm_smpl_decerr_set,
+      s2mm_smpl_slverr_set => s2mm_smpl_slverr_set,
       s2mm_stop => s2mm_stop,
       s_axi_lite_aclk => s_axi_lite_aclk,
       s_axi_lite_araddr(9 downto 0) => s_axi_lite_araddr(9 downto 0),
       s_axi_lite_arready => s_axi_lite_arready,
       s_axi_lite_arvalid => s_axi_lite_arvalid,
       s_axi_lite_awaddr(4 downto 0) => s_axi_lite_awaddr(6 downto 2),
+      s_axi_lite_awready => \^s_axi_lite_awready\,
       s_axi_lite_awvalid => s_axi_lite_awvalid,
       s_axi_lite_bready => s_axi_lite_bready,
       s_axi_lite_bvalid => s_axi_lite_bvalid,
       s_axi_lite_rdata(31 downto 0) => s_axi_lite_rdata(31 downto 0),
       s_axi_lite_rready => s_axi_lite_rready,
       s_axi_lite_wdata(31 downto 0) => s_axi_lite_wdata(31 downto 0),
-      s_axi_lite_wready => \^s_axi_lite_wready\,
       s_axi_lite_wvalid => s_axi_lite_wvalid,
+      smpl_dma_overflow => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow\,
       soft_reset => soft_reset,
       soft_reset_clr => soft_reset_clr,
       soft_reset_d1 => \GEN_RESET_FOR_S2MM.RESET_I/soft_reset_d1\,
@@ -36572,13 +36714,11 @@ I_PRMRY_DATAMOVER: entity work.design_1_axi_dma_0_0_axi_datamover
       D(24) => s_axis_s2mm_cmd_tdata_split(33),
       D(23) => s_axis_s2mm_cmd_tdata_split(26),
       D(22 downto 0) => s_axis_s2mm_cmd_tdata_split(22 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]\(22 downto 0) => p_1_in(22 downto 0),
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]\ => I_PRMRY_DATAMOVER_n_37,
-      \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]\ => I_PRMRY_DATAMOVER_n_9,
+      Q(0) => m_axis_s2mm_sts_tdata_int(34),
       m_axi_s2mm_aclk => m_axi_s2mm_aclk,
       m_axi_s2mm_awaddr(31 downto 0) => m_axi_s2mm_awaddr(31 downto 0),
       m_axi_s2mm_awburst(0) => \^m_axi_s2mm_awburst\(0),
-      m_axi_s2mm_awlen(4 downto 0) => \^m_axi_s2mm_awlen\(4 downto 0),
+      m_axi_s2mm_awlen(5 downto 0) => \^m_axi_s2mm_awlen\(5 downto 0),
       m_axi_s2mm_awready => m_axi_s2mm_awready,
       m_axi_s2mm_awsize(0) => \^m_axi_s2mm_awsize\(1),
       m_axi_s2mm_awvalid => m_axi_s2mm_awvalid,
@@ -36606,9 +36746,32 @@ I_PRMRY_DATAMOVER: entity work.design_1_axi_dma_0_0_axi_datamover
       s_axis_s2mm_tlast => s_axis_s2mm_tlast,
       s_axis_s2mm_tready => \^s_axis_s2mm_tready\,
       s_axis_s2mm_tvalid => s_axis_s2mm_tvalid,
-      sig_s_h_halt_reg => sig_s_h_halt_reg,
+      sig_rst2all_stop_request => \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request\,
       sig_s_h_halt_reg_reg => I_RST_MODULE_n_10,
-      smpl_dma_overflow => \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow\
+      sts_received_i_reg => I_PRMRY_DATAMOVER_n_9,
+      sts_received_i_reg_0(22) => I_PRMRY_DATAMOVER_n_14,
+      sts_received_i_reg_0(21) => I_PRMRY_DATAMOVER_n_15,
+      sts_received_i_reg_0(20) => I_PRMRY_DATAMOVER_n_16,
+      sts_received_i_reg_0(19) => I_PRMRY_DATAMOVER_n_17,
+      sts_received_i_reg_0(18) => I_PRMRY_DATAMOVER_n_18,
+      sts_received_i_reg_0(17) => I_PRMRY_DATAMOVER_n_19,
+      sts_received_i_reg_0(16) => I_PRMRY_DATAMOVER_n_20,
+      sts_received_i_reg_0(15) => I_PRMRY_DATAMOVER_n_21,
+      sts_received_i_reg_0(14) => I_PRMRY_DATAMOVER_n_22,
+      sts_received_i_reg_0(13) => I_PRMRY_DATAMOVER_n_23,
+      sts_received_i_reg_0(12) => I_PRMRY_DATAMOVER_n_24,
+      sts_received_i_reg_0(11) => I_PRMRY_DATAMOVER_n_25,
+      sts_received_i_reg_0(10) => I_PRMRY_DATAMOVER_n_26,
+      sts_received_i_reg_0(9) => I_PRMRY_DATAMOVER_n_27,
+      sts_received_i_reg_0(8) => I_PRMRY_DATAMOVER_n_28,
+      sts_received_i_reg_0(7) => I_PRMRY_DATAMOVER_n_29,
+      sts_received_i_reg_0(6) => I_PRMRY_DATAMOVER_n_30,
+      sts_received_i_reg_0(5) => I_PRMRY_DATAMOVER_n_31,
+      sts_received_i_reg_0(4) => I_PRMRY_DATAMOVER_n_32,
+      sts_received_i_reg_0(3) => I_PRMRY_DATAMOVER_n_33,
+      sts_received_i_reg_0(2) => I_PRMRY_DATAMOVER_n_34,
+      sts_received_i_reg_0(1) => I_PRMRY_DATAMOVER_n_35,
+      sts_received_i_reg_0(0) => I_PRMRY_DATAMOVER_n_36
     );
 I_RST_MODULE: entity work.design_1_axi_dma_0_0_axi_dma_rst_module
      port map (
@@ -36625,7 +36788,7 @@ I_RST_MODULE: entity work.design_1_axi_dma_0_0_axi_dma_rst_module
       s2mm_stop => s2mm_stop,
       s2mm_sts_reset_out_n => s2mm_sts_reset_out_n,
       s_axi_lite_aclk => s_axi_lite_aclk,
-      sig_s_h_halt_reg => sig_s_h_halt_reg,
+      sig_rst2all_stop_request => \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request\,
       soft_reset => soft_reset,
       soft_reset_clr => soft_reset_clr,
       soft_reset_d1 => \GEN_RESET_FOR_S2MM.RESET_I/soft_reset_d1\,
@@ -36698,7 +36861,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   signal \<const1>\ : STD_LOGIC;
   signal \^axi_dma_tstvec\ : STD_LOGIC_VECTOR ( 5 downto 2 );
   signal \^m_axi_s2mm_awburst\ : STD_LOGIC_VECTOR ( 0 to 0 );
-  signal \^m_axi_s2mm_awlen\ : STD_LOGIC_VECTOR ( 4 downto 0 );
+  signal \^m_axi_s2mm_awlen\ : STD_LOGIC_VECTOR ( 5 downto 0 );
   signal \^m_axi_s2mm_awsize\ : STD_LOGIC_VECTOR ( 1 to 1 );
   signal NLW_U0_m_axi_mm2s_arvalid_UNCONNECTED : STD_LOGIC;
   signal NLW_U0_m_axi_mm2s_rready_UNCONNECTED : STD_LOGIC;
@@ -36727,7 +36890,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   signal NLW_U0_m_axi_mm2s_aruser_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
   signal NLW_U0_m_axi_s2mm_awburst_UNCONNECTED : STD_LOGIC_VECTOR ( 1 to 1 );
   signal NLW_U0_m_axi_s2mm_awcache_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
-  signal NLW_U0_m_axi_s2mm_awlen_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 5 );
+  signal NLW_U0_m_axi_s2mm_awlen_UNCONNECTED : STD_LOGIC_VECTOR ( 7 downto 6 );
   signal NLW_U0_m_axi_s2mm_awprot_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal NLW_U0_m_axi_s2mm_awsize_UNCONNECTED : STD_LOGIC_VECTOR ( 2 downto 0 );
   signal NLW_U0_m_axi_s2mm_awuser_UNCONNECTED : STD_LOGIC_VECTOR ( 3 downto 0 );
@@ -36807,7 +36970,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   attribute C_PRMRY_IS_ACLK_ASYNC : integer;
   attribute C_PRMRY_IS_ACLK_ASYNC of U0 : label is 0;
   attribute C_S2MM_BURST_SIZE : integer;
-  attribute C_S2MM_BURST_SIZE of U0 : label is 16;
+  attribute C_S2MM_BURST_SIZE of U0 : label is 32;
   attribute C_SG_INCLUDE_STSCNTRL_STRM : integer;
   attribute C_SG_INCLUDE_STSCNTRL_STRM of U0 : label is 0;
   attribute C_SG_LENGTH_WIDTH : integer;
@@ -36831,7 +36994,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   attribute x_interface_parameter of axi_resetn : signal is "XIL_INTERFACENAME AXI_RESETN, POLARITY ACTIVE_LOW, INSERT_VIP 0";
   attribute x_interface_info of m_axi_s2mm_aclk : signal is "xilinx.com:signal:clock:1.0 M_AXI_S2MM_CLK CLK";
   attribute x_interface_mode of m_axi_s2mm_aclk : signal is "slave M_AXI_S2MM_CLK";
-  attribute x_interface_parameter of m_axi_s2mm_aclk : signal is "XIL_INTERFACENAME M_AXI_S2MM_CLK, ASSOCIATED_BUSIF M_AXI_S2MM:S_AXIS_S2MM:S_AXIS_STS, ASSOCIATED_RESET s2mm_prmry_reset_out_n:s2mm_sts_reset_out_n, FREQ_HZ 149998505, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
+  attribute x_interface_parameter of m_axi_s2mm_aclk : signal is "XIL_INTERFACENAME M_AXI_S2MM_CLK, ASSOCIATED_BUSIF M_AXI_S2MM:S_AXIS_S2MM:S_AXIS_STS, ASSOCIATED_RESET s2mm_prmry_reset_out_n:s2mm_sts_reset_out_n, FREQ_HZ 99999985, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
   attribute x_interface_info of m_axi_s2mm_awready : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWREADY";
   attribute x_interface_info of m_axi_s2mm_awvalid : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWVALID";
   attribute x_interface_info of m_axi_s2mm_bready : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM BREADY";
@@ -36847,13 +37010,13 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   attribute x_interface_parameter of s2mm_prmry_reset_out_n : signal is "XIL_INTERFACENAME S2MM_PRMRY_RESET_OUT_N, POLARITY ACTIVE_LOW, INSERT_VIP 0";
   attribute x_interface_info of s_axi_lite_aclk : signal is "xilinx.com:signal:clock:1.0 S_AXI_LITE_ACLK CLK";
   attribute x_interface_mode of s_axi_lite_aclk : signal is "slave S_AXI_LITE_ACLK";
-  attribute x_interface_parameter of s_axi_lite_aclk : signal is "XIL_INTERFACENAME S_AXI_LITE_ACLK, ASSOCIATED_BUSIF S_AXI_LITE:M_AXI, ASSOCIATED_RESET axi_resetn, FREQ_HZ 149998505, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
+  attribute x_interface_parameter of s_axi_lite_aclk : signal is "XIL_INTERFACENAME S_AXI_LITE_ACLK, ASSOCIATED_BUSIF S_AXI_LITE:M_AXI, ASSOCIATED_RESET axi_resetn, FREQ_HZ 99999985, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, INSERT_VIP 0";
   attribute x_interface_info of s_axi_lite_arready : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE ARREADY";
   attribute x_interface_info of s_axi_lite_arvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE ARVALID";
   attribute x_interface_info of s_axi_lite_awready : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE AWREADY";
   attribute x_interface_info of s_axi_lite_awvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE AWVALID";
   attribute x_interface_mode of s_axi_lite_awvalid : signal is "slave S_AXI_LITE";
-  attribute x_interface_parameter of s_axi_lite_awvalid : signal is "XIL_INTERFACENAME S_AXI_LITE, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 149998505, ID_WIDTH 0, ADDR_WIDTH 10, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 0, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  attribute x_interface_parameter of s_axi_lite_awvalid : signal is "XIL_INTERFACENAME S_AXI_LITE, DATA_WIDTH 32, PROTOCOL AXI4LITE, FREQ_HZ 99999985, ID_WIDTH 0, ADDR_WIDTH 10, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE READ_WRITE, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 0, HAS_CACHE 0, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 0, HAS_BRESP 1, HAS_RRESP 1, SUPPORTS_NARROW_BURST 0, NUM_READ_OUTSTANDING 8, NUM_WRITE_OUTSTANDING 8, MAX_BURST_LENGTH 1, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute x_interface_info of s_axi_lite_bready : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE BREADY";
   attribute x_interface_info of s_axi_lite_bvalid : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE BVALID";
   attribute x_interface_info of s_axi_lite_rready : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE RREADY";
@@ -36865,7 +37028,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   attribute x_interface_info of s_axis_s2mm_tvalid : signal is "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TVALID";
   attribute x_interface_info of m_axi_s2mm_awaddr : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWADDR";
   attribute x_interface_mode of m_axi_s2mm_awaddr : signal is "master M_AXI_S2MM";
-  attribute x_interface_parameter of m_axi_s2mm_awaddr : signal is "XIL_INTERFACENAME M_AXI_S2MM, SUPPORTS_NARROW_BURST 0, NUM_WRITE_OUTSTANDING 16, DATA_WIDTH 32, PROTOCOL AXI4, FREQ_HZ 149998505, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, NUM_READ_OUTSTANDING 2, MAX_BURST_LENGTH 16, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
+  attribute x_interface_parameter of m_axi_s2mm_awaddr : signal is "XIL_INTERFACENAME M_AXI_S2MM, SUPPORTS_NARROW_BURST 0, NUM_WRITE_OUTSTANDING 16, DATA_WIDTH 32, PROTOCOL AXI4, FREQ_HZ 99999985, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, NUM_READ_OUTSTANDING 2, MAX_BURST_LENGTH 32, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0";
   attribute x_interface_info of m_axi_s2mm_awburst : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWBURST";
   attribute x_interface_info of m_axi_s2mm_awcache : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWCACHE";
   attribute x_interface_info of m_axi_s2mm_awlen : signal is "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWLEN";
@@ -36882,7 +37045,7 @@ architecture STRUCTURE of design_1_axi_dma_0_0 is
   attribute x_interface_info of s_axi_lite_wdata : signal is "xilinx.com:interface:aximm:1.0 S_AXI_LITE WDATA";
   attribute x_interface_info of s_axis_s2mm_tdata : signal is "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TDATA";
   attribute x_interface_mode of s_axis_s2mm_tdata : signal is "slave S_AXIS_S2MM";
-  attribute x_interface_parameter of s_axis_s2mm_tdata : signal is "XIL_INTERFACENAME S_AXIS_S2MM, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 149998505, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
+  attribute x_interface_parameter of s_axis_s2mm_tdata : signal is "XIL_INTERFACENAME S_AXIS_S2MM, TDATA_NUM_BYTES 4, TDEST_WIDTH 0, TID_WIDTH 0, TUSER_WIDTH 0, HAS_TREADY 1, HAS_TSTRB 0, HAS_TKEEP 1, HAS_TLAST 1, FREQ_HZ 99999985, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, LAYERED_METADATA undef, INSERT_VIP 0";
   attribute x_interface_info of s_axis_s2mm_tkeep : signal is "xilinx.com:interface:axis:1.0 S_AXIS_S2MM TKEEP";
 begin
   axi_dma_tstvec(31) <= \<const0>\;
@@ -36924,8 +37087,7 @@ begin
   m_axi_s2mm_awcache(0) <= \<const1>\;
   m_axi_s2mm_awlen(7) <= \<const0>\;
   m_axi_s2mm_awlen(6) <= \<const0>\;
-  m_axi_s2mm_awlen(5) <= \<const0>\;
-  m_axi_s2mm_awlen(4 downto 0) <= \^m_axi_s2mm_awlen\(4 downto 0);
+  m_axi_s2mm_awlen(5 downto 0) <= \^m_axi_s2mm_awlen\(5 downto 0);
   m_axi_s2mm_awprot(2) <= \<const0>\;
   m_axi_s2mm_awprot(1) <= \<const0>\;
   m_axi_s2mm_awprot(0) <= \<const0>\;
@@ -36968,8 +37130,8 @@ U0: entity work.design_1_axi_dma_0_0_axi_dma
       m_axi_s2mm_awburst(1) => NLW_U0_m_axi_s2mm_awburst_UNCONNECTED(1),
       m_axi_s2mm_awburst(0) => \^m_axi_s2mm_awburst\(0),
       m_axi_s2mm_awcache(3 downto 0) => NLW_U0_m_axi_s2mm_awcache_UNCONNECTED(3 downto 0),
-      m_axi_s2mm_awlen(7 downto 5) => NLW_U0_m_axi_s2mm_awlen_UNCONNECTED(7 downto 5),
-      m_axi_s2mm_awlen(4 downto 0) => \^m_axi_s2mm_awlen\(4 downto 0),
+      m_axi_s2mm_awlen(7 downto 6) => NLW_U0_m_axi_s2mm_awlen_UNCONNECTED(7 downto 6),
+      m_axi_s2mm_awlen(5 downto 0) => \^m_axi_s2mm_awlen\(5 downto 0),
       m_axi_s2mm_awprot(2 downto 0) => NLW_U0_m_axi_s2mm_awprot_UNCONNECTED(2 downto 0),
       m_axi_s2mm_awready => m_axi_s2mm_awready,
       m_axi_s2mm_awsize(2) => NLW_U0_m_axi_s2mm_awsize_UNCONNECTED(2),

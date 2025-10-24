@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-// Date        : Wed Oct 15 19:29:11 2025
+// Date        : Thu Oct 23 19:41:49 2025
 // Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_axi_dma_0_0/design_1_axi_dma_0_0_sim_netlist.v
@@ -78,7 +78,7 @@ module design_1_axi_dma_0_0
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI_LITE RREADY" *) input s_axi_lite_rready;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI_LITE RDATA" *) output [31:0]s_axi_lite_rdata;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 S_AXI_LITE RRESP" *) output [1:0]s_axi_lite_rresp;
-  (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWADDR" *) (* x_interface_mode = "master M_AXI_S2MM" *) (* x_interface_parameter = "XIL_INTERFACENAME M_AXI_S2MM, SUPPORTS_NARROW_BURST 0, NUM_WRITE_OUTSTANDING 16, DATA_WIDTH 32, PROTOCOL AXI4, FREQ_HZ 149998505, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, NUM_READ_OUTSTANDING 2, MAX_BURST_LENGTH 16, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) output [31:0]m_axi_s2mm_awaddr;
+  (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWADDR" *) (* x_interface_mode = "master M_AXI_S2MM" *) (* x_interface_parameter = "XIL_INTERFACENAME M_AXI_S2MM, SUPPORTS_NARROW_BURST 0, NUM_WRITE_OUTSTANDING 16, DATA_WIDTH 32, PROTOCOL AXI4, FREQ_HZ 149998505, ID_WIDTH 0, ADDR_WIDTH 32, AWUSER_WIDTH 0, ARUSER_WIDTH 0, WUSER_WIDTH 0, RUSER_WIDTH 0, BUSER_WIDTH 0, READ_WRITE_MODE WRITE_ONLY, HAS_BURST 0, HAS_LOCK 0, HAS_PROT 1, HAS_CACHE 1, HAS_QOS 0, HAS_REGION 0, HAS_WSTRB 1, HAS_BRESP 1, HAS_RRESP 0, NUM_READ_OUTSTANDING 2, MAX_BURST_LENGTH 32, PHASE 0.0, CLK_DOMAIN design_1_zynq_ultra_ps_e_0_0_pl_clk0, NUM_READ_THREADS 1, NUM_WRITE_THREADS 1, RUSER_BITS_PER_BYTE 0, WUSER_BITS_PER_BYTE 0, INSERT_VIP 0" *) output [31:0]m_axi_s2mm_awaddr;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWLEN" *) output [7:0]m_axi_s2mm_awlen;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWSIZE" *) output [2:0]m_axi_s2mm_awsize;
   (* x_interface_info = "xilinx.com:interface:aximm:1.0 M_AXI_S2MM AWBURST" *) output [1:0]m_axi_s2mm_awburst;
@@ -110,7 +110,7 @@ module design_1_axi_dma_0_0
   wire m_axi_s2mm_aclk;
   wire [31:0]m_axi_s2mm_awaddr;
   wire [0:0]\^m_axi_s2mm_awburst ;
-  wire [4:0]\^m_axi_s2mm_awlen ;
+  wire [5:0]\^m_axi_s2mm_awlen ;
   wire m_axi_s2mm_awready;
   wire [1:1]\^m_axi_s2mm_awsize ;
   wire m_axi_s2mm_awvalid;
@@ -171,7 +171,7 @@ module design_1_axi_dma_0_0
   wire [3:0]NLW_U0_m_axi_mm2s_aruser_UNCONNECTED;
   wire [1:1]NLW_U0_m_axi_s2mm_awburst_UNCONNECTED;
   wire [3:0]NLW_U0_m_axi_s2mm_awcache_UNCONNECTED;
-  wire [7:5]NLW_U0_m_axi_s2mm_awlen_UNCONNECTED;
+  wire [7:6]NLW_U0_m_axi_s2mm_awlen_UNCONNECTED;
   wire [2:0]NLW_U0_m_axi_s2mm_awprot_UNCONNECTED;
   wire [2:0]NLW_U0_m_axi_s2mm_awsize_UNCONNECTED;
   wire [3:0]NLW_U0_m_axi_s2mm_awuser_UNCONNECTED;
@@ -240,8 +240,7 @@ module design_1_axi_dma_0_0
   assign m_axi_s2mm_awcache[0] = \<const1> ;
   assign m_axi_s2mm_awlen[7] = \<const0> ;
   assign m_axi_s2mm_awlen[6] = \<const0> ;
-  assign m_axi_s2mm_awlen[5] = \<const0> ;
-  assign m_axi_s2mm_awlen[4:0] = \^m_axi_s2mm_awlen [4:0];
+  assign m_axi_s2mm_awlen[5:0] = \^m_axi_s2mm_awlen [5:0];
   assign m_axi_s2mm_awprot[2] = \<const0> ;
   assign m_axi_s2mm_awprot[1] = \<const0> ;
   assign m_axi_s2mm_awprot[0] = \<const0> ;
@@ -279,7 +278,7 @@ module design_1_axi_dma_0_0
   (* C_NUM_MM2S_CHANNELS = "1" *) 
   (* C_NUM_S2MM_CHANNELS = "1" *) 
   (* C_PRMRY_IS_ACLK_ASYNC = "0" *) 
-  (* C_S2MM_BURST_SIZE = "16" *) 
+  (* C_S2MM_BURST_SIZE = "32" *) 
   (* C_SG_INCLUDE_STSCNTRL_STRM = "0" *) 
   (* C_SG_LENGTH_WIDTH = "23" *) 
   (* C_SG_USE_STSAPP_LENGTH = "0" *) 
@@ -310,7 +309,7 @@ module design_1_axi_dma_0_0
         .m_axi_s2mm_awaddr(m_axi_s2mm_awaddr),
         .m_axi_s2mm_awburst({NLW_U0_m_axi_s2mm_awburst_UNCONNECTED[1],\^m_axi_s2mm_awburst }),
         .m_axi_s2mm_awcache(NLW_U0_m_axi_s2mm_awcache_UNCONNECTED[3:0]),
-        .m_axi_s2mm_awlen({NLW_U0_m_axi_s2mm_awlen_UNCONNECTED[7:5],\^m_axi_s2mm_awlen }),
+        .m_axi_s2mm_awlen({NLW_U0_m_axi_s2mm_awlen_UNCONNECTED[7:6],\^m_axi_s2mm_awlen }),
         .m_axi_s2mm_awprot(NLW_U0_m_axi_s2mm_awprot_UNCONNECTED[2:0]),
         .m_axi_s2mm_awready(m_axi_s2mm_awready),
         .m_axi_s2mm_awsize({NLW_U0_m_axi_s2mm_awsize_UNCONNECTED[2],\^m_axi_s2mm_awsize ,NLW_U0_m_axi_s2mm_awsize_UNCONNECTED[0]}),
@@ -412,90 +411,86 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover" *) 
 module design_1_axi_dma_0_0_axi_datamover
    (s_axis_s2mm_tready,
-    m_axi_s2mm_wvalid,
-    sig_s_h_halt_reg,
     m_axi_s2mm_awsize,
     m_axi_s2mm_awburst,
     m_axi_s2mm_awvalid,
+    m_axi_s2mm_wvalid,
     m_axi_s2mm_wlast,
+    sig_rst2all_stop_request,
     s_axis_s2mm_cmd_tready,
     m_axis_s2mm_sts_tvalid_int,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ,
+    sts_received_i_reg,
+    Q,
     s2mm_decerr_i,
     s2mm_slverr_i,
     s2mm_interr_i,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ,
+    sts_received_i_reg_0,
     m_axi_s2mm_bready,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ,
-    s2mm_halt_cmplt,
     m_axi_s2mm_awaddr,
     m_axi_s2mm_awlen,
     m_axi_s2mm_wdata,
     m_axi_s2mm_wstrb,
+    s2mm_halt_cmplt,
     m_axi_s2mm_aclk,
     out,
     sig_s_h_halt_reg_reg,
     s_axi_lite_aclk,
     s2mm_sts_received,
-    m_axis_s2mm_sts_tready,
     s_axis_s2mm_cmd_tvalid_split,
+    m_axis_s2mm_sts_tready,
     m_axi_s2mm_bvalid,
     s_axis_s2mm_tlast,
     s_axis_s2mm_tkeep,
     m_axi_s2mm_wready,
     s_axis_s2mm_tvalid,
-    m_axi_s2mm_awready,
     s_axis_s2mm_tdata,
-    smpl_dma_overflow,
+    m_axi_s2mm_awready,
     m_axi_s2mm_bresp,
     D);
   output s_axis_s2mm_tready;
-  output m_axi_s2mm_wvalid;
-  output sig_s_h_halt_reg;
   output [0:0]m_axi_s2mm_awsize;
   output [0:0]m_axi_s2mm_awburst;
   output m_axi_s2mm_awvalid;
+  output m_axi_s2mm_wvalid;
   output m_axi_s2mm_wlast;
+  output sig_rst2all_stop_request;
   output s_axis_s2mm_cmd_tready;
   output m_axis_s2mm_sts_tvalid_int;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
+  output sts_received_i_reg;
+  output [0:0]Q;
   output s2mm_decerr_i;
   output s2mm_slverr_i;
   output s2mm_interr_i;
-  output [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
+  output [22:0]sts_received_i_reg_0;
   output m_axi_s2mm_bready;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
-  output s2mm_halt_cmplt;
   output [31:0]m_axi_s2mm_awaddr;
-  output [4:0]m_axi_s2mm_awlen;
+  output [5:0]m_axi_s2mm_awlen;
   output [31:0]m_axi_s2mm_wdata;
   output [3:0]m_axi_s2mm_wstrb;
+  output s2mm_halt_cmplt;
   input m_axi_s2mm_aclk;
   input out;
   input sig_s_h_halt_reg_reg;
   input s_axi_lite_aclk;
   input s2mm_sts_received;
-  input m_axis_s2mm_sts_tready;
   input s_axis_s2mm_cmd_tvalid_split;
+  input m_axis_s2mm_sts_tready;
   input m_axi_s2mm_bvalid;
   input s_axis_s2mm_tlast;
   input [3:0]s_axis_s2mm_tkeep;
   input m_axi_s2mm_wready;
   input s_axis_s2mm_tvalid;
-  input m_axi_s2mm_awready;
   input [31:0]s_axis_s2mm_tdata;
-  input smpl_dma_overflow;
+  input m_axi_s2mm_awready;
   input [1:0]m_axi_s2mm_bresp;
   input [56:0]D;
 
   wire [56:0]D;
-  wire [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
+  wire [0:0]Q;
   wire m_axi_s2mm_aclk;
   wire [31:0]m_axi_s2mm_awaddr;
   wire [0:0]m_axi_s2mm_awburst;
-  wire [4:0]m_axi_s2mm_awlen;
+  wire [5:0]m_axi_s2mm_awlen;
   wire m_axi_s2mm_awready;
   wire [0:0]m_axi_s2mm_awsize;
   wire m_axi_s2mm_awvalid;
@@ -523,15 +518,14 @@ module design_1_axi_dma_0_0_axi_datamover
   wire s_axis_s2mm_tlast;
   wire s_axis_s2mm_tready;
   wire s_axis_s2mm_tvalid;
-  wire sig_s_h_halt_reg;
+  wire sig_rst2all_stop_request;
   wire sig_s_h_halt_reg_reg;
-  wire smpl_dma_overflow;
+  wire sts_received_i_reg;
+  wire [22:0]sts_received_i_reg_0;
 
   design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER 
        (.D(D),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ),
+        .Q(Q),
         .\USE_SINGLE_REG.sig_regfifo_empty_reg_reg (s_axis_s2mm_cmd_tready),
         .\USE_SINGLE_REG.sig_regfifo_full_reg_reg (m_axis_s2mm_sts_tvalid_int),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
@@ -562,9 +556,10 @@ module design_1_axi_dma_0_0_axi_datamover
         .s_axis_s2mm_tlast(s_axis_s2mm_tlast),
         .s_axis_s2mm_tready(s_axis_s2mm_tready),
         .s_axis_s2mm_tvalid(s_axis_s2mm_tvalid),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
+        .sig_rst2all_stop_request(sig_rst2all_stop_request),
         .sig_s_h_halt_reg_reg(sig_s_h_halt_reg_reg),
-        .smpl_dma_overflow(smpl_dma_overflow));
+        .sts_received_i_reg(sts_received_i_reg),
+        .sts_received_i_reg_0(sts_received_i_reg_0));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_addr_cntl" *) 
@@ -576,16 +571,17 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
     m_axi_s2mm_awsize,
     m_axi_s2mm_awburst,
     m_axi_s2mm_awvalid,
-    sig_init_done,
+    sig_init_reg2,
+    \USE_SRL_FIFO.sig_wr_fifo ,
     sig_inhibit_rdy_n,
     m_axi_s2mm_awaddr,
     m_axi_s2mm_awlen,
     SR,
     m_axi_s2mm_aclk,
-    sig_init_done_reg,
-    sig_data2addr_stop_req,
-    sig_mstr2addr_cmd_valid,
+    sig_init_reg,
     sig_mmap_rst_reg_n,
+    sig_halt_reg,
+    sig_mstr2addr_cmd_valid,
     m_axi_s2mm_awready,
     in);
   output out;
@@ -595,39 +591,41 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
   output [0:0]m_axi_s2mm_awsize;
   output [0:0]m_axi_s2mm_awburst;
   output m_axi_s2mm_awvalid;
-  output sig_init_done;
+  output sig_init_reg2;
+  output \USE_SRL_FIFO.sig_wr_fifo ;
   output sig_inhibit_rdy_n;
   output [31:0]m_axi_s2mm_awaddr;
-  output [4:0]m_axi_s2mm_awlen;
+  output [5:0]m_axi_s2mm_awlen;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
-  input sig_init_done_reg;
-  input sig_data2addr_stop_req;
-  input sig_mstr2addr_cmd_valid;
+  input sig_init_reg;
   input sig_mmap_rst_reg_n;
+  input sig_halt_reg;
+  input sig_mstr2addr_cmd_valid;
   input m_axi_s2mm_awready;
-  input [38:0]in;
+  input [39:0]in;
 
   wire FIFO_Full_reg;
-  wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4 ;
   wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ;
   wire [0:0]SR;
-  wire [38:0]in;
+  wire \USE_SRL_FIFO.sig_wr_fifo ;
+  wire [39:0]in;
   wire m_axi_s2mm_aclk;
   wire [31:0]m_axi_s2mm_awaddr;
   wire [0:0]m_axi_s2mm_awburst;
-  wire [4:0]m_axi_s2mm_awlen;
+  wire [5:0]m_axi_s2mm_awlen;
   wire m_axi_s2mm_awready;
   wire [0:0]m_axi_s2mm_awsize;
   wire m_axi_s2mm_awvalid;
+  wire p_0_in;
   wire sig_addr2wsc_calc_error;
   wire sig_addr_reg_empty;
   wire sig_addr_reg_full;
   wire [50:4]sig_aq_fifo_data_out;
-  wire sig_data2addr_stop_req;
+  wire sig_halt_reg;
   wire sig_inhibit_rdy_n;
-  wire sig_init_done;
-  wire sig_init_done_reg;
+  wire sig_init_reg;
+  wire sig_init_reg2;
   wire sig_mmap_rst_reg_n;
   wire sig_mstr2addr_cmd_valid;
   wire sig_next_addr_reg0;
@@ -640,18 +638,19 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
        (.FIFO_Full_reg(FIFO_Full_reg),
         .FIFO_Full_reg_0(sig_addr_reg_empty),
         .SR(SR),
-        .\addr_i_reg[2] (\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4 ),
+        .\addr_i_reg[2] (\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ),
         .in(in),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
-        .out({sig_aq_fifo_data_out[50],sig_aq_fifo_data_out[47],sig_aq_fifo_data_out[45],sig_aq_fifo_data_out[40:4]}),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
+        .out({sig_aq_fifo_data_out[50],sig_aq_fifo_data_out[47],sig_aq_fifo_data_out[45],sig_aq_fifo_data_out[41:4]}),
+        .p_0_in(p_0_in),
+        .sel(\USE_SRL_FIFO.sig_wr_fifo ),
+        .sig_halt_reg(sig_halt_reg),
         .sig_inhibit_rdy_n_reg_0(sig_inhibit_rdy_n),
-        .sig_init_done(sig_init_done),
-        .sig_init_done_reg_0(sig_init_done_reg),
+        .sig_init_reg(sig_init_reg),
+        .sig_init_reg2(sig_init_reg2),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_mstr2addr_cmd_valid(sig_mstr2addr_cmd_valid),
-        .sig_push_addr_reg1_out(sig_push_addr_reg1_out),
-        .sig_xfer_calc_err_reg_reg(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ));
+        .sig_push_addr_reg1_out(sig_push_addr_reg1_out));
   FDSE #(
     .INIT(1'b0)) 
     sig_addr_reg_empty_reg
@@ -673,7 +672,7 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
     sig_addr_valid_reg_reg
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_addr_reg1_out),
-        .D(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ),
+        .D(p_0_in),
         .Q(m_axi_s2mm_awvalid),
         .R(sig_next_addr_reg0));
   FDRE #(
@@ -998,6 +997,14 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
         .R(sig_next_addr_reg0));
   FDRE #(
     .INIT(1'b0)) 
+    \sig_next_len_reg_reg[5] 
+       (.C(m_axi_s2mm_aclk),
+        .CE(sig_push_addr_reg1_out),
+        .D(sig_aq_fifo_data_out[41]),
+        .Q(m_axi_s2mm_awlen[5]),
+        .R(sig_next_addr_reg0));
+  FDRE #(
+    .INIT(1'b0)) 
     \sig_next_size_reg_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_addr_reg1_out),
@@ -1011,7 +1018,7 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
     sig_posted_to_axi_2_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4 ),
+        .D(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ),
         .Q(sig_posted_to_axi_2),
         .R(1'b0));
   (* KEEP = "yes" *) 
@@ -1021,7 +1028,7 @@ module design_1_axi_dma_0_0_axi_datamover_addr_cntl
     sig_posted_to_axi_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_4 ),
+        .D(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO_n_5 ),
         .Q(sig_posted_to_axi),
         .R(1'b0));
 endmodule
@@ -1032,60 +1039,58 @@ module design_1_axi_dma_0_0_axi_datamover_cmd_status
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ,
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg ,
     sig_stat2wsc_status_ready,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ,
+    sts_received_i_reg,
     s2mm_decerr_i,
     s2mm_slverr_i,
     s2mm_interr_i,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ,
+    sts_received_i_reg_0,
     sig_calc_error_reg_reg,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ,
     Q,
+    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ,
     SR,
     m_axi_s2mm_aclk,
     s2mm_sts_received,
     sig_cmd_stat_rst_int_reg_n,
-    sig_wsc2stat_status_valid,
-    m_axis_s2mm_sts_tready,
     s_axis_s2mm_cmd_tvalid_split,
     sig_psm_halt,
     sig_input_reg_empty,
+    sig_wsc2stat_status_valid,
+    m_axis_s2mm_sts_tready,
     sig_calc_error_reg_reg_0,
     sig_calc_error_reg_reg_1,
     sig_calc_error_reg_reg_2,
     sig_calc_error_reg_reg_3,
     sig_calc_error_reg_reg_4,
     sig_calc2dm_calc_err,
-    smpl_dma_overflow,
     D,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 );
   output sig_cmd2mstr_cmd_valid;
   output \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ;
   output \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
   output sig_stat2wsc_status_ready;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
+  output sts_received_i_reg;
   output s2mm_decerr_i;
   output s2mm_slverr_i;
   output s2mm_interr_i;
-  output [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
+  output [22:0]sts_received_i_reg_0;
   output sig_calc_error_reg_reg;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
   output [56:0]Q;
+  output [0:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
   input s2mm_sts_received;
   input sig_cmd_stat_rst_int_reg_n;
-  input sig_wsc2stat_status_valid;
-  input m_axis_s2mm_sts_tready;
   input s_axis_s2mm_cmd_tvalid_split;
   input sig_psm_halt;
   input sig_input_reg_empty;
+  input sig_wsc2stat_status_valid;
+  input m_axis_s2mm_sts_tready;
   input sig_calc_error_reg_reg_0;
   input sig_calc_error_reg_reg_1;
   input sig_calc_error_reg_reg_2;
   input sig_calc_error_reg_reg_3;
   input sig_calc_error_reg_reg_4;
   input sig_calc2dm_calc_err;
-  input smpl_dma_overflow;
   input [56:0]D;
   input [27:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
 
@@ -1093,10 +1098,8 @@ module design_1_axi_dma_0_0_axi_datamover_cmd_status
   wire I_CMD_FIFO_n_2;
   wire [56:0]Q;
   wire [0:0]SR;
-  wire [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
+  wire [0:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
   wire [27:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ;
   wire \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
   wire m_axi_s2mm_aclk;
@@ -1120,14 +1123,13 @@ module design_1_axi_dma_0_0_axi_datamover_cmd_status
   wire sig_psm_halt;
   wire sig_stat2wsc_status_ready;
   wire sig_wsc2stat_status_valid;
-  wire smpl_dma_overflow;
+  wire sts_received_i_reg;
+  wire [22:0]sts_received_i_reg_0;
 
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0 \GEN_INCLUDE_STATUS_FIFO.I_STS_FIFO 
        (.SR(SR),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ),
         .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ),
         .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1 (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0 (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ),
         .\USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 (sig_stat2wsc_status_ready),
         .\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 (\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
@@ -1140,7 +1142,8 @@ module design_1_axi_dma_0_0_axi_datamover_cmd_status
         .sig_init_done(sig_init_done),
         .sig_init_done_reg_0(I_CMD_FIFO_n_2),
         .sig_wsc2stat_status_valid(sig_wsc2stat_status_valid),
-        .smpl_dma_overflow(smpl_dma_overflow));
+        .sts_received_i_reg(sts_received_i_reg),
+        .sts_received_i_reg_0(sts_received_i_reg_0));
   design_1_axi_dma_0_0_axi_datamover_fifo I_CMD_FIFO
        (.D(D),
         .Q(Q),
@@ -1212,7 +1215,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo
   wire \USE_SINGLE_REG.sig_push_regfifo ;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_i_1_n_0 ;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ;
-  wire \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ;
+  wire \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ;
   wire m_axi_s2mm_aclk;
   wire s_axis_s2mm_cmd_tvalid_split;
   wire sig_calc2dm_calc_err;
@@ -1713,20 +1716,20 @@ module design_1_axi_dma_0_0_axi_datamover_fifo
         .R(SR));
   LUT6 #(
     .INIT(64'hAA800080AA80AA80)) 
-    \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0 
+    \USE_SINGLE_REG.sig_regfifo_full_reg_i_1 
        (.I0(sig_cmd_stat_rst_int_reg_n),
         .I1(s_axis_s2mm_cmd_tvalid_split),
         .I2(\USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ),
         .I3(sig_cmd2mstr_cmd_valid),
         .I4(sig_psm_halt),
         .I5(sig_input_reg_empty),
-        .O(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ));
+        .O(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ),
+        .D(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ),
         .Q(sig_cmd2mstr_cmd_valid),
         .R(1'b0));
   LUT6 #(
@@ -1739,7 +1742,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo
         .I4(sig_calc_error_reg_reg_4),
         .I5(sig_calc2dm_calc_err),
         .O(sig_calc_error_reg_reg));
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT4 #(
     .INIT(16'h2000)) 
     sig_init_done_i_1__5
@@ -1748,7 +1751,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo
         .I2(\GEN_INCLUDE_STATUS_FIFO.I_STS_FIFO/sig_init_reg ),
         .I3(\GEN_INCLUDE_STATUS_FIFO.I_STS_FIFO/sig_init_reg2 ),
         .O(sig_init_done_i_1__5_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT4 #(
     .INIT(16'h2000)) 
     sig_init_done_i_1__6
@@ -1788,11 +1791,11 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
    (sig_init_done,
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ,
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0 ,
+    sts_received_i_reg,
     s2mm_decerr_i,
     s2mm_slverr_i,
     s2mm_interr_i,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 ,
+    sts_received_i_reg_0,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ,
     sig_init_done_reg_0,
     m_axi_s2mm_aclk,
@@ -1801,17 +1804,16 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
     sig_cmd_stat_rst_int_reg_n,
     sig_wsc2stat_status_valid,
     m_axis_s2mm_sts_tready,
-    smpl_dma_overflow,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1 );
   output sig_init_done;
   output \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ;
   output \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0 ;
+  output sts_received_i_reg;
   output s2mm_decerr_i;
   output s2mm_slverr_i;
   output s2mm_interr_i;
-  output [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 ;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
+  output [22:0]sts_received_i_reg_0;
+  output [0:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
   input sig_init_done_reg_0;
   input m_axi_s2mm_aclk;
   input [0:0]SR;
@@ -1819,21 +1821,18 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
   input sig_cmd_stat_rst_int_reg_n;
   input sig_wsc2stat_status_valid;
   input m_axis_s2mm_sts_tready;
-  input smpl_dma_overflow;
   input [27:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1 ;
 
   wire [0:0]SR;
   wire \USE_SINGLE_REG.sig_push_regfifo ;
-  wire [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
+  wire [0:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ;
   wire [27:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1 ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0 ;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_i_1__0_n_0 ;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ;
-  wire \USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ;
+  wire \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ;
   wire \USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ;
   wire m_axi_s2mm_aclk;
-  wire [34:4]m_axis_s2mm_sts_tdata_int;
+  wire [30:4]m_axis_s2mm_sts_tdata_int;
   wire m_axis_s2mm_sts_tready;
   wire s2mm_decerr_i;
   wire s2mm_interr_i;
@@ -1843,232 +1842,223 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
   wire sig_init_done;
   wire sig_init_done_reg_0;
   wire sig_wsc2stat_status_valid;
-  wire smpl_dma_overflow;
+  wire sts_received_i_reg;
+  wire [22:0]sts_received_i_reg_0;
 
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
-  LUT4 #(
-    .INIT(16'hFF04)) 
-    \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[34]),
-        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .I2(s2mm_sts_received),
-        .I3(smpl_dma_overflow),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[0]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[8]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [0]));
-  (* SOFT_HLUTNM = "soft_lutpair86" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[8]),
+        .O(sts_received_i_reg_0[0]));
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[10]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[18]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [10]));
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[18]),
+        .O(sts_received_i_reg_0[10]));
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[11]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[19]),
+        .O(sts_received_i_reg_0[11]));
+  (* SOFT_HLUTNM = "soft_lutpair89" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[12]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[20]),
+        .O(sts_received_i_reg_0[12]));
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[13]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[21]),
+        .O(sts_received_i_reg_0[13]));
+  (* SOFT_HLUTNM = "soft_lutpair88" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[14]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[22]),
+        .O(sts_received_i_reg_0[14]));
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[15]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[23]),
+        .O(sts_received_i_reg_0[15]));
+  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[16]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[24]),
+        .O(sts_received_i_reg_0[16]));
   (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[11]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[19]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [11]));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[12]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[20]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [12]));
-  (* SOFT_HLUTNM = "soft_lutpair85" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[13]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[21]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [13]));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[14]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[22]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [14]));
-  (* SOFT_HLUTNM = "soft_lutpair84" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[15]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[23]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [15]));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[16]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[24]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [16]));
-  (* SOFT_HLUTNM = "soft_lutpair83" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[17]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[25]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [17]));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[25]),
+        .O(sts_received_i_reg_0[17]));
+  (* SOFT_HLUTNM = "soft_lutpair86" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[18]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[26]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [18]));
-  (* SOFT_HLUTNM = "soft_lutpair82" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[26]),
+        .O(sts_received_i_reg_0[18]));
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[19]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[27]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [19]));
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[27]),
+        .O(sts_received_i_reg_0[19]));
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[1]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[9]),
+        .O(sts_received_i_reg_0[1]));
+  (* SOFT_HLUTNM = "soft_lutpair85" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[20]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[28]),
+        .O(sts_received_i_reg_0[20]));
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[21]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[29]),
+        .O(sts_received_i_reg_0[21]));
+  (* SOFT_HLUTNM = "soft_lutpair84" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[22]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[30]),
+        .O(sts_received_i_reg_0[22]));
+  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[2]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[10]),
+        .O(sts_received_i_reg_0[2]));
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[3]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[11]),
+        .O(sts_received_i_reg_0[3]));
+  (* SOFT_HLUTNM = "soft_lutpair93" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[4]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[12]),
+        .O(sts_received_i_reg_0[4]));
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[5]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[13]),
+        .O(sts_received_i_reg_0[5]));
+  (* SOFT_HLUTNM = "soft_lutpair92" *) 
+  LUT3 #(
+    .INIT(8'h40)) 
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd[6]_i_1 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[14]),
+        .O(sts_received_i_reg_0[6]));
   (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[1]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[9]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [1]));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[20]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[28]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [20]));
-  (* SOFT_HLUTNM = "soft_lutpair81" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[21]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[29]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [21]));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[22]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[30]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [22]));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[2]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[10]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [2]));
-  (* SOFT_HLUTNM = "soft_lutpair90" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[3]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[11]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [3]));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[4]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[12]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [4]));
-  (* SOFT_HLUTNM = "soft_lutpair89" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[5]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[13]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [5]));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd[6]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[14]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [6]));
-  (* SOFT_HLUTNM = "soft_lutpair88" *) 
-  LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[7]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[15]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [7]));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[15]),
+        .O(sts_received_i_reg_0[7]));
+  (* SOFT_HLUTNM = "soft_lutpair91" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[8]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[16]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [8]));
-  (* SOFT_HLUTNM = "soft_lutpair87" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[16]),
+        .O(sts_received_i_reg_0[8]));
+  (* SOFT_HLUTNM = "soft_lutpair90" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_brcvd[9]_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[17]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30]_0 [9]));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[17]),
+        .O(sts_received_i_reg_0[9]));
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_decerr_i_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[5]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[5]),
         .O(s2mm_decerr_i));
-  (* SOFT_HLUTNM = "soft_lutpair78" *) 
+  (* SOFT_HLUTNM = "soft_lutpair82" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_done_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[7]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
-        .O(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair80" *) 
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[7]),
+        .O(sts_received_i_reg));
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_interr_i_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[4]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[4]),
         .O(s2mm_interr_i));
-  (* SOFT_HLUTNM = "soft_lutpair79" *) 
+  (* SOFT_HLUTNM = "soft_lutpair83" *) 
   LUT3 #(
-    .INIT(8'h20)) 
+    .INIT(8'h40)) 
     \INDETERMINATE_BTT_MODE.s2mm_slverr_i_i_1 
-       (.I0(m_axis_s2mm_sts_tdata_int[6]),
-        .I1(s2mm_sts_received),
-        .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+       (.I0(s2mm_sts_received),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
+        .I2(m_axis_s2mm_sts_tdata_int[6]),
         .O(s2mm_slverr_i));
   LUT2 #(
     .INIT(4'h8)) 
@@ -2250,7 +2240,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(\USE_SINGLE_REG.sig_push_regfifo ),
         .D(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_1 [27]),
-        .Q(m_axis_s2mm_sts_tdata_int[34]),
+        .Q(\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -2319,19 +2309,19 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized0
         .R(SR));
   LUT5 #(
     .INIT(32'h0080AA80)) 
-    \USE_SINGLE_REG.sig_regfifo_full_reg_i_1 
+    \USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0 
        (.I0(sig_cmd_stat_rst_int_reg_n),
         .I1(sig_wsc2stat_status_valid),
         .I2(\USE_SINGLE_REG.sig_regfifo_empty_reg_reg_0 ),
         .I3(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
         .I4(m_axis_s2mm_sts_tready),
-        .O(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ));
+        .O(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1_n_0 ),
+        .D(\USE_SINGLE_REG.sig_regfifo_full_reg_i_1__0_n_0 ),
         .Q(\USE_SINGLE_REG.sig_regfifo_full_reg_reg_0 ),
         .R(1'b0));
   FDRE #(
@@ -2351,9 +2341,6 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
     E,
     \addr_i_reg[3] ,
     sig_mmap_rst_reg_n_reg,
-    sig_mmap_rst_reg_n_reg_0,
-    sig_mmap_rst_reg_n_reg_1,
-    sig_mmap_rst_reg_n_reg_2,
     m_axi_s2mm_bready,
     sig_coelsc_decerr_reg0,
     sig_coelsc_slverr_reg0,
@@ -2366,15 +2353,13 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
     m_axi_s2mm_aclk,
     Q,
     out,
-    \addr_i_reg[3]_1 ,
-    \addr_i_reg[1] ,
+    \addr_i_reg[2] ,
+    \addr_i_reg[0] ,
     sig_coelsc_reg_empty,
     m_axi_s2mm_bvalid,
     sig_mmap_rst_reg_n,
+    sig_init_reg2,
     sig_init_done,
-    sig_init_done_0,
-    sig_init_done_2,
-    sig_init_done_1,
     m_axi_s2mm_bready_0,
     \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg ,
     \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg ,
@@ -2390,9 +2375,6 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   output [0:0]E;
   output [0:0]\addr_i_reg[3] ;
   output sig_mmap_rst_reg_n_reg;
-  output sig_mmap_rst_reg_n_reg_0;
-  output sig_mmap_rst_reg_n_reg_1;
-  output sig_mmap_rst_reg_n_reg_2;
   output m_axi_s2mm_bready;
   output sig_coelsc_decerr_reg0;
   output sig_coelsc_slverr_reg0;
@@ -2405,15 +2387,13 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   input m_axi_s2mm_aclk;
   input [3:0]Q;
   input out;
-  input \addr_i_reg[3]_1 ;
-  input [0:0]\addr_i_reg[1] ;
+  input \addr_i_reg[2] ;
+  input [0:0]\addr_i_reg[0] ;
   input sig_coelsc_reg_empty;
   input m_axi_s2mm_bvalid;
   input sig_mmap_rst_reg_n;
+  input sig_init_reg2;
   input sig_init_done;
-  input sig_init_done_0;
-  input sig_init_done_2;
-  input sig_init_done_1;
   input m_axi_s2mm_bready_0;
   input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg ;
   input [2:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg ;
@@ -2430,13 +2410,12 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   wire \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ;
   wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg ;
   wire [2:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg ;
-  wire \I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ;
   wire [3:0]Q;
   wire [0:0]SR;
-  wire [0:0]\addr_i_reg[1] ;
+  wire [0:0]\addr_i_reg[0] ;
+  wire \addr_i_reg[2] ;
   wire [0:0]\addr_i_reg[3] ;
   wire [0:0]\addr_i_reg[3]_0 ;
-  wire \addr_i_reg[3]_1 ;
   wire m_axi_s2mm_aclk;
   wire m_axi_s2mm_bready;
   wire m_axi_s2mm_bready_0;
@@ -2451,10 +2430,8 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   wire sig_inhibit_rdy_n_i_1_n_0;
   wire sig_init_done;
   wire sig_init_done_0;
-  wire sig_init_done_1;
-  wire sig_init_done_2;
-  wire sig_init_done_3;
   wire sig_init_done_i_1__4_n_0;
+  wire sig_init_reg2;
   wire sig_init_reg_reg_0;
   wire [0:0]sig_init_reg_reg_1;
   wire sig_init_reg_reg_2;
@@ -2462,9 +2439,6 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   wire sig_m_valid_dup_reg;
   wire sig_mmap_rst_reg_n;
   wire sig_mmap_rst_reg_n_reg;
-  wire sig_mmap_rst_reg_n_reg_0;
-  wire sig_mmap_rst_reg_n_reg_1;
-  wire sig_mmap_rst_reg_n_reg_2;
   wire sig_mvalid_stop;
   wire sig_mvalid_stop_set;
   wire sig_psm_pop_input_cmd;
@@ -2477,10 +2451,10 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg ),
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg ),
         .Q(Q),
-        .\addr_i_reg[1]_0 (\addr_i_reg[1] ),
+        .\addr_i_reg[0]_0 (\addr_i_reg[0] ),
+        .\addr_i_reg[2]_0 (\addr_i_reg[2] ),
         .\addr_i_reg[3]_0 (\addr_i_reg[3] ),
         .\addr_i_reg[3]_1 (\addr_i_reg[3]_0 ),
-        .\addr_i_reg[3]_2 (\addr_i_reg[3]_1 ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .m_axi_s2mm_bready(m_axi_s2mm_bready),
         .m_axi_s2mm_bready_0(m_axi_s2mm_bready_0),
@@ -2491,7 +2465,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
         .sig_coelsc_reg_empty(sig_coelsc_reg_empty),
         .sig_coelsc_slverr_reg0(sig_coelsc_slverr_reg0),
         .sig_inhibit_rdy_n(sig_inhibit_rdy_n));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT2 #(
     .INIT(4'hE)) 
     sig_child_error_reg_i_1
@@ -2501,7 +2475,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
   LUT2 #(
     .INIT(4'hE)) 
     sig_inhibit_rdy_n_i_1
-       (.I0(sig_init_done_3),
+       (.I0(sig_init_done_0),
         .I1(sig_inhibit_rdy_n),
         .O(sig_inhibit_rdy_n_i_1_n_0));
   FDRE #(
@@ -2512,50 +2486,23 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
         .D(sig_inhibit_rdy_n_i_1_n_0),
         .Q(sig_inhibit_rdy_n),
         .R(\addr_i_reg[3]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT4 #(
-    .INIT(16'h2000)) 
-    sig_init_done_i_1__0
-       (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_init_done),
-        .I2(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .I3(sig_init_reg_reg_0),
-        .O(sig_mmap_rst_reg_n_reg));
-  (* SOFT_HLUTNM = "soft_lutpair110" *) 
-  LUT4 #(
-    .INIT(16'h2000)) 
-    sig_init_done_i_1__1
-       (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_init_done_0),
-        .I2(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .I3(sig_init_reg_reg_0),
-        .O(sig_mmap_rst_reg_n_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
-  LUT4 #(
-    .INIT(16'h2000)) 
+    .INIT(16'h0080)) 
     sig_init_done_i_1__2
        (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_init_done_2),
-        .I2(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .I3(sig_init_reg_reg_0),
-        .O(sig_mmap_rst_reg_n_reg_1));
-  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+        .I1(sig_init_reg_reg_0),
+        .I2(sig_init_reg2),
+        .I3(sig_init_done),
+        .O(sig_mmap_rst_reg_n_reg));
+  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT4 #(
-    .INIT(16'h2000)) 
-    sig_init_done_i_1__3
-       (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_init_done_1),
-        .I2(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .I3(sig_init_reg_reg_0),
-        .O(sig_mmap_rst_reg_n_reg_2));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
-  LUT4 #(
-    .INIT(16'h2000)) 
+    .INIT(16'h0080)) 
     sig_init_done_i_1__4
        (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_init_done_3),
-        .I2(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .I3(sig_init_reg_reg_0),
+        .I1(sig_init_reg_reg_0),
+        .I2(sig_init_reg2),
+        .I3(sig_init_done_0),
         .O(sig_init_done_i_1__4_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -2563,16 +2510,8 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
         .D(sig_init_done_i_1__4_n_0),
-        .Q(sig_init_done_3),
+        .Q(sig_init_done_0),
         .R(1'b0));
-  FDSE #(
-    .INIT(1'b0)) 
-    sig_init_reg2_reg
-       (.C(m_axi_s2mm_aclk),
-        .CE(1'b1),
-        .D(sig_init_reg_reg_0),
-        .Q(\I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg2 ),
-        .S(\addr_i_reg[3]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     sig_init_reg_reg
@@ -2581,7 +2520,6 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
         .D(\addr_i_reg[3]_0 ),
         .Q(sig_init_reg_reg_0),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair113" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sig_input_addr_reg[31]_i_1 
@@ -2597,7 +2535,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1
         .I3(sig_mvalid_stop),
         .I4(sig_m_valid_dup_reg),
         .O(sig_init_reg_reg_2));
-  (* SOFT_HLUTNM = "soft_lutpair112" *) 
+  (* SOFT_HLUTNM = "soft_lutpair114" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sig_realigner_btt2[22]_i_1 
@@ -2608,7 +2546,8 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2
-   (sig_init_done,
+   (FIFO_Full_reg,
+    sig_init_done,
     Q,
     sig_push_coelsc_reg,
     sig_inhibit_rdy_n_reg_0,
@@ -2617,16 +2556,17 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2
     out,
     \addr_i_reg[3] ,
     sig_coelsc_interr_reg0,
-    sig_data2wsc_cmd_cmplt_reg,
+    p_0_in,
     \addr_i_reg[3]_0 ,
     m_axi_s2mm_aclk,
     sig_init_done_reg_0,
     sig_data2wsc_valid,
     \sig_wdc_statcnt_reg[3] ,
     sig_coelsc_reg_empty,
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ,
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ,
     \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ,
     in);
+  output FIFO_Full_reg;
   output sig_init_done;
   output [0:0]Q;
   output sig_push_coelsc_reg;
@@ -2636,32 +2576,32 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2
   output [25:0]out;
   output \addr_i_reg[3] ;
   output sig_coelsc_interr_reg0;
-  output sig_data2wsc_cmd_cmplt_reg;
+  output p_0_in;
   input [0:0]\addr_i_reg[3]_0 ;
   input m_axi_s2mm_aclk;
   input sig_init_done_reg_0;
   input sig_data2wsc_valid;
   input [3:0]\sig_wdc_statcnt_reg[3] ;
   input sig_coelsc_reg_empty;
-  input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ;
+  input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ;
   input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ;
   input [25:0]in;
 
   wire [2:0]D;
   wire [0:0]E;
+  wire FIFO_Full_reg;
+  wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ;
   wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ;
-  wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ;
   wire [0:0]Q;
   wire \addr_i_reg[3] ;
   wire [0:0]\addr_i_reg[3]_0 ;
   wire [25:0]in;
   wire m_axi_s2mm_aclk;
   wire [25:0]out;
+  wire p_0_in;
   wire sig_coelsc_interr_reg0;
   wire sig_coelsc_reg_empty;
-  wire sig_data2wsc_cmd_cmplt_reg;
   wire sig_data2wsc_valid;
-  wire sig_inhibit_rdy_n;
   wire sig_inhibit_rdy_n_i_1_n_0;
   wire sig_inhibit_rdy_n_reg_0;
   wire sig_init_done;
@@ -2672,27 +2612,27 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2
   design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0 \USE_SRL_FIFO.I_SYNC_FIFO 
        (.D(D),
         .E(E),
+        .FIFO_Full_reg_0(FIFO_Full_reg),
+        .\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ),
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ),
-        .\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ),
         .Q(Q),
+        .\addr_i_reg[0]_0 (sig_inhibit_rdy_n_reg_0),
         .\addr_i_reg[3]_0 (sig_push_coelsc_reg),
         .\addr_i_reg[3]_1 (\addr_i_reg[3] ),
         .\addr_i_reg[3]_2 (\addr_i_reg[3]_0 ),
         .in(in),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
+        .p_0_in(p_0_in),
         .sig_coelsc_interr_reg0(sig_coelsc_interr_reg0),
         .sig_coelsc_reg_empty(sig_coelsc_reg_empty),
-        .sig_data2wsc_cmd_cmplt_reg(sig_data2wsc_cmd_cmplt_reg),
         .sig_data2wsc_valid(sig_data2wsc_valid),
-        .sig_inhibit_rdy_n(sig_inhibit_rdy_n),
-        .sig_inhibit_rdy_n_reg(sig_inhibit_rdy_n_reg_0),
         .\sig_wdc_statcnt_reg[3] (\sig_wdc_statcnt_reg[3] ));
   LUT2 #(
     .INIT(4'hE)) 
     sig_inhibit_rdy_n_i_1
        (.I0(sig_init_done),
-        .I1(sig_inhibit_rdy_n),
+        .I1(sig_inhibit_rdy_n_reg_0),
         .O(sig_inhibit_rdy_n_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -2700,7 +2640,7 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
         .D(sig_inhibit_rdy_n_i_1_n_0),
-        .Q(sig_inhibit_rdy_n),
+        .Q(sig_inhibit_rdy_n_reg_0),
         .R(\addr_i_reg[3]_0 ));
   FDRE #(
     .INIT(1'b0)) 
@@ -2848,117 +2788,40 @@ endmodule
 module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized4
    (FIFO_Full_reg,
     SR,
-    sig_clr_dbc_reg_reg,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
-    Q,
     sig_inhibit_rdy_n,
-    sig_eop_halt_xfer_reg,
-    out,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ,
-    sig_btt_eq_0_reg,
-    sig_btt_cntr0,
-    sig_eop_sent1_out,
-    \GEN_INDET_BTT.lsig_set_absorb2tlast ,
+    Q,
     din,
-    ld_btt_cntr_reg1_reg,
+    out,
     m_axi_s2mm_aclk,
     sig_mmap_rst_reg_n,
     sig_eop_sent_reg,
-    wr_en,
+    \addr_i_reg[3] ,
     slice_insert_valid,
-    \sig_btt_cntr_dup_reg[0] ,
-    sig_eop_halt_xfer,
-    \sig_btt_cntr_dup_reg[0]_0 ,
-    sig_btt_eq_0,
-    sig_btt_eq_0_reg_0,
-    sig_btt_eq_0_reg_1,
-    sig_btt_eq_0_reg_2,
-    E,
-    \GEN_INDET_BTT.lsig_absorb2tlast ,
-    full,
-    \sig_btt_cntr_dup_reg[0]_1 ,
-    sig_strm_tlast,
-    \sig_btt_cntr_dup_reg[0]_2 ,
     \gen_wr_a.gen_word_narrow.mem_reg ,
-    ld_btt_cntr_reg1,
-    sig_sm_ld_dre_cmd,
-    sig_cmd_full,
-    CO,
-    sig_valid_fifo_ld12_out,
     in);
   output FIFO_Full_reg;
   output [0:0]SR;
-  output [0:0]sig_clr_dbc_reg_reg;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  output [0:0]Q;
   output sig_inhibit_rdy_n;
-  output sig_eop_halt_xfer_reg;
-  output [7:0]out;
-  output [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
-  output sig_btt_eq_0_reg;
-  output sig_btt_cntr0;
-  output sig_eop_sent1_out;
-  output \GEN_INDET_BTT.lsig_set_absorb2tlast ;
+  output [0:0]Q;
   output [3:0]din;
-  output ld_btt_cntr_reg1_reg;
+  output [8:0]out;
   input m_axi_s2mm_aclk;
   input sig_mmap_rst_reg_n;
   input sig_eop_sent_reg;
-  input wr_en;
+  input \addr_i_reg[3] ;
   input slice_insert_valid;
-  input \sig_btt_cntr_dup_reg[0] ;
-  input sig_eop_halt_xfer;
-  input \sig_btt_cntr_dup_reg[0]_0 ;
-  input sig_btt_eq_0;
-  input sig_btt_eq_0_reg_0;
-  input sig_btt_eq_0_reg_1;
-  input sig_btt_eq_0_reg_2;
-  input [0:0]E;
-  input \GEN_INDET_BTT.lsig_absorb2tlast ;
-  input full;
-  input \sig_btt_cntr_dup_reg[0]_1 ;
-  input sig_strm_tlast;
-  input \sig_btt_cntr_dup_reg[0]_2 ;
   input [3:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  input ld_btt_cntr_reg1;
-  input sig_sm_ld_dre_cmd;
-  input sig_cmd_full;
-  input [0:0]CO;
-  input sig_valid_fifo_ld12_out;
   input [0:8]in;
 
-  wire [0:0]CO;
-  wire [0:0]E;
   wire FIFO_Full_reg;
-  wire \GEN_INDET_BTT.lsig_absorb2tlast ;
-  wire \GEN_INDET_BTT.lsig_set_absorb2tlast ;
   wire [0:0]Q;
   wire [0:0]SR;
+  wire \addr_i_reg[3] ;
   wire [3:0]din;
-  wire full;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
   wire [3:0]\gen_wr_a.gen_word_narrow.mem_reg ;
   wire [0:8]in;
-  wire ld_btt_cntr_reg1;
-  wire ld_btt_cntr_reg1_reg;
   wire m_axi_s2mm_aclk;
-  wire [7:0]out;
-  wire sig_btt_cntr0;
-  wire \sig_btt_cntr_dup_reg[0] ;
-  wire \sig_btt_cntr_dup_reg[0]_0 ;
-  wire \sig_btt_cntr_dup_reg[0]_1 ;
-  wire \sig_btt_cntr_dup_reg[0]_2 ;
-  wire sig_btt_eq_0;
-  wire sig_btt_eq_0_reg;
-  wire sig_btt_eq_0_reg_0;
-  wire sig_btt_eq_0_reg_1;
-  wire sig_btt_eq_0_reg_2;
-  wire [0:0]sig_clr_dbc_reg_reg;
-  wire sig_cmd_full;
-  wire sig_eop_halt_xfer;
-  wire sig_eop_halt_xfer_reg;
-  wire sig_eop_sent1_out;
+  wire [8:0]out;
   wire sig_eop_sent_reg;
   wire sig_inhibit_rdy_n;
   wire sig_inhibit_rdy_n_i_1_n_0;
@@ -2967,53 +2830,22 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized4
   wire sig_init_reg;
   wire sig_init_reg2;
   wire sig_mmap_rst_reg_n;
-  wire sig_sm_ld_dre_cmd;
-  wire sig_strm_tlast;
-  wire sig_valid_fifo_ld12_out;
   wire slice_insert_valid;
-  wire wr_en;
 
   design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2 \USE_SRL_FIFO.I_SYNC_FIFO 
-       (.CO(CO),
-        .E(E),
-        .FIFO_Full_reg_0(FIFO_Full_reg),
-        .\GEN_INDET_BTT.lsig_absorb2tlast (\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .\GEN_INDET_BTT.lsig_set_absorb2tlast (\GEN_INDET_BTT.lsig_set_absorb2tlast ),
+       (.FIFO_Full_reg_0(FIFO_Full_reg),
         .Q(Q),
         .SS(SR),
         .\addr_i_reg[1]_0 (sig_inhibit_rdy_n),
+        .\addr_i_reg[3]_0 (\addr_i_reg[3] ),
         .din(din),
-        .full(full),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ),
         .\gen_wr_a.gen_word_narrow.mem_reg (\gen_wr_a.gen_word_narrow.mem_reg ),
         .in(in),
-        .ld_btt_cntr_reg1(ld_btt_cntr_reg1),
-        .ld_btt_cntr_reg1_reg(ld_btt_cntr_reg1_reg),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
-        .sig_btt_cntr0(sig_btt_cntr0),
-        .\sig_btt_cntr_dup_reg[0] (\sig_btt_cntr_dup_reg[0] ),
-        .\sig_btt_cntr_dup_reg[0]_0 (\sig_btt_cntr_dup_reg[0]_0 ),
-        .\sig_btt_cntr_dup_reg[0]_1 (\sig_btt_cntr_dup_reg[0]_1 ),
-        .\sig_btt_cntr_dup_reg[0]_2 (\sig_btt_cntr_dup_reg[0]_2 ),
-        .sig_btt_eq_0(sig_btt_eq_0),
-        .sig_btt_eq_0_reg(sig_btt_eq_0_reg),
-        .sig_btt_eq_0_reg_0(sig_btt_eq_0_reg_0),
-        .sig_btt_eq_0_reg_1(sig_btt_eq_0_reg_1),
-        .sig_btt_eq_0_reg_2(sig_btt_eq_0_reg_2),
-        .sig_clr_dbc_reg_reg(sig_clr_dbc_reg_reg),
-        .sig_cmd_full(sig_cmd_full),
-        .sig_eop_halt_xfer(sig_eop_halt_xfer),
-        .sig_eop_halt_xfer_reg(sig_eop_halt_xfer_reg),
-        .sig_eop_sent1_out(sig_eop_sent1_out),
         .sig_eop_sent_reg(sig_eop_sent_reg),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_sm_ld_dre_cmd(sig_sm_ld_dre_cmd),
-        .sig_strm_tlast(sig_strm_tlast),
-        .sig_valid_fifo_ld12_out(sig_valid_fifo_ld12_out),
-        .slice_insert_valid(slice_insert_valid),
-        .wr_en(wr_en));
+        .slice_insert_valid(slice_insert_valid));
   LUT2 #(
     .INIT(4'hE)) 
     sig_inhibit_rdy_n_i_1
@@ -3066,52 +2898,57 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5
    (FIFO_Full_reg,
-    sig_init_done,
-    sig_inhibit_rdy_n_reg_0,
+    sig_init_reg2,
+    sel,
     sig_push_addr_reg1_out,
+    sig_inhibit_rdy_n_reg_0,
     \addr_i_reg[2] ,
-    sig_xfer_calc_err_reg_reg,
+    p_0_in,
     out,
     SR,
     m_axi_s2mm_aclk,
-    sig_init_done_reg_0,
-    FIFO_Full_reg_0,
-    sig_data2addr_stop_req,
-    sig_mstr2addr_cmd_valid,
+    sig_init_reg,
     sig_mmap_rst_reg_n,
+    sig_halt_reg,
+    FIFO_Full_reg_0,
+    sig_mstr2addr_cmd_valid,
     in);
   output FIFO_Full_reg;
-  output sig_init_done;
-  output sig_inhibit_rdy_n_reg_0;
+  output sig_init_reg2;
+  output sel;
   output sig_push_addr_reg1_out;
+  output sig_inhibit_rdy_n_reg_0;
   output \addr_i_reg[2] ;
-  output sig_xfer_calc_err_reg_reg;
-  output [39:0]out;
+  output p_0_in;
+  output [40:0]out;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
-  input sig_init_done_reg_0;
-  input FIFO_Full_reg_0;
-  input sig_data2addr_stop_req;
-  input sig_mstr2addr_cmd_valid;
+  input sig_init_reg;
   input sig_mmap_rst_reg_n;
-  input [38:0]in;
+  input sig_halt_reg;
+  input FIFO_Full_reg_0;
+  input sig_mstr2addr_cmd_valid;
+  input [39:0]in;
 
   wire FIFO_Full_reg;
   wire FIFO_Full_reg_0;
   wire [0:0]SR;
   wire \addr_i_reg[2] ;
-  wire [38:0]in;
+  wire [39:0]in;
   wire m_axi_s2mm_aclk;
-  wire [39:0]out;
-  wire sig_data2addr_stop_req;
+  wire [40:0]out;
+  wire p_0_in;
+  wire sel;
+  wire sig_halt_reg;
   wire sig_inhibit_rdy_n_i_1_n_0;
   wire sig_inhibit_rdy_n_reg_0;
   wire sig_init_done;
-  wire sig_init_done_reg_0;
+  wire sig_init_done_i_1__3_n_0;
+  wire sig_init_reg;
+  wire sig_init_reg2;
   wire sig_mmap_rst_reg_n;
   wire sig_mstr2addr_cmd_valid;
   wire sig_push_addr_reg1_out;
-  wire sig_xfer_calc_err_reg_reg;
 
   design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3 \USE_SRL_FIFO.I_SYNC_FIFO 
        (.FIFO_Full_reg_0(FIFO_Full_reg),
@@ -3122,11 +2959,12 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5
         .in(in),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
+        .p_0_in(p_0_in),
+        .sig_cmd2addr_valid_reg(sel),
+        .sig_halt_reg(sig_halt_reg),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_mstr2addr_cmd_valid(sig_mstr2addr_cmd_valid),
-        .sig_push_addr_reg1_out(sig_push_addr_reg1_out),
-        .sig_xfer_calc_err_reg_reg(sig_xfer_calc_err_reg_reg));
+        .sig_push_addr_reg1_out(sig_push_addr_reg1_out));
   LUT2 #(
     .INIT(4'hE)) 
     sig_inhibit_rdy_n_i_1
@@ -3141,124 +2979,136 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized5
         .D(sig_inhibit_rdy_n_i_1_n_0),
         .Q(sig_inhibit_rdy_n_reg_0),
         .R(SR));
+  LUT4 #(
+    .INIT(16'h0080)) 
+    sig_init_done_i_1__3
+       (.I0(sig_mmap_rst_reg_n),
+        .I1(sig_init_reg),
+        .I2(sig_init_reg2),
+        .I3(sig_init_done),
+        .O(sig_init_done_i_1__3_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_init_done_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_init_done_reg_0),
+        .D(sig_init_done_i_1__3_n_0),
         .Q(sig_init_done),
         .R(1'b0));
+  FDSE #(
+    .INIT(1'b0)) 
+    sig_init_reg2_reg
+       (.C(m_axi_s2mm_aclk),
+        .CE(1'b1),
+        .D(sig_init_reg),
+        .Q(sig_init_reg2),
+        .S(SR));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
    (FIFO_Full_reg,
     sig_init_done,
-    sig_first_dbeat_reg,
     sig_push_dqual_reg,
-    sig_mmap_rst_reg_n_reg,
-    E,
+    sig_inhibit_rdy_n_reg_0,
+    sig_last_dbeat3_out,
+    SR,
     D,
     out,
     sig_single_dbeat2_out,
-    sig_mmap_rst_reg_n_reg_0,
-    sig_inhibit_rdy_n_reg_0,
-    sig_m_valid_out_reg,
-    sig_halt_reg_dly3_reg,
+    sig_mmap_rst_reg_n_reg,
     \sig_addr_posted_cntr_reg[0] ,
+    FIFO_Full_reg_0,
     \sig_xfer_addr_reg_reg[0] ,
-    SR,
-    sig_last_dbeat3_out,
+    E,
+    sig_mmap_rst_reg_n_reg_0,
+    sig_first_dbeat_reg,
     \addr_i_reg[2] ,
     m_axi_s2mm_aclk,
     sig_init_done_reg_0,
-    \sig_dbeat_cntr_reg[0] ,
-    sig_first_dbeat_reg_0,
+    sig_mstr2data_cmd_valid,
     sig_mmap_rst_reg_n,
+    sig_last_dbeat_reg,
+    sig_next_cmd_cmplt_reg_reg,
     Q,
     \sig_dbeat_cntr_reg[6] ,
     sig_ld_new_cmd_reg,
-    sig_mstr2data_cmd_valid,
     \sig_dbeat_cntr_reg[5] ,
     \sig_dbeat_cntr_reg[4] ,
     sig_dqual_reg_empty_reg,
     sig_dqual_reg_empty_reg_0,
     sig_next_sequential_reg,
     sig_dqual_reg_empty,
-    sig_dqual_reg_empty_reg_1,
-    sig_data2addr_stop_req,
+    sig_s_ready_dup_i_2__1,
     sig_last_mmap_dbeat_reg,
-    sig_halt_reg_dly3,
-    sig_dqual_reg_empty_reg_2,
-    sig_s_ready_dup_i_2,
-    sig_halt_cmplt_reg,
-    sig_s_ready_dup_i_3__0,
+    sig_halt_reg,
+    sig_s_ready_dup_i_3,
+    sig_dqual_reg_empty_reg_1,
+    sig_s_ready_dup_i_3_0,
     sig_wdc_status_going_full,
     sig_wsc2stat_status_valid,
     sig_stat2wsc_status_ready,
-    sig_next_cmd_cmplt_reg_reg,
-    sig_last_dbeat_reg,
+    sig_csm_ld_xfer,
+    sig_first_dbeat_reg_0,
+    sig_first_dbeat_reg_1,
     sig_next_calc_error_reg_reg);
   output FIFO_Full_reg;
   output sig_init_done;
-  output sig_first_dbeat_reg;
   output sig_push_dqual_reg;
-  output sig_mmap_rst_reg_n_reg;
-  output [0:0]E;
+  output sig_inhibit_rdy_n_reg_0;
+  output sig_last_dbeat3_out;
+  output [0:0]SR;
   output [7:0]D;
   output [2:0]out;
   output sig_single_dbeat2_out;
-  output sig_mmap_rst_reg_n_reg_0;
-  output sig_inhibit_rdy_n_reg_0;
-  output sig_m_valid_out_reg;
-  output sig_halt_reg_dly3_reg;
+  output sig_mmap_rst_reg_n_reg;
   output \sig_addr_posted_cntr_reg[0] ;
+  output FIFO_Full_reg_0;
   output [2:0]\sig_xfer_addr_reg_reg[0] ;
-  output [0:0]SR;
-  output sig_last_dbeat3_out;
+  output [0:0]E;
+  output sig_mmap_rst_reg_n_reg_0;
+  output sig_first_dbeat_reg;
   input [0:0]\addr_i_reg[2] ;
   input m_axi_s2mm_aclk;
   input sig_init_done_reg_0;
-  input \sig_dbeat_cntr_reg[0] ;
-  input sig_first_dbeat_reg_0;
+  input sig_mstr2data_cmd_valid;
   input sig_mmap_rst_reg_n;
+  input sig_last_dbeat_reg;
+  input sig_next_cmd_cmplt_reg_reg;
   input [7:0]Q;
   input \sig_dbeat_cntr_reg[6] ;
   input sig_ld_new_cmd_reg;
-  input sig_mstr2data_cmd_valid;
   input \sig_dbeat_cntr_reg[5] ;
   input \sig_dbeat_cntr_reg[4] ;
   input sig_dqual_reg_empty_reg;
   input sig_dqual_reg_empty_reg_0;
   input sig_next_sequential_reg;
   input sig_dqual_reg_empty;
-  input sig_dqual_reg_empty_reg_1;
-  input sig_data2addr_stop_req;
+  input [2:0]sig_s_ready_dup_i_2__1;
   input sig_last_mmap_dbeat_reg;
-  input sig_halt_reg_dly3;
-  input sig_dqual_reg_empty_reg_2;
-  input sig_s_ready_dup_i_2;
-  input [2:0]sig_halt_cmplt_reg;
-  input sig_s_ready_dup_i_3__0;
+  input sig_halt_reg;
+  input sig_s_ready_dup_i_3;
+  input sig_dqual_reg_empty_reg_1;
+  input sig_s_ready_dup_i_3_0;
   input sig_wdc_status_going_full;
   input sig_wsc2stat_status_valid;
   input sig_stat2wsc_status_ready;
-  input sig_next_cmd_cmplt_reg_reg;
-  input sig_last_dbeat_reg;
-  input [9:0]sig_next_calc_error_reg_reg;
+  input sig_csm_ld_xfer;
+  input sig_first_dbeat_reg_0;
+  input sig_first_dbeat_reg_1;
+  input [10:0]sig_next_calc_error_reg_reg;
 
   wire [7:0]D;
   wire [0:0]E;
   wire FIFO_Full_reg;
+  wire FIFO_Full_reg_0;
   wire [7:0]Q;
   wire [0:0]SR;
   wire [0:0]\addr_i_reg[2] ;
   wire m_axi_s2mm_aclk;
   wire [2:0]out;
   wire \sig_addr_posted_cntr_reg[0] ;
-  wire sig_data2addr_stop_req;
-  wire \sig_dbeat_cntr_reg[0] ;
+  wire sig_csm_ld_xfer;
   wire \sig_dbeat_cntr_reg[4] ;
   wire \sig_dbeat_cntr_reg[5] ;
   wire \sig_dbeat_cntr_reg[6] ;
@@ -3266,12 +3116,10 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
   wire sig_dqual_reg_empty_reg;
   wire sig_dqual_reg_empty_reg_0;
   wire sig_dqual_reg_empty_reg_1;
-  wire sig_dqual_reg_empty_reg_2;
   wire sig_first_dbeat_reg;
   wire sig_first_dbeat_reg_0;
-  wire [2:0]sig_halt_cmplt_reg;
-  wire sig_halt_reg_dly3;
-  wire sig_halt_reg_dly3_reg;
+  wire sig_first_dbeat_reg_1;
+  wire sig_halt_reg;
   wire sig_inhibit_rdy_n_i_1_n_0;
   wire sig_inhibit_rdy_n_reg_0;
   wire sig_init_done;
@@ -3280,17 +3128,17 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
   wire sig_last_dbeat_reg;
   wire sig_last_mmap_dbeat_reg;
   wire sig_ld_new_cmd_reg;
-  wire sig_m_valid_out_reg;
   wire sig_mmap_rst_reg_n;
   wire sig_mmap_rst_reg_n_reg;
   wire sig_mmap_rst_reg_n_reg_0;
   wire sig_mstr2data_cmd_valid;
-  wire [9:0]sig_next_calc_error_reg_reg;
+  wire [10:0]sig_next_calc_error_reg_reg;
   wire sig_next_cmd_cmplt_reg_reg;
   wire sig_next_sequential_reg;
   wire sig_push_dqual_reg;
-  wire sig_s_ready_dup_i_2;
-  wire sig_s_ready_dup_i_3__0;
+  wire [2:0]sig_s_ready_dup_i_2__1;
+  wire sig_s_ready_dup_i_3;
+  wire sig_s_ready_dup_i_3_0;
   wire sig_single_dbeat2_out;
   wire sig_stat2wsc_status_ready;
   wire sig_wdc_status_going_full;
@@ -3301,15 +3149,15 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
        (.D(D),
         .E(E),
         .FIFO_Full_reg_0(FIFO_Full_reg),
+        .FIFO_Full_reg_1(FIFO_Full_reg_0),
         .Q(Q),
         .SR(SR),
-        .\addr_i_reg[1]_0 (sig_inhibit_rdy_n_reg_0),
+        .\addr_i_reg[0]_0 (sig_inhibit_rdy_n_reg_0),
         .\addr_i_reg[2]_0 (\addr_i_reg[2] ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
         .\sig_addr_posted_cntr_reg[0] (\sig_addr_posted_cntr_reg[0] ),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
-        .\sig_dbeat_cntr_reg[0] (\sig_dbeat_cntr_reg[0] ),
+        .sig_csm_ld_xfer(sig_csm_ld_xfer),
         .\sig_dbeat_cntr_reg[4] (\sig_dbeat_cntr_reg[4] ),
         .\sig_dbeat_cntr_reg[5] (\sig_dbeat_cntr_reg[5] ),
         .\sig_dbeat_cntr_reg[6] (\sig_dbeat_cntr_reg[6] ),
@@ -3317,17 +3165,15 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
         .sig_dqual_reg_empty_reg(sig_dqual_reg_empty_reg),
         .sig_dqual_reg_empty_reg_0(sig_dqual_reg_empty_reg_0),
         .sig_dqual_reg_empty_reg_1(sig_dqual_reg_empty_reg_1),
-        .sig_dqual_reg_empty_reg_2(sig_dqual_reg_empty_reg_2),
         .sig_first_dbeat_reg(sig_first_dbeat_reg),
         .sig_first_dbeat_reg_0(sig_first_dbeat_reg_0),
-        .sig_halt_cmplt_reg(sig_halt_cmplt_reg),
-        .sig_halt_reg_dly3(sig_halt_reg_dly3),
-        .sig_halt_reg_dly3_reg(sig_halt_reg_dly3_reg),
+        .sig_first_dbeat_reg_1(sig_first_dbeat_reg_1),
+        .sig_halt_reg(sig_halt_reg),
         .sig_last_dbeat3_out(sig_last_dbeat3_out),
-        .sig_last_dbeat_reg(sig_last_dbeat_reg),
+        .sig_last_dbeat_reg(sig_push_dqual_reg),
+        .sig_last_dbeat_reg_0(sig_last_dbeat_reg),
         .sig_last_mmap_dbeat_reg(sig_last_mmap_dbeat_reg),
         .sig_ld_new_cmd_reg(sig_ld_new_cmd_reg),
-        .sig_m_valid_out_reg(sig_m_valid_out_reg),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_mmap_rst_reg_n_reg(sig_mmap_rst_reg_n_reg),
         .sig_mmap_rst_reg_n_reg_0(sig_mmap_rst_reg_n_reg_0),
@@ -3335,9 +3181,9 @@ module design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6
         .sig_next_calc_error_reg_reg(sig_next_calc_error_reg_reg),
         .sig_next_cmd_cmplt_reg_reg(sig_next_cmd_cmplt_reg_reg),
         .sig_next_sequential_reg(sig_next_sequential_reg),
-        .sig_s_ready_dup_i_2(sig_s_ready_dup_i_2),
-        .sig_s_ready_dup_i_3__0_0(sig_s_ready_dup_i_3__0),
-        .sig_s_ready_out_reg(sig_push_dqual_reg),
+        .sig_s_ready_dup_i_2__1(sig_s_ready_dup_i_2__1),
+        .sig_s_ready_dup_i_3_0(sig_s_ready_dup_i_3),
+        .sig_s_ready_dup_i_3_1(sig_s_ready_dup_i_3_0),
         .sig_single_dbeat2_out(sig_single_dbeat2_out),
         .sig_stat2wsc_status_ready(sig_stat2wsc_status_ready),
         .sig_wdc_status_going_full(sig_wdc_status_going_full),
@@ -3370,6 +3216,7 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_ibttcc" *) 
 module design_1_axi_dma_0_0_axi_datamover_ibttcc
    (sig_calc2dm_calc_err,
+    sig_csm_ld_xfer,
     sig_psm_pop_input_cmd,
     sig_csm_pop_child_cmd,
     sig_mstr2dre_cmd_valid,
@@ -3383,8 +3230,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     sig_child_qual_first_of_2,
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg ,
     sig_first_realigner_cmd_reg_0,
-    rd_en,
     \sig_child_addr_cntr_lsh_reg[1]_0 ,
+    rd_en,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0] ,
     \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13] ,
@@ -3400,21 +3247,24 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     dout,
     sig_cmd2mstr_cmd_valid,
     empty,
-    sig_realign_calc_err_reg_reg_1,
     sig_inhibit_rdy_n,
-    \sig_xfer_len_reg_reg[0]_0 ,
-    sig_inhibit_rdy_n_0,
-    sig_inhibit_rdy_n_1,
     sig_cmd2data_valid_reg_0,
+    sig_cmd2addr_valid_reg_0,
+    sig_inhibit_rdy_n_0,
+    \USE_SRL_FIFO.sig_wr_fifo ,
+    \sig_xfer_len_reg_reg[0]_0 ,
+    sig_realign_calc_err_reg_reg_1,
+    sig_inhibit_rdy_n_1,
     \sig_realigner_btt2_reg[22]_0 ,
     D);
   output sig_calc2dm_calc_err;
+  output sig_csm_ld_xfer;
   output sig_psm_pop_input_cmd;
   output sig_csm_pop_child_cmd;
   output sig_mstr2dre_cmd_valid;
   output sig_psm_halt;
   output sig_input_reg_empty;
-  output [38:0]in;
+  output [39:0]in;
   output [1:0]sig_xfer_cmd_cmplt_reg_reg_0;
   output [25:0]sig_realign_calc_err_reg_reg_0;
   output sig_mstr2data_cmd_valid;
@@ -3422,8 +3272,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   output sig_child_qual_first_of_2;
   output \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
   output sig_first_realigner_cmd_reg_0;
-  output rd_en;
   output [1:0]\sig_child_addr_cntr_lsh_reg[1]_0 ;
+  output rd_en;
   output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
   output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0] ;
   output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13] ;
@@ -3434,22 +3284,24 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   input sig_input_cache_type_reg0;
   input [56:0]Q;
   input sig_xfer_is_seq_reg_reg_0;
-  input [6:0]DI;
+  input [7:0]DI;
   input sig_calc_error_reg_reg_0;
-  input [8:0]dout;
+  input [9:0]dout;
   input sig_cmd2mstr_cmd_valid;
   input empty;
-  input sig_realign_calc_err_reg_reg_1;
   input sig_inhibit_rdy_n;
-  input \sig_xfer_len_reg_reg[0]_0 ;
-  input sig_inhibit_rdy_n_0;
-  input sig_inhibit_rdy_n_1;
   input sig_cmd2data_valid_reg_0;
+  input sig_cmd2addr_valid_reg_0;
+  input sig_inhibit_rdy_n_0;
+  input \USE_SRL_FIFO.sig_wr_fifo ;
+  input \sig_xfer_len_reg_reg[0]_0 ;
+  input sig_realign_calc_err_reg_reg_1;
+  input sig_inhibit_rdy_n_1;
   input [0:0]\sig_realigner_btt2_reg[22]_0 ;
-  input [4:0]D;
+  input [5:0]D;
 
-  wire [4:0]D;
-  wire [6:0]DI;
+  wire [5:0]D;
+  wire [7:0]DI;
   wire \FSM_onehot_sig_csm_state[1]_i_1_n_0 ;
   wire \FSM_onehot_sig_csm_state[2]_i_1_n_0 ;
   wire \FSM_onehot_sig_csm_state[4]_i_1_n_0 ;
@@ -3460,7 +3312,16 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire \FSM_onehot_sig_csm_state_reg_n_0_[4] ;
   wire \FSM_onehot_sig_csm_state_reg_n_0_[5] ;
   wire \FSM_sequential_sig_psm_state[0]_i_2_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_10_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_11_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_12_n_0 ;
   wire \FSM_sequential_sig_psm_state[2]_i_2_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_4_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_5_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_6_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_7_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_8_n_0 ;
+  wire \FSM_sequential_sig_psm_state[2]_i_9_n_0 ;
   wire [56:0]Q;
   wire [0:0]SR;
   wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0] ;
@@ -3468,8 +3329,9 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[19] ;
   wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
   wire \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
+  wire \USE_SRL_FIFO.sig_wr_fifo ;
   wire [15:0]data;
-  wire [8:0]dout;
+  wire [9:0]dout;
   wire empty;
   wire i__carry__0_i_1_n_0;
   wire i__carry__0_i_2_n_0;
@@ -3485,11 +3347,11 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire i__carry_i_13_n_0;
   wire i__carry_i_14_n_0;
   wire i__carry_i_15_n_0;
-  wire i__carry_i_8_n_0;
+  wire i__carry_i_16_n_0;
   wire i__carry_i_9_n_0;
-  wire [38:0]in;
+  wire [39:0]in;
   wire m_axi_s2mm_aclk;
-  wire [15:0]p_0_in__0;
+  wire [15:0]p_0_in;
   wire p_1_in7_in;
   wire rd_en;
   wire \sig_btt_cntr[15]_i_10_n_0 ;
@@ -3517,8 +3379,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire \sig_btt_cntr[22]_i_1_n_0 ;
   wire \sig_btt_cntr[22]_i_3__0_n_0 ;
   wire \sig_btt_cntr[22]_i_4__0_n_0 ;
-  wire \sig_btt_cntr[22]_i_5__0_n_0 ;
-  wire \sig_btt_cntr[22]_i_6_n_0 ;
+  wire \sig_btt_cntr[22]_i_5_n_0 ;
+  wire \sig_btt_cntr[22]_i_6__0_n_0 ;
   wire \sig_btt_cntr[22]_i_7_n_0 ;
   wire \sig_btt_cntr[22]_i_8_n_0 ;
   wire \sig_btt_cntr[22]_i_9_n_0 ;
@@ -3596,8 +3458,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire sig_btt_lt_b2mbaa2_carry_n_5;
   wire sig_btt_lt_b2mbaa2_carry_n_6;
   wire sig_btt_lt_b2mbaa2_carry_n_7;
-  wire [6:0]sig_btt_residue_slice;
-  wire [15:0]sig_btt_upper_slice;
+  wire [7:0]sig_btt_residue_slice;
+  wire [14:0]sig_btt_upper_slice;
   wire sig_calc2dm_calc_err;
   wire sig_calc_error_reg_reg_0;
   wire \sig_child_addr_cntr_lsh[15]_i_1_n_0 ;
@@ -3635,7 +3497,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire [14:2]sig_child_addr_cntr_lsh_reg;
   wire [1:0]\sig_child_addr_cntr_lsh_reg[1]_0 ;
   wire \sig_child_addr_cntr_msh[11]_i_2_n_0 ;
-  wire \sig_child_addr_cntr_msh[13]_i_2_n_0 ;
+  wire \sig_child_addr_cntr_msh[12]_i_2_n_0 ;
   wire \sig_child_addr_cntr_msh[15]_i_1_n_0 ;
   wire \sig_child_addr_cntr_msh[15]_i_3_n_0 ;
   wire \sig_child_addr_cntr_msh[4]_i_2_n_0 ;
@@ -3645,6 +3507,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire sig_child_addr_lsh_rollover;
   wire sig_child_addr_lsh_rollover_reg;
   wire sig_child_addr_lsh_rollover_reg_i_10_n_0;
+  wire sig_child_addr_lsh_rollover_reg_i_11_n_0;
   wire sig_child_addr_lsh_rollover_reg_i_4_n_0;
   wire sig_child_addr_lsh_rollover_reg_i_5_n_0;
   wire sig_child_addr_lsh_rollover_reg_i_6_n_0;
@@ -3690,6 +3553,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire sig_child_qual_first_of_2;
   wire sig_child_qual_first_of_2_i_1_n_0;
   wire sig_cmd2addr_valid_i_1_n_0;
+  wire sig_cmd2addr_valid_reg_0;
   wire sig_cmd2data_valid_i_1_n_0;
   wire sig_cmd2data_valid_reg_0;
   wire sig_cmd2mstr_cmd_valid;
@@ -3725,6 +3589,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire sig_psm_ld_realigner_reg;
   wire sig_psm_ld_realigner_reg_ns;
   wire sig_psm_pop_input_cmd;
+  wire sig_psm_pop_input_cmd_i_2_n_0;
   wire sig_psm_pop_input_cmd_ns;
   wire [2:0]sig_psm_state;
   wire [2:0]sig_psm_state_ns;
@@ -3737,21 +3602,15 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire sig_realign_tag_reg0;
   wire [15:0]sig_realigner_btt;
   wire [22:0]sig_realigner_btt2;
+  wire \sig_realigner_btt2[22]_i_3_n_0 ;
+  wire \sig_realigner_btt2[22]_i_4_n_0 ;
+  wire \sig_realigner_btt2[4]_i_2_n_0 ;
   wire \sig_realigner_btt2[5]_i_2_n_0 ;
+  wire \sig_realigner_btt2[6]_i_2_n_0 ;
   wire [0:0]\sig_realigner_btt2_reg[22]_0 ;
   wire sig_skip_align2mbaa;
   wire sig_skip_align2mbaa_s_h;
-  wire sig_skip_align2mbaa_s_h_i_10_n_0;
   wire sig_skip_align2mbaa_s_h_i_1_n_0;
-  wire sig_skip_align2mbaa_s_h_i_3_n_0;
-  wire sig_skip_align2mbaa_s_h_i_4_n_0;
-  wire sig_skip_align2mbaa_s_h_i_5_n_0;
-  wire sig_skip_align2mbaa_s_h_i_6_n_0;
-  wire sig_skip_align2mbaa_s_h_i_7_n_0;
-  wire sig_skip_align2mbaa_s_h_i_8_n_0;
-  wire sig_skip_align2mbaa_s_h_i_9_n_0;
-  wire \sig_xfer_addr_reg[31]_i_2_n_0 ;
-  wire \sig_xfer_addr_reg[31]_i_3_n_0 ;
   wire sig_xfer_cache_reg0;
   wire sig_xfer_cmd_cmplt_reg0;
   wire [1:0]sig_xfer_cmd_cmplt_reg_reg_0;
@@ -3766,7 +3625,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   wire [6:0]NLW_sig_child_addr_lsh_rollover_reg_reg_i_2_O_UNCONNECTED;
   wire [7:0]NLW_sig_child_addr_lsh_rollover_reg_reg_i_3_O_UNCONNECTED;
 
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT5 #(
     .INIT(32'hAEFFAEAE)) 
     \FSM_onehot_sig_csm_state[1]_i_1 
@@ -3796,7 +3655,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I4(sig_child_error_reg),
         .I5(sig_csm_pop_child_cmd_ns),
         .O(\FSM_onehot_sig_csm_state[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT5 #(
     .INIT(32'hF4F4F444)) 
     \FSM_onehot_sig_csm_state[5]_i_1 
@@ -3861,7 +3720,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I4(sig_child_cmd_reg_full),
         .I5(\FSM_sequential_sig_psm_state[0]_i_2_n_0 ),
         .O(sig_psm_state_ns[0]));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
   LUT4 #(
     .INIT(16'hF00B)) 
     \FSM_sequential_sig_psm_state[0]_i_2 
@@ -3870,15 +3729,15 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_psm_state[0]),
         .I3(sig_psm_state[2]),
         .O(\FSM_sequential_sig_psm_state[0]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT5 #(
-    .INIT(32'h40504550)) 
+    .INIT(32'h0A030F00)) 
     \FSM_sequential_sig_psm_state[1]_i_1 
-       (.I0(sig_psm_state[2]),
-        .I1(sig_child_cmd_reg_full),
-        .I2(sig_psm_state[1]),
-        .I3(sig_psm_state[0]),
-        .I4(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
+       (.I0(sig_child_cmd_reg_full),
+        .I1(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
+        .I2(sig_psm_state[2]),
+        .I3(sig_psm_state[1]),
+        .I4(sig_psm_state[0]),
         .O(sig_psm_state_ns[1]));
   LUT4 #(
     .INIT(16'hFFDF)) 
@@ -3889,24 +3748,113 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I3(sig_calc2dm_calc_err),
         .O(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ));
   LUT6 #(
-    .INIT(64'h47CC44CC44CC44CC)) 
+    .INIT(64'hEAEAEAEAEAEEEEEE)) 
     \FSM_sequential_sig_psm_state[2]_i_1 
-       (.I0(sig_realign_reg_empty),
-        .I1(sig_psm_state[2]),
-        .I2(sig_child_cmd_reg_full),
-        .I3(sig_psm_state[0]),
-        .I4(sig_psm_state[1]),
-        .I5(\FSM_sequential_sig_psm_state[2]_i_2_n_0 ),
+       (.I0(\FSM_sequential_sig_psm_state[2]_i_2_n_0 ),
+        .I1(sig_psm_ld_chcmd_reg_ns),
+        .I2(sig_calc2dm_calc_err),
+        .I3(sig_skip_align2mbaa),
+        .I4(sig_first_realigner_cmd),
+        .I5(sig_skip_align2mbaa_s_h),
         .O(sig_psm_state_ns[2]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT4 #(
-    .INIT(16'hAABF)) 
+    .INIT(16'h0001)) 
+    \FSM_sequential_sig_psm_state[2]_i_10 
+       (.I0(sig_btt_upper_slice[6]),
+        .I1(sig_btt_upper_slice[5]),
+        .I2(sig_btt_upper_slice[4]),
+        .I3(sig_btt_upper_slice[3]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_10_n_0 ));
+  LUT5 #(
+    .INIT(32'h00010000)) 
+    \FSM_sequential_sig_psm_state[2]_i_11 
+       (.I0(sig_btt_upper_slice[11]),
+        .I1(sig_btt_upper_slice[12]),
+        .I2(sig_btt_upper_slice[13]),
+        .I3(sig_btt_upper_slice[14]),
+        .I4(\FSM_sequential_sig_psm_state[2]_i_12_n_0 ),
+        .O(\FSM_sequential_sig_psm_state[2]_i_11_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  LUT4 #(
+    .INIT(16'h0001)) 
+    \FSM_sequential_sig_psm_state[2]_i_12 
+       (.I0(sig_btt_upper_slice[10]),
+        .I1(sig_btt_upper_slice[9]),
+        .I2(sig_btt_upper_slice[8]),
+        .I3(sig_btt_upper_slice[7]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_12_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  LUT3 #(
+    .INIT(8'h70)) 
     \FSM_sequential_sig_psm_state[2]_i_2 
-       (.I0(sig_calc2dm_calc_err),
-        .I1(sig_skip_align2mbaa),
-        .I2(sig_first_realigner_cmd),
-        .I3(sig_skip_align2mbaa_s_h),
+       (.I0(sig_psm_state[0]),
+        .I1(sig_realign_reg_empty),
+        .I2(sig_psm_state[2]),
         .O(\FSM_sequential_sig_psm_state[2]_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFEFEEEEEEEEEE)) 
+    \FSM_sequential_sig_psm_state[2]_i_3 
+       (.I0(sig_calc2dm_calc_err),
+        .I1(\FSM_sequential_sig_psm_state[2]_i_4_n_0 ),
+        .I2(\FSM_sequential_sig_psm_state[2]_i_5_n_0 ),
+        .I3(\FSM_sequential_sig_psm_state[2]_i_6_n_0 ),
+        .I4(sig_btt_lt_b2mbaa2),
+        .I5(\FSM_sequential_sig_psm_state[2]_i_7_n_0 ),
+        .O(sig_skip_align2mbaa));
+  LUT2 #(
+    .INIT(4'h1)) 
+    \FSM_sequential_sig_psm_state[2]_i_4 
+       (.I0(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I1(sig_input_addr_reg[6]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_4_n_0 ));
+  LUT4 #(
+    .INIT(16'hEBBD)) 
+    \FSM_sequential_sig_psm_state[2]_i_5 
+       (.I0(sig_btt_residue_slice[7]),
+        .I1(sig_btt_residue_slice[6]),
+        .I2(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I3(sig_input_addr_reg[6]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_5_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000004104001)) 
+    \FSM_sequential_sig_psm_state[2]_i_6 
+       (.I0(\FSM_sequential_sig_psm_state[2]_i_8_n_0 ),
+        .I1(sig_btt_residue_slice[0]),
+        .I2(sig_btt_residue_slice[1]),
+        .I3(sig_input_addr_reg[0]),
+        .I4(sig_input_addr_reg[1]),
+        .I5(\FSM_sequential_sig_psm_state[2]_i_9_n_0 ),
+        .O(\FSM_sequential_sig_psm_state[2]_i_6_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000002000000000)) 
+    \FSM_sequential_sig_psm_state[2]_i_7 
+       (.I0(\FSM_sequential_sig_psm_state[2]_i_10_n_0 ),
+        .I1(sig_btt_upper_slice[0]),
+        .I2(sig_first_realigner_cmd),
+        .I3(sig_btt_upper_slice[2]),
+        .I4(sig_btt_upper_slice[1]),
+        .I5(\FSM_sequential_sig_psm_state[2]_i_11_n_0 ),
+        .O(\FSM_sequential_sig_psm_state[2]_i_7_n_0 ));
+  LUT6 #(
+    .INIT(64'hEDEDEDDBB7B7B77E)) 
+    \FSM_sequential_sig_psm_state[2]_i_8 
+       (.I0(sig_btt_residue_slice[2]),
+        .I1(sig_btt_residue_slice[3]),
+        .I2(sig_input_addr_reg[2]),
+        .I3(sig_input_addr_reg[0]),
+        .I4(sig_input_addr_reg[1]),
+        .I5(sig_input_addr_reg[3]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_8_n_0 ));
+  LUT5 #(
+    .INIT(32'hEBD7BD7E)) 
+    \FSM_sequential_sig_psm_state[2]_i_9 
+       (.I0(sig_btt_residue_slice[5]),
+        .I1(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
+        .I2(sig_input_addr_reg[4]),
+        .I3(sig_input_addr_reg[5]),
+        .I4(sig_btt_residue_slice[4]),
+        .O(\FSM_sequential_sig_psm_state[2]_i_9_n_0 ));
   (* FSM_ENCODED_STATES = "p_init:000,p_ld_first_cmd:010,p_ld_child_cmd:011,p_error_trap:100,p_ld_last_cmd:101,p_wait_for_cmd:001" *) 
   FDRE #(
     .INIT(1'b0)) 
@@ -4159,65 +4107,66 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   LUT4 #(
     .INIT(16'hF606)) 
     i__carry_i_10
-       (.I0(dout[5]),
-        .I1(sig_child_addr_cntr_lsh_reg[5]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[5] ),
-        .O(i__carry_i_10_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_11
-       (.I0(dout[4]),
-        .I1(sig_child_addr_cntr_lsh_reg[4]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[4] ),
-        .O(i__carry_i_11_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_12
-       (.I0(dout[3]),
-        .I1(sig_child_addr_cntr_lsh_reg[3]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[3] ),
-        .O(i__carry_i_12_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_13
-       (.I0(dout[2]),
-        .I1(sig_child_addr_cntr_lsh_reg[2]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[2] ),
-        .O(i__carry_i_13_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_14
-       (.I0(dout[1]),
-        .I1(\sig_child_addr_cntr_lsh_reg[1]_0 [1]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[1] ),
-        .O(i__carry_i_14_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_15
-       (.I0(dout[0]),
-        .I1(\sig_child_addr_cntr_lsh_reg[1]_0 [0]),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(\sig_child_addr_reg_reg_n_0_[0] ),
-        .O(i__carry_i_15_n_0));
-  LUT3 #(
-    .INIT(8'hB8)) 
-    i__carry_i_8
-       (.I0(\sig_child_addr_reg_reg_n_0_[7] ),
-        .I1(sig_csm_pop_child_cmd),
-        .I2(sig_child_addr_cntr_lsh_reg[7]),
-        .O(i__carry_i_8_n_0));
-  LUT4 #(
-    .INIT(16'hF606)) 
-    i__carry_i_9
        (.I0(dout[6]),
         .I1(sig_child_addr_cntr_lsh_reg[6]),
         .I2(sig_csm_pop_child_cmd),
         .I3(\sig_child_addr_reg_reg_n_0_[6] ),
+        .O(i__carry_i_10_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_11
+       (.I0(dout[5]),
+        .I1(sig_child_addr_cntr_lsh_reg[5]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[5] ),
+        .O(i__carry_i_11_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_12
+       (.I0(dout[4]),
+        .I1(sig_child_addr_cntr_lsh_reg[4]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[4] ),
+        .O(i__carry_i_12_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_13
+       (.I0(dout[3]),
+        .I1(sig_child_addr_cntr_lsh_reg[3]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[3] ),
+        .O(i__carry_i_13_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_14
+       (.I0(dout[2]),
+        .I1(sig_child_addr_cntr_lsh_reg[2]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[2] ),
+        .O(i__carry_i_14_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_15
+       (.I0(dout[1]),
+        .I1(\sig_child_addr_cntr_lsh_reg[1]_0 [1]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[1] ),
+        .O(i__carry_i_15_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_16
+       (.I0(dout[0]),
+        .I1(\sig_child_addr_cntr_lsh_reg[1]_0 [0]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[0] ),
+        .O(i__carry_i_16_n_0));
+  LUT4 #(
+    .INIT(16'hF606)) 
+    i__carry_i_9
+       (.I0(dout[7]),
+        .I1(sig_child_addr_cntr_lsh_reg[7]),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(\sig_child_addr_reg_reg_n_0_[7] ),
         .O(i__carry_i_9_n_0));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4225,7 +4174,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[15]),
         .I1(Q[15]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[8]),
+        .I3(sig_btt_upper_slice[7]),
         .O(\sig_btt_cntr[15]_i_10_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4233,7 +4182,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[14]),
         .I1(Q[14]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[7]),
+        .I3(sig_btt_upper_slice[6]),
         .O(\sig_btt_cntr[15]_i_11_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4241,7 +4190,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[13]),
         .I1(Q[13]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[6]),
+        .I3(sig_btt_upper_slice[5]),
         .O(\sig_btt_cntr[15]_i_12_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4249,7 +4198,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[12]),
         .I1(Q[12]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[5]),
+        .I3(sig_btt_upper_slice[4]),
         .O(\sig_btt_cntr[15]_i_13_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4257,7 +4206,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[11]),
         .I1(Q[11]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[4]),
+        .I3(sig_btt_upper_slice[3]),
         .O(\sig_btt_cntr[15]_i_14_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4265,7 +4214,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[10]),
         .I1(Q[10]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[3]),
+        .I3(sig_btt_upper_slice[2]),
         .O(\sig_btt_cntr[15]_i_15_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4273,7 +4222,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[9]),
         .I1(Q[9]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[2]),
+        .I3(sig_btt_upper_slice[1]),
         .O(\sig_btt_cntr[15]_i_16_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4281,7 +4230,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[8]),
         .I1(Q[8]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[1]),
+        .I3(sig_btt_upper_slice[0]),
         .O(\sig_btt_cntr[15]_i_17_n_0 ));
   LUT5 #(
     .INIT(32'h0000FBFF)) 
@@ -4370,7 +4319,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[21]),
         .I1(Q[21]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[14]),
+        .I3(sig_btt_upper_slice[13]),
         .O(\sig_btt_cntr[22]_i_10_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4378,7 +4327,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[20]),
         .I1(Q[20]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[13]),
+        .I3(sig_btt_upper_slice[12]),
         .O(\sig_btt_cntr[22]_i_11_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4386,7 +4335,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[19]),
         .I1(Q[19]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[12]),
+        .I3(sig_btt_upper_slice[11]),
         .O(\sig_btt_cntr[22]_i_12_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4394,7 +4343,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[18]),
         .I1(Q[18]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[11]),
+        .I3(sig_btt_upper_slice[10]),
         .O(\sig_btt_cntr[22]_i_13_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4402,7 +4351,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[17]),
         .I1(Q[17]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[10]),
+        .I3(sig_btt_upper_slice[9]),
         .O(\sig_btt_cntr[22]_i_14_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4410,7 +4359,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[16]),
         .I1(Q[16]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[9]),
+        .I3(sig_btt_upper_slice[8]),
         .O(\sig_btt_cntr[22]_i_15_n_0 ));
   LUT5 #(
     .INIT(32'h0000FBFF)) 
@@ -4432,22 +4381,22 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .O(\sig_btt_cntr[22]_i_4__0_n_0 ));
   LUT5 #(
     .INIT(32'h0000FBFF)) 
-    \sig_btt_cntr[22]_i_5__0 
+    \sig_btt_cntr[22]_i_5 
        (.I0(sig_calc2dm_calc_err),
         .I1(sig_input_reg_empty),
         .I2(sig_psm_halt),
         .I3(sig_cmd2mstr_cmd_valid),
         .I4(sig_realigner_btt2[19]),
-        .O(\sig_btt_cntr[22]_i_5__0_n_0 ));
+        .O(\sig_btt_cntr[22]_i_5_n_0 ));
   LUT5 #(
     .INIT(32'h0000FBFF)) 
-    \sig_btt_cntr[22]_i_6 
+    \sig_btt_cntr[22]_i_6__0 
        (.I0(sig_calc2dm_calc_err),
         .I1(sig_input_reg_empty),
         .I2(sig_psm_halt),
         .I3(sig_cmd2mstr_cmd_valid),
         .I4(sig_realigner_btt2[18]),
-        .O(\sig_btt_cntr[22]_i_6_n_0 ));
+        .O(\sig_btt_cntr[22]_i_6__0_n_0 ));
   LUT5 #(
     .INIT(32'h0000FBFF)) 
     \sig_btt_cntr[22]_i_7 
@@ -4472,7 +4421,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[22]),
         .I1(Q[22]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[15]),
+        .I3(sig_btt_upper_slice[14]),
         .O(\sig_btt_cntr[22]_i_9_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4480,7 +4429,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.I0(sig_realigner_btt2[7]),
         .I1(Q[7]),
         .I2(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
-        .I3(sig_btt_upper_slice[0]),
+        .I3(sig_btt_residue_slice[7]),
         .O(\sig_btt_cntr[7]_i_10_n_0 ));
   LUT4 #(
     .INIT(16'hAC5C)) 
@@ -4624,7 +4573,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_13 ),
-        .Q(sig_btt_upper_slice[3]),
+        .Q(sig_btt_upper_slice[2]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4632,7 +4581,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_12 ),
-        .Q(sig_btt_upper_slice[4]),
+        .Q(sig_btt_upper_slice[3]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4640,7 +4589,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_11 ),
-        .Q(sig_btt_upper_slice[5]),
+        .Q(sig_btt_upper_slice[4]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4648,7 +4597,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_10 ),
-        .Q(sig_btt_upper_slice[6]),
+        .Q(sig_btt_upper_slice[5]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4656,7 +4605,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_9 ),
-        .Q(sig_btt_upper_slice[7]),
+        .Q(sig_btt_upper_slice[6]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4664,7 +4613,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_8 ),
-        .Q(sig_btt_upper_slice[8]),
+        .Q(sig_btt_upper_slice[7]),
         .R(sig_init_reg));
   CARRY8 \sig_btt_cntr_reg[15]_i_1 
        (.CI(\sig_btt_cntr_reg[7]_i_1_n_0 ),
@@ -4679,7 +4628,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_15 ),
-        .Q(sig_btt_upper_slice[9]),
+        .Q(sig_btt_upper_slice[8]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4687,7 +4636,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_14 ),
-        .Q(sig_btt_upper_slice[10]),
+        .Q(sig_btt_upper_slice[9]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4695,7 +4644,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_13 ),
-        .Q(sig_btt_upper_slice[11]),
+        .Q(sig_btt_upper_slice[10]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4703,7 +4652,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_12 ),
-        .Q(sig_btt_upper_slice[12]),
+        .Q(sig_btt_upper_slice[11]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4719,7 +4668,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_11 ),
-        .Q(sig_btt_upper_slice[13]),
+        .Q(sig_btt_upper_slice[12]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4727,7 +4676,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_10 ),
-        .Q(sig_btt_upper_slice[14]),
+        .Q(sig_btt_upper_slice[13]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4735,13 +4684,13 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[22]_i_2_n_9 ),
-        .Q(sig_btt_upper_slice[15]),
+        .Q(sig_btt_upper_slice[14]),
         .R(sig_init_reg));
   CARRY8 \sig_btt_cntr_reg[22]_i_2 
        (.CI(\sig_btt_cntr_reg[15]_i_1_n_0 ),
         .CI_TOP(1'b0),
         .CO({\NLW_sig_btt_cntr_reg[22]_i_2_CO_UNCONNECTED [7:6],\sig_btt_cntr_reg[22]_i_2_n_2 ,\sig_btt_cntr_reg[22]_i_2_n_3 ,\sig_btt_cntr_reg[22]_i_2_n_4 ,\sig_btt_cntr_reg[22]_i_2_n_5 ,\sig_btt_cntr_reg[22]_i_2_n_6 ,\sig_btt_cntr_reg[22]_i_2_n_7 }),
-        .DI({1'b0,1'b0,\sig_btt_cntr[22]_i_3__0_n_0 ,\sig_btt_cntr[22]_i_4__0_n_0 ,\sig_btt_cntr[22]_i_5__0_n_0 ,\sig_btt_cntr[22]_i_6_n_0 ,\sig_btt_cntr[22]_i_7_n_0 ,\sig_btt_cntr[22]_i_8_n_0 }),
+        .DI({1'b0,1'b0,\sig_btt_cntr[22]_i_3__0_n_0 ,\sig_btt_cntr[22]_i_4__0_n_0 ,\sig_btt_cntr[22]_i_5_n_0 ,\sig_btt_cntr[22]_i_6__0_n_0 ,\sig_btt_cntr[22]_i_7_n_0 ,\sig_btt_cntr[22]_i_8_n_0 }),
         .O({\NLW_sig_btt_cntr_reg[22]_i_2_O_UNCONNECTED [7],\sig_btt_cntr_reg[22]_i_2_n_9 ,\sig_btt_cntr_reg[22]_i_2_n_10 ,\sig_btt_cntr_reg[22]_i_2_n_11 ,\sig_btt_cntr_reg[22]_i_2_n_12 ,\sig_btt_cntr_reg[22]_i_2_n_13 ,\sig_btt_cntr_reg[22]_i_2_n_14 ,\sig_btt_cntr_reg[22]_i_2_n_15 }),
         .S({1'b0,\sig_btt_cntr[22]_i_9_n_0 ,\sig_btt_cntr[22]_i_10_n_0 ,\sig_btt_cntr[22]_i_11_n_0 ,\sig_btt_cntr[22]_i_12_n_0 ,\sig_btt_cntr[22]_i_13_n_0 ,\sig_btt_cntr[22]_i_14_n_0 ,\sig_btt_cntr[22]_i_15_n_0 }));
   FDRE #(
@@ -4790,7 +4739,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[7]_i_1_n_8 ),
-        .Q(sig_btt_upper_slice[0]),
+        .Q(sig_btt_residue_slice[7]),
         .R(sig_init_reg));
   CARRY8 \sig_btt_cntr_reg[7]_i_1 
        (.CI(\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
@@ -4805,7 +4754,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_15 ),
-        .Q(sig_btt_upper_slice[1]),
+        .Q(sig_btt_upper_slice[0]),
         .R(sig_init_reg));
   FDRE #(
     .INIT(1'b0)) 
@@ -4813,7 +4762,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_btt_cntr[22]_i_1_n_0 ),
         .D(\sig_btt_cntr_reg[15]_i_1_n_14 ),
-        .Q(sig_btt_upper_slice[2]),
+        .Q(sig_btt_upper_slice[1]),
         .R(sig_init_reg));
   (* COMPARATOR_THRESHOLD = "11" *) 
   CARRY8 sig_btt_lt_b2mbaa2_carry
@@ -4823,28 +4772,30 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .DI({1'b0,1'b0,1'b0,1'b0,sig_btt_lt_b2mbaa2_carry_i_1_n_0,sig_btt_lt_b2mbaa2_carry_i_2_n_0,sig_btt_lt_b2mbaa2_carry_i_3_n_0,sig_btt_lt_b2mbaa2_carry_i_4_n_0}),
         .O(NLW_sig_btt_lt_b2mbaa2_carry_O_UNCONNECTED[7:0]),
         .S({1'b0,1'b0,1'b0,1'b0,sig_btt_lt_b2mbaa2_carry_i_5_n_0,sig_btt_lt_b2mbaa2_carry_i_6_n_0,sig_btt_lt_b2mbaa2_carry_i_7_n_0,sig_btt_lt_b2mbaa2_carry_i_8_n_0}));
-  LUT2 #(
-    .INIT(4'h1)) 
+  LUT4 #(
+    .INIT(16'h0113)) 
     sig_btt_lt_b2mbaa2_carry_i_1
-       (.I0(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
-        .I1(sig_btt_residue_slice[6]),
+       (.I0(sig_btt_residue_slice[6]),
+        .I1(sig_btt_residue_slice[7]),
+        .I2(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I3(sig_input_addr_reg[6]),
         .O(sig_btt_lt_b2mbaa2_carry_i_1_n_0));
   LUT5 #(
-    .INIT(32'h10317307)) 
+    .INIT(32'h03171730)) 
     sig_btt_lt_b2mbaa2_carry_i_2
        (.I0(sig_btt_residue_slice[4]),
         .I1(sig_btt_residue_slice[5]),
-        .I2(\sig_realigner_btt2[5]_i_2_n_0 ),
+        .I2(sig_input_addr_reg[5]),
         .I3(sig_input_addr_reg[4]),
-        .I4(sig_input_addr_reg[5]),
+        .I4(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
         .O(sig_btt_lt_b2mbaa2_carry_i_2_n_0));
   LUT6 #(
-    .INIT(64'h000001FE001E1FFE)) 
+    .INIT(64'h00005556015457FE)) 
     sig_btt_lt_b2mbaa2_carry_i_3
-       (.I0(sig_input_addr_reg[0]),
+       (.I0(sig_input_addr_reg[3]),
         .I1(sig_input_addr_reg[1]),
-        .I2(sig_input_addr_reg[2]),
-        .I3(sig_input_addr_reg[3]),
+        .I2(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[2]),
         .I4(sig_btt_residue_slice[3]),
         .I5(sig_btt_residue_slice[2]),
         .O(sig_btt_lt_b2mbaa2_carry_i_3_n_0));
@@ -4856,48 +4807,48 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_input_addr_reg[0]),
         .I3(sig_input_addr_reg[1]),
         .O(sig_btt_lt_b2mbaa2_carry_i_4_n_0));
-  LUT2 #(
-    .INIT(4'h6)) 
+  LUT4 #(
+    .INIT(16'h0168)) 
     sig_btt_lt_b2mbaa2_carry_i_5
-       (.I0(sig_btt_residue_slice[6]),
-        .I1(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
+       (.I0(sig_input_addr_reg[6]),
+        .I1(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I2(sig_btt_residue_slice[6]),
+        .I3(sig_btt_residue_slice[7]),
         .O(sig_btt_lt_b2mbaa2_carry_i_5_n_0));
   LUT5 #(
-    .INIT(32'h41822418)) 
+    .INIT(32'h12244881)) 
     sig_btt_lt_b2mbaa2_carry_i_6
-       (.I0(sig_input_addr_reg[5]),
-        .I1(sig_input_addr_reg[4]),
-        .I2(\sig_realigner_btt2[5]_i_2_n_0 ),
-        .I3(sig_btt_residue_slice[5]),
-        .I4(sig_btt_residue_slice[4]),
+       (.I0(sig_btt_residue_slice[4]),
+        .I1(sig_input_addr_reg[5]),
+        .I2(sig_input_addr_reg[4]),
+        .I3(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
+        .I4(sig_btt_residue_slice[5]),
         .O(sig_btt_lt_b2mbaa2_carry_i_6_n_0));
   LUT6 #(
-    .INIT(64'h001E1E0001E0E001)) 
+    .INIT(64'h015402A85402A801)) 
     sig_btt_lt_b2mbaa2_carry_i_7
-       (.I0(sig_input_addr_reg[0]),
+       (.I0(sig_input_addr_reg[3]),
         .I1(sig_input_addr_reg[1]),
-        .I2(sig_input_addr_reg[2]),
-        .I3(sig_input_addr_reg[3]),
+        .I2(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[2]),
         .I4(sig_btt_residue_slice[3]),
         .I5(sig_btt_residue_slice[2]),
         .O(sig_btt_lt_b2mbaa2_carry_i_7_n_0));
   LUT4 #(
-    .INIT(16'h4821)) 
+    .INIT(16'h2481)) 
     sig_btt_lt_b2mbaa2_carry_i_8
-       (.I0(sig_input_addr_reg[1]),
-        .I1(sig_input_addr_reg[0]),
-        .I2(sig_btt_residue_slice[1]),
-        .I3(sig_btt_residue_slice[0]),
+       (.I0(sig_btt_residue_slice[0]),
+        .I1(sig_btt_residue_slice[1]),
+        .I2(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[1]),
         .O(sig_btt_lt_b2mbaa2_carry_i_8_n_0));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+  LUT4 #(
+    .INIT(16'hFFFE)) 
     sig_btt_lt_b2mbaa2_carry_i_9
-       (.I0(sig_input_addr_reg[3]),
-        .I1(sig_input_addr_reg[2]),
+       (.I0(sig_input_addr_reg[2]),
+        .I1(sig_input_addr_reg[0]),
         .I2(sig_input_addr_reg[1]),
-        .I3(sig_input_addr_reg[0]),
-        .I4(sig_input_addr_reg[4]),
-        .I5(sig_input_addr_reg[5]),
+        .I3(sig_input_addr_reg[3]),
         .O(sig_btt_lt_b2mbaa2_carry_i_9_n_0));
   LUT6 #(
     .INIT(64'h0000000000000001)) 
@@ -4957,9 +4908,9 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.CI(1'b0),
         .CI_TOP(1'b0),
         .CO({\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_0 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_1 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_2 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_3 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_4 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_5 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_6 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_7 }),
-        .DI({1'b0,DI}),
+        .DI(DI),
         .O({\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_8 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_9 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_10 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_11 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_12 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_13 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_14 ,\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_15 }),
-        .S({i__carry_i_8_n_0,i__carry_i_9_n_0,i__carry_i_10_n_0,i__carry_i_11_n_0,i__carry_i_12_n_0,i__carry_i_13_n_0,i__carry_i_14_n_0,i__carry_i_15_n_0}));
+        .S({i__carry_i_9_n_0,i__carry_i_10_n_0,i__carry_i_11_n_0,i__carry_i_12_n_0,i__carry_i_13_n_0,i__carry_i_14_n_0,i__carry_i_15_n_0,i__carry_i_16_n_0}));
   CARRY8 \sig_child_addr_cntr_lsh_inferred__0/i__carry__0 
        (.CI(\sig_child_addr_cntr_lsh_inferred__0/i__carry_n_0 ),
         .CI_TOP(1'b0),
@@ -5095,34 +5046,33 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(\sig_child_addr_cntr_lsh_inferred__0/i__carry__0_n_14 ),
         .Q(sig_child_addr_cntr_lsh_reg[9]),
         .R(sig_init_reg));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT3 #(
     .INIT(8'h8B)) 
     \sig_child_addr_cntr_msh[0]_i_1 
        (.I0(data[0]),
         .I1(sig_csm_pop_child_cmd),
         .I2(sig_child_addr_cntr_msh_reg[0]),
-        .O(p_0_in__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+        .O(p_0_in[0]));
   LUT5 #(
-    .INIT(32'hAAAACF30)) 
+    .INIT(32'hFFA600A6)) 
     \sig_child_addr_cntr_msh[10]_i_1 
-       (.I0(data[10]),
-        .I1(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
-        .I2(sig_child_addr_cntr_msh_reg[9]),
-        .I3(sig_child_addr_cntr_msh_reg[10]),
-        .I4(sig_csm_pop_child_cmd),
-        .O(p_0_in__0[10]));
+       (.I0(sig_child_addr_cntr_msh_reg[10]),
+        .I1(sig_child_addr_cntr_msh_reg[9]),
+        .I2(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
+        .I3(sig_csm_pop_child_cmd),
+        .I4(data[10]),
+        .O(p_0_in[10]));
   LUT6 #(
-    .INIT(64'hFFFF9AAA00009AAA)) 
+    .INIT(64'hFFFFA6AA0000A6AA)) 
     \sig_child_addr_cntr_msh[11]_i_1 
        (.I0(sig_child_addr_cntr_msh_reg[11]),
-        .I1(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
-        .I2(sig_child_addr_cntr_msh_reg[10]),
+        .I1(sig_child_addr_cntr_msh_reg[10]),
+        .I2(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
         .I3(sig_child_addr_cntr_msh_reg[9]),
         .I4(sig_csm_pop_child_cmd),
         .I5(data[11]),
-        .O(p_0_in__0[11]));
+        .O(p_0_in[11]));
   LUT5 #(
     .INIT(32'hF7FFFFFF)) 
     \sig_child_addr_cntr_msh[11]_i_2 
@@ -5133,40 +5083,39 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I4(sig_child_addr_cntr_msh_reg[8]),
         .O(\sig_child_addr_cntr_msh[11]_i_2_n_0 ));
   LUT5 #(
-    .INIT(32'hFFA600A6)) 
+    .INIT(32'hAAAACF30)) 
     \sig_child_addr_cntr_msh[12]_i_1 
-       (.I0(sig_child_addr_cntr_msh_reg[12]),
-        .I1(sig_child_addr_cntr_msh_reg[11]),
-        .I2(\sig_child_addr_cntr_msh[13]_i_2_n_0 ),
-        .I3(sig_csm_pop_child_cmd),
-        .I4(data[12]),
-        .O(p_0_in__0[12]));
-  LUT6 #(
-    .INIT(64'hFFFFA6AA0000A6AA)) 
+       (.I0(data[12]),
+        .I1(\sig_child_addr_cntr_msh[12]_i_2_n_0 ),
+        .I2(sig_child_addr_cntr_msh_reg[11]),
+        .I3(sig_child_addr_cntr_msh_reg[12]),
+        .I4(sig_csm_pop_child_cmd),
+        .O(p_0_in[12]));
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  LUT3 #(
+    .INIT(8'hDF)) 
+    \sig_child_addr_cntr_msh[12]_i_2 
+       (.I0(sig_child_addr_cntr_msh_reg[9]),
+        .I1(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
+        .I2(sig_child_addr_cntr_msh_reg[10]),
+        .O(\sig_child_addr_cntr_msh[12]_i_2_n_0 ));
+  LUT4 #(
+    .INIT(16'hF606)) 
     \sig_child_addr_cntr_msh[13]_i_1 
        (.I0(sig_child_addr_cntr_msh_reg[13]),
-        .I1(sig_child_addr_cntr_msh_reg[12]),
-        .I2(\sig_child_addr_cntr_msh[13]_i_2_n_0 ),
-        .I3(sig_child_addr_cntr_msh_reg[11]),
-        .I4(sig_csm_pop_child_cmd),
-        .I5(data[13]),
-        .O(p_0_in__0[13]));
-  (* SOFT_HLUTNM = "soft_lutpair50" *) 
-  LUT3 #(
-    .INIT(8'hF7)) 
-    \sig_child_addr_cntr_msh[13]_i_2 
-       (.I0(sig_child_addr_cntr_msh_reg[9]),
-        .I1(sig_child_addr_cntr_msh_reg[10]),
-        .I2(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
-        .O(\sig_child_addr_cntr_msh[13]_i_2_n_0 ));
-  LUT4 #(
-    .INIT(16'hF909)) 
+        .I1(\sig_child_addr_cntr_msh[15]_i_3_n_0 ),
+        .I2(sig_csm_pop_child_cmd),
+        .I3(data[13]),
+        .O(p_0_in[13]));
+  LUT5 #(
+    .INIT(32'hFF6A006A)) 
     \sig_child_addr_cntr_msh[14]_i_1 
        (.I0(sig_child_addr_cntr_msh_reg[14]),
         .I1(\sig_child_addr_cntr_msh[15]_i_3_n_0 ),
-        .I2(sig_csm_pop_child_cmd),
-        .I3(data[14]),
-        .O(p_0_in__0[14]));
+        .I2(sig_child_addr_cntr_msh_reg[13]),
+        .I3(sig_csm_pop_child_cmd),
+        .I4(data[14]),
+        .O(p_0_in[14]));
   LUT4 #(
     .INIT(16'hFF80)) 
     \sig_child_addr_cntr_msh[15]_i_1 
@@ -5175,26 +5124,27 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_child_qual_burst_type),
         .I3(sig_csm_pop_child_cmd),
         .O(\sig_child_addr_cntr_msh[15]_i_1_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFA600A6)) 
+  LUT6 #(
+    .INIT(64'hFFFF6AAA00006AAA)) 
     \sig_child_addr_cntr_msh[15]_i_2 
        (.I0(sig_child_addr_cntr_msh_reg[15]),
         .I1(sig_child_addr_cntr_msh_reg[14]),
-        .I2(\sig_child_addr_cntr_msh[15]_i_3_n_0 ),
-        .I3(sig_csm_pop_child_cmd),
-        .I4(data[15]),
-        .O(p_0_in__0[15]));
-  LUT6 #(
-    .INIT(64'hDFFFFFFFFFFFFFFF)) 
+        .I2(sig_child_addr_cntr_msh_reg[13]),
+        .I3(\sig_child_addr_cntr_msh[15]_i_3_n_0 ),
+        .I4(sig_csm_pop_child_cmd),
+        .I5(data[15]),
+        .O(p_0_in[15]));
+  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  LUT5 #(
+    .INIT(32'h00800000)) 
     \sig_child_addr_cntr_msh[15]_i_3 
        (.I0(sig_child_addr_cntr_msh_reg[12]),
-        .I1(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
+        .I1(sig_child_addr_cntr_msh_reg[11]),
         .I2(sig_child_addr_cntr_msh_reg[10]),
-        .I3(sig_child_addr_cntr_msh_reg[9]),
-        .I4(sig_child_addr_cntr_msh_reg[11]),
-        .I5(sig_child_addr_cntr_msh_reg[13]),
+        .I3(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
+        .I4(sig_child_addr_cntr_msh_reg[9]),
         .O(\sig_child_addr_cntr_msh[15]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair60" *) 
+  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT4 #(
     .INIT(16'hF606)) 
     \sig_child_addr_cntr_msh[1]_i_1 
@@ -5202,7 +5152,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I1(sig_child_addr_cntr_msh_reg[0]),
         .I2(sig_csm_pop_child_cmd),
         .I3(data[1]),
-        .O(p_0_in__0[1]));
+        .O(p_0_in[1]));
   LUT5 #(
     .INIT(32'hFF6A006A)) 
     \sig_child_addr_cntr_msh[2]_i_1 
@@ -5211,7 +5161,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_child_addr_cntr_msh_reg[0]),
         .I3(sig_csm_pop_child_cmd),
         .I4(data[2]),
-        .O(p_0_in__0[2]));
+        .O(p_0_in[2]));
   LUT6 #(
     .INIT(64'hFFFF6AAA00006AAA)) 
     \sig_child_addr_cntr_msh[3]_i_1 
@@ -5221,7 +5171,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I3(sig_child_addr_cntr_msh_reg[1]),
         .I4(sig_csm_pop_child_cmd),
         .I5(data[3]),
-        .O(p_0_in__0[3]));
+        .O(p_0_in[3]));
   LUT5 #(
     .INIT(32'hAAAACC3C)) 
     \sig_child_addr_cntr_msh[4]_i_1 
@@ -5230,8 +5180,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_child_addr_cntr_msh_reg[3]),
         .I3(\sig_child_addr_cntr_msh[4]_i_2_n_0 ),
         .I4(sig_csm_pop_child_cmd),
-        .O(p_0_in__0[4]));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+        .O(p_0_in[4]));
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT3 #(
     .INIT(8'h7F)) 
     \sig_child_addr_cntr_msh[4]_i_2 
@@ -5246,7 +5196,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I1(\sig_child_addr_cntr_msh[7]_i_2_n_0 ),
         .I2(sig_csm_pop_child_cmd),
         .I3(data[5]),
-        .O(p_0_in__0[5]));
+        .O(p_0_in[5]));
   LUT5 #(
     .INIT(32'hFFA600A6)) 
     \sig_child_addr_cntr_msh[6]_i_1 
@@ -5255,7 +5205,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(\sig_child_addr_cntr_msh[7]_i_2_n_0 ),
         .I3(sig_csm_pop_child_cmd),
         .I4(data[6]),
-        .O(p_0_in__0[6]));
+        .O(p_0_in[6]));
   LUT6 #(
     .INIT(64'hFFFFA6AA0000A6AA)) 
     \sig_child_addr_cntr_msh[7]_i_1 
@@ -5265,8 +5215,8 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I3(sig_child_addr_cntr_msh_reg[5]),
         .I4(sig_csm_pop_child_cmd),
         .I5(data[7]),
-        .O(p_0_in__0[7]));
-  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+        .O(p_0_in[7]));
+  (* SOFT_HLUTNM = "soft_lutpair55" *) 
   LUT5 #(
     .INIT(32'h7FFFFFFF)) 
     \sig_child_addr_cntr_msh[7]_i_2 
@@ -5285,7 +5235,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I3(\sig_child_addr_cntr_msh[8]_i_2_n_0 ),
         .I4(sig_child_addr_cntr_msh_reg[6]),
         .I5(sig_csm_pop_child_cmd),
-        .O(p_0_in__0[8]));
+        .O(p_0_in[8]));
   LUT6 #(
     .INIT(64'h7FFFFFFFFFFFFFFF)) 
     \sig_child_addr_cntr_msh[8]_i_2 
@@ -5303,13 +5253,13 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I1(\sig_child_addr_cntr_msh[11]_i_2_n_0 ),
         .I2(sig_csm_pop_child_cmd),
         .I3(data[9]),
-        .O(p_0_in__0[9]));
+        .O(p_0_in[9]));
   FDRE #(
     .INIT(1'b0)) 
     \sig_child_addr_cntr_msh_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[0]),
+        .D(p_0_in[0]),
         .Q(sig_child_addr_cntr_msh_reg[0]),
         .R(sig_init_reg));
   FDRE #(
@@ -5317,7 +5267,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[10] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[10]),
+        .D(p_0_in[10]),
         .Q(sig_child_addr_cntr_msh_reg[10]),
         .R(sig_init_reg));
   FDRE #(
@@ -5325,7 +5275,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[11] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[11]),
+        .D(p_0_in[11]),
         .Q(sig_child_addr_cntr_msh_reg[11]),
         .R(sig_init_reg));
   FDRE #(
@@ -5333,7 +5283,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[12] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[12]),
+        .D(p_0_in[12]),
         .Q(sig_child_addr_cntr_msh_reg[12]),
         .R(sig_init_reg));
   FDRE #(
@@ -5341,7 +5291,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[13] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[13]),
+        .D(p_0_in[13]),
         .Q(sig_child_addr_cntr_msh_reg[13]),
         .R(sig_init_reg));
   FDRE #(
@@ -5349,7 +5299,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[14] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[14]),
+        .D(p_0_in[14]),
         .Q(sig_child_addr_cntr_msh_reg[14]),
         .R(sig_init_reg));
   FDRE #(
@@ -5357,7 +5307,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[15] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[15]),
+        .D(p_0_in[15]),
         .Q(sig_child_addr_cntr_msh_reg[15]),
         .R(sig_init_reg));
   FDRE #(
@@ -5365,7 +5315,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[1]),
+        .D(p_0_in[1]),
         .Q(sig_child_addr_cntr_msh_reg[1]),
         .R(sig_init_reg));
   FDRE #(
@@ -5373,7 +5323,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[2] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[2]),
+        .D(p_0_in[2]),
         .Q(sig_child_addr_cntr_msh_reg[2]),
         .R(sig_init_reg));
   FDRE #(
@@ -5381,7 +5331,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[3] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[3]),
+        .D(p_0_in[3]),
         .Q(sig_child_addr_cntr_msh_reg[3]),
         .R(sig_init_reg));
   FDRE #(
@@ -5389,7 +5339,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[4] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[4]),
+        .D(p_0_in[4]),
         .Q(sig_child_addr_cntr_msh_reg[4]),
         .R(sig_init_reg));
   FDRE #(
@@ -5397,7 +5347,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[5] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[5]),
+        .D(p_0_in[5]),
         .Q(sig_child_addr_cntr_msh_reg[5]),
         .R(sig_init_reg));
   FDRE #(
@@ -5405,7 +5355,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[6] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[6]),
+        .D(p_0_in[6]),
         .Q(sig_child_addr_cntr_msh_reg[6]),
         .R(sig_init_reg));
   FDRE #(
@@ -5413,7 +5363,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[7] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[7]),
+        .D(p_0_in[7]),
         .Q(sig_child_addr_cntr_msh_reg[7]),
         .R(sig_init_reg));
   FDRE #(
@@ -5421,7 +5371,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[8] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[8]),
+        .D(p_0_in[8]),
         .Q(sig_child_addr_cntr_msh_reg[8]),
         .R(sig_init_reg));
   FDRE #(
@@ -5429,7 +5379,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_child_addr_cntr_msh_reg[9] 
        (.C(m_axi_s2mm_aclk),
         .CE(\sig_child_addr_cntr_msh[15]_i_1_n_0 ),
-        .D(p_0_in__0[9]),
+        .D(p_0_in[9]),
         .Q(sig_child_addr_cntr_msh_reg[9]),
         .R(sig_init_reg));
   LUT2 #(
@@ -5441,44 +5391,50 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_10
-       (.I0(\sig_child_addr_cntr_lsh_reg[1]_0 [0]),
-        .I1(dout[0]),
+       (.I0(\sig_child_addr_cntr_lsh_reg[1]_0 [1]),
+        .I1(dout[1]),
         .O(sig_child_addr_lsh_rollover_reg_i_10_n_0));
   LUT2 #(
     .INIT(4'h6)) 
+    sig_child_addr_lsh_rollover_reg_i_11
+       (.I0(\sig_child_addr_cntr_lsh_reg[1]_0 [0]),
+        .I1(dout[0]),
+        .O(sig_child_addr_lsh_rollover_reg_i_11_n_0));
+  LUT2 #(
+    .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_4
-       (.I0(sig_child_addr_cntr_lsh_reg[6]),
-        .I1(dout[6]),
+       (.I0(sig_child_addr_cntr_lsh_reg[7]),
+        .I1(dout[7]),
         .O(sig_child_addr_lsh_rollover_reg_i_4_n_0));
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_5
-       (.I0(sig_child_addr_cntr_lsh_reg[5]),
-        .I1(dout[5]),
+       (.I0(sig_child_addr_cntr_lsh_reg[6]),
+        .I1(dout[6]),
         .O(sig_child_addr_lsh_rollover_reg_i_5_n_0));
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_6
-       (.I0(sig_child_addr_cntr_lsh_reg[4]),
-        .I1(dout[4]),
+       (.I0(sig_child_addr_cntr_lsh_reg[5]),
+        .I1(dout[5]),
         .O(sig_child_addr_lsh_rollover_reg_i_6_n_0));
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_7
-       (.I0(sig_child_addr_cntr_lsh_reg[3]),
-        .I1(dout[3]),
+       (.I0(sig_child_addr_cntr_lsh_reg[4]),
+        .I1(dout[4]),
         .O(sig_child_addr_lsh_rollover_reg_i_7_n_0));
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_8
-       (.I0(sig_child_addr_cntr_lsh_reg[2]),
-        .I1(dout[2]),
+       (.I0(sig_child_addr_cntr_lsh_reg[3]),
+        .I1(dout[3]),
         .O(sig_child_addr_lsh_rollover_reg_i_8_n_0));
   LUT2 #(
     .INIT(4'h6)) 
     sig_child_addr_lsh_rollover_reg_i_9
-       (.I0(\sig_child_addr_cntr_lsh_reg[1]_0 [1]),
-        .I1(dout[1]),
+       (.I0(sig_child_addr_cntr_lsh_reg[2]),
+        .I1(dout[2]),
         .O(sig_child_addr_lsh_rollover_reg_i_9_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -5501,9 +5457,9 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.CI(1'b0),
         .CI_TOP(1'b0),
         .CO({sig_child_addr_lsh_rollover_reg_reg_i_3_n_0,sig_child_addr_lsh_rollover_reg_reg_i_3_n_1,sig_child_addr_lsh_rollover_reg_reg_i_3_n_2,sig_child_addr_lsh_rollover_reg_reg_i_3_n_3,sig_child_addr_lsh_rollover_reg_reg_i_3_n_4,sig_child_addr_lsh_rollover_reg_reg_i_3_n_5,sig_child_addr_lsh_rollover_reg_reg_i_3_n_6,sig_child_addr_lsh_rollover_reg_reg_i_3_n_7}),
-        .DI({1'b0,sig_child_addr_cntr_lsh_reg[6:2],\sig_child_addr_cntr_lsh_reg[1]_0 }),
+        .DI({sig_child_addr_cntr_lsh_reg[7:2],\sig_child_addr_cntr_lsh_reg[1]_0 }),
         .O(NLW_sig_child_addr_lsh_rollover_reg_reg_i_3_O_UNCONNECTED[7:0]),
-        .S({sig_child_addr_cntr_lsh_reg[7],sig_child_addr_lsh_rollover_reg_i_4_n_0,sig_child_addr_lsh_rollover_reg_i_5_n_0,sig_child_addr_lsh_rollover_reg_i_6_n_0,sig_child_addr_lsh_rollover_reg_i_7_n_0,sig_child_addr_lsh_rollover_reg_i_8_n_0,sig_child_addr_lsh_rollover_reg_i_9_n_0,sig_child_addr_lsh_rollover_reg_i_10_n_0}));
+        .S({sig_child_addr_lsh_rollover_reg_i_4_n_0,sig_child_addr_lsh_rollover_reg_i_5_n_0,sig_child_addr_lsh_rollover_reg_i_6_n_0,sig_child_addr_lsh_rollover_reg_i_7_n_0,sig_child_addr_lsh_rollover_reg_i_8_n_0,sig_child_addr_lsh_rollover_reg_i_9_n_0,sig_child_addr_lsh_rollover_reg_i_10_n_0,sig_child_addr_lsh_rollover_reg_i_11_n_0}));
   FDRE #(
     .INIT(1'b0)) 
     \sig_child_addr_reg_reg[0] 
@@ -5807,7 +5763,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I1(sig_needed_2_realign_cmds),
         .I2(sig_csm_pop_child_cmd),
         .I3(sig_child_qual_first_of_2),
-        .I4(dout[7]),
+        .I4(dout[8]),
         .I5(sig_pcc2sf_xfer_ready),
         .O(sig_child_qual_first_of_2_i_1_n_0));
   FDRE #(
@@ -5819,13 +5775,13 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .Q(sig_child_qual_first_of_2),
         .R(1'b0));
   LUT5 #(
-    .INIT(32'h55440544)) 
+    .INIT(32'h50554444)) 
     sig_cmd2addr_valid_i_1
        (.I0(sig_init_reg),
         .I1(sig_csm_ld_xfer),
-        .I2(sig_inhibit_rdy_n_0),
-        .I3(sig_mstr2addr_cmd_valid),
-        .I4(\sig_xfer_len_reg_reg[0]_0 ),
+        .I2(sig_cmd2addr_valid_reg_0),
+        .I3(sig_inhibit_rdy_n_0),
+        .I4(sig_mstr2addr_cmd_valid),
         .O(sig_cmd2addr_valid_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -5835,13 +5791,12 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_cmd2addr_valid_i_1_n_0),
         .Q(sig_mstr2addr_cmd_valid),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT5 #(
     .INIT(32'h55440544)) 
     sig_cmd2data_valid_i_1
        (.I0(sig_init_reg),
         .I1(sig_csm_ld_xfer),
-        .I2(sig_inhibit_rdy_n_1),
+        .I2(sig_inhibit_rdy_n),
         .I3(sig_mstr2data_cmd_valid),
         .I4(sig_cmd2data_valid_reg_0),
         .O(sig_cmd2data_valid_i_1_n_0));
@@ -5869,7 +5824,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_csm_ld_xfer_ns),
         .Q(sig_csm_ld_xfer),
         .R(sig_init_reg));
-  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  (* SOFT_HLUTNM = "soft_lutpair57" *) 
   LUT2 #(
     .INIT(4'h8)) 
     sig_csm_pop_child_cmd_i_1
@@ -5884,7 +5839,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_csm_pop_child_cmd_ns),
         .Q(sig_csm_pop_child_cmd),
         .R(sig_init_reg));
-  (* SOFT_HLUTNM = "soft_lutpair54" *) 
+  (* SOFT_HLUTNM = "soft_lutpair58" *) 
   LUT3 #(
     .INIT(8'h02)) 
     sig_csm_pop_sf_fifo_i_1
@@ -6295,14 +6250,14 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_psm_halt_ns),
         .Q(sig_psm_halt),
         .S(sig_init_reg));
-  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  (* SOFT_HLUTNM = "soft_lutpair56" *) 
   LUT4 #(
-    .INIT(16'h1000)) 
+    .INIT(16'h0040)) 
     sig_psm_ld_chcmd_reg_i_1
        (.I0(sig_psm_state[2]),
-        .I1(sig_child_cmd_reg_full),
+        .I1(sig_psm_state[1]),
         .I2(sig_psm_state[0]),
-        .I3(sig_psm_state[1]),
+        .I3(sig_child_cmd_reg_full),
         .O(sig_psm_ld_chcmd_reg_ns));
   FDRE #(
     .INIT(1'b0)) 
@@ -6312,14 +6267,14 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_psm_ld_chcmd_reg_ns),
         .Q(sig_psm_ld_chcmd_reg),
         .R(sig_init_reg));
-  (* SOFT_HLUTNM = "soft_lutpair59" *) 
+  (* SOFT_HLUTNM = "soft_lutpair62" *) 
   LUT4 #(
-    .INIT(16'h0820)) 
+    .INIT(16'h4020)) 
     sig_psm_ld_realigner_reg_i_1
-       (.I0(sig_realign_reg_empty),
-        .I1(sig_psm_state[0]),
-        .I2(sig_psm_state[1]),
-        .I3(sig_psm_state[2]),
+       (.I0(sig_psm_state[1]),
+        .I1(sig_psm_state[2]),
+        .I2(sig_realign_reg_empty),
+        .I3(sig_psm_state[0]),
         .O(sig_psm_ld_realigner_reg_ns));
   FDRE #(
     .INIT(1'b0)) 
@@ -6330,15 +6285,24 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .Q(sig_psm_ld_realigner_reg),
         .R(sig_init_reg));
   LUT6 #(
-    .INIT(64'h00030000A0A00000)) 
+    .INIT(64'hFFFFFFFF55400000)) 
     sig_psm_pop_input_cmd_i_1
-       (.I0(sig_realign_reg_empty),
-        .I1(\FSM_sequential_sig_psm_state[2]_i_2_n_0 ),
-        .I2(sig_psm_state[2]),
-        .I3(sig_child_cmd_reg_full),
-        .I4(sig_psm_state[0]),
-        .I5(sig_psm_state[1]),
+       (.I0(sig_calc2dm_calc_err),
+        .I1(sig_skip_align2mbaa),
+        .I2(sig_first_realigner_cmd),
+        .I3(sig_skip_align2mbaa_s_h),
+        .I4(sig_psm_ld_chcmd_reg_ns),
+        .I5(sig_psm_pop_input_cmd_i_2_n_0),
         .O(sig_psm_pop_input_cmd_ns));
+  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  LUT4 #(
+    .INIT(16'h4000)) 
+    sig_psm_pop_input_cmd_i_2
+       (.I0(sig_psm_state[1]),
+        .I1(sig_psm_state[2]),
+        .I2(sig_psm_state[0]),
+        .I3(sig_realign_reg_empty),
+        .O(sig_psm_pop_input_cmd_i_2_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_psm_pop_input_cmd_reg
@@ -6539,7 +6503,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_calc2dm_calc_err),
         .Q(sig_realign_calc_err_reg_reg_0[25]),
         .R(sig_realign_tag_reg0));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT1 #(
     .INIT(2'h1)) 
     sig_realign_cmd_cmplt_reg_i_1
@@ -6553,7 +6517,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_realign_cmd_cmplt_reg0),
         .Q(sig_realign_calc_err_reg_reg_0[24]),
         .R(sig_realign_tag_reg0));
-  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT2 #(
     .INIT(4'h2)) 
     sig_realign_eof_reg_i_1
@@ -6581,7 +6545,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     sig_realign_reg_full_i_1
        (.I0(sig_psm_ld_realigner_reg),
         .I1(sig_realign_calc_err_reg_reg_1),
-        .I2(sig_inhibit_rdy_n),
+        .I2(sig_inhibit_rdy_n_1),
         .I3(sig_mstr2dre_cmd_valid),
         .I4(sig_init_reg),
         .O(sig_realign_tag_reg0));
@@ -6600,45 +6564,45 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I1(sig_first_realigner_cmd_reg_0),
         .I2(sig_btt_residue_slice[0]),
         .O(sig_realigner_btt[0]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[10]_i_1 
-       (.I0(sig_btt_upper_slice[3]),
+       (.I0(sig_btt_upper_slice[2]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[10]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[11]_i_1 
-       (.I0(sig_btt_upper_slice[4]),
+       (.I0(sig_btt_upper_slice[3]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[11]));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
+  (* SOFT_HLUTNM = "soft_lutpair67" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[12]_i_1 
-       (.I0(sig_btt_upper_slice[5]),
+       (.I0(sig_btt_upper_slice[4]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[12]));
-  (* SOFT_HLUTNM = "soft_lutpair63" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[13]_i_1 
-       (.I0(sig_btt_upper_slice[6]),
+       (.I0(sig_btt_upper_slice[5]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[13]));
+  (* SOFT_HLUTNM = "soft_lutpair60" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[14]_i_1 
-       (.I0(sig_btt_upper_slice[7]),
+       (.I0(sig_btt_upper_slice[6]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[14]));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
+  (* SOFT_HLUTNM = "soft_lutpair59" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[15]_i_1 
-       (.I0(sig_btt_upper_slice[8]),
+       (.I0(sig_btt_upper_slice[7]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[15]));
   LUT4 #(
@@ -6649,13 +6613,33 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I2(sig_first_realigner_cmd_reg_0),
         .I3(sig_btt_residue_slice[1]),
         .O(sig_realigner_btt[1]));
-  (* SOFT_HLUTNM = "soft_lutpair58" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
+  LUT6 #(
+    .INIT(64'h000000002A2A2A00)) 
     \sig_realigner_btt2[22]_i_2 
        (.I0(sig_first_realigner_cmd),
-        .I1(sig_skip_align2mbaa),
+        .I1(\FSM_sequential_sig_psm_state[2]_i_7_n_0 ),
+        .I2(\sig_realigner_btt2[22]_i_3_n_0 ),
+        .I3(sig_input_addr_reg[6]),
+        .I4(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I5(sig_calc2dm_calc_err),
         .O(sig_first_realigner_cmd_reg_0));
+  LUT5 #(
+    .INIT(32'hFFFF0010)) 
+    \sig_realigner_btt2[22]_i_3 
+       (.I0(\FSM_sequential_sig_psm_state[2]_i_5_n_0 ),
+        .I1(\FSM_sequential_sig_psm_state[2]_i_8_n_0 ),
+        .I2(\sig_realigner_btt2[22]_i_4_n_0 ),
+        .I3(\FSM_sequential_sig_psm_state[2]_i_9_n_0 ),
+        .I4(sig_btt_lt_b2mbaa2),
+        .O(\sig_realigner_btt2[22]_i_3_n_0 ));
+  LUT4 #(
+    .INIT(16'h2481)) 
+    \sig_realigner_btt2[22]_i_4 
+       (.I0(sig_btt_residue_slice[0]),
+        .I1(sig_btt_residue_slice[1]),
+        .I2(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[1]),
+        .O(\sig_realigner_btt2[22]_i_4_n_0 ));
   LUT5 #(
     .INIT(32'h1EFF1E00)) 
     \sig_realigner_btt2[2]_i_1 
@@ -6666,66 +6650,87 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I4(sig_btt_residue_slice[2]),
         .O(sig_realigner_btt[2]));
   LUT6 #(
-    .INIT(64'h5556FFFF55560000)) 
+    .INIT(64'h01FEFFFF01FE0000)) 
     \sig_realigner_btt2[3]_i_1 
-       (.I0(sig_input_addr_reg[3]),
-        .I1(sig_input_addr_reg[2]),
+       (.I0(sig_input_addr_reg[2]),
+        .I1(sig_input_addr_reg[0]),
         .I2(sig_input_addr_reg[1]),
-        .I3(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[3]),
         .I4(sig_first_realigner_cmd_reg_0),
         .I5(sig_btt_residue_slice[3]),
         .O(sig_realigner_btt[3]));
-  LUT4 #(
-    .INIT(16'h9F90)) 
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  LUT3 #(
+    .INIT(8'hB8)) 
     \sig_realigner_btt2[4]_i_1 
-       (.I0(\sig_realigner_btt2[5]_i_2_n_0 ),
-        .I1(sig_input_addr_reg[4]),
-        .I2(sig_first_realigner_cmd_reg_0),
-        .I3(sig_btt_residue_slice[4]),
+       (.I0(\sig_realigner_btt2[4]_i_2_n_0 ),
+        .I1(sig_first_realigner_cmd_reg_0),
+        .I2(sig_btt_residue_slice[4]),
         .O(sig_realigner_btt[4]));
   LUT5 #(
-    .INIT(32'h2DFF2D00)) 
+    .INIT(32'h0001FFFE)) 
+    \sig_realigner_btt2[4]_i_2 
+       (.I0(sig_input_addr_reg[3]),
+        .I1(sig_input_addr_reg[1]),
+        .I2(sig_input_addr_reg[0]),
+        .I3(sig_input_addr_reg[2]),
+        .I4(sig_input_addr_reg[4]),
+        .O(\sig_realigner_btt2[4]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair64" *) 
+  LUT3 #(
+    .INIT(8'h74)) 
     \sig_realigner_btt2[5]_i_1 
        (.I0(\sig_realigner_btt2[5]_i_2_n_0 ),
-        .I1(sig_input_addr_reg[4]),
-        .I2(sig_input_addr_reg[5]),
-        .I3(sig_first_realigner_cmd_reg_0),
-        .I4(sig_btt_residue_slice[5]),
-        .O(sig_realigner_btt[5]));
-  LUT4 #(
-    .INIT(16'h0001)) 
-    \sig_realigner_btt2[5]_i_2 
-       (.I0(sig_input_addr_reg[3]),
-        .I1(sig_input_addr_reg[2]),
-        .I2(sig_input_addr_reg[1]),
-        .I3(sig_input_addr_reg[0]),
-        .O(\sig_realigner_btt2[5]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
-    \sig_realigner_btt2[6]_i_1 
-       (.I0(sig_btt_residue_slice[6]),
         .I1(sig_first_realigner_cmd_reg_0),
+        .I2(sig_btt_residue_slice[5]),
+        .O(sig_realigner_btt[5]));
+  LUT6 #(
+    .INIT(64'hAAAAAAAAAAAAAAA9)) 
+    \sig_realigner_btt2[5]_i_2 
+       (.I0(sig_input_addr_reg[5]),
+        .I1(sig_input_addr_reg[4]),
+        .I2(sig_input_addr_reg[2]),
+        .I3(sig_input_addr_reg[0]),
+        .I4(sig_input_addr_reg[1]),
+        .I5(sig_input_addr_reg[3]),
+        .O(\sig_realigner_btt2[5]_i_2_n_0 ));
+  LUT4 #(
+    .INIT(16'h6F60)) 
+    \sig_realigner_btt2[6]_i_1 
+       (.I0(sig_input_addr_reg[6]),
+        .I1(\sig_realigner_btt2[6]_i_2_n_0 ),
+        .I2(sig_first_realigner_cmd_reg_0),
+        .I3(sig_btt_residue_slice[6]),
         .O(sig_realigner_btt[6]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+    \sig_realigner_btt2[6]_i_2 
+       (.I0(sig_input_addr_reg[5]),
+        .I1(sig_input_addr_reg[4]),
+        .I2(sig_input_addr_reg[2]),
+        .I3(sig_input_addr_reg[0]),
+        .I4(sig_input_addr_reg[1]),
+        .I5(sig_input_addr_reg[3]),
+        .O(\sig_realigner_btt2[6]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[7]_i_1 
-       (.I0(sig_btt_upper_slice[0]),
+       (.I0(sig_btt_residue_slice[7]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[7]));
-  (* SOFT_HLUTNM = "soft_lutpair61" *) 
+  (* SOFT_HLUTNM = "soft_lutpair65" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[8]_i_1 
-       (.I0(sig_btt_upper_slice[1]),
+       (.I0(sig_btt_upper_slice[0]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[8]));
-  (* SOFT_HLUTNM = "soft_lutpair62" *) 
+  (* SOFT_HLUTNM = "soft_lutpair66" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \sig_realigner_btt2[9]_i_1 
-       (.I0(sig_btt_upper_slice[2]),
+       (.I0(sig_btt_upper_slice[1]),
         .I1(sig_first_realigner_cmd_reg_0),
         .O(sig_realigner_btt[9]));
   FDRE #(
@@ -6789,7 +6794,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[16] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[9]),
+        .D(sig_btt_upper_slice[8]),
         .Q(sig_realigner_btt2[16]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6797,7 +6802,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[17] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[10]),
+        .D(sig_btt_upper_slice[9]),
         .Q(sig_realigner_btt2[17]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6805,7 +6810,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[18] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[11]),
+        .D(sig_btt_upper_slice[10]),
         .Q(sig_realigner_btt2[18]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6813,7 +6818,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[19] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[12]),
+        .D(sig_btt_upper_slice[11]),
         .Q(sig_realigner_btt2[19]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6829,7 +6834,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[20] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[13]),
+        .D(sig_btt_upper_slice[12]),
         .Q(sig_realigner_btt2[20]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6837,7 +6842,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[21] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[14]),
+        .D(sig_btt_upper_slice[13]),
         .Q(sig_realigner_btt2[21]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6845,7 +6850,7 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
     \sig_realigner_btt2_reg[22] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_btt_upper_slice[15]),
+        .D(sig_btt_upper_slice[14]),
         .Q(sig_realigner_btt2[22]),
         .R(\sig_realigner_btt2_reg[22]_0 ));
   FDRE #(
@@ -6921,90 +6926,6 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .I3(sig_psm_ld_chcmd_reg),
         .I4(sig_psm_ld_realigner_reg),
         .O(sig_skip_align2mbaa_s_h_i_1_n_0));
-  LUT6 #(
-    .INIT(64'h0000000000000001)) 
-    sig_skip_align2mbaa_s_h_i_10
-       (.I0(sig_btt_upper_slice[10]),
-        .I1(sig_btt_upper_slice[11]),
-        .I2(sig_btt_upper_slice[12]),
-        .I3(sig_btt_upper_slice[13]),
-        .I4(sig_btt_upper_slice[15]),
-        .I5(sig_btt_upper_slice[14]),
-        .O(sig_skip_align2mbaa_s_h_i_10_n_0));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFF400FFFF)) 
-    sig_skip_align2mbaa_s_h_i_2
-       (.I0(sig_skip_align2mbaa_s_h_i_3_n_0),
-        .I1(sig_skip_align2mbaa_s_h_i_4_n_0),
-        .I2(sig_btt_lt_b2mbaa2),
-        .I3(sig_skip_align2mbaa_s_h_i_5_n_0),
-        .I4(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
-        .I5(sig_calc2dm_calc_err),
-        .O(sig_skip_align2mbaa));
-  LUT5 #(
-    .INIT(32'hDEBD7BE7)) 
-    sig_skip_align2mbaa_s_h_i_3
-       (.I0(sig_btt_residue_slice[4]),
-        .I1(sig_btt_residue_slice[5]),
-        .I2(\sig_realigner_btt2[5]_i_2_n_0 ),
-        .I3(sig_input_addr_reg[4]),
-        .I4(sig_input_addr_reg[5]),
-        .O(sig_skip_align2mbaa_s_h_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair55" *) 
-  LUT4 #(
-    .INIT(16'h0014)) 
-    sig_skip_align2mbaa_s_h_i_4
-       (.I0(sig_skip_align2mbaa_s_h_i_6_n_0),
-        .I1(sig_btt_lt_b2mbaa2_carry_i_9_n_0),
-        .I2(sig_btt_residue_slice[6]),
-        .I3(sig_skip_align2mbaa_s_h_i_7_n_0),
-        .O(sig_skip_align2mbaa_s_h_i_4_n_0));
-  LUT6 #(
-    .INIT(64'h1000000000000000)) 
-    sig_skip_align2mbaa_s_h_i_5
-       (.I0(sig_btt_upper_slice[1]),
-        .I1(sig_btt_upper_slice[0]),
-        .I2(sig_first_realigner_cmd),
-        .I3(sig_skip_align2mbaa_s_h_i_8_n_0),
-        .I4(sig_skip_align2mbaa_s_h_i_9_n_0),
-        .I5(sig_skip_align2mbaa_s_h_i_10_n_0),
-        .O(sig_skip_align2mbaa_s_h_i_5_n_0));
-  LUT4 #(
-    .INIT(16'hDB7E)) 
-    sig_skip_align2mbaa_s_h_i_6
-       (.I0(sig_btt_residue_slice[0]),
-        .I1(sig_btt_residue_slice[1]),
-        .I2(sig_input_addr_reg[0]),
-        .I3(sig_input_addr_reg[1]),
-        .O(sig_skip_align2mbaa_s_h_i_6_n_0));
-  LUT6 #(
-    .INIT(64'hEBD7EBD7EBD7D7BE)) 
-    sig_skip_align2mbaa_s_h_i_7
-       (.I0(sig_btt_residue_slice[2]),
-        .I1(sig_btt_residue_slice[3]),
-        .I2(sig_input_addr_reg[3]),
-        .I3(sig_input_addr_reg[2]),
-        .I4(sig_input_addr_reg[1]),
-        .I5(sig_input_addr_reg[0]),
-        .O(sig_skip_align2mbaa_s_h_i_7_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair56" *) 
-  LUT4 #(
-    .INIT(16'h0001)) 
-    sig_skip_align2mbaa_s_h_i_8
-       (.I0(sig_btt_upper_slice[5]),
-        .I1(sig_btt_upper_slice[4]),
-        .I2(sig_btt_upper_slice[3]),
-        .I3(sig_btt_upper_slice[2]),
-        .O(sig_skip_align2mbaa_s_h_i_8_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair57" *) 
-  LUT4 #(
-    .INIT(16'h0001)) 
-    sig_skip_align2mbaa_s_h_i_9
-       (.I0(sig_btt_upper_slice[9]),
-        .I1(sig_btt_upper_slice[8]),
-        .I2(sig_btt_upper_slice[7]),
-        .I3(sig_btt_upper_slice[6]),
-        .O(sig_skip_align2mbaa_s_h_i_9_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_skip_align2mbaa_s_h_reg
@@ -7013,34 +6934,16 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .D(sig_skip_align2mbaa_s_h_i_1_n_0),
         .Q(sig_skip_align2mbaa_s_h),
         .R(1'b0));
-  LUT5 #(
-    .INIT(32'hBAFFAAAA)) 
-    \sig_xfer_addr_reg[31]_i_1 
-       (.I0(\sig_xfer_addr_reg[31]_i_2_n_0 ),
-        .I1(\sig_xfer_len_reg_reg[0]_0 ),
-        .I2(sig_inhibit_rdy_n_0),
-        .I3(sig_mstr2addr_cmd_valid),
-        .I4(\sig_xfer_addr_reg[31]_i_3_n_0 ),
-        .O(sig_xfer_cache_reg0));
   LUT6 #(
-    .INIT(64'hFFFFFFFF00000200)) 
-    \sig_xfer_addr_reg[31]_i_2 
-       (.I0(sig_mstr2addr_cmd_valid),
-        .I1(\sig_xfer_len_reg_reg[0]_0 ),
-        .I2(sig_mstr2data_cmd_valid),
-        .I3(sig_inhibit_rdy_n_0),
-        .I4(sig_csm_ld_xfer),
-        .I5(sig_init_reg),
-        .O(\sig_xfer_addr_reg[31]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair53" *) 
-  LUT4 #(
-    .INIT(16'h0400)) 
-    \sig_xfer_addr_reg[31]_i_3 
-       (.I0(sig_csm_ld_xfer),
-        .I1(sig_mstr2data_cmd_valid),
-        .I2(sig_cmd2data_valid_reg_0),
-        .I3(sig_inhibit_rdy_n_1),
-        .O(\sig_xfer_addr_reg[31]_i_3_n_0 ));
+    .INIT(64'hFFFFAFAAAABBAAAA)) 
+    \sig_xfer_addr_reg[31]_i_1 
+       (.I0(sig_init_reg),
+        .I1(sig_csm_ld_xfer),
+        .I2(sig_mstr2addr_cmd_valid),
+        .I3(sig_mstr2data_cmd_valid),
+        .I4(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I5(\sig_xfer_len_reg_reg[0]_0 ),
+        .O(sig_xfer_cache_reg0));
   FDRE #(
     .INIT(1'b0)) 
     \sig_xfer_addr_reg_reg[0] 
@@ -7303,14 +7206,14 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
        (.C(m_axi_s2mm_aclk),
         .CE(sig_csm_ld_xfer),
         .D(sig_child_qual_error_reg),
-        .Q(in[38]),
+        .Q(in[39]),
         .R(sig_xfer_cache_reg0));
   LUT4 #(
     .INIT(16'hEAEE)) 
     sig_xfer_cmd_cmplt_reg_i_1
        (.I0(sig_child_qual_error_reg),
-        .I1(dout[7]),
-        .I2(dout[8]),
+        .I1(dout[8]),
+        .I2(dout[9]),
         .I3(sig_child_qual_first_of_2),
         .O(sig_xfer_cmd_cmplt_reg0));
   FDRE #(
@@ -7371,11 +7274,19 @@ module design_1_axi_dma_0_0_axi_datamover_ibttcc
         .R(sig_xfer_cache_reg0));
   FDRE #(
     .INIT(1'b0)) 
+    \sig_xfer_len_reg_reg[5] 
+       (.C(m_axi_s2mm_aclk),
+        .CE(sig_csm_ld_xfer),
+        .D(D[5]),
+        .Q(in[37]),
+        .R(sig_xfer_cache_reg0));
+  FDRE #(
+    .INIT(1'b0)) 
     sig_xfer_type_reg_reg
        (.C(m_axi_s2mm_aclk),
         .CE(sig_csm_ld_xfer),
         .D(sig_child_qual_burst_type),
-        .Q(in[37]),
+        .Q(in[38]),
         .R(sig_xfer_cache_reg0));
 endmodule
 
@@ -7383,16 +7294,18 @@ endmodule
 module design_1_axi_dma_0_0_axi_datamover_indet_btt
    (dout,
     empty,
-    wr_en,
-    Q,
+    sig_clr_dbc_reg,
     full,
     out,
+    sig_m_valid_out_reg,
     sig_child_qual_first_of_2_reg,
-    sig_clr_dbc_reg_reg_0,
-    \gwdc.wr_data_count_i_reg[3] ,
     DI,
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
+    \gwdc.wr_data_count_i_reg[3] ,
+    sig_m_valid_out_reg_0,
     D,
     \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ,
     \sig_data_reg_out_reg[34] ,
     \sig_strb_reg_out_reg[4] ,
     SR,
@@ -7401,31 +7314,36 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
     E,
     sig_dre2ibtt_eop,
     din,
+    sig_last_reg_out_reg,
     sig_child_qual_first_of_2,
-    \sig_byte_cntr_reg[3]_0 ,
-    \sig_byte_cntr_reg[2]_0 ,
-    \sig_byte_cntr_reg[1]_0 ,
-    \sig_byte_cntr_reg[0]_0 ,
-    sig_clr_dbc_reg_reg_1,
-    sig_mmap_rst_reg_n,
-    sig_s_ready_out_reg,
-    sig_init_reg,
     sig_csm_pop_child_cmd,
-    \sig_xfer_len_reg_reg[1] ,
+    sig_mmap_rst_reg_n,
+    sig_clr_dbc_reg_reg_0,
+    \sig_byte_cntr_reg[2]_0 ,
+    \sig_byte_cntr_reg[2]_1 ,
+    \sig_byte_cntr_reg[0]_0 ,
+    \GEN_INDET_BTT.lsig_eop_reg_reg ,
+    sig_init_reg,
+    Q,
     sig_next_cmd_cmplt_reg,
-    \sig_byte_cntr_reg[6]_0 );
-  output [8:0]dout;
+    sig_clr_dbc_reg_reg_1,
+    sig_eop_halt_xfer,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg ,
+    \sig_byte_cntr_reg[7]_0 );
+  output [9:0]dout;
   output empty;
-  output wr_en;
-  output [1:0]Q;
+  output sig_clr_dbc_reg;
   output full;
   output out;
+  output sig_m_valid_out_reg;
   output sig_child_qual_first_of_2_reg;
-  output sig_clr_dbc_reg_reg_0;
+  output [7:0]DI;
+  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   output \gwdc.wr_data_count_i_reg[3] ;
-  output [6:0]DI;
-  output [4:0]D;
+  output [0:0]sig_m_valid_out_reg_0;
+  output [5:0]D;
   output \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
+  output [2:0]\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ;
   output [34:0]\sig_data_reg_out_reg[34] ;
   output [4:0]\sig_strb_reg_out_reg[4] ;
   input [0:0]SR;
@@ -7434,79 +7352,90 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
   input [0:0]E;
   input sig_dre2ibtt_eop;
   input [36:0]din;
+  input [0:0]sig_last_reg_out_reg;
   input sig_child_qual_first_of_2;
-  input \sig_byte_cntr_reg[3]_0 ;
-  input \sig_byte_cntr_reg[2]_0 ;
-  input \sig_byte_cntr_reg[1]_0 ;
-  input \sig_byte_cntr_reg[0]_0 ;
-  input sig_clr_dbc_reg_reg_1;
-  input sig_mmap_rst_reg_n;
-  input sig_s_ready_out_reg;
-  input sig_init_reg;
   input sig_csm_pop_child_cmd;
-  input [1:0]\sig_xfer_len_reg_reg[1] ;
+  input sig_mmap_rst_reg_n;
+  input sig_clr_dbc_reg_reg_0;
+  input \sig_byte_cntr_reg[2]_0 ;
+  input \sig_byte_cntr_reg[2]_1 ;
+  input \sig_byte_cntr_reg[0]_0 ;
+  input \GEN_INDET_BTT.lsig_eop_reg_reg ;
+  input sig_init_reg;
+  input [1:0]Q;
   input sig_next_cmd_cmplt_reg;
-  input [0:0]\sig_byte_cntr_reg[6]_0 ;
+  input [0:0]sig_clr_dbc_reg_reg_1;
+  input sig_eop_halt_xfer;
+  input \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
+  input [0:0]\sig_byte_cntr_reg[7]_0 ;
 
-  wire [4:0]D;
-  wire [6:0]DI;
+  wire [5:0]D;
+  wire [7:0]DI;
   wire [0:0]E;
-  wire \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4 ;
-  wire \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5 ;
-  wire \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6 ;
+  wire \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
   wire \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
+  wire [2:0]\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ;
+  wire \GEN_INDET_BTT.lsig_eop_reg_reg ;
   wire I_DATA_FIFO_n_39;
-  wire I_DATA_FIFO_n_43;
-  wire I_DATA_FIFO_n_44;
-  wire I_DATA_FIFO_n_45;
   wire [1:0]Q;
   wire [0:0]SR;
   wire [36:0]din;
-  wire [8:0]dout;
+  wire [9:0]dout;
   wire empty;
   wire full;
+  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   wire \gwdc.wr_data_count_i_reg[3] ;
   wire m_axi_s2mm_aclk;
   wire out;
-  wire [3:0]p_0_in;
   wire p_0_in5_in;
+  wire [4:0]p_0_in__1;
   wire rd_en;
   wire sig_burst_dbeat_cntr0;
-  wire [3:0]sig_burst_dbeat_cntr_reg;
-  wire [6:0]sig_byte_cntr;
+  wire [4:0]sig_burst_dbeat_cntr_reg;
+  wire [7:0]sig_byte_cntr;
   wire \sig_byte_cntr[2]_i_3_n_0 ;
-  wire \sig_byte_cntr[6]_i_4_n_0 ;
-  wire [6:2]sig_byte_cntr_reg;
+  wire \sig_byte_cntr[6]_i_2_n_0 ;
+  wire \sig_byte_cntr[7]_i_3_n_0 ;
+  wire \sig_byte_cntr[7]_i_4_n_0 ;
+  wire \sig_byte_cntr[7]_i_5_n_0 ;
+  wire [7:0]sig_byte_cntr_reg;
   wire \sig_byte_cntr_reg[0]_0 ;
-  wire \sig_byte_cntr_reg[1]_0 ;
   wire \sig_byte_cntr_reg[2]_0 ;
-  wire \sig_byte_cntr_reg[3]_0 ;
-  wire [0:0]\sig_byte_cntr_reg[6]_0 ;
+  wire \sig_byte_cntr_reg[2]_1 ;
+  wire [0:0]\sig_byte_cntr_reg[7]_0 ;
   wire sig_child_qual_first_of_2;
   wire sig_child_qual_first_of_2_reg;
+  wire sig_clr_dbc_reg;
+  wire sig_clr_dbc_reg_i_2_n_0;
   wire sig_clr_dbc_reg_reg_0;
-  wire sig_clr_dbc_reg_reg_1;
+  wire [0:0]sig_clr_dbc_reg_reg_1;
   wire sig_clr_dbeat_cntr0_out;
   wire sig_csm_pop_child_cmd;
   wire [37:0]sig_data_fifo_data_out;
   wire [34:0]\sig_data_reg_out_reg[34] ;
+  wire [34:32]sig_data_skid_mux_out;
+  wire [34:32]sig_data_skid_reg;
   wire sig_dre2ibtt_eop;
   wire sig_dre2ibtt_eop_reg;
   wire sig_dre2ibtt_tlast_reg;
+  wire sig_eop_halt_xfer;
   wire sig_init_reg;
+  wire [0:0]sig_last_reg_out_reg;
+  wire sig_m_valid_out_reg;
+  wire [0:0]sig_m_valid_out_reg_0;
   wire sig_mmap_rst_reg_n;
   wire sig_next_cmd_cmplt_reg;
   wire sig_pop_data_fifo;
-  wire sig_s_ready_out_reg;
   wire [2:0]sig_stbs2wdc_asserted;
   wire [4:0]\sig_strb_reg_out_reg[4] ;
-  wire [1:0]\sig_xfer_len_reg_reg[1] ;
-  wire wr_en;
 
   design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0 \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF 
-       (.D(sig_stbs2wdc_asserted),
+       (.D(sig_data_skid_mux_out),
+        .\GEN_INDET_BTT.lsig_end_of_cmd_reg (\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .\GEN_INDET_BTT.lsig_end_of_cmd_reg0 (\GEN_INDET_BTT.lsig_end_of_cmd_reg0 ),
-        .Q({\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4 ,\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5 ,\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6 }),
+        .\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg (\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ),
+        .\GEN_INDET_BTT.lsig_eop_reg_reg (\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .Q(sig_data_skid_reg),
         .SR(SR),
         .dout(sig_data_fifo_data_out),
         .empty(I_DATA_FIFO_n_39),
@@ -7514,83 +7443,100 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .out(p_0_in5_in),
         .rd_en(sig_pop_data_fifo),
         .\sig_data_reg_out_reg[34]_0 (\sig_data_reg_out_reg[34] ),
-        .\sig_data_reg_out_reg[34]_1 ({I_DATA_FIFO_n_43,I_DATA_FIFO_n_44,I_DATA_FIFO_n_45}),
+        .\sig_data_skid_reg_reg[34]_0 (sig_stbs2wdc_asserted),
         .sig_init_reg(sig_init_reg),
-        .sig_m_valid_out_reg_0(out),
+        .sig_last_reg_out_reg_0(sig_last_reg_out_reg),
+        .sig_m_valid_dup_reg_0(out),
+        .sig_m_valid_out_reg_0(sig_m_valid_out_reg),
+        .sig_m_valid_out_reg_1(sig_m_valid_out_reg_0),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_next_cmd_cmplt_reg(sig_next_cmd_cmplt_reg),
-        .sig_s_ready_out_reg_0(sig_s_ready_out_reg),
         .\sig_strb_reg_out_reg[4]_0 (\sig_strb_reg_out_reg[4] ));
   design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0 I_DATA_FIFO
-       (.D(sig_stbs2wdc_asserted),
+       (.D(sig_data_skid_mux_out),
         .E(E),
-        .Q({\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_4 ,\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_5 ,\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF_n_6 }),
+        .Q(sig_data_skid_reg),
         .SR(SR),
         .din({sig_dre2ibtt_eop,din}),
         .dout(sig_data_fifo_data_out),
         .empty(I_DATA_FIFO_n_39),
         .full(full),
-        .\gen_wr_a.gen_word_narrow.mem_reg ({I_DATA_FIFO_n_43,I_DATA_FIFO_n_44,I_DATA_FIFO_n_45}),
+        .\gen_wr_a.gen_word_narrow.mem_reg (sig_stbs2wdc_asserted),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(p_0_in5_in),
         .rd_en(sig_pop_data_fifo));
   design_1_axi_dma_0_0_axi_datamover_sfifo_autord I_XD_FIFO
        (.D(D),
         .DI(DI),
+        .Q(sig_burst_dbeat_cntr_reg[4:3]),
         .SR(SR),
-        .din({sig_dre2ibtt_eop_reg,sig_dre2ibtt_tlast_reg,sig_byte_cntr_reg,Q}),
+        .din({sig_dre2ibtt_eop_reg,sig_dre2ibtt_tlast_reg,sig_byte_cntr_reg}),
         .dout(dout),
         .empty(empty),
+        .full(full),
+        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
         .\gwdc.wr_data_count_i_reg[3] (\gwdc.wr_data_count_i_reg[3] ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .rd_en(rd_en),
         .sig_child_qual_first_of_2(sig_child_qual_first_of_2),
         .sig_child_qual_first_of_2_reg(sig_child_qual_first_of_2_reg),
+        .sig_clr_dbc_reg_reg(sig_clr_dbc_reg_reg_0),
+        .sig_clr_dbc_reg_reg_0(sig_clr_dbc_reg_i_2_n_0),
+        .sig_clr_dbc_reg_reg_1(din[36]),
+        .sig_clr_dbc_reg_reg_2(sig_clr_dbc_reg_reg_1),
+        .sig_clr_dbeat_cntr0_out(sig_clr_dbeat_cntr0_out),
         .sig_csm_pop_child_cmd(sig_csm_pop_child_cmd),
-        .\sig_xfer_len_reg_reg[1] (\sig_xfer_len_reg_reg[1] ),
-        .wr_en(wr_en));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+        .sig_eop_halt_xfer(sig_eop_halt_xfer),
+        .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
+        .sig_mmap_rst_reg_n_reg(sig_burst_dbeat_cntr0),
+        .\sig_xfer_len_reg_reg[1] (Q),
+        .wr_en(sig_clr_dbc_reg));
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \sig_burst_dbeat_cntr[0]_i_1 
        (.I0(sig_burst_dbeat_cntr_reg[0]),
-        .O(p_0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+        .O(p_0_in__1[0]));
+  (* SOFT_HLUTNM = "soft_lutpair53" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \sig_burst_dbeat_cntr[1]_i_1 
        (.I0(sig_burst_dbeat_cntr_reg[0]),
         .I1(sig_burst_dbeat_cntr_reg[1]),
-        .O(p_0_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+        .O(p_0_in__1[1]));
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \sig_burst_dbeat_cntr[2]_i_1 
        (.I0(sig_burst_dbeat_cntr_reg[1]),
         .I1(sig_burst_dbeat_cntr_reg[0]),
         .I2(sig_burst_dbeat_cntr_reg[2]),
-        .O(p_0_in[2]));
-  LUT2 #(
-    .INIT(4'hB)) 
-    \sig_burst_dbeat_cntr[3]_i_1 
-       (.I0(sig_clr_dbeat_cntr0_out),
-        .I1(sig_mmap_rst_reg_n),
-        .O(sig_burst_dbeat_cntr0));
-  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+        .O(p_0_in__1[2]));
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
-    \sig_burst_dbeat_cntr[3]_i_2 
+    \sig_burst_dbeat_cntr[3]_i_1 
        (.I0(sig_burst_dbeat_cntr_reg[2]),
         .I1(sig_burst_dbeat_cntr_reg[0]),
         .I2(sig_burst_dbeat_cntr_reg[1]),
         .I3(sig_burst_dbeat_cntr_reg[3]),
-        .O(p_0_in[3]));
+        .O(p_0_in__1[3]));
+  (* SOFT_HLUTNM = "soft_lutpair48" *) 
+  LUT5 #(
+    .INIT(32'h7FFF8000)) 
+    \sig_burst_dbeat_cntr[4]_i_2 
+       (.I0(sig_burst_dbeat_cntr_reg[3]),
+        .I1(sig_burst_dbeat_cntr_reg[1]),
+        .I2(sig_burst_dbeat_cntr_reg[0]),
+        .I3(sig_burst_dbeat_cntr_reg[2]),
+        .I4(sig_burst_dbeat_cntr_reg[4]),
+        .O(p_0_in__1[4]));
   FDRE #(
     .INIT(1'b0)) 
     \sig_burst_dbeat_cntr_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
-        .D(p_0_in[0]),
+        .D(p_0_in__1[0]),
         .Q(sig_burst_dbeat_cntr_reg[0]),
         .R(sig_burst_dbeat_cntr0));
   FDRE #(
@@ -7598,7 +7544,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
     \sig_burst_dbeat_cntr_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
-        .D(p_0_in[1]),
+        .D(p_0_in__1[1]),
         .Q(sig_burst_dbeat_cntr_reg[1]),
         .R(sig_burst_dbeat_cntr0));
   FDRE #(
@@ -7606,7 +7552,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
     \sig_burst_dbeat_cntr_reg[2] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
-        .D(p_0_in[2]),
+        .D(p_0_in__1[2]),
         .Q(sig_burst_dbeat_cntr_reg[2]),
         .R(sig_burst_dbeat_cntr0));
   FDRE #(
@@ -7614,114 +7560,146 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
     \sig_burst_dbeat_cntr_reg[3] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
-        .D(p_0_in[3]),
+        .D(p_0_in__1[3]),
         .Q(sig_burst_dbeat_cntr_reg[3]),
+        .R(sig_burst_dbeat_cntr0));
+  FDRE #(
+    .INIT(1'b0)) 
+    \sig_burst_dbeat_cntr_reg[4] 
+       (.C(m_axi_s2mm_aclk),
+        .CE(E),
+        .D(p_0_in__1[4]),
+        .Q(sig_burst_dbeat_cntr_reg[4]),
         .R(sig_burst_dbeat_cntr0));
   LUT3 #(
     .INIT(8'h2D)) 
     \sig_byte_cntr[0]_i_1 
-       (.I0(Q[0]),
-        .I1(sig_clr_dbc_reg_reg_0),
+       (.I0(sig_byte_cntr_reg[0]),
+        .I1(\sig_byte_cntr[6]_i_2_n_0 ),
         .I2(\sig_byte_cntr_reg[0]_0 ),
         .O(sig_byte_cntr[0]));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
-  LUT5 #(
-    .INIT(32'hCEFD3102)) 
-    \sig_byte_cntr[1]_i_1 
-       (.I0(Q[0]),
-        .I1(sig_clr_dbc_reg_reg_0),
-        .I2(\sig_byte_cntr_reg[0]_0 ),
-        .I3(Q[1]),
-        .I4(\sig_byte_cntr_reg[1]_0 ),
-        .O(sig_byte_cntr[1]));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
   LUT4 #(
-    .INIT(16'h9A65)) 
+    .INIT(16'hE619)) 
+    \sig_byte_cntr[1]_i_1 
+       (.I0(sig_byte_cntr_reg[1]),
+        .I1(\sig_byte_cntr[2]_i_3_n_0 ),
+        .I2(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I3(\sig_byte_cntr_reg[2]_0 ),
+        .O(sig_byte_cntr[1]));
+  LUT6 #(
+    .INIT(64'hF9F50A39060AF5C6)) 
     \sig_byte_cntr[2]_i_1 
-       (.I0(\sig_byte_cntr_reg[2]_0 ),
-        .I1(sig_clr_dbc_reg_reg_0),
-        .I2(sig_byte_cntr_reg[2]),
-        .I3(\sig_byte_cntr[2]_i_3_n_0 ),
+       (.I0(sig_byte_cntr_reg[2]),
+        .I1(sig_byte_cntr_reg[1]),
+        .I2(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I3(\sig_byte_cntr_reg[2]_0 ),
+        .I4(\sig_byte_cntr[2]_i_3_n_0 ),
+        .I5(\sig_byte_cntr_reg[2]_1 ),
         .O(sig_byte_cntr[2]));
-  (* SOFT_HLUTNM = "soft_lutpair45" *) 
-  LUT5 #(
-    .INIT(32'hFF77FF17)) 
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
+  LUT4 #(
+    .INIT(16'hFF5D)) 
     \sig_byte_cntr[2]_i_3 
-       (.I0(Q[1]),
-        .I1(\sig_byte_cntr_reg[1]_0 ),
-        .I2(Q[0]),
-        .I3(sig_clr_dbc_reg_reg_0),
-        .I4(\sig_byte_cntr_reg[0]_0 ),
+       (.I0(sig_byte_cntr_reg[0]),
+        .I1(sig_clr_dbc_reg),
+        .I2(sig_clr_dbc_reg_reg_0),
+        .I3(\sig_byte_cntr_reg[0]_0 ),
         .O(\sig_byte_cntr[2]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  LUT3 #(
+    .INIT(8'hD2)) 
+    \sig_byte_cntr[3]_i_1 
+       (.I0(sig_byte_cntr_reg[3]),
+        .I1(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I2(\sig_byte_cntr[7]_i_4_n_0 ),
+        .O(sig_byte_cntr[3]));
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
   LUT4 #(
     .INIT(16'h0708)) 
-    \sig_byte_cntr[3]_i_1 
-       (.I0(\sig_byte_cntr_reg[3]_0 ),
-        .I1(sig_byte_cntr_reg[2]),
-        .I2(sig_clr_dbc_reg_reg_0),
-        .I3(sig_byte_cntr_reg[3]),
-        .O(sig_byte_cntr[3]));
-  (* SOFT_HLUTNM = "soft_lutpair44" *) 
-  LUT5 #(
-    .INIT(32'h00006AAA)) 
     \sig_byte_cntr[4]_i_1 
-       (.I0(sig_byte_cntr_reg[4]),
-        .I1(\sig_byte_cntr_reg[3]_0 ),
-        .I2(sig_byte_cntr_reg[3]),
-        .I3(sig_byte_cntr_reg[2]),
-        .I4(sig_clr_dbc_reg_reg_0),
+       (.I0(\sig_byte_cntr[7]_i_4_n_0 ),
+        .I1(sig_byte_cntr_reg[3]),
+        .I2(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I3(sig_byte_cntr_reg[4]),
         .O(sig_byte_cntr[4]));
-  LUT6 #(
-    .INIT(64'h1222222222222222)) 
+  (* SOFT_HLUTNM = "soft_lutpair47" *) 
+  LUT5 #(
+    .INIT(32'h007F0080)) 
     \sig_byte_cntr[5]_i_1 
-       (.I0(sig_byte_cntr_reg[5]),
-        .I1(sig_clr_dbc_reg_reg_0),
-        .I2(sig_byte_cntr_reg[2]),
-        .I3(sig_byte_cntr_reg[3]),
-        .I4(\sig_byte_cntr_reg[3]_0 ),
-        .I5(sig_byte_cntr_reg[4]),
+       (.I0(sig_byte_cntr_reg[3]),
+        .I1(\sig_byte_cntr[7]_i_4_n_0 ),
+        .I2(sig_byte_cntr_reg[4]),
+        .I3(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I4(sig_byte_cntr_reg[5]),
         .O(sig_byte_cntr[5]));
   LUT6 #(
-    .INIT(64'h00007FFF00008000)) 
-    \sig_byte_cntr[6]_i_2 
-       (.I0(sig_byte_cntr_reg[4]),
-        .I1(\sig_byte_cntr_reg[3]_0 ),
-        .I2(\sig_byte_cntr[6]_i_4_n_0 ),
-        .I3(sig_byte_cntr_reg[5]),
-        .I4(sig_clr_dbc_reg_reg_0),
-        .I5(sig_byte_cntr_reg[6]),
+    .INIT(64'h000000006AAAAAAA)) 
+    \sig_byte_cntr[6]_i_1 
+       (.I0(sig_byte_cntr_reg[6]),
+        .I1(sig_byte_cntr_reg[3]),
+        .I2(\sig_byte_cntr[7]_i_4_n_0 ),
+        .I3(sig_byte_cntr_reg[4]),
+        .I4(sig_byte_cntr_reg[5]),
+        .I5(\sig_byte_cntr[6]_i_2_n_0 ),
         .O(sig_byte_cntr[6]));
-  (* SOFT_HLUTNM = "soft_lutpair46" *) 
-  LUT3 #(
-    .INIT(8'h08)) 
-    \sig_byte_cntr[6]_i_4 
-       (.I0(sig_byte_cntr_reg[3]),
-        .I1(sig_byte_cntr_reg[2]),
-        .I2(sig_clr_dbc_reg_reg_0),
-        .O(\sig_byte_cntr[6]_i_4_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair49" *) 
   LUT2 #(
     .INIT(4'h2)) 
-    \sig_byte_cntr[6]_i_5 
-       (.I0(wr_en),
-        .I1(sig_clr_dbc_reg_reg_1),
-        .O(sig_clr_dbc_reg_reg_0));
+    \sig_byte_cntr[6]_i_2 
+       (.I0(sig_clr_dbc_reg),
+        .I1(sig_clr_dbc_reg_reg_0),
+        .O(\sig_byte_cntr[6]_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'h800000007FFFFFFF)) 
+    \sig_byte_cntr[7]_i_2 
+       (.I0(\sig_byte_cntr[7]_i_3_n_0 ),
+        .I1(sig_byte_cntr_reg[4]),
+        .I2(\sig_byte_cntr[7]_i_4_n_0 ),
+        .I3(sig_byte_cntr_reg[3]),
+        .I4(sig_byte_cntr_reg[6]),
+        .I5(\sig_byte_cntr[7]_i_5_n_0 ),
+        .O(sig_byte_cntr[7]));
+  (* SOFT_HLUTNM = "soft_lutpair50" *) 
+  LUT2 #(
+    .INIT(4'h2)) 
+    \sig_byte_cntr[7]_i_3 
+       (.I0(sig_byte_cntr_reg[5]),
+        .I1(\sig_byte_cntr[6]_i_2_n_0 ),
+        .O(\sig_byte_cntr[7]_i_3_n_0 ));
+  LUT6 #(
+    .INIT(64'h0E0A0F0E00000000)) 
+    \sig_byte_cntr[7]_i_4 
+       (.I0(\sig_byte_cntr_reg[2]_1 ),
+        .I1(sig_byte_cntr_reg[1]),
+        .I2(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I3(\sig_byte_cntr_reg[2]_0 ),
+        .I4(\sig_byte_cntr[2]_i_3_n_0 ),
+        .I5(sig_byte_cntr_reg[2]),
+        .O(\sig_byte_cntr[7]_i_4_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair51" *) 
+  LUT2 #(
+    .INIT(4'hB)) 
+    \sig_byte_cntr[7]_i_5 
+       (.I0(\sig_byte_cntr[6]_i_2_n_0 ),
+        .I1(sig_byte_cntr_reg[7]),
+        .O(\sig_byte_cntr[7]_i_5_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
         .D(sig_byte_cntr[0]),
-        .Q(Q[0]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .Q(sig_byte_cntr_reg[0]),
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(E),
         .D(sig_byte_cntr[1]),
-        .Q(Q[1]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .Q(sig_byte_cntr_reg[1]),
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[2] 
@@ -7729,7 +7707,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .CE(E),
         .D(sig_byte_cntr[2]),
         .Q(sig_byte_cntr_reg[2]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[3] 
@@ -7737,7 +7715,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .CE(E),
         .D(sig_byte_cntr[3]),
         .Q(sig_byte_cntr_reg[3]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[4] 
@@ -7745,7 +7723,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .CE(E),
         .D(sig_byte_cntr[4]),
         .Q(sig_byte_cntr_reg[4]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[5] 
@@ -7753,7 +7731,7 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .CE(E),
         .D(sig_byte_cntr[5]),
         .Q(sig_byte_cntr_reg[5]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
+        .R(\sig_byte_cntr_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_byte_cntr_reg[6] 
@@ -7761,24 +7739,30 @@ module design_1_axi_dma_0_0_axi_datamover_indet_btt
         .CE(E),
         .D(sig_byte_cntr[6]),
         .Q(sig_byte_cntr_reg[6]),
-        .R(\sig_byte_cntr_reg[6]_0 ));
-  LUT6 #(
-    .INIT(64'h0000FFFF00008000)) 
-    sig_clr_dbc_reg_i_1
-       (.I0(sig_burst_dbeat_cntr_reg[3]),
-        .I1(sig_burst_dbeat_cntr_reg[2]),
-        .I2(sig_burst_dbeat_cntr_reg[0]),
-        .I3(sig_burst_dbeat_cntr_reg[1]),
-        .I4(sig_clr_dbc_reg_reg_1),
-        .I5(din[36]),
-        .O(sig_clr_dbeat_cntr0_out));
+        .R(\sig_byte_cntr_reg[7]_0 ));
+  FDRE #(
+    .INIT(1'b0)) 
+    \sig_byte_cntr_reg[7] 
+       (.C(m_axi_s2mm_aclk),
+        .CE(E),
+        .D(sig_byte_cntr[7]),
+        .Q(sig_byte_cntr_reg[7]),
+        .R(\sig_byte_cntr_reg[7]_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair52" *) 
+  LUT3 #(
+    .INIT(8'h7F)) 
+    sig_clr_dbc_reg_i_2
+       (.I0(sig_burst_dbeat_cntr_reg[1]),
+        .I1(sig_burst_dbeat_cntr_reg[0]),
+        .I2(sig_burst_dbeat_cntr_reg[2]),
+        .O(sig_clr_dbc_reg_i_2_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_clr_dbc_reg_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
         .D(sig_clr_dbeat_cntr0_out),
-        .Q(wr_en),
+        .Q(sig_clr_dbc_reg),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -7801,191 +7785,164 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_mssai_skid_buf" *) 
 module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
    (out,
-    sig_m_valid_out_reg_0,
     sig_s_ready_dup3_reg_0,
-    sig_strm_tlast,
     E,
-    sig_mmap_rst_reg_n_reg,
-    \sig_mssa_index_reg_out_reg[1]_0 ,
-    \sig_byte_cntr_reg[0] ,
-    \sig_strb_reg_out_reg[0]_0 ,
-    \sig_strb_reg_out_reg[0]_1 ,
-    \sig_strb_reg_out_reg[1]_0 ,
     sig_cmd_full0,
-    \sig_mssa_index_reg_out_reg[0]_0 ,
-    sig_mmap_rst_reg_n_reg_0,
+    sig_mmap_rst_reg_n_reg,
+    sig_btt_eq_0_reg,
+    sig_btt_cntr0,
+    sig_eop_sent1_out,
+    sig_eop_halt_xfer_reg,
     din,
+    sig_eop_halt_xfer_reg_0,
+    sig_mmap_rst_reg_n_reg_0,
+    sig_clr_dbc_reg_reg,
+    sig_m_valid_out_reg_0,
+    sig_m_valid_out_reg_1,
+    \sig_strb_reg_out_reg[0]_0 ,
     \sig_strb_reg_out_reg[3]_0 ,
+    \sig_strb_reg_out_reg[1]_0 ,
+    \sig_strb_reg_out_reg[0]_1 ,
+    ld_btt_cntr_reg1_reg,
     \sig_strb_skid_reg_reg[1]_0 ,
     \sig_strb_skid_reg_reg[2]_0 ,
     m_axi_s2mm_aclk,
     SR,
     skid2dre_wlast,
-    \sig_strb_reg_out_reg[3]_1 ,
+    \sig_data_reg_out_reg[31]_0 ,
+    sig_init_reg,
+    sig_s_ready_dup4_reg_0,
     sig_mmap_rst_reg_n,
+    \GEN_INDET_BTT.lsig_absorb2tlast ,
+    sig_btt_eq_0,
+    sig_btt_eq_0_reg_0,
+    sig_btt_eq_0_reg_1,
+    sig_btt_eq_0_reg_2,
+    sig_btt_eq_0_reg_3,
+    sig_eop_sent_reg_reg,
+    \gen_wr_a.gen_word_narrow.mem_reg ,
+    Q,
+    \gen_wr_a.gen_word_narrow.mem_reg_0 ,
     \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ,
-    \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg ,
     sig_need_cmd_flush,
     sig_sm_pop_cmd_fifo,
-    \sig_byte_cntr_reg[3] ,
-    Q,
-    \GEN_INDET_BTT.lsig_absorb2tlast ,
-    \GEN_INDET_BTT.lsig_set_absorb2tlast ,
-    sig_cmd_empty_reg,
-    sig_m_valid_out_reg_1,
-    sig_init_reg,
-    \gen_wr_a.gen_word_narrow.mem_reg ,
-    sig_eop_halt_xfer,
-    \gen_wr_a.gen_word_narrow.mem_reg_0 ,
-    sig_s_ready_dup4_reg_0,
+    sig_clr_dbc_reg,
     full,
+    \sig_byte_cntr_reg[7] ,
+    ld_btt_cntr_reg1,
+    sig_sm_ld_dre_cmd,
+    sig_cmd_full,
+    CO,
+    sig_valid_fifo_ld12_out,
     \sig_strb_skid_reg_reg[3]_0 ,
     \sig_data_skid_reg_reg[31]_0 ,
-    \sig_mssa_index_reg_out_reg[1]_1 );
+    \sig_mssa_index_reg_out_reg[1]_0 );
   output out;
-  output sig_m_valid_out_reg_0;
   output sig_s_ready_dup3_reg_0;
-  output sig_strm_tlast;
   output [0:0]E;
-  output sig_mmap_rst_reg_n_reg;
-  output \sig_mssa_index_reg_out_reg[1]_0 ;
-  output \sig_byte_cntr_reg[0] ;
-  output \sig_strb_reg_out_reg[0]_0 ;
-  output \sig_strb_reg_out_reg[0]_1 ;
-  output \sig_strb_reg_out_reg[1]_0 ;
   output sig_cmd_full0;
-  output \sig_mssa_index_reg_out_reg[0]_0 ;
-  output sig_mmap_rst_reg_n_reg_0;
+  output sig_mmap_rst_reg_n_reg;
+  output sig_btt_eq_0_reg;
+  output sig_btt_cntr0;
+  output sig_eop_sent1_out;
+  output sig_eop_halt_xfer_reg;
   output [32:0]din;
+  output sig_eop_halt_xfer_reg_0;
+  output sig_mmap_rst_reg_n_reg_0;
+  output [0:0]sig_clr_dbc_reg_reg;
+  output sig_m_valid_out_reg_0;
+  output [0:0]sig_m_valid_out_reg_1;
+  output \sig_strb_reg_out_reg[0]_0 ;
   output [3:0]\sig_strb_reg_out_reg[3]_0 ;
+  output \sig_strb_reg_out_reg[1]_0 ;
+  output \sig_strb_reg_out_reg[0]_1 ;
+  output ld_btt_cntr_reg1_reg;
   output \sig_strb_skid_reg_reg[1]_0 ;
   output \sig_strb_skid_reg_reg[2]_0 ;
   input m_axi_s2mm_aclk;
   input [0:0]SR;
   input skid2dre_wlast;
-  input \sig_strb_reg_out_reg[3]_1 ;
+  input \sig_data_reg_out_reg[31]_0 ;
+  input sig_init_reg;
+  input sig_s_ready_dup4_reg_0;
   input sig_mmap_rst_reg_n;
+  input \GEN_INDET_BTT.lsig_absorb2tlast ;
+  input sig_btt_eq_0;
+  input sig_btt_eq_0_reg_0;
+  input sig_btt_eq_0_reg_1;
+  input sig_btt_eq_0_reg_2;
+  input [0:0]sig_btt_eq_0_reg_3;
+  input sig_eop_sent_reg_reg;
+  input [8:0]\gen_wr_a.gen_word_narrow.mem_reg ;
+  input [0:0]Q;
+  input \gen_wr_a.gen_word_narrow.mem_reg_0 ;
   input \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ;
-  input \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg ;
   input sig_need_cmd_flush;
   input sig_sm_pop_cmd_fifo;
-  input \sig_byte_cntr_reg[3] ;
-  input [1:0]Q;
-  input \GEN_INDET_BTT.lsig_absorb2tlast ;
-  input \GEN_INDET_BTT.lsig_set_absorb2tlast ;
-  input sig_cmd_empty_reg;
-  input sig_m_valid_out_reg_1;
-  input sig_init_reg;
-  input [7:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  input sig_eop_halt_xfer;
-  input [0:0]\gen_wr_a.gen_word_narrow.mem_reg_0 ;
-  input sig_s_ready_dup4_reg_0;
+  input sig_clr_dbc_reg;
   input full;
+  input \sig_byte_cntr_reg[7] ;
+  input ld_btt_cntr_reg1;
+  input sig_sm_ld_dre_cmd;
+  input sig_cmd_full;
+  input [0:0]CO;
+  input sig_valid_fifo_ld12_out;
   input [3:0]\sig_strb_skid_reg_reg[3]_0 ;
   input [31:0]\sig_data_skid_reg_reg[31]_0 ;
-  input [1:0]\sig_mssa_index_reg_out_reg[1]_1 ;
+  input [1:0]\sig_mssa_index_reg_out_reg[1]_0 ;
 
-  wire \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0 ;
-  wire \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0 ;
+  wire \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0 ;
+  wire [0:0]CO;
   wire [0:0]E;
   wire \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ;
-  wire \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg ;
   wire \GEN_INDET_BTT.lsig_absorb2tlast ;
   wire \GEN_INDET_BTT.lsig_set_absorb2tlast ;
-  wire [1:0]Q;
+  wire [0:0]Q;
   wire [0:0]SR;
   wire [32:0]din;
   wire full;
-  wire [7:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  wire [0:0]\gen_wr_a.gen_word_narrow.mem_reg_0 ;
+  wire [8:0]\gen_wr_a.gen_word_narrow.mem_reg ;
+  wire \gen_wr_a.gen_word_narrow.mem_reg_0 ;
+  wire ld_btt_cntr_reg1;
+  wire ld_btt_cntr_reg1_reg;
   wire m_axi_s2mm_aclk;
-  wire \sig_byte_cntr[2]_i_4_n_0 ;
+  wire sig_btt_cntr0;
+  wire sig_btt_eq_0;
+  wire sig_btt_eq_0_reg;
+  wire sig_btt_eq_0_reg_0;
+  wire sig_btt_eq_0_reg_1;
+  wire sig_btt_eq_0_reg_2;
+  wire [0:0]sig_btt_eq_0_reg_3;
   wire \sig_byte_cntr[2]_i_5_n_0 ;
-  wire \sig_byte_cntr_reg[0] ;
-  wire \sig_byte_cntr_reg[3] ;
-  wire sig_cmd_empty_reg;
+  wire \sig_byte_cntr[2]_i_6_n_0 ;
+  wire \sig_byte_cntr_reg[7] ;
+  wire sig_clr_dbc_reg;
+  wire [0:0]sig_clr_dbc_reg_reg;
+  wire sig_cmd_full;
   wire sig_cmd_full0;
-  wire \sig_data_reg_out[0]_i_1_n_0 ;
-  wire \sig_data_reg_out[10]_i_1_n_0 ;
-  wire \sig_data_reg_out[11]_i_1_n_0 ;
-  wire \sig_data_reg_out[12]_i_1_n_0 ;
-  wire \sig_data_reg_out[13]_i_1_n_0 ;
-  wire \sig_data_reg_out[14]_i_1_n_0 ;
-  wire \sig_data_reg_out[15]_i_1_n_0 ;
-  wire \sig_data_reg_out[16]_i_1_n_0 ;
-  wire \sig_data_reg_out[17]_i_1_n_0 ;
-  wire \sig_data_reg_out[18]_i_1_n_0 ;
-  wire \sig_data_reg_out[19]_i_1_n_0 ;
-  wire \sig_data_reg_out[1]_i_1_n_0 ;
-  wire \sig_data_reg_out[20]_i_1_n_0 ;
-  wire \sig_data_reg_out[21]_i_1_n_0 ;
-  wire \sig_data_reg_out[22]_i_1_n_0 ;
-  wire \sig_data_reg_out[23]_i_1_n_0 ;
-  wire \sig_data_reg_out[24]_i_1_n_0 ;
-  wire \sig_data_reg_out[25]_i_1_n_0 ;
-  wire \sig_data_reg_out[26]_i_1_n_0 ;
-  wire \sig_data_reg_out[27]_i_1_n_0 ;
-  wire \sig_data_reg_out[28]_i_1_n_0 ;
-  wire \sig_data_reg_out[29]_i_1_n_0 ;
-  wire \sig_data_reg_out[2]_i_1_n_0 ;
-  wire \sig_data_reg_out[30]_i_1_n_0 ;
-  wire \sig_data_reg_out[31]_i_2_n_0 ;
-  wire \sig_data_reg_out[3]_i_1_n_0 ;
-  wire \sig_data_reg_out[4]_i_1_n_0 ;
-  wire \sig_data_reg_out[5]_i_1_n_0 ;
-  wire \sig_data_reg_out[6]_i_1_n_0 ;
-  wire \sig_data_reg_out[7]_i_1_n_0 ;
-  wire \sig_data_reg_out[8]_i_1_n_0 ;
-  wire \sig_data_reg_out[9]_i_1_n_0 ;
+  wire sig_cmd_full_i_2_n_0;
   wire sig_data_reg_out_en;
+  wire \sig_data_reg_out_reg[31]_0 ;
+  wire [31:0]sig_data_skid_mux_out;
+  wire [31:0]sig_data_skid_reg;
   wire [31:0]\sig_data_skid_reg_reg[31]_0 ;
-  wire \sig_data_skid_reg_reg_n_0_[0] ;
-  wire \sig_data_skid_reg_reg_n_0_[10] ;
-  wire \sig_data_skid_reg_reg_n_0_[11] ;
-  wire \sig_data_skid_reg_reg_n_0_[12] ;
-  wire \sig_data_skid_reg_reg_n_0_[13] ;
-  wire \sig_data_skid_reg_reg_n_0_[14] ;
-  wire \sig_data_skid_reg_reg_n_0_[15] ;
-  wire \sig_data_skid_reg_reg_n_0_[16] ;
-  wire \sig_data_skid_reg_reg_n_0_[17] ;
-  wire \sig_data_skid_reg_reg_n_0_[18] ;
-  wire \sig_data_skid_reg_reg_n_0_[19] ;
-  wire \sig_data_skid_reg_reg_n_0_[1] ;
-  wire \sig_data_skid_reg_reg_n_0_[20] ;
-  wire \sig_data_skid_reg_reg_n_0_[21] ;
-  wire \sig_data_skid_reg_reg_n_0_[22] ;
-  wire \sig_data_skid_reg_reg_n_0_[23] ;
-  wire \sig_data_skid_reg_reg_n_0_[24] ;
-  wire \sig_data_skid_reg_reg_n_0_[25] ;
-  wire \sig_data_skid_reg_reg_n_0_[26] ;
-  wire \sig_data_skid_reg_reg_n_0_[27] ;
-  wire \sig_data_skid_reg_reg_n_0_[28] ;
-  wire \sig_data_skid_reg_reg_n_0_[29] ;
-  wire \sig_data_skid_reg_reg_n_0_[2] ;
-  wire \sig_data_skid_reg_reg_n_0_[30] ;
-  wire \sig_data_skid_reg_reg_n_0_[31] ;
-  wire \sig_data_skid_reg_reg_n_0_[3] ;
-  wire \sig_data_skid_reg_reg_n_0_[4] ;
-  wire \sig_data_skid_reg_reg_n_0_[5] ;
-  wire \sig_data_skid_reg_reg_n_0_[6] ;
-  wire \sig_data_skid_reg_reg_n_0_[7] ;
-  wire \sig_data_skid_reg_reg_n_0_[8] ;
-  wire \sig_data_skid_reg_reg_n_0_[9] ;
-  wire sig_eop_halt_xfer;
+  wire sig_eop_halt_xfer_reg;
+  wire sig_eop_halt_xfer_reg_0;
+  wire sig_eop_sent1_out;
+  wire sig_eop_sent_reg_reg;
   wire sig_init_reg;
   wire sig_last_skid_mux_out;
   wire sig_last_skid_reg;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_dup;
   wire sig_m_valid_dup_i_1__0_n_0;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_out;
-  wire sig_m_valid_out_reg_1;
+  wire sig_m_valid_out_reg_0;
+  wire [0:0]sig_m_valid_out_reg_1;
   wire sig_mmap_rst_reg_n;
   wire sig_mmap_rst_reg_n_reg;
   wire sig_mmap_rst_reg_n_reg_0;
   wire [1:0]sig_mssa_index;
-  wire \sig_mssa_index_reg_out_reg[0]_0 ;
-  wire \sig_mssa_index_reg_out_reg[1]_0 ;
-  wire [1:0]\sig_mssa_index_reg_out_reg[1]_1 ;
+  wire [1:0]\sig_mssa_index_reg_out_reg[1]_0 ;
   wire sig_need_cmd_flush;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_dup;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_dup2;
@@ -7993,70 +7950,78 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_dup4;
   wire sig_s_ready_dup4_reg_0;
   wire sig_s_ready_dup_i_1_n_0;
-  wire sig_s_ready_dup_i_2__1_n_0;
-  wire sig_s_ready_dup_i_3_n_0;
+  wire sig_s_ready_dup_i_2_n_0;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_out;
+  wire sig_sm_ld_dre_cmd;
   wire sig_sm_pop_cmd_fifo;
   wire \sig_strb_reg_out_reg[0]_0 ;
   wire \sig_strb_reg_out_reg[0]_1 ;
   wire \sig_strb_reg_out_reg[1]_0 ;
   wire [3:0]\sig_strb_reg_out_reg[3]_0 ;
-  wire \sig_strb_reg_out_reg[3]_1 ;
   wire [3:0]sig_strb_skid_mux_out;
   wire [3:0]sig_strb_skid_reg;
   wire \sig_strb_skid_reg_reg[1]_0 ;
   wire \sig_strb_skid_reg_reg[2]_0 ;
   wire [3:0]\sig_strb_skid_reg_reg[3]_0 ;
   wire sig_strm_tlast;
+  wire sig_valid_fifo_ld12_out;
   wire skid2dre_wlast;
 
   assign out = sig_s_ready_out;
-  assign sig_m_valid_out_reg_0 = sig_m_valid_out;
   assign sig_s_ready_dup3_reg_0 = sig_s_ready_dup3;
-  LUT3 #(
-    .INIT(8'hFD)) 
-    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10 
-       (.I0(sig_m_valid_out),
-        .I1(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
-        .I2(sig_eop_halt_xfer),
-        .O(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1 
+       (.I0(sig_m_valid_out_reg_0),
+        .O(sig_m_valid_out_reg_1));
   LUT4 #(
-    .INIT(16'hDDFD)) 
-    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11 
-       (.I0(sig_mssa_index[0]),
-        .I1(\gen_wr_a.gen_word_narrow.mem_reg [4]),
-        .I2(\gen_wr_a.gen_word_narrow.mem_reg [5]),
-        .I3(sig_mssa_index[1]),
-        .O(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0 ));
-  LUT6 #(
-    .INIT(64'h0000B00000000000)) 
+    .INIT(16'h0200)) 
     \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_2 
-       (.I0(\gen_wr_a.gen_word_narrow.mem_reg [5]),
-        .I1(sig_mssa_index[1]),
-        .I2(sig_strm_tlast),
+       (.I0(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0 ),
+        .I1(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
+        .I2(Q),
         .I3(sig_m_valid_out),
-        .I4(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_10_n_0 ),
-        .I5(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_11_n_0 ),
-        .O(\sig_mssa_index_reg_out_reg[1]_0 ));
+        .O(sig_eop_halt_xfer_reg));
   LUT5 #(
-    .INIT(32'hFFFF0200)) 
+    .INIT(32'hFFFF0008)) 
     \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_3 
        (.I0(sig_m_valid_out),
-        .I1(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
-        .I2(sig_eop_halt_xfer),
-        .I3(\gen_wr_a.gen_word_narrow.mem_reg [7]),
-        .I4(\sig_mssa_index_reg_out_reg[1]_0 ),
+        .I1(\gen_wr_a.gen_word_narrow.mem_reg [8]),
+        .I2(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
+        .I3(Q),
+        .I4(sig_eop_halt_xfer_reg),
         .O(din[32]));
   LUT6 #(
-    .INIT(64'h00000080AAAA0080)) 
+    .INIT(64'hB000F0000000B000)) 
+    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9 
+       (.I0(\gen_wr_a.gen_word_narrow.mem_reg [4]),
+        .I1(sig_mssa_index[0]),
+        .I2(sig_m_valid_out),
+        .I3(sig_strm_tlast),
+        .I4(sig_mssa_index[1]),
+        .I5(\gen_wr_a.gen_word_narrow.mem_reg [5]),
+        .O(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFF54555555)) 
+    \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_i_2 
+       (.I0(sig_eop_halt_xfer_reg),
+        .I1(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
+        .I2(Q),
+        .I3(sig_m_valid_out),
+        .I4(\gen_wr_a.gen_word_narrow.mem_reg [8]),
+        .I5(sig_eop_sent_reg_reg),
+        .O(sig_eop_halt_xfer_reg_0));
+  LUT6 #(
+    .INIT(64'h00002000AAAA2000)) 
     \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_i_1 
        (.I0(sig_mmap_rst_reg_n),
-        .I1(\sig_mssa_index_reg_out_reg[1]_0 ),
-        .I2(\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ),
-        .I3(\GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg ),
+        .I1(sig_eop_sent_reg_reg),
+        .I2(sig_eop_halt_xfer_reg),
+        .I3(\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ),
         .I4(sig_need_cmd_flush),
         .I5(sig_sm_pop_cmd_fifo),
-        .O(sig_mmap_rst_reg_n_reg));
+        .O(sig_mmap_rst_reg_n_reg_0));
   LUT5 #(
     .INIT(32'h08A8A8A8)) 
     \GEN_INDET_BTT.lsig_absorb2tlast_i_1 
@@ -8065,30 +8030,69 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .I2(\GEN_INDET_BTT.lsig_absorb2tlast ),
         .I3(sig_m_valid_out),
         .I4(sig_strm_tlast),
-        .O(sig_mmap_rst_reg_n_reg_0));
+        .O(sig_mmap_rst_reg_n_reg));
+  LUT5 #(
+    .INIT(32'hFFFFFFFD)) 
+    \addr_i[3]_i_2__1 
+       (.I0(sig_m_valid_out),
+        .I1(Q),
+        .I2(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
+        .I3(full),
+        .I4(\sig_byte_cntr_reg[7] ),
+        .O(sig_m_valid_out_reg_0));
   LUT6 #(
-    .INIT(64'h2FFF0FFFFFFF2FFF)) 
-    \sig_btt_cntr[22]_i_5 
-       (.I0(sig_mssa_index[0]),
-        .I1(\gen_wr_a.gen_word_narrow.mem_reg [4]),
+    .INIT(64'h000000AE00AE00AE)) 
+    ld_btt_cntr_reg1_i_1
+       (.I0(ld_btt_cntr_reg1),
+        .I1(sig_sm_ld_dre_cmd),
+        .I2(sig_cmd_full),
+        .I3(sig_btt_cntr0),
+        .I4(CO),
+        .I5(sig_valid_fifo_ld12_out),
+        .O(ld_btt_cntr_reg1_reg));
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  LUT5 #(
+    .INIT(32'h4F44FFFF)) 
+    \sig_btt_cntr[22]_i_1__0 
+       (.I0(\GEN_INDET_BTT.lsig_absorb2tlast ),
+        .I1(\GEN_INDET_BTT.lsig_set_absorb2tlast ),
+        .I2(sig_eop_sent_reg_reg),
+        .I3(sig_eop_halt_xfer_reg),
+        .I4(sig_mmap_rst_reg_n),
+        .O(sig_btt_cntr0));
+  LUT6 #(
+    .INIT(64'h0000000050D00000)) 
+    \sig_btt_cntr[22]_i_4 
+       (.I0(sig_strm_tlast),
+        .I1(\gen_wr_a.gen_word_narrow.mem_reg [6]),
         .I2(sig_m_valid_out),
-        .I3(sig_strm_tlast),
-        .I4(sig_mssa_index[1]),
-        .I5(\gen_wr_a.gen_word_narrow.mem_reg [5]),
-        .O(\sig_mssa_index_reg_out_reg[0]_0 ));
+        .I3(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0 ),
+        .I4(\gen_wr_a.gen_word_narrow.mem_reg [7]),
+        .I5(Q),
+        .O(\GEN_INDET_BTT.lsig_set_absorb2tlast ));
+  LUT6 #(
+    .INIT(64'hFAAAAAAAEEEEEEEE)) 
+    sig_btt_eq_0_i_1
+       (.I0(sig_btt_cntr0),
+        .I1(sig_btt_eq_0),
+        .I2(sig_btt_eq_0_reg_0),
+        .I3(sig_btt_eq_0_reg_1),
+        .I4(sig_btt_eq_0_reg_2),
+        .I5(sig_btt_eq_0_reg_3),
+        .O(sig_btt_eq_0_reg));
   LUT6 #(
     .INIT(64'hFF7F7FFF7FFF7FFF)) 
-    \sig_byte_cntr[1]_i_2 
-       (.I0(\sig_byte_cntr[2]_i_5_n_0 ),
+    \sig_byte_cntr[0]_i_2 
+       (.I0(\sig_byte_cntr[2]_i_6_n_0 ),
         .I1(\sig_strb_reg_out_reg[3]_0 [0]),
         .I2(\gen_wr_a.gen_word_narrow.mem_reg [0]),
-        .I3(\sig_byte_cntr[2]_i_4_n_0 ),
+        .I3(\sig_byte_cntr[2]_i_5_n_0 ),
         .I4(\sig_strb_reg_out_reg[3]_0 [2]),
         .I5(\gen_wr_a.gen_word_narrow.mem_reg [2]),
         .O(\sig_strb_reg_out_reg[0]_1 ));
   LUT6 #(
     .INIT(64'h0888000000000000)) 
-    \sig_byte_cntr[1]_i_3 
+    \sig_byte_cntr[2]_i_2 
        (.I0(\sig_strb_reg_out_reg[3]_0 [1]),
         .I1(\gen_wr_a.gen_word_narrow.mem_reg [1]),
         .I2(\sig_strb_reg_out_reg[3]_0 [3]),
@@ -8098,36 +8102,34 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .O(\sig_strb_reg_out_reg[1]_0 ));
   LUT6 #(
     .INIT(64'h0040000000000000)) 
-    \sig_byte_cntr[2]_i_2 
-       (.I0(\sig_byte_cntr[2]_i_4_n_0 ),
+    \sig_byte_cntr[2]_i_4 
+       (.I0(\sig_byte_cntr[2]_i_5_n_0 ),
         .I1(\sig_strb_reg_out_reg[3]_0 [0]),
         .I2(\gen_wr_a.gen_word_narrow.mem_reg [0]),
-        .I3(\sig_byte_cntr[2]_i_5_n_0 ),
+        .I3(\sig_byte_cntr[2]_i_6_n_0 ),
         .I4(\sig_strb_reg_out_reg[3]_0 [2]),
         .I5(\gen_wr_a.gen_word_narrow.mem_reg [2]),
         .O(\sig_strb_reg_out_reg[0]_0 ));
   LUT2 #(
     .INIT(4'h7)) 
-    \sig_byte_cntr[2]_i_4 
+    \sig_byte_cntr[2]_i_5 
        (.I0(\sig_strb_reg_out_reg[3]_0 [1]),
         .I1(\gen_wr_a.gen_word_narrow.mem_reg [1]),
-        .O(\sig_byte_cntr[2]_i_4_n_0 ));
+        .O(\sig_byte_cntr[2]_i_5_n_0 ));
   LUT2 #(
     .INIT(4'h7)) 
-    \sig_byte_cntr[2]_i_5 
+    \sig_byte_cntr[2]_i_6 
        (.I0(\sig_strb_reg_out_reg[3]_0 [3]),
         .I1(\gen_wr_a.gen_word_narrow.mem_reg [3]),
-        .O(\sig_byte_cntr[2]_i_5_n_0 ));
-  LUT6 #(
-    .INIT(64'hAFAFABAAABAAAAAA)) 
-    \sig_byte_cntr[6]_i_3 
-       (.I0(\sig_strb_reg_out_reg[0]_0 ),
-        .I1(\sig_strb_reg_out_reg[0]_1 ),
-        .I2(\sig_byte_cntr_reg[3] ),
-        .I3(Q[0]),
-        .I4(\sig_strb_reg_out_reg[1]_0 ),
-        .I5(Q[1]),
-        .O(\sig_byte_cntr_reg[0] ));
+        .O(\sig_byte_cntr[2]_i_6_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  LUT3 #(
+    .INIT(8'h8F)) 
+    \sig_byte_cntr[7]_i_1 
+       (.I0(sig_m_valid_out_reg_0),
+        .I1(sig_clr_dbc_reg),
+        .I2(sig_mmap_rst_reg_n),
+        .O(sig_clr_dbc_reg_reg));
   LUT6 #(
     .INIT(64'hD555FFFFD555D555)) 
     sig_cmd_full_i_1
@@ -8136,244 +8138,260 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .I2(sig_m_valid_out),
         .I3(\GEN_INDET_BTT.lsig_absorb2tlast ),
         .I4(\GEN_INDET_BTT.lsig_set_absorb2tlast ),
-        .I5(sig_cmd_empty_reg),
+        .I5(sig_cmd_full_i_2_n_0),
         .O(sig_cmd_full0));
+  LUT6 #(
+    .INIT(64'h00000000ABAAAAAA)) 
+    sig_cmd_full_i_2
+       (.I0(sig_eop_halt_xfer_reg),
+        .I1(Q),
+        .I2(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
+        .I3(\gen_wr_a.gen_word_narrow.mem_reg [8]),
+        .I4(sig_m_valid_out),
+        .I5(sig_eop_sent_reg_reg),
+        .O(sig_cmd_full_i_2_n_0));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[0]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[0] ),
+       (.I0(sig_data_skid_reg[0]),
         .I1(\sig_data_skid_reg_reg[31]_0 [0]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[0]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[0]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[10]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[10] ),
+       (.I0(sig_data_skid_reg[10]),
         .I1(\sig_data_skid_reg_reg[31]_0 [10]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[10]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[10]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[11]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[11] ),
+       (.I0(sig_data_skid_reg[11]),
         .I1(\sig_data_skid_reg_reg[31]_0 [11]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[11]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[11]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[12]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[12] ),
+       (.I0(sig_data_skid_reg[12]),
         .I1(\sig_data_skid_reg_reg[31]_0 [12]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[12]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[12]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[13]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[13] ),
+       (.I0(sig_data_skid_reg[13]),
         .I1(\sig_data_skid_reg_reg[31]_0 [13]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[13]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[13]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[14]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[14] ),
+       (.I0(sig_data_skid_reg[14]),
         .I1(\sig_data_skid_reg_reg[31]_0 [14]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[14]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[14]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[15]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[15] ),
+       (.I0(sig_data_skid_reg[15]),
         .I1(\sig_data_skid_reg_reg[31]_0 [15]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[15]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[15]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[16]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[16] ),
+       (.I0(sig_data_skid_reg[16]),
         .I1(\sig_data_skid_reg_reg[31]_0 [16]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[16]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[16]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[17]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[17] ),
+       (.I0(sig_data_skid_reg[17]),
         .I1(\sig_data_skid_reg_reg[31]_0 [17]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[17]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[17]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[18]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[18] ),
+       (.I0(sig_data_skid_reg[18]),
         .I1(\sig_data_skid_reg_reg[31]_0 [18]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[18]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[18]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[19]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[19] ),
+       (.I0(sig_data_skid_reg[19]),
         .I1(\sig_data_skid_reg_reg[31]_0 [19]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[19]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[19]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[1]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[1] ),
+       (.I0(sig_data_skid_reg[1]),
         .I1(\sig_data_skid_reg_reg[31]_0 [1]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[1]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[1]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[20]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[20] ),
+       (.I0(sig_data_skid_reg[20]),
         .I1(\sig_data_skid_reg_reg[31]_0 [20]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[20]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[20]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[21]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[21] ),
+       (.I0(sig_data_skid_reg[21]),
         .I1(\sig_data_skid_reg_reg[31]_0 [21]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[21]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[21]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[22]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[22] ),
+       (.I0(sig_data_skid_reg[22]),
         .I1(\sig_data_skid_reg_reg[31]_0 [22]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[22]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[22]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[23]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[23] ),
+       (.I0(sig_data_skid_reg[23]),
         .I1(\sig_data_skid_reg_reg[31]_0 [23]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[23]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[23]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[24]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[24] ),
+       (.I0(sig_data_skid_reg[24]),
         .I1(\sig_data_skid_reg_reg[31]_0 [24]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[24]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[24]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[25]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[25] ),
+       (.I0(sig_data_skid_reg[25]),
         .I1(\sig_data_skid_reg_reg[31]_0 [25]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[25]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[25]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[26]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[26] ),
+       (.I0(sig_data_skid_reg[26]),
         .I1(\sig_data_skid_reg_reg[31]_0 [26]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[26]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[26]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[27]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[27] ),
+       (.I0(sig_data_skid_reg[27]),
         .I1(\sig_data_skid_reg_reg[31]_0 [27]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[27]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[27]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[28]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[28] ),
+       (.I0(sig_data_skid_reg[28]),
         .I1(\sig_data_skid_reg_reg[31]_0 [28]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[28]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[28]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[29]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[29] ),
+       (.I0(sig_data_skid_reg[29]),
         .I1(\sig_data_skid_reg_reg[31]_0 [29]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[29]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[29]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[2]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[2] ),
+       (.I0(sig_data_skid_reg[2]),
         .I1(\sig_data_skid_reg_reg[31]_0 [2]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[2]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[2]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[30]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[30] ),
+       (.I0(sig_data_skid_reg[30]),
         .I1(\sig_data_skid_reg_reg[31]_0 [30]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[30]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[30]));
   LUT2 #(
-    .INIT(4'h7)) 
-    \sig_data_reg_out[31]_i_1 
-       (.I0(sig_m_valid_dup),
-        .I1(sig_s_ready_dup_i_2__1_n_0),
+    .INIT(4'hB)) 
+    \sig_data_reg_out[31]_i_1__0 
+       (.I0(sig_s_ready_dup_i_2_n_0),
+        .I1(sig_m_valid_dup),
         .O(sig_data_reg_out_en));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \sig_data_reg_out[31]_i_2 
+       (.I0(sig_s_ready_out),
+        .I1(\sig_data_reg_out_reg[31]_0 ),
+        .O(E));
   LUT3 #(
     .INIT(8'hCA)) 
-    \sig_data_reg_out[31]_i_2 
-       (.I0(\sig_data_skid_reg_reg_n_0_[31] ),
+    \sig_data_reg_out[31]_i_2__0 
+       (.I0(sig_data_skid_reg[31]),
         .I1(\sig_data_skid_reg_reg[31]_0 [31]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[31]_i_2_n_0 ));
+        .O(sig_data_skid_mux_out[31]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[3]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[3] ),
+       (.I0(sig_data_skid_reg[3]),
         .I1(\sig_data_skid_reg_reg[31]_0 [3]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[3]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[3]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[4]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[4] ),
+       (.I0(sig_data_skid_reg[4]),
         .I1(\sig_data_skid_reg_reg[31]_0 [4]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[4]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[4]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[5]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[5] ),
+       (.I0(sig_data_skid_reg[5]),
         .I1(\sig_data_skid_reg_reg[31]_0 [5]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[5]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[5]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[6]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[6] ),
+       (.I0(sig_data_skid_reg[6]),
         .I1(\sig_data_skid_reg_reg[31]_0 [6]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[6]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[6]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[7]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[7] ),
+       (.I0(sig_data_skid_reg[7]),
         .I1(\sig_data_skid_reg_reg[31]_0 [7]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[7]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[7]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[8]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[8] ),
+       (.I0(sig_data_skid_reg[8]),
         .I1(\sig_data_skid_reg_reg[31]_0 [8]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[8]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[8]));
   LUT3 #(
     .INIT(8'hCA)) 
     \sig_data_reg_out[9]_i_1 
-       (.I0(\sig_data_skid_reg_reg_n_0_[9] ),
+       (.I0(sig_data_skid_reg[9]),
         .I1(\sig_data_skid_reg_reg[31]_0 [9]),
         .I2(sig_s_ready_dup2),
-        .O(\sig_data_reg_out[9]_i_1_n_0 ));
+        .O(sig_data_skid_mux_out[9]));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[0]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[0]),
         .Q(din[0]),
         .R(1'b0));
   FDRE #(
@@ -8381,7 +8399,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[10] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[10]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[10]),
         .Q(din[10]),
         .R(1'b0));
   FDRE #(
@@ -8389,7 +8407,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[11] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[11]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[11]),
         .Q(din[11]),
         .R(1'b0));
   FDRE #(
@@ -8397,7 +8415,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[12] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[12]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[12]),
         .Q(din[12]),
         .R(1'b0));
   FDRE #(
@@ -8405,7 +8423,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[13] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[13]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[13]),
         .Q(din[13]),
         .R(1'b0));
   FDRE #(
@@ -8413,7 +8431,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[14] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[14]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[14]),
         .Q(din[14]),
         .R(1'b0));
   FDRE #(
@@ -8421,7 +8439,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[15] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[15]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[15]),
         .Q(din[15]),
         .R(1'b0));
   FDRE #(
@@ -8429,7 +8447,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[16] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[16]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[16]),
         .Q(din[16]),
         .R(1'b0));
   FDRE #(
@@ -8437,7 +8455,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[17] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[17]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[17]),
         .Q(din[17]),
         .R(1'b0));
   FDRE #(
@@ -8445,7 +8463,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[18] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[18]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[18]),
         .Q(din[18]),
         .R(1'b0));
   FDRE #(
@@ -8453,7 +8471,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[19] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[19]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[19]),
         .Q(din[19]),
         .R(1'b0));
   FDRE #(
@@ -8461,7 +8479,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[1]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[1]),
         .Q(din[1]),
         .R(1'b0));
   FDRE #(
@@ -8469,7 +8487,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[20] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[20]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[20]),
         .Q(din[20]),
         .R(1'b0));
   FDRE #(
@@ -8477,7 +8495,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[21] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[21]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[21]),
         .Q(din[21]),
         .R(1'b0));
   FDRE #(
@@ -8485,7 +8503,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[22] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[22]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[22]),
         .Q(din[22]),
         .R(1'b0));
   FDRE #(
@@ -8493,7 +8511,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[23] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[23]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[23]),
         .Q(din[23]),
         .R(1'b0));
   FDRE #(
@@ -8501,7 +8519,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[24] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[24]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[24]),
         .Q(din[24]),
         .R(1'b0));
   FDRE #(
@@ -8509,7 +8527,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[25] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[25]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[25]),
         .Q(din[25]),
         .R(1'b0));
   FDRE #(
@@ -8517,7 +8535,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[26] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[26]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[26]),
         .Q(din[26]),
         .R(1'b0));
   FDRE #(
@@ -8525,7 +8543,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[27] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[27]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[27]),
         .Q(din[27]),
         .R(1'b0));
   FDRE #(
@@ -8533,7 +8551,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[28] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[28]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[28]),
         .Q(din[28]),
         .R(1'b0));
   FDRE #(
@@ -8541,7 +8559,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[29] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[29]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[29]),
         .Q(din[29]),
         .R(1'b0));
   FDRE #(
@@ -8549,7 +8567,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[2] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[2]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[2]),
         .Q(din[2]),
         .R(1'b0));
   FDRE #(
@@ -8557,7 +8575,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[30] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[30]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[30]),
         .Q(din[30]),
         .R(1'b0));
   FDRE #(
@@ -8565,7 +8583,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[31] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[31]_i_2_n_0 ),
+        .D(sig_data_skid_mux_out[31]),
         .Q(din[31]),
         .R(1'b0));
   FDRE #(
@@ -8573,7 +8591,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[3] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[3]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[3]),
         .Q(din[3]),
         .R(1'b0));
   FDRE #(
@@ -8581,7 +8599,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[4] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[4]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[4]),
         .Q(din[4]),
         .R(1'b0));
   FDRE #(
@@ -8589,7 +8607,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[5] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[5]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[5]),
         .Q(din[5]),
         .R(1'b0));
   FDRE #(
@@ -8597,7 +8615,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[6] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[6]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[6]),
         .Q(din[6]),
         .R(1'b0));
   FDRE #(
@@ -8605,7 +8623,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[7] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[7]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[7]),
         .Q(din[7]),
         .R(1'b0));
   FDRE #(
@@ -8613,7 +8631,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[8] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[8]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[8]),
         .Q(din[8]),
         .R(1'b0));
   FDRE #(
@@ -8621,7 +8639,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_data_reg_out_reg[9] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[9]_i_1_n_0 ),
+        .D(sig_data_skid_mux_out[9]),
         .Q(din[9]),
         .R(1'b0));
   FDRE #(
@@ -8630,7 +8648,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [0]),
-        .Q(\sig_data_skid_reg_reg_n_0_[0] ),
+        .Q(sig_data_skid_reg[0]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8638,7 +8656,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [10]),
-        .Q(\sig_data_skid_reg_reg_n_0_[10] ),
+        .Q(sig_data_skid_reg[10]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8646,7 +8664,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [11]),
-        .Q(\sig_data_skid_reg_reg_n_0_[11] ),
+        .Q(sig_data_skid_reg[11]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8654,7 +8672,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [12]),
-        .Q(\sig_data_skid_reg_reg_n_0_[12] ),
+        .Q(sig_data_skid_reg[12]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8662,7 +8680,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [13]),
-        .Q(\sig_data_skid_reg_reg_n_0_[13] ),
+        .Q(sig_data_skid_reg[13]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8670,7 +8688,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [14]),
-        .Q(\sig_data_skid_reg_reg_n_0_[14] ),
+        .Q(sig_data_skid_reg[14]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8678,7 +8696,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [15]),
-        .Q(\sig_data_skid_reg_reg_n_0_[15] ),
+        .Q(sig_data_skid_reg[15]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8686,7 +8704,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [16]),
-        .Q(\sig_data_skid_reg_reg_n_0_[16] ),
+        .Q(sig_data_skid_reg[16]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8694,7 +8712,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [17]),
-        .Q(\sig_data_skid_reg_reg_n_0_[17] ),
+        .Q(sig_data_skid_reg[17]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8702,7 +8720,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [18]),
-        .Q(\sig_data_skid_reg_reg_n_0_[18] ),
+        .Q(sig_data_skid_reg[18]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8710,7 +8728,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [19]),
-        .Q(\sig_data_skid_reg_reg_n_0_[19] ),
+        .Q(sig_data_skid_reg[19]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8718,7 +8736,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [1]),
-        .Q(\sig_data_skid_reg_reg_n_0_[1] ),
+        .Q(sig_data_skid_reg[1]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8726,7 +8744,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [20]),
-        .Q(\sig_data_skid_reg_reg_n_0_[20] ),
+        .Q(sig_data_skid_reg[20]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8734,7 +8752,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [21]),
-        .Q(\sig_data_skid_reg_reg_n_0_[21] ),
+        .Q(sig_data_skid_reg[21]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8742,7 +8760,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [22]),
-        .Q(\sig_data_skid_reg_reg_n_0_[22] ),
+        .Q(sig_data_skid_reg[22]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8750,7 +8768,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [23]),
-        .Q(\sig_data_skid_reg_reg_n_0_[23] ),
+        .Q(sig_data_skid_reg[23]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8758,7 +8776,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [24]),
-        .Q(\sig_data_skid_reg_reg_n_0_[24] ),
+        .Q(sig_data_skid_reg[24]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8766,7 +8784,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [25]),
-        .Q(\sig_data_skid_reg_reg_n_0_[25] ),
+        .Q(sig_data_skid_reg[25]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8774,7 +8792,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [26]),
-        .Q(\sig_data_skid_reg_reg_n_0_[26] ),
+        .Q(sig_data_skid_reg[26]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8782,7 +8800,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [27]),
-        .Q(\sig_data_skid_reg_reg_n_0_[27] ),
+        .Q(sig_data_skid_reg[27]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8790,7 +8808,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [28]),
-        .Q(\sig_data_skid_reg_reg_n_0_[28] ),
+        .Q(sig_data_skid_reg[28]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8798,7 +8816,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [29]),
-        .Q(\sig_data_skid_reg_reg_n_0_[29] ),
+        .Q(sig_data_skid_reg[29]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8806,7 +8824,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [2]),
-        .Q(\sig_data_skid_reg_reg_n_0_[2] ),
+        .Q(sig_data_skid_reg[2]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8814,7 +8832,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [30]),
-        .Q(\sig_data_skid_reg_reg_n_0_[30] ),
+        .Q(sig_data_skid_reg[30]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8822,7 +8840,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [31]),
-        .Q(\sig_data_skid_reg_reg_n_0_[31] ),
+        .Q(sig_data_skid_reg[31]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8830,7 +8848,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [3]),
-        .Q(\sig_data_skid_reg_reg_n_0_[3] ),
+        .Q(sig_data_skid_reg[3]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8838,7 +8856,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [4]),
-        .Q(\sig_data_skid_reg_reg_n_0_[4] ),
+        .Q(sig_data_skid_reg[4]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8846,7 +8864,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [5]),
-        .Q(\sig_data_skid_reg_reg_n_0_[5] ),
+        .Q(sig_data_skid_reg[5]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8854,7 +8872,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [6]),
-        .Q(\sig_data_skid_reg_reg_n_0_[6] ),
+        .Q(sig_data_skid_reg[6]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8862,7 +8880,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [7]),
-        .Q(\sig_data_skid_reg_reg_n_0_[7] ),
+        .Q(sig_data_skid_reg[7]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8870,7 +8888,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [8]),
-        .Q(\sig_data_skid_reg_reg_n_0_[8] ),
+        .Q(sig_data_skid_reg[8]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -8878,8 +8896,17 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(\sig_data_skid_reg_reg[31]_0 [9]),
-        .Q(\sig_data_skid_reg_reg_n_0_[9] ),
+        .Q(sig_data_skid_reg[9]),
         .R(1'b0));
+  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  LUT4 #(
+    .INIT(16'h4F44)) 
+    sig_eop_sent_reg_i_1
+       (.I0(\GEN_INDET_BTT.lsig_absorb2tlast ),
+        .I1(\GEN_INDET_BTT.lsig_set_absorb2tlast ),
+        .I2(sig_eop_sent_reg_reg),
+        .I3(sig_eop_halt_xfer_reg),
+        .O(sig_eop_sent1_out));
   LUT3 #(
     .INIT(8'hB8)) 
     sig_last_reg_out_i_1__2
@@ -8904,12 +8931,12 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .Q(sig_last_skid_reg),
         .R(SR));
   LUT6 #(
-    .INIT(64'h00000000FFB00000)) 
+    .INIT(64'h00000000FF700000)) 
     sig_m_valid_dup_i_1__0
-       (.I0(sig_s_ready_dup_i_2__1_n_0),
+       (.I0(sig_s_ready_dup_i_2_n_0),
         .I1(sig_s_ready_dup),
         .I2(sig_m_valid_dup),
-        .I3(sig_m_valid_out_reg_1),
+        .I3(sig_s_ready_dup4_reg_0),
         .I4(sig_mmap_rst_reg_n),
         .I5(sig_init_reg),
         .O(sig_m_valid_dup_i_1__0_n_0));
@@ -8933,7 +8960,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .D(sig_m_valid_dup_i_1__0_n_0),
         .Q(sig_m_valid_out),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT4 #(
     .INIT(16'h84B4)) 
     \sig_mssa_index_reg_out[0]_i_2 
@@ -8942,7 +8969,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .I2(sig_strb_skid_reg[3]),
         .I3(sig_strb_skid_reg[0]),
         .O(\sig_strb_skid_reg_reg[2]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair65" *) 
+  (* SOFT_HLUTNM = "soft_lutpair70" *) 
   LUT4 #(
     .INIT(16'hA0F4)) 
     \sig_mssa_index_reg_out[1]_i_2 
@@ -8956,7 +8983,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_mssa_index_reg_out_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_mssa_index_reg_out_reg[1]_1 [0]),
+        .D(\sig_mssa_index_reg_out_reg[1]_0 [0]),
         .Q(sig_mssa_index[0]),
         .R(SR));
   FDRE #(
@@ -8964,7 +8991,7 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
     \sig_mssa_index_reg_out_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_mssa_index_reg_out_reg[1]_1 [1]),
+        .D(\sig_mssa_index_reg_out_reg[1]_0 [1]),
         .Q(sig_mssa_index[1]),
         .R(SR));
   (* KEEP = "yes" *) 
@@ -8998,33 +9025,24 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .Q(sig_s_ready_dup4),
         .R(1'b0));
   LUT6 #(
-    .INIT(64'hAEEEFFFF00000000)) 
+    .INIT(64'hEFFF0000EEEE0000)) 
     sig_s_ready_dup_i_1
-       (.I0(sig_init_reg),
-        .I1(sig_s_ready_dup),
-        .I2(sig_m_valid_out_reg_1),
-        .I3(sig_m_valid_dup),
-        .I4(sig_s_ready_dup_i_2__1_n_0),
-        .I5(sig_mmap_rst_reg_n),
+       (.I0(sig_s_ready_dup_i_2_n_0),
+        .I1(sig_init_reg),
+        .I2(sig_m_valid_dup),
+        .I3(sig_s_ready_dup4_reg_0),
+        .I4(sig_mmap_rst_reg_n),
+        .I5(sig_s_ready_dup),
         .O(sig_s_ready_dup_i_1_n_0));
   LUT5 #(
-    .INIT(32'hF0FFF0FE)) 
-    sig_s_ready_dup_i_2__1
-       (.I0(sig_s_ready_dup4_reg_0),
-        .I1(full),
-        .I2(sig_s_ready_dup_i_3_n_0),
-        .I3(\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .I4(\gen_wr_a.gen_word_narrow.mem_reg_0 ),
-        .O(sig_s_ready_dup_i_2__1_n_0));
-  LUT5 #(
-    .INIT(32'h00FF0080)) 
-    sig_s_ready_dup_i_3
-       (.I0(\sig_mssa_index_reg_out_reg[0]_0 ),
+    .INIT(32'hAAAAFFBF)) 
+    sig_s_ready_dup_i_2
+       (.I0(\GEN_INDET_BTT.lsig_absorb2tlast ),
         .I1(\gen_wr_a.gen_word_narrow.mem_reg [6]),
         .I2(sig_m_valid_out),
-        .I3(\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .I4(sig_eop_halt_xfer),
-        .O(sig_s_ready_dup_i_3_n_0));
+        .I3(\BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9_n_0 ),
+        .I4(sig_eop_sent_reg_reg),
+        .O(sig_s_ready_dup_i_2_n_0));
   (* KEEP = "yes" *) 
   (* equivalent_register_removal = "no" *) 
   FDRE #(
@@ -9073,12 +9091,6 @@ module design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf
         .I1(sig_s_ready_dup3),
         .I2(sig_strb_skid_reg[3]),
         .O(sig_strb_skid_mux_out[3]));
-  LUT2 #(
-    .INIT(4'hB)) 
-    \sig_strb_reg_out[3]_i_2 
-       (.I0(sig_s_ready_out),
-        .I1(\sig_strb_reg_out_reg[3]_1 ),
-        .O(E));
   FDRE #(
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[0] 
@@ -9148,62 +9160,83 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_reset" *) 
 module design_1_axi_dma_0_0_axi_datamover_reset
    (sig_cmd_stat_rst_int_reg_n,
+    sig_rst2all_stop_request,
+    SR,
     sig_mmap_rst_reg_n,
     sig_stream_rst_reg_n,
-    sig_s_h_halt_reg,
-    SR,
     sig_mmap_rst_reg_n_reg_0,
+    sig_mmap_rst_reg_n_reg_1,
+    sig_mmap_rst_reg_n_reg_2,
     sig_stream_rst_reg_n_reg_0,
+    sig_s_h_halt_reg_reg_0,
     s2mm_halt_cmplt,
     out,
     m_axi_s2mm_aclk,
-    sig_s_h_halt_reg_reg_0,
+    sig_s_h_halt_reg_reg_1,
+    sig_init_reg,
+    sig_init_reg2,
+    sig_init_done,
+    sig_init_done_0,
+    sig_halt_reg,
+    sig_addr2wsc_calc_error,
     sig_halt_cmplt_reg_0,
-    sig_halt_reg_dly3,
-    sig_next_calc_error_reg,
     sig_halt_cmplt_reg_1,
-    sig_data2addr_stop_req);
+    sig_addr_reg_empty);
   output sig_cmd_stat_rst_int_reg_n;
+  output sig_rst2all_stop_request;
+  output [0:0]SR;
   output sig_mmap_rst_reg_n;
   output sig_stream_rst_reg_n;
-  output sig_s_h_halt_reg;
-  output [0:0]SR;
-  output [0:0]sig_mmap_rst_reg_n_reg_0;
+  output sig_mmap_rst_reg_n_reg_0;
+  output sig_mmap_rst_reg_n_reg_1;
+  output [0:0]sig_mmap_rst_reg_n_reg_2;
   output [0:0]sig_stream_rst_reg_n_reg_0;
+  output sig_s_h_halt_reg_reg_0;
   output s2mm_halt_cmplt;
   input out;
   input m_axi_s2mm_aclk;
-  input sig_s_h_halt_reg_reg_0;
+  input sig_s_h_halt_reg_reg_1;
+  input sig_init_reg;
+  input sig_init_reg2;
+  input sig_init_done;
+  input sig_init_done_0;
+  input sig_halt_reg;
+  input sig_addr2wsc_calc_error;
   input sig_halt_cmplt_reg_0;
-  input sig_halt_reg_dly3;
-  input sig_next_calc_error_reg;
   input sig_halt_cmplt_reg_1;
-  input sig_data2addr_stop_req;
+  input sig_addr_reg_empty;
 
   wire [0:0]SR;
   wire m_axi_s2mm_aclk;
   wire out;
   wire s2mm_halt_cmplt;
+  wire sig_addr2wsc_calc_error;
+  wire sig_addr_reg_empty;
   wire sig_cmd_stat_rst_int_reg_n;
   (* RTL_KEEP = "true" *) wire sig_cmd_stat_rst_user_reg_n_cdc_from;
-  wire sig_data2addr_stop_req;
   wire sig_halt_cmplt_i_2_n_0;
   wire sig_halt_cmplt_reg_0;
   wire sig_halt_cmplt_reg_1;
-  wire sig_halt_reg_dly3;
+  wire sig_halt_reg;
+  wire sig_init_done;
+  wire sig_init_done_0;
+  wire sig_init_reg;
+  wire sig_init_reg2;
   wire sig_mmap_rst_reg_n;
-  wire [0:0]sig_mmap_rst_reg_n_reg_0;
-  wire sig_next_calc_error_reg;
-  wire sig_s_h_halt_reg;
+  wire sig_mmap_rst_reg_n_reg_0;
+  wire sig_mmap_rst_reg_n_reg_1;
+  wire [0:0]sig_mmap_rst_reg_n_reg_2;
+  wire sig_rst2all_stop_request;
   wire sig_s_h_halt_reg_reg_0;
+  wire sig_s_h_halt_reg_reg_1;
   wire sig_stream_rst_reg_n;
   wire [0:0]sig_stream_rst_reg_n_reg_0;
 
   LUT1 #(
     .INIT(2'h1)) 
-    \FSM_sequential_sig_cmdcntl_sm_state[2]_i_1 
+    \addr_i[3]_i_1 
        (.I0(sig_mmap_rst_reg_n),
-        .O(sig_mmap_rst_reg_n_reg_0));
+        .O(sig_mmap_rst_reg_n_reg_2));
   (* equivalent_register_removal = "no" *) 
   FDRE #(
     .INIT(1'b0)) 
@@ -9228,15 +9261,14 @@ module design_1_axi_dma_0_0_axi_datamover_reset
     sig_halt_cmplt_i_1
        (.I0(sig_cmd_stat_rst_int_reg_n),
         .O(SR));
-  LUT6 #(
-    .INIT(64'hFFFFFFFF80880000)) 
+  LUT5 #(
+    .INIT(32'hFFFF2322)) 
     sig_halt_cmplt_i_2
-       (.I0(sig_halt_cmplt_reg_0),
-        .I1(sig_halt_reg_dly3),
-        .I2(sig_next_calc_error_reg),
-        .I3(sig_halt_cmplt_reg_1),
-        .I4(sig_data2addr_stop_req),
-        .I5(s2mm_halt_cmplt),
+       (.I0(sig_addr2wsc_calc_error),
+        .I1(sig_halt_cmplt_reg_0),
+        .I2(sig_halt_cmplt_reg_1),
+        .I3(sig_addr_reg_empty),
+        .I4(s2mm_halt_cmplt),
         .O(sig_halt_cmplt_i_2_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -9246,6 +9278,30 @@ module design_1_axi_dma_0_0_axi_datamover_reset
         .D(sig_halt_cmplt_i_2_n_0),
         .Q(s2mm_halt_cmplt),
         .R(SR));
+  LUT2 #(
+    .INIT(4'hE)) 
+    sig_halt_reg_i_1
+       (.I0(sig_rst2all_stop_request),
+        .I1(sig_halt_reg),
+        .O(sig_s_h_halt_reg_reg_0));
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  LUT4 #(
+    .INIT(16'h0080)) 
+    sig_init_done_i_1__0
+       (.I0(sig_mmap_rst_reg_n),
+        .I1(sig_init_reg),
+        .I2(sig_init_reg2),
+        .I3(sig_init_done),
+        .O(sig_mmap_rst_reg_n_reg_0));
+  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  LUT4 #(
+    .INIT(16'h2000)) 
+    sig_init_done_i_1__1
+       (.I0(sig_mmap_rst_reg_n),
+        .I1(sig_init_done_0),
+        .I2(sig_init_reg2),
+        .I3(sig_init_reg),
+        .O(sig_mmap_rst_reg_n_reg_1));
   (* equivalent_register_removal = "no" *) 
   FDRE #(
     .INIT(1'b0)) 
@@ -9260,8 +9316,8 @@ module design_1_axi_dma_0_0_axi_datamover_reset
     sig_s_h_halt_reg_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_s_h_halt_reg_reg_0),
-        .Q(sig_s_h_halt_reg),
+        .D(sig_s_h_halt_reg_reg_1),
+        .Q(sig_rst2all_stop_request),
         .R(SR));
   LUT1 #(
     .INIT(2'h1)) 
@@ -9282,121 +9338,91 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_s2mm_full_wrap" *) 
 module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
    (s_axis_s2mm_tready,
-    m_axi_s2mm_wvalid,
-    sig_s_h_halt_reg,
     m_axi_s2mm_awsize,
     m_axi_s2mm_awburst,
     m_axi_s2mm_awvalid,
+    m_axi_s2mm_wvalid,
     m_axi_s2mm_wlast,
+    sig_rst2all_stop_request,
     \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ,
     \USE_SINGLE_REG.sig_regfifo_full_reg_reg ,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ,
+    sts_received_i_reg,
     s2mm_decerr_i,
     s2mm_slverr_i,
     s2mm_interr_i,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ,
+    sts_received_i_reg_0,
     m_axi_s2mm_bready,
-    \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ,
-    s2mm_halt_cmplt,
     m_axi_s2mm_awaddr,
     m_axi_s2mm_awlen,
     m_axi_s2mm_wdata,
     m_axi_s2mm_wstrb,
+    s2mm_halt_cmplt,
+    Q,
     m_axi_s2mm_aclk,
     out,
     sig_s_h_halt_reg_reg,
     s2mm_sts_received,
-    m_axis_s2mm_sts_tready,
     s_axis_s2mm_cmd_tvalid_split,
+    m_axis_s2mm_sts_tready,
     m_axi_s2mm_bvalid,
     s_axis_s2mm_tlast,
     s_axis_s2mm_tkeep,
     m_axi_s2mm_wready,
     s_axis_s2mm_tvalid,
-    m_axi_s2mm_awready,
     s_axis_s2mm_tdata,
-    smpl_dma_overflow,
+    m_axi_s2mm_awready,
     m_axi_s2mm_bresp,
     D);
   output s_axis_s2mm_tready;
-  output m_axi_s2mm_wvalid;
-  output sig_s_h_halt_reg;
   output [0:0]m_axi_s2mm_awsize;
   output [0:0]m_axi_s2mm_awburst;
   output m_axi_s2mm_awvalid;
+  output m_axi_s2mm_wvalid;
   output m_axi_s2mm_wlast;
+  output sig_rst2all_stop_request;
   output \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ;
   output \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
+  output sts_received_i_reg;
   output s2mm_decerr_i;
   output s2mm_slverr_i;
   output s2mm_interr_i;
-  output [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
+  output [22:0]sts_received_i_reg_0;
   output m_axi_s2mm_bready;
-  output \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
-  output s2mm_halt_cmplt;
   output [31:0]m_axi_s2mm_awaddr;
-  output [4:0]m_axi_s2mm_awlen;
+  output [5:0]m_axi_s2mm_awlen;
   output [31:0]m_axi_s2mm_wdata;
   output [3:0]m_axi_s2mm_wstrb;
+  output s2mm_halt_cmplt;
+  output [0:0]Q;
   input m_axi_s2mm_aclk;
   input out;
   input sig_s_h_halt_reg_reg;
   input s2mm_sts_received;
-  input m_axis_s2mm_sts_tready;
   input s_axis_s2mm_cmd_tvalid_split;
+  input m_axis_s2mm_sts_tready;
   input m_axi_s2mm_bvalid;
   input s_axis_s2mm_tlast;
   input [3:0]s_axis_s2mm_tkeep;
   input m_axi_s2mm_wready;
   input s_axis_s2mm_tvalid;
-  input m_axi_s2mm_awready;
   input [31:0]s_axis_s2mm_tdata;
-  input smpl_dma_overflow;
+  input m_axi_s2mm_awready;
   input [1:0]m_axi_s2mm_bresp;
   input [56:0]D;
 
   wire [56:0]D;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44 ;
-  wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45 ;
+  wire \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in ;
+  wire \ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en ;
   wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6 ;
   wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7 ;
+  wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo ;
   wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n ;
-  wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done ;
+  wire \GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2 ;
   wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n ;
   wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done ;
-  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ;
-  wire \GEN_ENABLE_INDET_BTT.sig_coelsc_eop ;
+  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n ;
+  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ;
+  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17 ;
@@ -9407,84 +9433,59 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24 ;
+  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35 ;
   wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65 ;
-  wire \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9 ;
-  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76 ;
-  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77 ;
-  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81 ;
-  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82 ;
+  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78 ;
+  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79 ;
   wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83 ;
   wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84 ;
+  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85 ;
+  wire \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86 ;
   wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1 ;
-  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10 ;
-  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11 ;
-  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12 ;
   wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2 ;
+  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47 ;
+  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49 ;
+  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50 ;
   wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51 ;
   wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52 ;
+  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53 ;
   wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7 ;
-  wire \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9 ;
   wire [1:0]\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out ;
+  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer ;
+  wire \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
   wire \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
   wire I_ADDR_CNTL_n_1;
   wire I_CMD_STATUS_n_31;
   wire \I_DRE_CNTL_FIFO/sig_inhibit_rdy_n ;
   wire \I_DRE_CNTL_FIFO/sig_init_done ;
+  wire I_RESET_n_5;
+  wire I_RESET_n_6;
+  wire I_RESET_n_9;
   wire I_WR_DATA_CNTL_n_0;
-  wire I_WR_DATA_CNTL_n_35;
-  wire I_WR_DATA_CNTL_n_36;
+  wire I_WR_DATA_CNTL_n_37;
   wire I_WR_DATA_CNTL_n_38;
-  wire I_WR_DATA_CNTL_n_45;
-  wire I_WR_STATUS_CNTLR_n_34;
-  wire I_WR_STATUS_CNTLR_n_35;
+  wire I_WR_DATA_CNTL_n_39;
+  wire I_WR_DATA_CNTL_n_42;
+  wire I_WR_DATA_CNTL_n_47;
+  wire I_WR_STATUS_CNTLR_n_0;
   wire I_WR_STATUS_CNTLR_n_36;
   wire I_WR_STATUS_CNTLR_n_37;
-  wire I_WR_STATUS_CNTLR_n_38;
-  wire I_WR_STATUS_CNTLR_n_41;
+  wire I_WR_STATUS_CNTLR_n_40;
+  wire I_WR_STATUS_CNTLR_n_42;
   wire I_WR_STATUS_CNTLR_n_43;
-  wire I_WR_STATUS_CNTLR_n_44;
   wire I_WR_STATUS_CNTLR_n_45;
-  wire [22:0]\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ;
-  wire \USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ;
+  wire I_WR_STATUS_CNTLR_n_46;
+  wire I_WR_STATUS_CNTLR_n_47;
+  wire [0:0]Q;
   wire \USE_SINGLE_REG.sig_regfifo_empty_reg_reg ;
   wire \USE_SINGLE_REG.sig_regfifo_full_reg_reg ;
   wire dre2skid_wready;
   wire m_axi_s2mm_aclk;
   wire [31:0]m_axi_s2mm_awaddr;
   wire [0:0]m_axi_s2mm_awburst;
-  wire [4:0]m_axi_s2mm_awlen;
+  wire [5:0]m_axi_s2mm_awlen;
   wire m_axi_s2mm_awready;
   wire [0:0]m_axi_s2mm_awsize;
   wire m_axi_s2mm_awvalid;
@@ -9504,7 +9505,6 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire s2mm_halt_cmplt;
   wire s2mm_interr_i;
   wire s2mm_slverr_i;
-  wire s2mm_strm_eop;
   wire s2mm_sts_received;
   wire s_axis_s2mm_cmd_tvalid_split;
   wire [31:0]s_axis_s2mm_tdata;
@@ -9516,21 +9516,17 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire sig_addr2wsc_calc_error;
   wire sig_addr_reg_empty;
   wire sig_byte_cntr0;
-  wire [1:0]sig_byte_cntr_reg;
   wire sig_calc2dm_calc_err;
   wire [1:0]sig_child_addr_cntr_lsh_reg;
   wire sig_child_qual_first_of_2;
   wire sig_child_tag_reg0;
   wire sig_clr_dbc_reg;
   wire sig_cmd2mstr_cmd_valid;
-  wire [22:0]sig_cmd2mstr_command;
-  wire [31:0]sig_cmd_addr_slice;
-  wire sig_cmd_eof_slice;
+  wire [66:0]sig_cmd2mstr_command;
   wire sig_cmd_stat_rst_int;
   wire sig_cmd_stat_rst_int_reg_n;
-  wire sig_cmd_type_slice;
+  wire sig_csm_ld_xfer;
   wire sig_csm_pop_child_cmd;
-  wire sig_data2addr_stop_req;
   wire sig_data2skid_wlast;
   wire [3:0]sig_data2skid_wstrb;
   wire [22:0]sig_data2wsc_bytes_rcvd;
@@ -9545,9 +9541,13 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire sig_dre2ibtt_tlast;
   wire [3:0]sig_dre2ibtt_tstrb;
   wire sig_good_strm_dbeat1_out;
+  wire sig_good_strm_dbeat9_out;
+  wire sig_halt_reg;
   wire sig_halt_reg_dly2;
   wire sig_halt_reg_dly3;
+  wire sig_ibtt2wdc_eop;
   wire [2:0]sig_ibtt2wdc_stbs_asserted;
+  wire [31:0]sig_ibtt2wdc_tdata;
   wire [3:0]sig_ibtt2wdc_tstrb;
   wire sig_ibtt2wdc_tvalid;
   wire sig_input_cache_type_reg0;
@@ -9562,7 +9562,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire sig_mstr2data_calc_error;
   wire sig_mstr2data_cmd_last;
   wire sig_mstr2data_cmd_valid;
-  wire [4:0]sig_mstr2data_len;
+  wire [5:0]sig_mstr2data_len;
   wire [1:0]sig_mstr2data_saddr_lsb;
   wire sig_mstr2data_sequential;
   wire [22:0]sig_mstr2dre_btt;
@@ -9577,25 +9577,26 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
   wire sig_pop_xd_fifo;
   wire sig_psm_halt;
   wire sig_psm_pop_input_cmd;
-  wire sig_s_h_halt_reg;
+  wire sig_rst2all_stop_request;
   wire sig_s_h_halt_reg_reg;
   wire sig_sf2pcc_cmd_cmplt;
   wire sig_sf2pcc_packet_eop;
-  wire [6:0]sig_sf2pcc_xfer_bytes;
+  wire [7:0]sig_sf2pcc_xfer_bytes;
   wire sig_skid2data_wready;
   wire sig_stat2wsc_status_ready;
   wire sig_stop_request;
   wire sig_stream_rst;
   wire sig_stream_rst_reg_n;
   wire sig_wdc_status_going_full;
-  wire [30:7]sig_wsc2stat_status;
-  wire [6:4]sig_wsc2stat_status_0;
+  wire [34:4]sig_wsc2stat_status;
   wire sig_wsc2stat_status_valid;
-  wire [4:0]sig_xfer_len;
+  wire [5:0]sig_xfer_len;
+  wire [31:0]skid2dre_wdata;
   wire skid2dre_wlast;
   wire [3:0]skid2dre_wstrb;
   wire skid2dre_wvalid;
-  wire smpl_dma_overflow;
+  wire sts_received_i_reg;
+  wire [22:0]sts_received_i_reg_0;
 
   design_1_axi_dma_0_0_axi_datamover_skid_buf \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF 
        (.D(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out ),
@@ -9609,70 +9610,76 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .s_axis_s2mm_tlast(s_axis_s2mm_tlast),
         .s_axis_s2mm_tready(s_axis_s2mm_tready),
         .s_axis_s2mm_tvalid(s_axis_s2mm_tvalid),
-        .\sig_data_reg_out_reg[31]_0 ({\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45 }),
+        .\sig_data_reg_out_reg[31]_0 (skid2dre_wdata),
         .sig_halt_reg_dly2(sig_halt_reg_dly2),
         .sig_halt_reg_dly3(sig_halt_reg_dly3),
-        .sig_init_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
         .sig_m_valid_dup_reg_0(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6 ),
-        .sig_m_valid_dup_reg_1(I_WR_STATUS_CNTLR_n_43),
+        .sig_m_valid_dup_reg_1(I_WR_STATUS_CNTLR_n_42),
         .sig_m_valid_out_reg_0(skid2dre_wvalid),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .\sig_mssa_index_reg_out_reg[0] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52 ),
+        .\sig_mssa_index_reg_out_reg[0] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53 ),
         .\sig_mssa_index_reg_out_reg[1] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1 ),
-        .\sig_mssa_index_reg_out_reg[1]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51 ),
+        .\sig_mssa_index_reg_out_reg[1]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52 ),
         .sig_mvalid_stop(sig_mvalid_stop),
         .sig_mvalid_stop_reg_reg_0(dre2skid_wready),
         .sig_s_ready_dup_reg_0(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7 ),
-        .sig_s_ready_dup_reg_1(I_WR_STATUS_CNTLR_n_44),
-        .sig_sready_stop_reg_reg_0(I_WR_STATUS_CNTLR_n_45),
+        .sig_s_ready_dup_reg_1(I_WR_STATUS_CNTLR_n_46),
+        .sig_sready_stop_reg_reg_0(I_WR_STATUS_CNTLR_n_47),
         .sig_stop_request(sig_stop_request),
         .skid2dre_wlast(skid2dre_wlast));
   design_1_axi_dma_0_0_axi_datamover_indet_btt \GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT 
        (.D(sig_xfer_len),
-        .DI({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24 }),
+        .DI({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23 }),
         .E(sig_good_strm_dbeat1_out),
+        .\GEN_INDET_BTT.lsig_end_of_cmd_reg (\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .\GEN_INDET_BTT.lsig_end_of_cmd_reg0 (\GEN_INDET_BTT.lsig_end_of_cmd_reg0 ),
-        .Q(sig_byte_cntr_reg),
+        .\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36 }),
+        .\GEN_INDET_BTT.lsig_eop_reg_reg (I_WR_STATUS_CNTLR_n_45),
+        .Q(sig_child_addr_cntr_lsh_reg),
         .SR(sig_mmap_rst),
         .din({sig_dre2ibtt_tlast,sig_dre2ibtt_tstrb,sig_dre2ibtt_tdata}),
         .dout({sig_sf2pcc_packet_eop,sig_sf2pcc_cmd_cmplt,sig_sf2pcc_xfer_bytes}),
-        .empty(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9 ),
+        .empty(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10 ),
         .full(sig_data_fifo_full),
-        .\gwdc.wr_data_count_i_reg[3] (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17 ),
+        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24 ),
+        .\gwdc.wr_data_count_i_reg[3] (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25 ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
-        .out(sig_ibtt2wdc_tvalid),
+        .out(\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in ),
         .rd_en(sig_pop_xd_fifo),
-        .\sig_byte_cntr_reg[0]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11 ),
-        .\sig_byte_cntr_reg[1]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12 ),
-        .\sig_byte_cntr_reg[2]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10 ),
-        .\sig_byte_cntr_reg[3]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9 ),
-        .\sig_byte_cntr_reg[6]_0 (sig_byte_cntr0),
+        .\sig_byte_cntr_reg[0]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51 ),
+        .\sig_byte_cntr_reg[2]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50 ),
+        .\sig_byte_cntr_reg[2]_1 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49 ),
+        .\sig_byte_cntr_reg[7]_0 (sig_byte_cntr0),
         .sig_child_qual_first_of_2(sig_child_qual_first_of_2),
         .sig_child_qual_first_of_2_reg(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15 ),
-        .sig_clr_dbc_reg_reg_0(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16 ),
+        .sig_clr_dbc_reg(sig_clr_dbc_reg),
+        .sig_clr_dbc_reg_reg_0(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47 ),
         .sig_clr_dbc_reg_reg_1(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7 ),
         .sig_csm_pop_child_cmd(sig_csm_pop_child_cmd),
-        .\sig_data_reg_out_reg[34] ({sig_ibtt2wdc_stbs_asserted,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65 }),
+        .\sig_data_reg_out_reg[34] ({sig_ibtt2wdc_stbs_asserted,sig_ibtt2wdc_tdata}),
         .sig_dre2ibtt_eop(sig_dre2ibtt_eop),
-        .sig_init_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ),
+        .sig_eop_halt_xfer(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer ),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
+        .sig_last_reg_out_reg(\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en ),
+        .sig_m_valid_out_reg(sig_ibtt2wdc_tvalid),
+        .sig_m_valid_out_reg_0(sig_good_strm_dbeat9_out),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_next_cmd_cmplt_reg(sig_next_cmd_cmplt_reg),
-        .sig_s_ready_out_reg(I_WR_DATA_CNTL_n_35),
-        .\sig_strb_reg_out_reg[4] ({s2mm_strm_eop,sig_ibtt2wdc_tstrb}),
-        .\sig_xfer_len_reg_reg[1] (sig_child_addr_cntr_lsh_reg),
-        .wr_en(sig_clr_dbc_reg));
+        .\sig_strb_reg_out_reg[4] ({sig_ibtt2wdc_eop,sig_ibtt2wdc_tstrb}));
   design_1_axi_dma_0_0_axi_datamover_ibttcc \GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC 
        (.D(sig_xfer_len),
-        .DI({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24 }),
-        .Q({sig_cmd_addr_slice,sig_cmd_eof_slice,sig_cmd_type_slice,sig_cmd2mstr_command}),
+        .DI({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_18 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_19 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_20 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_21 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_22 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_23 }),
+        .Q({sig_cmd2mstr_command[66:35],sig_cmd2mstr_command[33],sig_cmd2mstr_command[26],sig_cmd2mstr_command[22:0]}),
         .SR(sig_child_tag_reg0),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82 ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83 ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[19] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84 ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81 ),
-        .\USE_SINGLE_REG.sig_regfifo_full_reg_reg (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76 ),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[0] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84 ),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[13] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85 ),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[19] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86 ),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83 ),
+        .\USE_SINGLE_REG.sig_regfifo_full_reg_reg (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78 ),
+        .\USE_SRL_FIFO.sig_wr_fifo (\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo ),
         .dout({sig_sf2pcc_packet_eop,sig_sf2pcc_cmd_cmplt,sig_sf2pcc_xfer_bytes}),
-        .empty(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_9 ),
+        .empty(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_10 ),
         .in({sig_mstr2data_calc_error,sig_mstr2addr_burst,sig_mstr2data_len,sig_mstr2addr_addr,sig_mstr2data_saddr_lsb}),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .rd_en(sig_pop_xd_fifo),
@@ -9680,14 +9687,16 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .sig_calc_error_reg_reg_0(I_CMD_STATUS_n_31),
         .\sig_child_addr_cntr_lsh_reg[1]_0 (sig_child_addr_cntr_lsh_reg),
         .sig_child_qual_first_of_2(sig_child_qual_first_of_2),
+        .sig_cmd2addr_valid_reg_0(I_ADDR_CNTL_n_1),
         .sig_cmd2data_valid_reg_0(I_WR_DATA_CNTL_n_0),
         .sig_cmd2mstr_cmd_valid(sig_cmd2mstr_cmd_valid),
+        .sig_csm_ld_xfer(sig_csm_ld_xfer),
         .sig_csm_pop_child_cmd(sig_csm_pop_child_cmd),
-        .sig_first_realigner_cmd_reg_0(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77 ),
-        .sig_inhibit_rdy_n(\I_DRE_CNTL_FIFO/sig_inhibit_rdy_n ),
+        .sig_first_realigner_cmd_reg_0(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79 ),
+        .sig_inhibit_rdy_n(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n ),
         .sig_inhibit_rdy_n_0(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n ),
-        .sig_inhibit_rdy_n_1(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n ),
-        .sig_init_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ),
+        .sig_inhibit_rdy_n_1(\I_DRE_CNTL_FIFO/sig_inhibit_rdy_n ),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
         .sig_input_cache_type_reg0(sig_input_cache_type_reg0),
         .sig_input_reg_empty(sig_input_reg_empty),
         .sig_mstr2addr_cmd_valid(sig_mstr2addr_cmd_valid),
@@ -9697,49 +9706,50 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .sig_psm_pop_input_cmd(sig_psm_pop_input_cmd),
         .sig_realign_calc_err_reg_reg_0({sig_mstr2dre_calc_error,sig_mstr2dre_cmd_cmplt,sig_mstr2dre_eof,sig_mstr2dre_btt}),
         .sig_realign_calc_err_reg_reg_1(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2 ),
-        .\sig_realigner_btt2_reg[22]_0 (I_WR_STATUS_CNTLR_n_41),
+        .\sig_realigner_btt2_reg[22]_0 (I_WR_STATUS_CNTLR_n_40),
         .sig_xfer_cmd_cmplt_reg_reg_0({sig_mstr2data_cmd_last,sig_mstr2data_sequential}),
         .sig_xfer_is_seq_reg_reg_0(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_15 ),
-        .\sig_xfer_len_reg_reg[0]_0 (I_ADDR_CNTL_n_1));
+        .\sig_xfer_len_reg_reg[0]_0 (I_WR_DATA_CNTL_n_42));
   design_1_axi_dma_0_0_axi_datamover_s2mm_realign \GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER 
        (.D(skid2dre_wstrb),
         .E(sig_data_reg_out_en),
         .FIFO_Full_reg(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_2 ),
-        .Q(sig_byte_cntr_reg),
+        .Q(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7 ),
         .SR(sig_mmap_rst),
         .din({sig_dre2ibtt_tlast,sig_dre2ibtt_tstrb,sig_dre2ibtt_tdata}),
         .full(sig_data_fifo_full),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_7 ),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 (sig_good_strm_dbeat1_out),
         .in({sig_mstr2dre_calc_error,sig_mstr2dre_cmd_cmplt,sig_mstr2dre_eof,sig_mstr2dre_btt}),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(dre2skid_wready),
-        .\sig_btt_cntr_dup_reg[0] (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_17 ),
-        .\sig_byte_cntr_reg[0] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_9 ),
-        .\sig_byte_cntr_reg[3] (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_16 ),
+        .\sig_byte_cntr_reg[7] (\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_25 ),
+        .sig_clr_dbc_reg(sig_clr_dbc_reg),
         .sig_clr_dbc_reg_reg(sig_byte_cntr0),
-        .\sig_data_skid_reg_reg[31] ({\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_14 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_15 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_16 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_17 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_18 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_19 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_20 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_21 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_22 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_23 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_24 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_25 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_26 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_27 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_28 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_29 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_30 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_31 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_32 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_33 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_34 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_35 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_36 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_37 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_38 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_39 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_40 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_41 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_42 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_43 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_44 ,\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_45 }),
+        .\sig_data_reg_out_reg[31] (p_0_in2_in),
+        .\sig_data_skid_reg_reg[31] (skid2dre_wdata),
         .sig_dre2ibtt_eop(sig_dre2ibtt_eop),
+        .sig_eop_halt_xfer(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/sig_eop_halt_xfer ),
+        .sig_eop_sent_reg_reg(\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_24 ),
         .sig_inhibit_rdy_n(\I_DRE_CNTL_FIFO/sig_inhibit_rdy_n ),
         .sig_init_done(\I_DRE_CNTL_FIFO/sig_init_done ),
-        .sig_init_done_reg(I_WR_STATUS_CNTLR_n_34),
-        .sig_init_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ),
-        .sig_m_valid_out_reg(skid2dre_wvalid),
+        .sig_init_done_reg(I_RESET_n_5),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
+        .sig_m_valid_out_reg(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_47 ),
+        .sig_m_valid_out_reg_0(sig_good_strm_dbeat1_out),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .\sig_mssa_index_reg_out_reg[1] (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_MSSAI_SKID_BUF/sig_mssa_index_out ),
         .sig_mstr2dre_cmd_valid(sig_mstr2dre_cmd_valid),
         .sig_s_ready_dup3_reg(\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_1 ),
-        .\sig_strb_reg_out_reg[0] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_10 ),
-        .\sig_strb_reg_out_reg[0]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_11 ),
-        .\sig_strb_reg_out_reg[1] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_12 ),
-        .\sig_strb_reg_out_reg[3] (p_0_in2_in),
-        .\sig_strb_skid_reg_reg[1] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51 ),
-        .\sig_strb_skid_reg_reg[2] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52 ),
-        .skid2dre_wlast(skid2dre_wlast),
-        .wr_en(sig_clr_dbc_reg));
+        .sig_s_ready_dup4_reg(skid2dre_wvalid),
+        .\sig_strb_reg_out_reg[0] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_49 ),
+        .\sig_strb_reg_out_reg[0]_0 (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_51 ),
+        .\sig_strb_reg_out_reg[1] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_50 ),
+        .\sig_strb_skid_reg_reg[1] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_52 ),
+        .\sig_strb_skid_reg_reg[2] (\GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER_n_53 ),
+        .skid2dre_wlast(skid2dre_wlast));
   design_1_axi_dma_0_0_axi_datamover_addr_cntl I_ADDR_CNTL
        (.FIFO_Full_reg(I_ADDR_CNTL_n_1),
         .SR(sig_mmap_rst),
+        .\USE_SRL_FIFO.sig_wr_fifo (\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.sig_wr_fifo ),
         .in({sig_mstr2data_calc_error,sig_mstr2addr_burst,sig_mstr2data_len,sig_mstr2addr_addr,sig_mstr2data_saddr_lsb}),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .m_axi_s2mm_awaddr(m_axi_s2mm_awaddr),
@@ -9751,20 +9761,18 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .out(sig_addr2data_addr_posted),
         .sig_addr2wsc_calc_error(sig_addr2wsc_calc_error),
         .sig_addr_reg_empty(sig_addr_reg_empty),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
+        .sig_halt_reg(sig_halt_reg),
         .sig_inhibit_rdy_n(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_inhibit_rdy_n ),
-        .sig_init_done(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done ),
-        .sig_init_done_reg(I_WR_STATUS_CNTLR_n_36),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
+        .sig_init_reg2(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2 ),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_mstr2addr_cmd_valid(sig_mstr2addr_cmd_valid));
   design_1_axi_dma_0_0_axi_datamover_cmd_status I_CMD_STATUS
        (.D(D),
-        .Q({sig_cmd_addr_slice,sig_cmd_eof_slice,sig_cmd_type_slice,sig_cmd2mstr_command}),
+        .Q({sig_cmd2mstr_command[66:35],sig_cmd2mstr_command[33],sig_cmd2mstr_command[26],sig_cmd2mstr_command[22:0]}),
         .SR(sig_cmd_stat_rst_int),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] ),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ({\GEN_ENABLE_INDET_BTT.sig_coelsc_eop ,sig_wsc2stat_status,sig_wsc2stat_status_0}),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] (\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] ),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] (Q),
+        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34]_0 ({sig_wsc2stat_status[34],sig_wsc2stat_status[30:4]}),
         .\USE_SINGLE_REG.sig_regfifo_empty_reg_reg (\USE_SINGLE_REG.sig_regfifo_empty_reg_reg ),
         .\USE_SINGLE_REG.sig_regfifo_full_reg_reg (\USE_SINGLE_REG.sig_regfifo_full_reg_reg ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
@@ -9776,37 +9784,45 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .s_axis_s2mm_cmd_tvalid_split(s_axis_s2mm_cmd_tvalid_split),
         .sig_calc2dm_calc_err(sig_calc2dm_calc_err),
         .sig_calc_error_reg_reg(I_CMD_STATUS_n_31),
-        .sig_calc_error_reg_reg_0(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83 ),
-        .sig_calc_error_reg_reg_1(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84 ),
-        .sig_calc_error_reg_reg_2(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_81 ),
-        .sig_calc_error_reg_reg_3(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_82 ),
-        .sig_calc_error_reg_reg_4(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_76 ),
+        .sig_calc_error_reg_reg_0(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_85 ),
+        .sig_calc_error_reg_reg_1(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_86 ),
+        .sig_calc_error_reg_reg_2(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_83 ),
+        .sig_calc_error_reg_reg_3(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_84 ),
+        .sig_calc_error_reg_reg_4(\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_78 ),
         .sig_cmd2mstr_cmd_valid(sig_cmd2mstr_cmd_valid),
         .sig_cmd_stat_rst_int_reg_n(sig_cmd_stat_rst_int_reg_n),
         .sig_input_reg_empty(sig_input_reg_empty),
         .sig_psm_halt(sig_psm_halt),
         .sig_stat2wsc_status_ready(sig_stat2wsc_status_ready),
         .sig_wsc2stat_status_valid(sig_wsc2stat_status_valid),
-        .smpl_dma_overflow(smpl_dma_overflow));
+        .sts_received_i_reg(sts_received_i_reg),
+        .sts_received_i_reg_0(sts_received_i_reg_0));
   design_1_axi_dma_0_0_axi_datamover_reset I_RESET
        (.SR(sig_cmd_stat_rst_int),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
         .s2mm_halt_cmplt(s2mm_halt_cmplt),
+        .sig_addr2wsc_calc_error(sig_addr2wsc_calc_error),
+        .sig_addr_reg_empty(sig_addr_reg_empty),
         .sig_cmd_stat_rst_int_reg_n(sig_cmd_stat_rst_int_reg_n),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
-        .sig_halt_cmplt_reg_0(I_WR_STATUS_CNTLR_n_38),
-        .sig_halt_cmplt_reg_1(I_WR_DATA_CNTL_n_38),
-        .sig_halt_reg_dly3(sig_halt_reg_dly3),
+        .sig_halt_cmplt_reg_0(I_WR_STATUS_CNTLR_n_37),
+        .sig_halt_cmplt_reg_1(I_WR_STATUS_CNTLR_n_36),
+        .sig_halt_reg(sig_halt_reg),
+        .sig_init_done(\I_DRE_CNTL_FIFO/sig_init_done ),
+        .sig_init_done_0(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done ),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
+        .sig_init_reg2(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2 ),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg_0(sig_mmap_rst),
-        .sig_next_calc_error_reg(sig_next_calc_error_reg),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
-        .sig_s_h_halt_reg_reg_0(sig_s_h_halt_reg_reg),
+        .sig_mmap_rst_reg_n_reg_0(I_RESET_n_5),
+        .sig_mmap_rst_reg_n_reg_1(I_RESET_n_6),
+        .sig_mmap_rst_reg_n_reg_2(sig_mmap_rst),
+        .sig_rst2all_stop_request(sig_rst2all_stop_request),
+        .sig_s_h_halt_reg_reg_0(I_RESET_n_9),
+        .sig_s_h_halt_reg_reg_1(sig_s_h_halt_reg_reg),
         .sig_stream_rst_reg_n(sig_stream_rst_reg_n),
         .sig_stream_rst_reg_n_reg_0(sig_stream_rst));
   design_1_axi_dma_0_0_axi_datamover_skid2mm_buf I_S2MM_MMAP_SKID_BUF
-       (.D({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_37 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_38 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_39 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_40 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_41 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_42 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_43 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_44 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_45 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_46 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_47 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_48 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_49 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_50 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_51 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_52 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_53 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_54 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_55 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_56 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_57 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_58 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_59 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_60 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_61 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_62 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_63 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_64 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_65 }),
+       (.D(sig_ibtt2wdc_tdata),
         .SR(sig_stream_rst),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .m_axi_s2mm_wdata(m_axi_s2mm_wdata),
@@ -9815,55 +9831,62 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .m_axi_s2mm_wstrb(m_axi_s2mm_wstrb),
         .m_axi_s2mm_wvalid(m_axi_s2mm_wvalid),
         .out(p_0_in3_in),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
         .sig_data2skid_wlast(sig_data2skid_wlast),
+        .sig_halt_reg(sig_halt_reg),
         .sig_last_skid_mux_out(sig_last_skid_mux_out),
         .sig_last_skid_reg(sig_last_skid_reg),
-        .sig_m_valid_out_reg_0(I_WR_DATA_CNTL_n_36),
+        .sig_m_valid_out_reg_0(I_WR_DATA_CNTL_n_37),
         .sig_next_strt_strb_reg(sig_next_strt_strb_reg),
         .sig_s_ready_out_reg_0(sig_skid2data_wready),
-        .\sig_strb_reg_out_reg[0]_0 (I_WR_DATA_CNTL_n_45),
+        .\sig_strb_reg_out_reg[0]_0 (I_WR_DATA_CNTL_n_47),
         .\sig_strb_reg_out_reg[3]_0 (sig_ibtt2wdc_tstrb),
         .\sig_strb_skid_reg_reg[3]_0 (sig_data2skid_wstrb),
         .sig_stream_rst_reg_n(sig_stream_rst_reg_n));
   design_1_axi_dma_0_0_axi_datamover_wrdata_cntl I_WR_DATA_CNTL
-       (.FIFO_Full_reg(I_WR_DATA_CNTL_n_0),
+       (.E(sig_good_strm_dbeat9_out),
+        .FIFO_Full_reg(I_WR_DATA_CNTL_n_0),
+        .FIFO_Full_reg_0(I_WR_DATA_CNTL_n_42),
         .\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 (sig_ibtt2wdc_tvalid),
+        .\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 (I_WR_STATUS_CNTLR_n_45),
         .\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 (sig_ibtt2wdc_stbs_asserted),
+        .\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1 ({\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_34 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_35 ,\GEN_ENABLE_INDET_BTT_SF.I_INDET_BTT_n_36 }),
+        .\GEN_INDET_BTT.lsig_end_of_cmd_reg (\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .\GEN_INDET_BTT.lsig_end_of_cmd_reg0 (\GEN_INDET_BTT.lsig_end_of_cmd_reg0 ),
-        .\GEN_INDET_BTT.lsig_eop_reg_reg_0 ({s2mm_strm_eop,sig_ibtt2wdc_tstrb}),
+        .\GEN_INDET_BTT.lsig_eop_reg_reg_0 ({sig_ibtt2wdc_eop,sig_ibtt2wdc_tstrb}),
         .\addr_i_reg[2] (sig_mmap_rst),
         .in({sig_data2wsc_eop,sig_data2wsc_bytes_rcvd,sig_data2wsc_cmd_cmplt,sig_data2wsc_calc_err}),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(sig_addr2data_addr_posted),
         .\sig_addr_posted_cntr_reg[0]_0 (I_WR_DATA_CNTL_n_38),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
+        .\sig_addr_posted_cntr_reg[0]_1 (I_WR_DATA_CNTL_n_39),
+        .sig_csm_ld_xfer(sig_csm_ld_xfer),
         .sig_data2skid_wlast(sig_data2skid_wlast),
-        .sig_data2wsc_cmd_cmplt_reg_0(I_WR_STATUS_CNTLR_n_37),
+        .sig_data2wsc_cmd_cmplt_reg_0(I_WR_STATUS_CNTLR_n_0),
         .sig_data2wsc_valid(sig_data2wsc_valid),
-        .sig_dqual_reg_empty_reg_0(sig_skid2data_wready),
+        .sig_dqual_reg_empty_reg_0(I_WR_STATUS_CNTLR_n_43),
         .sig_first_dbeat_reg_0(sig_data2skid_wstrb),
-        .sig_halt_reg_dly3(sig_halt_reg_dly3),
-        .sig_halt_reg_reg(I_WR_DATA_CNTL_n_35),
+        .sig_halt_reg(sig_halt_reg),
+        .sig_halt_reg_reg(I_WR_DATA_CNTL_n_37),
         .sig_inhibit_rdy_n(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_inhibit_rdy_n ),
+        .sig_inhibit_rdy_n_0(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n ),
         .sig_init_done(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done ),
-        .sig_init_done_reg(I_WR_STATUS_CNTLR_n_35),
+        .sig_init_done_reg(I_RESET_n_6),
         .sig_last_reg_out_reg(p_0_in3_in),
         .sig_last_skid_mux_out(sig_last_skid_mux_out),
         .sig_last_skid_reg(sig_last_skid_reg),
-        .sig_m_valid_out_reg(I_WR_DATA_CNTL_n_36),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
         .sig_mstr2data_cmd_valid(sig_mstr2data_cmd_valid),
         .sig_next_calc_error_reg(sig_next_calc_error_reg),
         .sig_next_calc_error_reg_reg_0({sig_mstr2data_calc_error,sig_mstr2data_cmd_last,sig_mstr2data_sequential,sig_mstr2data_len,sig_mstr2data_saddr_lsb}),
         .sig_next_cmd_cmplt_reg(sig_next_cmd_cmplt_reg),
         .sig_next_strt_strb_reg(sig_next_strt_strb_reg),
-        .sig_single_dbeat_reg_0(I_WR_DATA_CNTL_n_45),
+        .sig_single_dbeat_reg_0(I_WR_DATA_CNTL_n_47),
         .sig_stat2wsc_status_ready(sig_stat2wsc_status_ready),
         .sig_wdc_status_going_full(sig_wdc_status_going_full),
         .sig_wsc2stat_status_valid(sig_wsc2stat_status_valid));
   design_1_axi_dma_0_0_axi_datamover_wr_status_cntl I_WR_STATUS_CNTLR
-       (.\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ({\GEN_ENABLE_INDET_BTT.sig_coelsc_eop ,sig_wsc2stat_status,sig_wsc2stat_status_0}),
+       (.FIFO_Full_reg(I_WR_STATUS_CNTLR_n_0),
+        .\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ({sig_wsc2stat_status[34],sig_wsc2stat_status[30:4]}),
         .SR(sig_child_tag_reg0),
         .\addr_i_reg[3] (sig_mmap_rst),
         .in({sig_data2wsc_eop,sig_data2wsc_bytes_rcvd,sig_data2wsc_cmd_cmplt,sig_data2wsc_calc_err}),
@@ -9873,35 +9896,39 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_full_wrap
         .m_axi_s2mm_bvalid(m_axi_s2mm_bvalid),
         .out(sig_addr2data_addr_posted),
         .sig_addr2wsc_calc_error(sig_addr2wsc_calc_error),
-        .\sig_addr_posted_cntr_reg[3]_0 (I_WR_STATUS_CNTLR_n_38),
-        .sig_addr_reg_empty(sig_addr_reg_empty),
+        .\sig_addr_posted_cntr_reg[3]_0 (I_WR_STATUS_CNTLR_n_36),
         .sig_csm_pop_child_cmd(sig_csm_pop_child_cmd),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
         .sig_data2wsc_valid(sig_data2wsc_valid),
+        .sig_dqual_reg_empty_reg(sig_ibtt2wdc_tvalid),
+        .sig_dqual_reg_empty_reg_0(sig_skid2data_wready),
+        .sig_dqual_reg_empty_reg_1(I_WR_DATA_CNTL_n_38),
+        .sig_halt_cmplt_reg(I_WR_DATA_CNTL_n_39),
+        .sig_halt_reg(sig_halt_reg),
         .sig_halt_reg_dly2(sig_halt_reg_dly2),
         .sig_halt_reg_dly3(sig_halt_reg_dly3),
-        .sig_halt_reg_dly3_reg_0(I_WR_STATUS_CNTLR_n_44),
-        .sig_inhibit_rdy_n_reg(I_WR_STATUS_CNTLR_n_37),
-        .sig_init_done(\I_DRE_CNTL_FIFO/sig_init_done ),
-        .sig_init_done_0(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_done ),
-        .sig_init_done_1(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_done ),
-        .sig_init_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/sig_init_reg ),
-        .sig_init_reg_reg(I_WR_STATUS_CNTLR_n_41),
-        .sig_init_reg_reg_0(I_WR_STATUS_CNTLR_n_43),
+        .sig_halt_reg_dly3_reg_0(I_WR_STATUS_CNTLR_n_46),
+        .sig_halt_reg_reg_0(I_WR_STATUS_CNTLR_n_43),
+        .sig_halt_reg_reg_1(I_WR_STATUS_CNTLR_n_45),
+        .sig_halt_reg_reg_2(I_RESET_n_9),
+        .sig_inhibit_rdy_n(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_inhibit_rdy_n ),
+        .sig_init_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/sig_init_reg ),
+        .sig_init_reg2(\GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/sig_init_reg2 ),
+        .sig_init_reg_reg(I_WR_STATUS_CNTLR_n_40),
+        .sig_init_reg_reg_0(I_WR_STATUS_CNTLR_n_42),
         .sig_input_cache_type_reg0(sig_input_cache_type_reg0),
-        .sig_m_valid_dup_reg(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6 ),
-        .sig_m_valid_dup_reg_0(dre2skid_wready),
-        .sig_m_valid_dup_reg_1(p_0_in2_in),
+        .sig_last_reg_out_reg(\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/p_0_in2_in ),
+        .sig_m_valid_dup_reg(\ENABLE_AXIS_SKID.I_INDET_BTT_SKID_BUF/sig_data_reg_out_en ),
+        .sig_m_valid_dup_reg_0(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_6 ),
+        .sig_m_valid_dup_reg_1(dre2skid_wready),
+        .sig_m_valid_dup_reg_2(p_0_in2_in),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg(I_WR_STATUS_CNTLR_n_34),
-        .sig_mmap_rst_reg_n_reg_0(I_WR_STATUS_CNTLR_n_35),
-        .sig_mmap_rst_reg_n_reg_1(I_WR_STATUS_CNTLR_n_36),
         .sig_mvalid_stop(sig_mvalid_stop),
+        .sig_next_calc_error_reg(sig_next_calc_error_reg),
+        .sig_next_calc_error_reg_reg(I_WR_STATUS_CNTLR_n_37),
         .sig_psm_pop_input_cmd(sig_psm_pop_input_cmd),
-        .\sig_realigner_btt2_reg[22] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_77 ),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
+        .\sig_realigner_btt2_reg[22] (\GEN_INCLUDE_IBTTCC.I_S2MM_MSTR_IBTTCC_n_79 ),
         .sig_s_ready_dup_reg(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF_n_7 ),
-        .sig_sready_stop_reg_reg(I_WR_STATUS_CNTLR_n_45),
+        .sig_sready_stop_reg_reg(I_WR_STATUS_CNTLR_n_47),
         .sig_stat2wsc_status_ready(sig_stat2wsc_status_ready),
         .sig_stop_request(sig_stop_request),
         .sig_wdc_status_going_full(sig_wdc_status_going_full),
@@ -9916,15 +9943,16 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
     sig_init_done,
     E,
     sig_inhibit_rdy_n,
-    sig_clr_dbc_reg_reg,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
     sig_dre2ibtt_eop,
-    \sig_byte_cntr_reg[0] ,
-    \sig_strb_reg_out_reg[0] ,
-    \sig_strb_reg_out_reg[0]_0 ,
-    \sig_strb_reg_out_reg[1] ,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ,
+    Q,
+    sig_eop_halt_xfer,
     din,
+    sig_clr_dbc_reg_reg,
+    sig_m_valid_out_reg,
+    sig_m_valid_out_reg_0,
+    \sig_strb_reg_out_reg[0] ,
+    \sig_strb_reg_out_reg[1] ,
+    \sig_strb_reg_out_reg[0]_0 ,
     \sig_strb_skid_reg_reg[1] ,
     \sig_strb_skid_reg_reg[2] ,
     SR,
@@ -9932,15 +9960,14 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
     skid2dre_wlast,
     sig_init_done_reg,
     sig_mmap_rst_reg_n,
-    \sig_strb_reg_out_reg[3] ,
+    \sig_data_reg_out_reg[31] ,
     sig_mstr2dre_cmd_valid,
-    wr_en,
-    \sig_byte_cntr_reg[3] ,
-    Q,
-    full,
-    \sig_btt_cntr_dup_reg[0] ,
-    sig_m_valid_out_reg,
     sig_init_reg,
+    sig_s_ready_dup4_reg,
+    sig_eop_sent_reg_reg,
+    sig_clr_dbc_reg,
+    full,
+    \sig_byte_cntr_reg[7] ,
     D,
     in,
     \sig_data_skid_reg_reg[31] ,
@@ -9951,15 +9978,16 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
   output sig_init_done;
   output [0:0]E;
   output sig_inhibit_rdy_n;
-  output [0:0]sig_clr_dbc_reg_reg;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   output sig_dre2ibtt_eop;
-  output \sig_byte_cntr_reg[0] ;
-  output \sig_strb_reg_out_reg[0] ;
-  output \sig_strb_reg_out_reg[0]_0 ;
-  output \sig_strb_reg_out_reg[1] ;
-  output [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
+  output [0:0]Q;
+  output sig_eop_halt_xfer;
   output [36:0]din;
+  output [0:0]sig_clr_dbc_reg_reg;
+  output sig_m_valid_out_reg;
+  output [0:0]sig_m_valid_out_reg_0;
+  output \sig_strb_reg_out_reg[0] ;
+  output \sig_strb_reg_out_reg[1] ;
+  output \sig_strb_reg_out_reg[0]_0 ;
   output \sig_strb_skid_reg_reg[1] ;
   output \sig_strb_skid_reg_reg[2] ;
   input [0:0]SR;
@@ -9967,15 +9995,14 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
   input skid2dre_wlast;
   input sig_init_done_reg;
   input sig_mmap_rst_reg_n;
-  input \sig_strb_reg_out_reg[3] ;
+  input \sig_data_reg_out_reg[31] ;
   input sig_mstr2dre_cmd_valid;
-  input wr_en;
-  input \sig_byte_cntr_reg[3] ;
-  input [1:0]Q;
-  input full;
-  input \sig_btt_cntr_dup_reg[0] ;
-  input sig_m_valid_out_reg;
   input sig_init_reg;
+  input sig_s_ready_dup4_reg;
+  input sig_eop_sent_reg_reg;
+  input sig_clr_dbc_reg;
+  input full;
+  input \sig_byte_cntr_reg[7] ;
   input [3:0]D;
   input [25:0]in;
   input [31:0]\sig_data_skid_reg_reg[31] ;
@@ -9985,41 +10012,43 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
   wire [0:0]E;
   wire FIFO_Full_reg;
   wire \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ;
-  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12 ;
-  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52 ;
-  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6 ;
+  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44 ;
+  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45 ;
+  wire \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53 ;
   wire I_DRE_CNTL_FIFO_n_2;
   wire I_DRE_CNTL_FIFO_n_4;
-  wire [1:0]Q;
+  wire [0:0]Q;
   wire [0:0]SR;
   wire [36:0]din;
   wire full;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
   wire [25:0]in;
   wire m_axi_s2mm_aclk;
   wire out;
-  wire [0:0]p_0_in__1;
-  wire \sig_btt_cntr_dup_reg[0] ;
-  wire \sig_byte_cntr_reg[0] ;
-  wire \sig_byte_cntr_reg[3] ;
+  wire [0:0]p_0_in__0;
+  wire \sig_byte_cntr_reg[7] ;
+  wire sig_clr_dbc_reg;
   wire [0:0]sig_clr_dbc_reg_reg;
   wire [30:6]sig_cmd_fifo_data_out;
   wire [2:0]sig_cmdcntl_sm_state;
   wire [2:0]sig_cmdcntl_sm_state_ns;
+  wire \sig_data_reg_out_reg[31] ;
   wire [31:0]\sig_data_skid_reg_reg[31] ;
   wire sig_dre2ibtt_eop;
+  wire sig_eop_halt_xfer;
+  wire sig_eop_sent_reg_reg;
   wire sig_inhibit_rdy_n;
   wire sig_init_done;
   wire sig_init_done_reg;
   wire sig_init_reg;
   wire sig_m_valid_out_reg;
+  wire [0:0]sig_m_valid_out_reg_0;
   wire sig_mmap_rst_reg_n;
   wire [1:0]\sig_mssa_index_reg_out_reg[1] ;
   wire sig_mstr2dre_cmd_valid;
   wire sig_need_cmd_flush;
   wire [0:0]sig_next_strt_offset_reg;
   wire sig_s_ready_dup3_reg;
+  wire sig_s_ready_dup4_reg;
   wire sig_scatter2drc_cmd_ready;
   wire sig_sm_ld_dre_cmd;
   wire sig_sm_ld_dre_cmd_ns;
@@ -10029,11 +10058,9 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
   wire \sig_strb_reg_out_reg[0] ;
   wire \sig_strb_reg_out_reg[0]_0 ;
   wire \sig_strb_reg_out_reg[1] ;
-  wire \sig_strb_reg_out_reg[3] ;
   wire \sig_strb_skid_reg_reg[1] ;
   wire \sig_strb_skid_reg_reg[2] ;
   wire skid2dre_wlast;
-  wire wr_en;
 
   (* FSM_ENCODED_STATES = "init:000,ld_dre_scatter_first:001,error_trap:100,chk_pop_second:101,ld_dre_scatter_second:011,chk_pop_first:010" *) 
   FDRE #(
@@ -10075,60 +10102,60 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_realign
     \GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6 ),
+        .D(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45 ),
         .Q(sig_need_cmd_flush),
         .R(1'b0));
   design_1_axi_dma_0_0_axi_datamover_s2mm_scatter \GEN_INCLUDE_SCATTER.I_S2MM_SCATTER 
-       (.D(p_0_in__1),
+       (.D(p_0_in__0),
         .E(E),
         .\FSM_sequential_sig_cmdcntl_sm_state[1]_i_2 ({sig_cmdcntl_sm_state[2],sig_cmdcntl_sm_state[0]}),
         .\FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_0 (I_DRE_CNTL_FIFO_n_2),
-        .\FSM_sequential_sig_cmdcntl_sm_state_reg[2] (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52 ),
+        .\FSM_sequential_sig_cmdcntl_sm_state_reg[2] (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53 ),
         .\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause (\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ),
         .Q(Q),
         .SR(SR),
         .din(din),
         .full(full),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
-        .\sig_btt_cntr_dup_reg[0]_0 (\sig_btt_cntr_dup_reg[0] ),
-        .\sig_byte_cntr_reg[0] (\sig_byte_cntr_reg[0] ),
-        .\sig_byte_cntr_reg[3] (\sig_byte_cntr_reg[3] ),
+        .\sig_byte_cntr_reg[7] (\sig_byte_cntr_reg[7] ),
+        .sig_clr_dbc_reg(sig_clr_dbc_reg),
         .sig_clr_dbc_reg_reg(sig_clr_dbc_reg_reg),
         .sig_curr_eof_reg_reg_0({sig_cmd_fifo_data_out[30],sig_cmd_fifo_data_out[28:6]}),
+        .\sig_data_reg_out_reg[31] (\sig_data_reg_out_reg[31] ),
         .\sig_data_skid_reg_reg[31] (\sig_data_skid_reg_reg[31] ),
-        .sig_eop_halt_xfer_reg_0(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12 ),
+        .sig_eop_halt_xfer_reg_0(sig_dre2ibtt_eop),
+        .sig_eop_halt_xfer_reg_1(sig_eop_halt_xfer),
+        .sig_eop_halt_xfer_reg_2(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44 ),
+        .sig_eop_sent_reg_reg_0(sig_eop_sent_reg_reg),
         .sig_init_reg(sig_init_reg),
         .sig_m_valid_out_reg(sig_m_valid_out_reg),
+        .sig_m_valid_out_reg_0(sig_m_valid_out_reg_0),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_6 ),
-        .\sig_mssa_index_reg_out_reg[1] (sig_dre2ibtt_eop),
-        .\sig_mssa_index_reg_out_reg[1]_0 (\sig_mssa_index_reg_out_reg[1] ),
+        .sig_mmap_rst_reg_n_reg(\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_45 ),
+        .\sig_mssa_index_reg_out_reg[1] (\sig_mssa_index_reg_out_reg[1] ),
         .sig_need_cmd_flush(sig_need_cmd_flush),
         .\sig_next_strt_offset_reg[0]_0 (sig_next_strt_offset_reg),
         .sig_s_ready_dup3_reg(sig_s_ready_dup3_reg),
+        .sig_s_ready_dup4_reg(sig_s_ready_dup4_reg),
         .sig_scatter2drc_cmd_ready(sig_scatter2drc_cmd_ready),
         .sig_sm_ld_dre_cmd(sig_sm_ld_dre_cmd),
         .sig_sm_pop_cmd_fifo(sig_sm_pop_cmd_fifo),
         .\sig_strb_reg_out_reg[0] (\sig_strb_reg_out_reg[0] ),
         .\sig_strb_reg_out_reg[0]_0 (\sig_strb_reg_out_reg[0]_0 ),
         .\sig_strb_reg_out_reg[1] (\sig_strb_reg_out_reg[1] ),
-        .\sig_strb_reg_out_reg[3] (\sig_strb_reg_out_reg[3] ),
         .\sig_strb_skid_reg_reg[1] (\sig_strb_skid_reg_reg[1] ),
         .\sig_strb_skid_reg_reg[2] (\sig_strb_skid_reg_reg[2] ),
         .\sig_strb_skid_reg_reg[3] (D),
-        .skid2dre_wlast(skid2dre_wlast),
-        .wr_en(wr_en));
+        .skid2dre_wlast(skid2dre_wlast));
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized3 I_DRE_CNTL_FIFO
-       (.D(p_0_in__1),
+       (.D(p_0_in__0),
         .FIFO_Full_reg(FIFO_Full_reg),
         .\FSM_sequential_sig_cmdcntl_sm_state_reg[0] (sig_cmdcntl_sm_state_ns),
-        .\FSM_sequential_sig_cmdcntl_sm_state_reg[1] (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_52 ),
+        .\FSM_sequential_sig_cmdcntl_sm_state_reg[1] (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_53 ),
         .\FSM_sequential_sig_cmdcntl_sm_state_reg[2] (sig_cmdcntl_sm_state),
         .\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause (\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ),
-        .\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_reg (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_12 ),
+        .\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_reg (\GEN_INCLUDE_SCATTER.I_S2MM_SCATTER_n_44 ),
         .Q(I_DRE_CNTL_FIFO_n_2),
         .SR(SR),
         .in(in),
@@ -10178,17 +10205,18 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     sig_s_ready_dup3_reg,
     sig_scatter2drc_cmd_ready,
     E,
-    sig_clr_dbc_reg_reg,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
-    sig_mmap_rst_reg_n_reg,
-    \sig_mssa_index_reg_out_reg[1] ,
-    \sig_byte_cntr_reg[0] ,
-    \sig_strb_reg_out_reg[0] ,
-    \sig_strb_reg_out_reg[0]_0 ,
-    \sig_strb_reg_out_reg[1] ,
     sig_eop_halt_xfer_reg_0,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ,
+    Q,
+    sig_eop_halt_xfer_reg_1,
     din,
+    sig_eop_halt_xfer_reg_2,
+    sig_mmap_rst_reg_n_reg,
+    sig_clr_dbc_reg_reg,
+    sig_m_valid_out_reg,
+    sig_m_valid_out_reg_0,
+    \sig_strb_reg_out_reg[0] ,
+    \sig_strb_reg_out_reg[1] ,
+    \sig_strb_reg_out_reg[0]_0 ,
     \sig_next_strt_offset_reg[0]_0 ,
     \FSM_sequential_sig_cmdcntl_sm_state_reg[2] ,
     \sig_strb_skid_reg_reg[1] ,
@@ -10198,39 +10226,39 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     skid2dre_wlast,
     sig_curr_eof_reg_reg_0,
     sig_mmap_rst_reg_n,
-    \sig_strb_reg_out_reg[3] ,
-    wr_en,
+    \sig_data_reg_out_reg[31] ,
+    sig_init_reg,
+    sig_s_ready_dup4_reg,
+    sig_eop_sent_reg_reg_0,
     \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ,
     sig_need_cmd_flush,
     sig_sm_pop_cmd_fifo,
-    \sig_byte_cntr_reg[3] ,
-    Q,
+    sig_clr_dbc_reg,
     full,
-    \sig_btt_cntr_dup_reg[0]_0 ,
-    sig_m_valid_out_reg,
-    sig_init_reg,
+    \sig_byte_cntr_reg[7] ,
     sig_sm_ld_dre_cmd,
     D,
     \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2 ,
     \FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_0 ,
     \sig_strb_skid_reg_reg[3] ,
     \sig_data_skid_reg_reg[31] ,
-    \sig_mssa_index_reg_out_reg[1]_0 );
+    \sig_mssa_index_reg_out_reg[1] );
   output out;
   output sig_s_ready_dup3_reg;
   output sig_scatter2drc_cmd_ready;
   output [0:0]E;
-  output [0:0]sig_clr_dbc_reg_reg;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  output sig_mmap_rst_reg_n_reg;
-  output \sig_mssa_index_reg_out_reg[1] ;
-  output \sig_byte_cntr_reg[0] ;
-  output \sig_strb_reg_out_reg[0] ;
-  output \sig_strb_reg_out_reg[0]_0 ;
-  output \sig_strb_reg_out_reg[1] ;
   output sig_eop_halt_xfer_reg_0;
-  output [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
+  output [0:0]Q;
+  output sig_eop_halt_xfer_reg_1;
   output [36:0]din;
+  output sig_eop_halt_xfer_reg_2;
+  output sig_mmap_rst_reg_n_reg;
+  output [0:0]sig_clr_dbc_reg_reg;
+  output sig_m_valid_out_reg;
+  output [0:0]sig_m_valid_out_reg_0;
+  output \sig_strb_reg_out_reg[0] ;
+  output \sig_strb_reg_out_reg[1] ;
+  output \sig_strb_reg_out_reg[0]_0 ;
   output [0:0]\sig_next_strt_offset_reg[0]_0 ;
   output \FSM_sequential_sig_cmdcntl_sm_state_reg[2] ;
   output \sig_strb_skid_reg_reg[1] ;
@@ -10240,24 +10268,23 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   input skid2dre_wlast;
   input [23:0]sig_curr_eof_reg_reg_0;
   input sig_mmap_rst_reg_n;
-  input \sig_strb_reg_out_reg[3] ;
-  input wr_en;
+  input \sig_data_reg_out_reg[31] ;
+  input sig_init_reg;
+  input sig_s_ready_dup4_reg;
+  input sig_eop_sent_reg_reg_0;
   input \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ;
   input sig_need_cmd_flush;
   input sig_sm_pop_cmd_fifo;
-  input \sig_byte_cntr_reg[3] ;
-  input [1:0]Q;
+  input sig_clr_dbc_reg;
   input full;
-  input \sig_btt_cntr_dup_reg[0]_0 ;
-  input sig_m_valid_out_reg;
-  input sig_init_reg;
+  input \sig_byte_cntr_reg[7] ;
   input sig_sm_ld_dre_cmd;
   input [0:0]D;
   input [1:0]\FSM_sequential_sig_cmdcntl_sm_state[1]_i_2 ;
   input [0:0]\FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_0 ;
   input [3:0]\sig_strb_skid_reg_reg[3] ;
   input [31:0]\sig_data_skid_reg_reg[31] ;
-  input [1:0]\sig_mssa_index_reg_out_reg[1]_0 ;
+  input [1:0]\sig_mssa_index_reg_out_reg[1] ;
 
   wire [0:0]D;
   wire [0:0]E;
@@ -10266,14 +10293,11 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire \FSM_sequential_sig_cmdcntl_sm_state_reg[2] ;
   wire \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ;
   wire \GEN_INDET_BTT.lsig_absorb2tlast ;
-  wire \GEN_INDET_BTT.lsig_set_absorb2tlast ;
-  wire I_MSSAI_SKID_BUF_n_12;
-  wire I_MSSAI_SKID_BUF_n_13;
+  wire I_MSSAI_SKID_BUF_n_4;
+  wire I_MSSAI_SKID_BUF_n_5;
+  wire I_MSSAI_SKID_BUF_n_54;
   wire I_TSTRB_FIFO_n_0;
-  wire I_TSTRB_FIFO_n_16;
-  wire I_TSTRB_FIFO_n_24;
-  wire I_TSTRB_FIFO_n_4;
-  wire [1:0]Q;
+  wire [0:0]Q;
   wire SLICE_INSERTION_n_10;
   wire SLICE_INSERTION_n_7;
   wire SLICE_INSERTION_n_8;
@@ -10281,8 +10305,6 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire [0:0]SR;
   wire [36:0]din;
   wire full;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
   wire ld_btt_cntr_reg1;
   wire ld_btt_cntr_reg10;
   wire ld_btt_cntr_reg2;
@@ -10290,12 +10312,11 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire ld_btt_cntr_reg30;
   wire m_axi_s2mm_aclk;
   wire out;
-  wire [1:1]p_0_in__1;
+  wire [1:1]p_0_in__0;
   wire [22:0]sel0;
   wire sig_btt_cntr0;
   wire sig_btt_cntr02_out;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire [22:0]sig_btt_cntr_dup;
-  wire \sig_btt_cntr_dup_reg[0]_0 ;
   wire [22:0]sig_btt_cntr_prv0;
   wire sig_btt_cntr_prv0_carry__0_i_1_n_0;
   wire sig_btt_cntr_prv0_carry__0_i_2_n_0;
@@ -10397,8 +10418,8 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire sig_btt_lteq_max_first_incr0_carry_n_5;
   wire sig_btt_lteq_max_first_incr0_carry_n_6;
   wire sig_btt_lteq_max_first_incr0_carry_n_7;
-  wire \sig_byte_cntr_reg[0] ;
-  wire \sig_byte_cntr_reg[3] ;
+  wire \sig_byte_cntr_reg[7] ;
+  wire sig_clr_dbc_reg;
   wire [0:0]sig_clr_dbc_reg_reg;
   wire sig_cmd_full;
   wire sig_cmd_full0;
@@ -10406,13 +10427,16 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire [23:0]sig_curr_eof_reg_reg_0;
   wire [1:0]sig_curr_strt_offset;
   wire sig_curr_strt_offset0;
+  wire \sig_data_reg_out_reg[31] ;
   wire [31:0]\sig_data_skid_reg_reg[31] ;
-  wire sig_eop_halt_xfer;
   wire sig_eop_halt_xfer_i_1_n_0;
   wire sig_eop_halt_xfer_reg_0;
+  wire sig_eop_halt_xfer_reg_1;
+  wire sig_eop_halt_xfer_reg_2;
   wire sig_eop_sent1_out;
   wire sig_eop_sent_reg;
   wire sig_eop_sent_reg0;
+  wire sig_eop_sent_reg_reg_0;
   wire [1:0]sig_fifo_mssai;
   wire sig_fifo_mssai0;
   wire [1:1]sig_fifo_mssai00_in;
@@ -10421,6 +10445,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire sig_init_reg;
   wire sig_ld_cmd;
   wire sig_m_valid_out_reg;
+  wire [0:0]sig_m_valid_out_reg_0;
   wire [1:1]sig_max_first_increment0;
   wire [1:1]sig_max_first_increment0_in;
   wire \sig_max_first_increment[2]_i_1_n_0 ;
@@ -10429,32 +10454,28 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   wire \sig_max_first_increment_reg_n_0_[2] ;
   wire sig_mmap_rst_reg_n;
   wire sig_mmap_rst_reg_n_reg;
-  wire \sig_mssa_index_reg_out_reg[1] ;
-  wire [1:0]\sig_mssa_index_reg_out_reg[1]_0 ;
+  wire [1:0]\sig_mssa_index_reg_out_reg[1] ;
   wire sig_need_cmd_flush;
   wire [1:1]sig_next_strt_offset_reg;
   wire [0:0]\sig_next_strt_offset_reg[0]_0 ;
   wire sig_s_ready_dup3_reg;
+  wire sig_s_ready_dup4_reg;
   wire sig_scatter2drc_cmd_ready;
   wire sig_sm_ld_dre_cmd;
   wire sig_sm_pop_cmd_fifo;
   wire \sig_strb_reg_out_reg[0] ;
   wire \sig_strb_reg_out_reg[0]_0 ;
   wire \sig_strb_reg_out_reg[1] ;
-  wire \sig_strb_reg_out_reg[3] ;
   wire \sig_strb_skid_reg_reg[1] ;
   wire \sig_strb_skid_reg_reg[2] ;
   wire [3:0]\sig_strb_skid_reg_reg[3] ;
-  wire sig_strm_tlast;
   wire [3:0]sig_strm_tstrb;
-  wire sig_strm_tvalid;
   wire [8:0]sig_tstrb_fifo_data_out;
   wire sig_tstrb_fifo_rdy;
   wire sig_valid_fifo_ld12_out;
   wire skid2dre_wlast;
   wire [8:0]slice_insert_data;
   wire slice_insert_valid;
-  wire wr_en;
   wire [7:6]NLW_sig_btt_cntr_prv0_carry__1_CO_UNCONNECTED;
   wire [7:7]NLW_sig_btt_cntr_prv0_carry__1_O_UNCONNECTED;
   wire [7:0]NLW_sig_btt_lteq_max_first_incr0_carry_O_UNCONNECTED;
@@ -10474,93 +10495,77 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     \GEN_INDET_BTT.lsig_absorb2tlast_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(I_MSSAI_SKID_BUF_n_13),
+        .D(I_MSSAI_SKID_BUF_n_4),
         .Q(\GEN_INDET_BTT.lsig_absorb2tlast ),
         .R(1'b0));
   design_1_axi_dma_0_0_axi_datamover_mssai_skid_buf I_MSSAI_SKID_BUF
-       (.E(E),
+       (.CO(sig_btt_lteq_max_first_incr),
+        .E(E),
         .\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause (\GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause ),
-        .\GEN_ENABLE_INDET_BTT.sig_need_cmd_flush_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
         .\GEN_INDET_BTT.lsig_absorb2tlast (\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .\GEN_INDET_BTT.lsig_set_absorb2tlast (\GEN_INDET_BTT.lsig_set_absorb2tlast ),
         .Q(Q),
         .SR(SR),
         .din({din[36],din[31:0]}),
         .full(full),
-        .\gen_wr_a.gen_word_narrow.mem_reg ({sig_tstrb_fifo_data_out[8],sig_tstrb_fifo_data_out[6:0]}),
-        .\gen_wr_a.gen_word_narrow.mem_reg_0 (I_TSTRB_FIFO_n_4),
+        .\gen_wr_a.gen_word_narrow.mem_reg (sig_tstrb_fifo_data_out),
+        .\gen_wr_a.gen_word_narrow.mem_reg_0 (sig_eop_halt_xfer_reg_1),
+        .ld_btt_cntr_reg1(ld_btt_cntr_reg1),
+        .ld_btt_cntr_reg1_reg(I_MSSAI_SKID_BUF_n_54),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(out),
-        .\sig_byte_cntr_reg[0] (\sig_byte_cntr_reg[0] ),
-        .\sig_byte_cntr_reg[3] (\sig_byte_cntr_reg[3] ),
-        .sig_cmd_empty_reg(sig_eop_halt_xfer_reg_0),
+        .sig_btt_cntr0(sig_btt_cntr0),
+        .sig_btt_eq_0(sig_btt_eq_0),
+        .sig_btt_eq_0_reg(I_MSSAI_SKID_BUF_n_5),
+        .sig_btt_eq_0_reg_0(sig_btt_eq_0_i_2_n_0),
+        .sig_btt_eq_0_reg_1(sig_btt_eq_0_i_3_n_0),
+        .sig_btt_eq_0_reg_2(sig_btt_eq_0_i_4_n_0),
+        .sig_btt_eq_0_reg_3(sig_btt_cntr02_out),
+        .\sig_byte_cntr_reg[7] (\sig_byte_cntr_reg[7] ),
+        .sig_clr_dbc_reg(sig_clr_dbc_reg),
+        .sig_clr_dbc_reg_reg(sig_clr_dbc_reg_reg),
+        .sig_cmd_full(sig_cmd_full),
         .sig_cmd_full0(sig_cmd_full0),
+        .\sig_data_reg_out_reg[31]_0 (\sig_data_reg_out_reg[31] ),
         .\sig_data_skid_reg_reg[31]_0 (\sig_data_skid_reg_reg[31] ),
-        .sig_eop_halt_xfer(sig_eop_halt_xfer),
+        .sig_eop_halt_xfer_reg(sig_eop_halt_xfer_reg_0),
+        .sig_eop_halt_xfer_reg_0(sig_eop_halt_xfer_reg_2),
+        .sig_eop_sent1_out(sig_eop_sent1_out),
+        .sig_eop_sent_reg_reg(sig_eop_sent_reg_reg_0),
         .sig_init_reg(sig_init_reg),
-        .sig_m_valid_out_reg_0(sig_strm_tvalid),
-        .sig_m_valid_out_reg_1(sig_m_valid_out_reg),
+        .sig_m_valid_out_reg_0(sig_m_valid_out_reg),
+        .sig_m_valid_out_reg_1(sig_m_valid_out_reg_0),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg(sig_mmap_rst_reg_n_reg),
-        .sig_mmap_rst_reg_n_reg_0(I_MSSAI_SKID_BUF_n_13),
-        .\sig_mssa_index_reg_out_reg[0]_0 (I_MSSAI_SKID_BUF_n_12),
+        .sig_mmap_rst_reg_n_reg(I_MSSAI_SKID_BUF_n_4),
+        .sig_mmap_rst_reg_n_reg_0(sig_mmap_rst_reg_n_reg),
         .\sig_mssa_index_reg_out_reg[1]_0 (\sig_mssa_index_reg_out_reg[1] ),
-        .\sig_mssa_index_reg_out_reg[1]_1 (\sig_mssa_index_reg_out_reg[1]_0 ),
         .sig_need_cmd_flush(sig_need_cmd_flush),
         .sig_s_ready_dup3_reg_0(sig_s_ready_dup3_reg),
-        .sig_s_ready_dup4_reg_0(\sig_btt_cntr_dup_reg[0]_0 ),
+        .sig_s_ready_dup4_reg_0(sig_s_ready_dup4_reg),
+        .sig_sm_ld_dre_cmd(sig_sm_ld_dre_cmd),
         .sig_sm_pop_cmd_fifo(sig_sm_pop_cmd_fifo),
         .\sig_strb_reg_out_reg[0]_0 (\sig_strb_reg_out_reg[0] ),
         .\sig_strb_reg_out_reg[0]_1 (\sig_strb_reg_out_reg[0]_0 ),
         .\sig_strb_reg_out_reg[1]_0 (\sig_strb_reg_out_reg[1] ),
         .\sig_strb_reg_out_reg[3]_0 (sig_strm_tstrb),
-        .\sig_strb_reg_out_reg[3]_1 (\sig_strb_reg_out_reg[3] ),
         .\sig_strb_skid_reg_reg[1]_0 (\sig_strb_skid_reg_reg[1] ),
         .\sig_strb_skid_reg_reg[2]_0 (\sig_strb_skid_reg_reg[2] ),
         .\sig_strb_skid_reg_reg[3]_0 (\sig_strb_skid_reg_reg[3] ),
-        .sig_strm_tlast(sig_strm_tlast),
+        .sig_valid_fifo_ld12_out(sig_valid_fifo_ld12_out),
         .skid2dre_wlast(skid2dre_wlast));
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized4 I_TSTRB_FIFO
-       (.CO(sig_btt_lteq_max_first_incr),
-        .E(sig_btt_cntr02_out),
-        .FIFO_Full_reg(I_TSTRB_FIFO_n_0),
-        .\GEN_INDET_BTT.lsig_absorb2tlast (\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .\GEN_INDET_BTT.lsig_set_absorb2tlast (\GEN_INDET_BTT.lsig_set_absorb2tlast ),
-        .Q(I_TSTRB_FIFO_n_4),
+       (.FIFO_Full_reg(I_TSTRB_FIFO_n_0),
+        .Q(Q),
         .SR(sig_eop_sent_reg0),
+        .\addr_i_reg[3] (sig_m_valid_out_reg),
         .din(din[35:32]),
-        .full(full),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ),
         .\gen_wr_a.gen_word_narrow.mem_reg (sig_strm_tstrb),
         .in({slice_insert_data[8],slice_insert_data[7],slice_insert_data[6],slice_insert_data[5],slice_insert_data[4],slice_insert_data[3],slice_insert_data[2],slice_insert_data[1],slice_insert_data[0]}),
-        .ld_btt_cntr_reg1(ld_btt_cntr_reg1),
-        .ld_btt_cntr_reg1_reg(I_TSTRB_FIFO_n_24),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
-        .out({sig_tstrb_fifo_data_out[8],sig_tstrb_fifo_data_out[6:0]}),
-        .sig_btt_cntr0(sig_btt_cntr0),
-        .\sig_btt_cntr_dup_reg[0] (\sig_mssa_index_reg_out_reg[1] ),
-        .\sig_btt_cntr_dup_reg[0]_0 (sig_strm_tvalid),
-        .\sig_btt_cntr_dup_reg[0]_1 (\sig_btt_cntr_dup_reg[0]_0 ),
-        .\sig_btt_cntr_dup_reg[0]_2 (I_MSSAI_SKID_BUF_n_12),
-        .sig_btt_eq_0(sig_btt_eq_0),
-        .sig_btt_eq_0_reg(I_TSTRB_FIFO_n_16),
-        .sig_btt_eq_0_reg_0(sig_btt_eq_0_i_2_n_0),
-        .sig_btt_eq_0_reg_1(sig_btt_eq_0_i_3_n_0),
-        .sig_btt_eq_0_reg_2(sig_btt_eq_0_i_4_n_0),
-        .sig_clr_dbc_reg_reg(sig_clr_dbc_reg_reg),
-        .sig_cmd_full(sig_cmd_full),
-        .sig_eop_halt_xfer(sig_eop_halt_xfer),
-        .sig_eop_halt_xfer_reg(sig_eop_halt_xfer_reg_0),
-        .sig_eop_sent1_out(sig_eop_sent1_out),
+        .out(sig_tstrb_fifo_data_out),
         .sig_eop_sent_reg(sig_eop_sent_reg),
         .sig_inhibit_rdy_n(sig_inhibit_rdy_n),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_sm_ld_dre_cmd(sig_sm_ld_dre_cmd),
-        .sig_strm_tlast(sig_strm_tlast),
-        .sig_valid_fifo_ld12_out(sig_valid_fifo_ld12_out),
-        .slice_insert_valid(slice_insert_valid),
-        .wr_en(wr_en));
+        .slice_insert_valid(slice_insert_valid));
   design_1_axi_dma_0_0_axi_datamover_slice SLICE_INSERTION
        (.CO(sig_btt_lteq_max_first_incr),
         .E(sig_btt_cntr02_out),
@@ -10594,7 +10599,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     ld_btt_cntr_reg1_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(I_TSTRB_FIFO_n_24),
+        .D(I_MSSAI_SKID_BUF_n_54),
         .Q(ld_btt_cntr_reg1),
         .R(1'b0));
   FDRE #(
@@ -10715,14 +10720,13 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
         .I2(sig_cmd_full),
         .I3(sig_btt_cntr_prv0[1]),
         .O(sel0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT4 #(
-    .INIT(16'hBA8A)) 
+    .INIT(16'hFB08)) 
     \sig_btt_cntr[20]_i_1 
-       (.I0(sig_btt_cntr_prv0[20]),
-        .I1(sig_cmd_full),
-        .I2(sig_sm_ld_dre_cmd),
-        .I3(sig_curr_eof_reg_reg_0[20]),
+       (.I0(sig_curr_eof_reg_reg_0[20]),
+        .I1(sig_sm_ld_dre_cmd),
+        .I2(sig_cmd_full),
+        .I3(sig_btt_cntr_prv0[20]),
         .O(sel0[20]));
   LUT4 #(
     .INIT(16'hFB08)) 
@@ -10796,13 +10800,14 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
         .I2(sig_cmd_full),
         .I3(sig_btt_cntr_prv0[8]),
         .O(sel0[8]));
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT4 #(
-    .INIT(16'hFB08)) 
+    .INIT(16'hBA8A)) 
     \sig_btt_cntr[9]_i_1 
-       (.I0(sig_curr_eof_reg_reg_0[9]),
-        .I1(sig_sm_ld_dre_cmd),
-        .I2(sig_cmd_full),
-        .I3(sig_btt_cntr_prv0[9]),
+       (.I0(sig_btt_cntr_prv0[9]),
+        .I1(sig_cmd_full),
+        .I2(sig_sm_ld_dre_cmd),
+        .I3(sig_curr_eof_reg_reg_0[9]),
         .O(sel0[9]));
   (* KEEP = "yes" *) 
   (* equivalent_register_removal = "no" *) 
@@ -11432,98 +11437,98 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
   LUT6 #(
     .INIT(64'h0500050505330505)) 
     sig_btt_eq_0_i_10
-       (.I0(sig_btt_cntr_prv0[21]),
-        .I1(sig_curr_eof_reg_reg_0[21]),
-        .I2(sig_btt_cntr_prv0[18]),
+       (.I0(sig_btt_cntr_prv0[4]),
+        .I1(sig_curr_eof_reg_reg_0[4]),
+        .I2(sig_btt_cntr_prv0[15]),
         .I3(sig_cmd_full),
         .I4(sig_sm_ld_dre_cmd),
-        .I5(sig_curr_eof_reg_reg_0[18]),
+        .I5(sig_curr_eof_reg_reg_0[15]),
         .O(sig_btt_eq_0_i_10_n_0));
   LUT6 #(
     .INIT(64'h0000000000000200)) 
     sig_btt_eq_0_i_2
        (.I0(sig_btt_eq_0_i_5_n_0),
-        .I1(sel0[3]),
+        .I1(sel0[5]),
         .I2(sel0[7]),
         .I3(sig_btt_eq_0_i_6_n_0),
-        .I4(sel0[6]),
-        .I5(sel0[2]),
+        .I4(sel0[11]),
+        .I5(sel0[22]),
         .O(sig_btt_eq_0_i_2_n_0));
   LUT6 #(
     .INIT(64'h0001000000000000)) 
     sig_btt_eq_0_i_3
-       (.I0(sel0[8]),
-        .I1(sel0[12]),
-        .I2(sel0[19]),
-        .I3(sel0[17]),
+       (.I0(sel0[20]),
+        .I1(sel0[1]),
+        .I2(sel0[10]),
+        .I3(sel0[8]),
         .I4(sig_btt_eq_0_i_7_n_0),
         .I5(sig_btt_eq_0_i_8_n_0),
         .O(sig_btt_eq_0_i_3_n_0));
   LUT6 #(
     .INIT(64'h0001000000000000)) 
     sig_btt_eq_0_i_4
-       (.I0(sel0[5]),
-        .I1(sel0[9]),
+       (.I0(sel0[14]),
+        .I1(sel0[18]),
         .I2(sel0[16]),
-        .I3(sel0[10]),
+        .I3(sel0[19]),
         .I4(sig_btt_eq_0_i_9_n_0),
         .I5(sig_btt_eq_0_i_10_n_0),
         .O(sig_btt_eq_0_i_4_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair73" *) 
+  (* SOFT_HLUTNM = "soft_lutpair77" *) 
   LUT4 #(
     .INIT(16'h04F7)) 
     sig_btt_eq_0_i_5
-       (.I0(sig_curr_eof_reg_reg_0[20]),
+       (.I0(sig_curr_eof_reg_reg_0[9]),
         .I1(sig_sm_ld_dre_cmd),
         .I2(sig_cmd_full),
-        .I3(sig_btt_cntr_prv0[20]),
+        .I3(sig_btt_cntr_prv0[9]),
         .O(sig_btt_eq_0_i_5_n_0));
   LUT6 #(
     .INIT(64'h0500050505330505)) 
     sig_btt_eq_0_i_6
-       (.I0(sig_btt_cntr_prv0[4]),
-        .I1(sig_curr_eof_reg_reg_0[4]),
-        .I2(sig_btt_cntr_prv0[14]),
+       (.I0(sig_btt_cntr_prv0[3]),
+        .I1(sig_curr_eof_reg_reg_0[3]),
+        .I2(sig_btt_cntr_prv0[6]),
         .I3(sig_cmd_full),
         .I4(sig_sm_ld_dre_cmd),
-        .I5(sig_curr_eof_reg_reg_0[14]),
+        .I5(sig_curr_eof_reg_reg_0[6]),
         .O(sig_btt_eq_0_i_6_n_0));
   LUT6 #(
     .INIT(64'h0500050505330505)) 
     sig_btt_eq_0_i_7
-       (.I0(sig_btt_cntr_prv0[1]),
-        .I1(sig_curr_eof_reg_reg_0[1]),
-        .I2(sig_btt_cntr_prv0[22]),
+       (.I0(sig_btt_cntr_prv0[0]),
+        .I1(sig_curr_eof_reg_reg_0[0]),
+        .I2(sig_btt_cntr_prv0[21]),
         .I3(sig_cmd_full),
         .I4(sig_sm_ld_dre_cmd),
-        .I5(sig_curr_eof_reg_reg_0[22]),
+        .I5(sig_curr_eof_reg_reg_0[21]),
         .O(sig_btt_eq_0_i_7_n_0));
   LUT6 #(
     .INIT(64'h0500050505330505)) 
     sig_btt_eq_0_i_8
-       (.I0(sig_btt_cntr_prv0[15]),
-        .I1(sig_curr_eof_reg_reg_0[15]),
-        .I2(sig_btt_cntr_prv0[0]),
+       (.I0(sig_btt_cntr_prv0[13]),
+        .I1(sig_curr_eof_reg_reg_0[13]),
+        .I2(sig_btt_cntr_prv0[2]),
         .I3(sig_cmd_full),
         .I4(sig_sm_ld_dre_cmd),
-        .I5(sig_curr_eof_reg_reg_0[0]),
+        .I5(sig_curr_eof_reg_reg_0[2]),
         .O(sig_btt_eq_0_i_8_n_0));
   LUT6 #(
     .INIT(64'h0500050505330505)) 
     sig_btt_eq_0_i_9
-       (.I0(sig_btt_cntr_prv0[11]),
-        .I1(sig_curr_eof_reg_reg_0[11]),
-        .I2(sig_btt_cntr_prv0[13]),
+       (.I0(sig_btt_cntr_prv0[17]),
+        .I1(sig_curr_eof_reg_reg_0[17]),
+        .I2(sig_btt_cntr_prv0[12]),
         .I3(sig_cmd_full),
         .I4(sig_sm_ld_dre_cmd),
-        .I5(sig_curr_eof_reg_reg_0[13]),
+        .I5(sig_curr_eof_reg_reg_0[12]),
         .O(sig_btt_eq_0_i_9_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_btt_eq_0_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(I_TSTRB_FIFO_n_16),
+        .D(I_MSSAI_SKID_BUF_n_5),
         .Q(sig_btt_eq_0),
         .R(1'b0));
   (* COMPARATOR_THRESHOLD = "11" *) 
@@ -11652,7 +11657,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     .INIT(8'hF4)) 
     sig_eop_halt_xfer_i_1
        (.I0(sig_valid_fifo_ld12_out),
-        .I1(sig_eop_halt_xfer),
+        .I1(sig_eop_halt_xfer_reg_1),
         .I2(sig_btt_cntr0),
         .O(sig_eop_halt_xfer_i_1_n_0));
   FDRE #(
@@ -11661,7 +11666,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
         .D(sig_eop_halt_xfer_i_1_n_0),
-        .Q(sig_eop_halt_xfer),
+        .Q(sig_eop_halt_xfer_reg_1),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -11682,7 +11687,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
        (.I0(ld_btt_cntr_reg1),
         .I1(ld_btt_cntr_reg2),
         .O(sig_fifo_mssai0));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT2 #(
     .INIT(4'h9)) 
     \sig_fifo_mssai[1]_i_2 
@@ -11751,7 +11756,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
         .D(\sig_max_first_increment[2]_i_1_n_0 ),
         .Q(\sig_max_first_increment_reg_n_0_[2] ),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair74" *) 
+  (* SOFT_HLUTNM = "soft_lutpair78" *) 
   LUT4 #(
     .INIT(16'h8778)) 
     \sig_next_strt_offset[1]_i_1 
@@ -11759,7 +11764,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
         .I1(sig_curr_eof_reg_reg_0[0]),
         .I2(sig_next_strt_offset_reg),
         .I3(sig_curr_eof_reg_reg_0[1]),
-        .O(p_0_in__1));
+        .O(p_0_in__0));
   FDRE #(
     .INIT(1'b0)) 
     \sig_next_strt_offset_reg[0] 
@@ -11773,7 +11778,7 @@ module design_1_axi_dma_0_0_axi_datamover_s2mm_scatter
     \sig_next_strt_offset_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_ld_cmd),
-        .D(p_0_in__1),
+        .D(p_0_in__0),
         .Q(sig_next_strt_offset_reg),
         .R(sig_eop_sent_reg0));
 endmodule
@@ -11783,8 +11788,11 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
    (dout,
     empty,
     sig_child_qual_first_of_2_reg,
-    \gwdc.wr_data_count_i_reg[3] ,
     DI,
+    sig_mmap_rst_reg_n_reg,
+    sig_clr_dbeat_cntr0_out,
+    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
+    \gwdc.wr_data_count_i_reg[3] ,
     D,
     SR,
     m_axi_s2mm_aclk,
@@ -11793,42 +11801,74 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
     rd_en,
     sig_child_qual_first_of_2,
     sig_csm_pop_child_cmd,
-    \sig_xfer_len_reg_reg[1] );
-  output [8:0]dout;
+    sig_mmap_rst_reg_n,
+    sig_clr_dbc_reg_reg,
+    Q,
+    sig_clr_dbc_reg_reg_0,
+    sig_clr_dbc_reg_reg_1,
+    \sig_xfer_len_reg_reg[1] ,
+    full,
+    sig_clr_dbc_reg_reg_2,
+    sig_eop_halt_xfer);
+  output [9:0]dout;
   output empty;
   output sig_child_qual_first_of_2_reg;
+  output [7:0]DI;
+  output [0:0]sig_mmap_rst_reg_n_reg;
+  output sig_clr_dbeat_cntr0_out;
+  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   output \gwdc.wr_data_count_i_reg[3] ;
-  output [6:0]DI;
-  output [4:0]D;
+  output [5:0]D;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
   input wr_en;
-  input [8:0]din;
+  input [9:0]din;
   input rd_en;
   input sig_child_qual_first_of_2;
   input sig_csm_pop_child_cmd;
+  input sig_mmap_rst_reg_n;
+  input sig_clr_dbc_reg_reg;
+  input [1:0]Q;
+  input sig_clr_dbc_reg_reg_0;
+  input [0:0]sig_clr_dbc_reg_reg_1;
   input [1:0]\sig_xfer_len_reg_reg[1] ;
+  input full;
+  input [0:0]sig_clr_dbc_reg_reg_2;
+  input sig_eop_halt_xfer;
 
-  wire [4:0]D;
-  wire [6:0]DI;
+  wire [5:0]D;
+  wire [7:0]DI;
   wire \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_2 ;
   wire \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_3 ;
   wire \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4 ;
   wire \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5 ;
   wire \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6 ;
+  wire [1:0]Q;
   wire [0:0]SR;
-  wire [8:0]din;
-  wire [8:0]dout;
+  wire [9:0]din;
+  wire [9:0]dout;
   wire empty;
+  wire full;
+  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   wire \gwdc.wr_data_count_i_reg[3] ;
   wire m_axi_s2mm_aclk;
   wire rd_en;
   wire sig_child_qual_first_of_2;
   wire sig_child_qual_first_of_2_reg;
+  wire sig_clr_dbc_reg_reg;
+  wire sig_clr_dbc_reg_reg_0;
+  wire [0:0]sig_clr_dbc_reg_reg_1;
+  wire [0:0]sig_clr_dbc_reg_reg_2;
+  wire sig_clr_dbeat_cntr0_out;
   wire sig_csm_pop_child_cmd;
+  wire sig_eop_halt_xfer;
+  wire sig_mmap_rst_reg_n;
+  wire [0:0]sig_mmap_rst_reg_n_reg;
   wire sig_xd_fifo_full;
   wire \sig_xfer_len_reg[4]_i_2_n_0 ;
   wire \sig_xfer_len_reg[4]_i_3_n_0 ;
+  wire \sig_xfer_len_reg[5]_i_2_n_0 ;
+  wire \sig_xfer_len_reg[5]_i_3_n_0 ;
   wire [1:0]\sig_xfer_len_reg_reg[1] ;
   wire wr_en;
   wire \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_empty_UNCONNECTED ;
@@ -11845,16 +11885,6 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
   wire \NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_rst_busy_UNCONNECTED ;
   wire [4:0]\NLW_NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED ;
 
-  LUT6 #(
-    .INIT(64'hFFFFFFFF20000000)) 
-    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_12 
-       (.I0(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_3 ),
-        .I1(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_2 ),
-        .I2(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4 ),
-        .I3(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5 ),
-        .I4(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6 ),
-        .I5(sig_xd_fifo_full),
-        .O(\gwdc.wr_data_count_i_reg[3] ));
   (* CASCADE_HEIGHT = "0" *) 
   (* DOUT_RESET_VALUE = "0" *) 
   (* ECC_MODE = "0" *) 
@@ -11872,12 +11902,12 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
   (* P_READ_MODE = "1" *) 
   (* P_WAKEUP_TIME = "2" *) 
   (* RD_DATA_COUNT_WIDTH = "5" *) 
-  (* READ_DATA_WIDTH = "9" *) 
+  (* READ_DATA_WIDTH = "10" *) 
   (* READ_MODE = "0" *) 
   (* SIM_ASSERT_CHK = "0" *) 
   (* USE_ADV_FEATURES = "1F1F" *) 
   (* WAKEUP_TIME = "0" *) 
-  (* WRITE_DATA_WIDTH = "9" *) 
+  (* WRITE_DATA_WIDTH = "10" *) 
   (* WR_DATA_COUNT_WIDTH = "5" *) 
   (* XPM_MODULE = "TRUE" *) 
   design_1_axi_dma_0_0_xpm_fifo_sync \NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO 
@@ -11909,51 +11939,91 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
   LUT2 #(
     .INIT(4'h2)) 
     i__carry_i_1
+       (.I0(dout[7]),
+        .I1(sig_csm_pop_child_cmd),
+        .O(DI[7]));
+  LUT2 #(
+    .INIT(4'h2)) 
+    i__carry_i_2
        (.I0(dout[6]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[6]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_2
+    i__carry_i_3
        (.I0(dout[5]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[5]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_3
+    i__carry_i_4
        (.I0(dout[4]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[4]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_4
+    i__carry_i_5
        (.I0(dout[3]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[3]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_5
+    i__carry_i_6
        (.I0(dout[2]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[2]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_6
+    i__carry_i_7
        (.I0(dout[1]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[1]));
   LUT2 #(
     .INIT(4'h2)) 
-    i__carry_i_7
+    i__carry_i_8
        (.I0(dout[0]),
         .I1(sig_csm_pop_child_cmd),
         .O(DI[0]));
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    \sig_btt_cntr[22]_i_5__0 
+       (.I0(\gwdc.wr_data_count_i_reg[3] ),
+        .I1(full),
+        .I2(sig_clr_dbc_reg_reg_2),
+        .I3(sig_eop_halt_xfer),
+        .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFF20000000)) 
+    \sig_btt_cntr[22]_i_6 
+       (.I0(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_3 ),
+        .I1(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_2 ),
+        .I2(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_4 ),
+        .I3(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_5 ),
+        .I4(\NON_BLK_MEM.I_SYNC_FIFOGEN_FIFO_n_6 ),
+        .I5(sig_xd_fifo_full),
+        .O(\gwdc.wr_data_count_i_reg[3] ));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \sig_burst_dbeat_cntr[4]_i_1 
+       (.I0(sig_clr_dbeat_cntr0_out),
+        .I1(sig_mmap_rst_reg_n),
+        .O(sig_mmap_rst_reg_n_reg));
+  LUT6 #(
+    .INIT(64'h0040FFFF00400040)) 
+    sig_clr_dbc_reg_i_1
+       (.I0(sig_clr_dbc_reg_reg),
+        .I1(Q[1]),
+        .I2(Q[0]),
+        .I3(sig_clr_dbc_reg_reg_0),
+        .I4(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+        .I5(sig_clr_dbc_reg_reg_1),
+        .O(sig_clr_dbeat_cntr0_out));
   LUT3 #(
     .INIT(8'h2F)) 
     sig_xfer_is_seq_reg_i_1
        (.I0(sig_child_qual_first_of_2),
-        .I1(dout[8]),
-        .I2(dout[7]),
+        .I1(dout[9]),
+        .I2(dout[8]),
         .O(sig_child_qual_first_of_2_reg));
   LUT5 #(
     .INIT(32'h1FFEE001)) 
@@ -11965,61 +12035,94 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord
         .I4(dout[2]),
         .O(D[0]));
   LUT6 #(
-    .INIT(64'h777FFFFE88800001)) 
+    .INIT(64'h666AAAAAAAAAAAA9)) 
     \sig_xfer_len_reg[1]_i_1 
-       (.I0(dout[2]),
-        .I1(dout[1]),
-        .I2(dout[0]),
-        .I3(\sig_xfer_len_reg_reg[1] [0]),
-        .I4(\sig_xfer_len_reg_reg[1] [1]),
-        .I5(dout[3]),
-        .O(D[1]));
-  LUT3 #(
-    .INIT(8'h96)) 
-    \sig_xfer_len_reg[2]_i_1 
-       (.I0(\sig_xfer_len_reg[4]_i_3_n_0 ),
-        .I1(dout[4]),
-        .I2(\sig_xfer_len_reg[4]_i_2_n_0 ),
-        .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
-  LUT4 #(
-    .INIT(16'hD2B4)) 
-    \sig_xfer_len_reg[3]_i_1 
-       (.I0(dout[4]),
-        .I1(\sig_xfer_len_reg[4]_i_3_n_0 ),
-        .I2(dout[5]),
-        .I3(\sig_xfer_len_reg[4]_i_2_n_0 ),
-        .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair43" *) 
-  LUT5 #(
-    .INIT(32'hCC6CC9CC)) 
-    \sig_xfer_len_reg[4]_i_1 
-       (.I0(\sig_xfer_len_reg[4]_i_2_n_0 ),
-        .I1(dout[6]),
-        .I2(dout[4]),
-        .I3(\sig_xfer_len_reg[4]_i_3_n_0 ),
-        .I4(dout[5]),
-        .O(D[4]));
-  LUT6 #(
-    .INIT(64'hDFF77FFFFFFFFFFE)) 
-    \sig_xfer_len_reg[4]_i_2 
        (.I0(dout[3]),
         .I1(\sig_xfer_len_reg_reg[1] [1]),
         .I2(\sig_xfer_len_reg_reg[1] [0]),
         .I3(dout[0]),
         .I4(dout[1]),
         .I5(dout[2]),
+        .O(D[1]));
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  LUT4 #(
+    .INIT(16'hE718)) 
+    \sig_xfer_len_reg[2]_i_1 
+       (.I0(\sig_xfer_len_reg[4]_i_3_n_0 ),
+        .I1(dout[3]),
+        .I2(\sig_xfer_len_reg[4]_i_2_n_0 ),
+        .I3(dout[4]),
+        .O(D[2]));
+  (* SOFT_HLUTNM = "soft_lutpair46" *) 
+  LUT5 #(
+    .INIT(32'hDF20FB04)) 
+    \sig_xfer_len_reg[3]_i_1 
+       (.I0(dout[4]),
+        .I1(\sig_xfer_len_reg[4]_i_2_n_0 ),
+        .I2(dout[3]),
+        .I3(dout[5]),
+        .I4(\sig_xfer_len_reg[4]_i_3_n_0 ),
+        .O(D[3]));
+  LUT6 #(
+    .INIT(64'hF7FF0800FFEF0010)) 
+    \sig_xfer_len_reg[4]_i_1 
+       (.I0(dout[5]),
+        .I1(dout[3]),
+        .I2(\sig_xfer_len_reg[4]_i_2_n_0 ),
+        .I3(dout[4]),
+        .I4(dout[6]),
+        .I5(\sig_xfer_len_reg[4]_i_3_n_0 ),
+        .O(D[4]));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  LUT5 #(
+    .INIT(32'h157FFFFF)) 
+    \sig_xfer_len_reg[4]_i_2 
+       (.I0(\sig_xfer_len_reg_reg[1] [1]),
+        .I1(\sig_xfer_len_reg_reg[1] [0]),
+        .I2(dout[0]),
+        .I3(dout[1]),
+        .I4(dout[2]),
         .O(\sig_xfer_len_reg[4]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair45" *) 
+  LUT5 #(
+    .INIT(32'hD7FFFF7E)) 
+    \sig_xfer_len_reg[4]_i_3 
+       (.I0(dout[2]),
+        .I1(\sig_xfer_len_reg_reg[1] [1]),
+        .I2(dout[1]),
+        .I3(\sig_xfer_len_reg_reg[1] [0]),
+        .I4(dout[0]),
+        .O(\sig_xfer_len_reg[4]_i_3_n_0 ));
+  LUT6 #(
+    .INIT(64'hCC9CCCCCCCCCC6CC)) 
+    \sig_xfer_len_reg[5]_i_1 
+       (.I0(\sig_xfer_len_reg[5]_i_2_n_0 ),
+        .I1(dout[7]),
+        .I2(dout[5]),
+        .I3(\sig_xfer_len_reg[5]_i_3_n_0 ),
+        .I4(dout[4]),
+        .I5(dout[6]),
+        .O(D[5]));
+  LUT6 #(
+    .INIT(64'h2008800000000001)) 
+    \sig_xfer_len_reg[5]_i_2 
+       (.I0(dout[3]),
+        .I1(\sig_xfer_len_reg_reg[1] [1]),
+        .I2(\sig_xfer_len_reg_reg[1] [0]),
+        .I3(dout[0]),
+        .I4(dout[1]),
+        .I5(dout[2]),
+        .O(\sig_xfer_len_reg[5]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'h57777FFFFFFFFFFF)) 
-    \sig_xfer_len_reg[4]_i_3 
+    \sig_xfer_len_reg[5]_i_3 
        (.I0(dout[2]),
         .I1(dout[1]),
         .I2(dout[0]),
         .I3(\sig_xfer_len_reg_reg[1] [0]),
         .I4(\sig_xfer_len_reg_reg[1] [1]),
         .I5(dout[3]),
-        .O(\sig_xfer_len_reg[4]_i_3_n_0 ));
+        .O(\sig_xfer_len_reg[5]_i_3_n_0 ));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_sfifo_autord" *) 
@@ -12027,8 +12130,8 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
    (full,
     dout,
     empty,
-    D,
     \gen_wr_a.gen_word_narrow.mem_reg ,
+    D,
     SR,
     m_axi_s2mm_aclk,
     E,
@@ -12039,8 +12142,8 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
   output full;
   output [37:0]dout;
   output empty;
-  output [2:0]D;
   output [2:0]\gen_wr_a.gen_word_narrow.mem_reg ;
+  output [2:0]D;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
   input [0:0]E;
@@ -12073,8 +12176,8 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
   wire \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_underflow_UNCONNECTED ;
   wire \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_ack_UNCONNECTED ;
   wire \NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_rst_busy_UNCONNECTED ;
-  wire [7:0]\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED ;
-  wire [7:0]\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED ;
+  wire [8:0]\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED ;
+  wire [8:0]\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED ;
 
   (* CASCADE_HEIGHT = "0" *) 
   (* DOUT_RESET_VALUE = "0" *) 
@@ -12083,7 +12186,7 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
   (* EN_SIM_ASSERT_ERR = "warning" *) 
   (* FIFO_MEMORY_TYPE = "0" *) 
   (* FIFO_READ_LATENCY = "0" *) 
-  (* FIFO_WRITE_DEPTH = "128" *) 
+  (* FIFO_WRITE_DEPTH = "256" *) 
   (* FULL_RESET_VALUE = "1" *) 
   (* PROG_EMPTY_THRESH = "10" *) 
   (* PROG_FULL_THRESH = "10" *) 
@@ -12092,14 +12195,14 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
   (* P_FIFO_MEMORY_TYPE = "2" *) 
   (* P_READ_MODE = "1" *) 
   (* P_WAKEUP_TIME = "2" *) 
-  (* RD_DATA_COUNT_WIDTH = "8" *) 
+  (* RD_DATA_COUNT_WIDTH = "9" *) 
   (* READ_DATA_WIDTH = "38" *) 
   (* READ_MODE = "0" *) 
   (* SIM_ASSERT_CHK = "0" *) 
   (* USE_ADV_FEATURES = "1F1F" *) 
   (* WAKEUP_TIME = "0" *) 
   (* WRITE_DATA_WIDTH = "38" *) 
-  (* WR_DATA_COUNT_WIDTH = "8" *) 
+  (* WR_DATA_COUNT_WIDTH = "9" *) 
   (* XPM_MODULE = "TRUE" *) 
   design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1 \BLK_MEM.I_SYNC_FIFOGEN_FIFO 
        (.almost_empty(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_almost_empty_UNCONNECTED ),
@@ -12115,7 +12218,7 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .overflow(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_overflow_UNCONNECTED ),
         .prog_empty(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_prog_empty_UNCONNECTED ),
         .prog_full(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_prog_full_UNCONNECTED ),
-        .rd_data_count(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED [7:0]),
+        .rd_data_count(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_data_count_UNCONNECTED [8:0]),
         .rd_en(rd_en),
         .rd_rst_busy(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_rd_rst_busy_UNCONNECTED ),
         .rst(SR),
@@ -12124,7 +12227,7 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .underflow(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_underflow_UNCONNECTED ),
         .wr_ack(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_ack_UNCONNECTED ),
         .wr_clk(m_axi_s2mm_aclk),
-        .wr_data_count(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED [7:0]),
+        .wr_data_count(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_data_count_UNCONNECTED [8:0]),
         .wr_en(E),
         .wr_rst_busy(\NLW_BLK_MEM.I_SYNC_FIFOGEN_FIFO_wr_rst_busy_UNCONNECTED ));
   LUT6 #(
@@ -12136,8 +12239,8 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .I3(dout[32]),
         .I4(out),
         .I5(Q[0]),
-        .O(\gen_wr_a.gen_word_narrow.mem_reg [0]));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+        .O(D[0]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT5 #(
     .INIT(32'h20FF2000)) 
     \sig_data_reg_out[33]_i_1 
@@ -12146,7 +12249,7 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .I2(dout[33]),
         .I3(out),
         .I4(Q[1]),
-        .O(\gen_wr_a.gen_word_narrow.mem_reg [1]));
+        .O(D[1]));
   LUT6 #(
     .INIT(64'h8000FFFF80000000)) 
     \sig_data_reg_out[34]_i_2 
@@ -12156,8 +12259,8 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .I3(dout[32]),
         .I4(out),
         .I5(Q[2]),
-        .O(\gen_wr_a.gen_word_narrow.mem_reg [2]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+        .O(D[2]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT4 #(
     .INIT(16'h4004)) 
     \sig_data_skid_reg[32]_i_1 
@@ -12165,16 +12268,16 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .I1(dout[32]),
         .I2(dout[33]),
         .I3(dout[34]),
-        .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
+        .O(\gen_wr_a.gen_word_narrow.mem_reg [0]));
+  (* SOFT_HLUTNM = "soft_lutpair33" *) 
   LUT3 #(
     .INIT(8'h40)) 
     \sig_data_skid_reg[33]_i_1 
        (.I0(dout[35]),
         .I1(dout[32]),
         .I2(dout[33]),
-        .O(D[1]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+        .O(\gen_wr_a.gen_word_narrow.mem_reg [1]));
+  (* SOFT_HLUTNM = "soft_lutpair34" *) 
   LUT4 #(
     .INIT(16'h8000)) 
     \sig_data_skid_reg[34]_i_1 
@@ -12182,7 +12285,7 @@ module design_1_axi_dma_0_0_axi_datamover_sfifo_autord__parameterized0
         .I1(dout[32]),
         .I2(dout[35]),
         .I3(dout[34]),
-        .O(D[2]));
+        .O(\gen_wr_a.gen_word_narrow.mem_reg [2]));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_skid2mm_buf" *) 
@@ -12202,7 +12305,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     sig_m_valid_out_reg_0,
     m_axi_s2mm_wready,
     \sig_strb_reg_out_reg[3]_0 ,
-    sig_data2addr_stop_req,
+    sig_halt_reg,
     \sig_strb_reg_out_reg[0]_0 ,
     sig_next_strt_strb_reg,
     D,
@@ -12222,7 +12325,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
   input sig_m_valid_out_reg_0;
   input m_axi_s2mm_wready;
   input [3:0]\sig_strb_reg_out_reg[3]_0 ;
-  input sig_data2addr_stop_req;
+  input sig_halt_reg;
   input \sig_strb_reg_out_reg[0]_0 ;
   input [3:0]sig_next_strt_strb_reg;
   input [31:0]D;
@@ -12235,77 +12338,15 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
   wire m_axi_s2mm_wlast;
   wire m_axi_s2mm_wready;
   wire [3:0]m_axi_s2mm_wstrb;
-  wire sig_data2addr_stop_req;
   wire sig_data2skid_wlast;
-  wire \sig_data_reg_out[0]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[10]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[11]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[12]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[13]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[14]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[15]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[16]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[17]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[18]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[19]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[1]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[20]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[21]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[22]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[23]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[24]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[25]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[26]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[27]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[28]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[29]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[2]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[30]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[31]_i_2_n_0 ;
-  wire \sig_data_reg_out[3]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[4]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[5]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[6]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[7]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[8]_i_1__1_n_0 ;
-  wire \sig_data_reg_out[9]_i_1__1_n_0 ;
   wire sig_data_reg_out_en;
-  wire \sig_data_skid_reg_reg_n_0_[0] ;
-  wire \sig_data_skid_reg_reg_n_0_[10] ;
-  wire \sig_data_skid_reg_reg_n_0_[11] ;
-  wire \sig_data_skid_reg_reg_n_0_[12] ;
-  wire \sig_data_skid_reg_reg_n_0_[13] ;
-  wire \sig_data_skid_reg_reg_n_0_[14] ;
-  wire \sig_data_skid_reg_reg_n_0_[15] ;
-  wire \sig_data_skid_reg_reg_n_0_[16] ;
-  wire \sig_data_skid_reg_reg_n_0_[17] ;
-  wire \sig_data_skid_reg_reg_n_0_[18] ;
-  wire \sig_data_skid_reg_reg_n_0_[19] ;
-  wire \sig_data_skid_reg_reg_n_0_[1] ;
-  wire \sig_data_skid_reg_reg_n_0_[20] ;
-  wire \sig_data_skid_reg_reg_n_0_[21] ;
-  wire \sig_data_skid_reg_reg_n_0_[22] ;
-  wire \sig_data_skid_reg_reg_n_0_[23] ;
-  wire \sig_data_skid_reg_reg_n_0_[24] ;
-  wire \sig_data_skid_reg_reg_n_0_[25] ;
-  wire \sig_data_skid_reg_reg_n_0_[26] ;
-  wire \sig_data_skid_reg_reg_n_0_[27] ;
-  wire \sig_data_skid_reg_reg_n_0_[28] ;
-  wire \sig_data_skid_reg_reg_n_0_[29] ;
-  wire \sig_data_skid_reg_reg_n_0_[2] ;
-  wire \sig_data_skid_reg_reg_n_0_[30] ;
-  wire \sig_data_skid_reg_reg_n_0_[31] ;
-  wire \sig_data_skid_reg_reg_n_0_[3] ;
-  wire \sig_data_skid_reg_reg_n_0_[4] ;
-  wire \sig_data_skid_reg_reg_n_0_[5] ;
-  wire \sig_data_skid_reg_reg_n_0_[6] ;
-  wire \sig_data_skid_reg_reg_n_0_[7] ;
-  wire \sig_data_skid_reg_reg_n_0_[8] ;
-  wire \sig_data_skid_reg_reg_n_0_[9] ;
+  wire [31:0]sig_data_skid_mux_out;
+  wire [31:0]sig_data_skid_reg;
+  wire sig_halt_reg;
   wire sig_last_skid_mux_out;
   wire sig_last_skid_reg;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_dup;
-  wire sig_m_valid_dup_i_1__2_n_0;
+  wire sig_m_valid_dup_i_1__1_n_0;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_out;
   wire sig_m_valid_out_reg_0;
   wire [3:0]sig_next_strt_strb_reg;
@@ -12328,237 +12369,237 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out[0]_i_1__1 
        (.I0(D[0]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[0] ),
-        .O(\sig_data_reg_out[0]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[0]),
+        .O(sig_data_skid_mux_out[0]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[10]_i_1__1 
        (.I0(D[10]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[10] ),
-        .O(\sig_data_reg_out[10]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[10]),
+        .O(sig_data_skid_mux_out[10]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[11]_i_1__1 
        (.I0(D[11]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[11] ),
-        .O(\sig_data_reg_out[11]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[11]),
+        .O(sig_data_skid_mux_out[11]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[12]_i_1__1 
        (.I0(D[12]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[12] ),
-        .O(\sig_data_reg_out[12]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[12]),
+        .O(sig_data_skid_mux_out[12]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[13]_i_1__1 
        (.I0(D[13]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[13] ),
-        .O(\sig_data_reg_out[13]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[13]),
+        .O(sig_data_skid_mux_out[13]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[14]_i_1__1 
        (.I0(D[14]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[14] ),
-        .O(\sig_data_reg_out[14]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[14]),
+        .O(sig_data_skid_mux_out[14]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[15]_i_1__1 
        (.I0(D[15]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[15] ),
-        .O(\sig_data_reg_out[15]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[15]),
+        .O(sig_data_skid_mux_out[15]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[16]_i_1__1 
        (.I0(D[16]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[16] ),
-        .O(\sig_data_reg_out[16]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[16]),
+        .O(sig_data_skid_mux_out[16]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[17]_i_1__1 
        (.I0(D[17]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[17] ),
-        .O(\sig_data_reg_out[17]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[17]),
+        .O(sig_data_skid_mux_out[17]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[18]_i_1__1 
        (.I0(D[18]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[18] ),
-        .O(\sig_data_reg_out[18]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[18]),
+        .O(sig_data_skid_mux_out[18]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[19]_i_1__1 
        (.I0(D[19]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[19] ),
-        .O(\sig_data_reg_out[19]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[19]),
+        .O(sig_data_skid_mux_out[19]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[1]_i_1__1 
        (.I0(D[1]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[1] ),
-        .O(\sig_data_reg_out[1]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[1]),
+        .O(sig_data_skid_mux_out[1]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[20]_i_1__1 
        (.I0(D[20]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[20] ),
-        .O(\sig_data_reg_out[20]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[20]),
+        .O(sig_data_skid_mux_out[20]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[21]_i_1__1 
        (.I0(D[21]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[21] ),
-        .O(\sig_data_reg_out[21]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[21]),
+        .O(sig_data_skid_mux_out[21]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[22]_i_1__1 
        (.I0(D[22]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[22] ),
-        .O(\sig_data_reg_out[22]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[22]),
+        .O(sig_data_skid_mux_out[22]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[23]_i_1__1 
        (.I0(D[23]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[23] ),
-        .O(\sig_data_reg_out[23]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[23]),
+        .O(sig_data_skid_mux_out[23]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[24]_i_1__1 
        (.I0(D[24]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[24] ),
-        .O(\sig_data_reg_out[24]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[24]),
+        .O(sig_data_skid_mux_out[24]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[25]_i_1__1 
        (.I0(D[25]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[25] ),
-        .O(\sig_data_reg_out[25]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[25]),
+        .O(sig_data_skid_mux_out[25]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[26]_i_1__1 
        (.I0(D[26]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[26] ),
-        .O(\sig_data_reg_out[26]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[26]),
+        .O(sig_data_skid_mux_out[26]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[27]_i_1__1 
        (.I0(D[27]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[27] ),
-        .O(\sig_data_reg_out[27]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[27]),
+        .O(sig_data_skid_mux_out[27]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[28]_i_1__1 
        (.I0(D[28]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[28] ),
-        .O(\sig_data_reg_out[28]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[28]),
+        .O(sig_data_skid_mux_out[28]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[29]_i_1__1 
        (.I0(D[29]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[29] ),
-        .O(\sig_data_reg_out[29]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[29]),
+        .O(sig_data_skid_mux_out[29]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[2]_i_1__1 
        (.I0(D[2]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[2] ),
-        .O(\sig_data_reg_out[2]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[2]),
+        .O(sig_data_skid_mux_out[2]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[30]_i_1__1 
        (.I0(D[30]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[30] ),
-        .O(\sig_data_reg_out[30]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[30]),
+        .O(sig_data_skid_mux_out[30]));
   LUT2 #(
     .INIT(4'hB)) 
-    \sig_data_reg_out[31]_i_1__0 
+    \sig_data_reg_out[31]_i_1__1 
        (.I0(m_axi_s2mm_wready),
         .I1(sig_m_valid_dup),
         .O(sig_data_reg_out_en));
   LUT3 #(
     .INIT(8'hB8)) 
-    \sig_data_reg_out[31]_i_2 
+    \sig_data_reg_out[31]_i_2__0 
        (.I0(D[31]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[31] ),
-        .O(\sig_data_reg_out[31]_i_2_n_0 ));
+        .I2(sig_data_skid_reg[31]),
+        .O(sig_data_skid_mux_out[31]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[3]_i_1__1 
        (.I0(D[3]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[3] ),
-        .O(\sig_data_reg_out[3]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[3]),
+        .O(sig_data_skid_mux_out[3]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[4]_i_1__1 
        (.I0(D[4]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[4] ),
-        .O(\sig_data_reg_out[4]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[4]),
+        .O(sig_data_skid_mux_out[4]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[5]_i_1__1 
        (.I0(D[5]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[5] ),
-        .O(\sig_data_reg_out[5]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[5]),
+        .O(sig_data_skid_mux_out[5]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[6]_i_1__1 
        (.I0(D[6]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[6] ),
-        .O(\sig_data_reg_out[6]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[6]),
+        .O(sig_data_skid_mux_out[6]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[7]_i_1__1 
        (.I0(D[7]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[7] ),
-        .O(\sig_data_reg_out[7]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[7]),
+        .O(sig_data_skid_mux_out[7]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[8]_i_1__1 
        (.I0(D[8]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[8] ),
-        .O(\sig_data_reg_out[8]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[8]),
+        .O(sig_data_skid_mux_out[8]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[9]_i_1__1 
        (.I0(D[9]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[9] ),
-        .O(\sig_data_reg_out[9]_i_1__1_n_0 ));
+        .I2(sig_data_skid_reg[9]),
+        .O(sig_data_skid_mux_out[9]));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[0]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[0]),
         .Q(m_axi_s2mm_wdata[0]),
         .R(1'b0));
   FDRE #(
@@ -12566,7 +12607,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[10] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[10]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[10]),
         .Q(m_axi_s2mm_wdata[10]),
         .R(1'b0));
   FDRE #(
@@ -12574,7 +12615,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[11] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[11]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[11]),
         .Q(m_axi_s2mm_wdata[11]),
         .R(1'b0));
   FDRE #(
@@ -12582,7 +12623,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[12] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[12]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[12]),
         .Q(m_axi_s2mm_wdata[12]),
         .R(1'b0));
   FDRE #(
@@ -12590,7 +12631,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[13] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[13]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[13]),
         .Q(m_axi_s2mm_wdata[13]),
         .R(1'b0));
   FDRE #(
@@ -12598,7 +12639,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[14] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[14]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[14]),
         .Q(m_axi_s2mm_wdata[14]),
         .R(1'b0));
   FDRE #(
@@ -12606,7 +12647,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[15] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[15]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[15]),
         .Q(m_axi_s2mm_wdata[15]),
         .R(1'b0));
   FDRE #(
@@ -12614,7 +12655,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[16] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[16]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[16]),
         .Q(m_axi_s2mm_wdata[16]),
         .R(1'b0));
   FDRE #(
@@ -12622,7 +12663,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[17] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[17]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[17]),
         .Q(m_axi_s2mm_wdata[17]),
         .R(1'b0));
   FDRE #(
@@ -12630,7 +12671,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[18] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[18]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[18]),
         .Q(m_axi_s2mm_wdata[18]),
         .R(1'b0));
   FDRE #(
@@ -12638,7 +12679,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[19] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[19]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[19]),
         .Q(m_axi_s2mm_wdata[19]),
         .R(1'b0));
   FDRE #(
@@ -12646,7 +12687,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[1]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[1]),
         .Q(m_axi_s2mm_wdata[1]),
         .R(1'b0));
   FDRE #(
@@ -12654,7 +12695,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[20] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[20]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[20]),
         .Q(m_axi_s2mm_wdata[20]),
         .R(1'b0));
   FDRE #(
@@ -12662,7 +12703,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[21] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[21]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[21]),
         .Q(m_axi_s2mm_wdata[21]),
         .R(1'b0));
   FDRE #(
@@ -12670,7 +12711,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[22] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[22]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[22]),
         .Q(m_axi_s2mm_wdata[22]),
         .R(1'b0));
   FDRE #(
@@ -12678,7 +12719,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[23] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[23]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[23]),
         .Q(m_axi_s2mm_wdata[23]),
         .R(1'b0));
   FDRE #(
@@ -12686,7 +12727,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[24] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[24]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[24]),
         .Q(m_axi_s2mm_wdata[24]),
         .R(1'b0));
   FDRE #(
@@ -12694,7 +12735,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[25] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[25]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[25]),
         .Q(m_axi_s2mm_wdata[25]),
         .R(1'b0));
   FDRE #(
@@ -12702,7 +12743,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[26] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[26]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[26]),
         .Q(m_axi_s2mm_wdata[26]),
         .R(1'b0));
   FDRE #(
@@ -12710,7 +12751,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[27] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[27]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[27]),
         .Q(m_axi_s2mm_wdata[27]),
         .R(1'b0));
   FDRE #(
@@ -12718,7 +12759,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[28] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[28]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[28]),
         .Q(m_axi_s2mm_wdata[28]),
         .R(1'b0));
   FDRE #(
@@ -12726,7 +12767,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[29] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[29]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[29]),
         .Q(m_axi_s2mm_wdata[29]),
         .R(1'b0));
   FDRE #(
@@ -12734,7 +12775,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[2] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[2]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[2]),
         .Q(m_axi_s2mm_wdata[2]),
         .R(1'b0));
   FDRE #(
@@ -12742,7 +12783,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[30] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[30]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[30]),
         .Q(m_axi_s2mm_wdata[30]),
         .R(1'b0));
   FDRE #(
@@ -12750,7 +12791,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[31] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[31]_i_2_n_0 ),
+        .D(sig_data_skid_mux_out[31]),
         .Q(m_axi_s2mm_wdata[31]),
         .R(1'b0));
   FDRE #(
@@ -12758,7 +12799,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[3] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[3]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[3]),
         .Q(m_axi_s2mm_wdata[3]),
         .R(1'b0));
   FDRE #(
@@ -12766,7 +12807,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[4] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[4]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[4]),
         .Q(m_axi_s2mm_wdata[4]),
         .R(1'b0));
   FDRE #(
@@ -12774,7 +12815,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[5] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[5]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[5]),
         .Q(m_axi_s2mm_wdata[5]),
         .R(1'b0));
   FDRE #(
@@ -12782,7 +12823,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[6] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[6]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[6]),
         .Q(m_axi_s2mm_wdata[6]),
         .R(1'b0));
   FDRE #(
@@ -12790,7 +12831,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[7] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[7]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[7]),
         .Q(m_axi_s2mm_wdata[7]),
         .R(1'b0));
   FDRE #(
@@ -12798,7 +12839,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[8] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[8]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[8]),
         .Q(m_axi_s2mm_wdata[8]),
         .R(1'b0));
   FDRE #(
@@ -12806,7 +12847,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     \sig_data_reg_out_reg[9] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[9]_i_1__1_n_0 ),
+        .D(sig_data_skid_mux_out[9]),
         .Q(m_axi_s2mm_wdata[9]),
         .R(1'b0));
   FDRE #(
@@ -12815,7 +12856,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[0]),
-        .Q(\sig_data_skid_reg_reg_n_0_[0] ),
+        .Q(sig_data_skid_reg[0]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12823,7 +12864,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[10]),
-        .Q(\sig_data_skid_reg_reg_n_0_[10] ),
+        .Q(sig_data_skid_reg[10]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12831,7 +12872,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[11]),
-        .Q(\sig_data_skid_reg_reg_n_0_[11] ),
+        .Q(sig_data_skid_reg[11]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12839,7 +12880,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[12]),
-        .Q(\sig_data_skid_reg_reg_n_0_[12] ),
+        .Q(sig_data_skid_reg[12]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12847,7 +12888,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[13]),
-        .Q(\sig_data_skid_reg_reg_n_0_[13] ),
+        .Q(sig_data_skid_reg[13]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12855,7 +12896,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[14]),
-        .Q(\sig_data_skid_reg_reg_n_0_[14] ),
+        .Q(sig_data_skid_reg[14]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12863,7 +12904,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[15]),
-        .Q(\sig_data_skid_reg_reg_n_0_[15] ),
+        .Q(sig_data_skid_reg[15]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12871,7 +12912,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[16]),
-        .Q(\sig_data_skid_reg_reg_n_0_[16] ),
+        .Q(sig_data_skid_reg[16]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12879,7 +12920,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[17]),
-        .Q(\sig_data_skid_reg_reg_n_0_[17] ),
+        .Q(sig_data_skid_reg[17]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12887,7 +12928,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[18]),
-        .Q(\sig_data_skid_reg_reg_n_0_[18] ),
+        .Q(sig_data_skid_reg[18]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12895,7 +12936,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[19]),
-        .Q(\sig_data_skid_reg_reg_n_0_[19] ),
+        .Q(sig_data_skid_reg[19]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12903,7 +12944,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[1]),
-        .Q(\sig_data_skid_reg_reg_n_0_[1] ),
+        .Q(sig_data_skid_reg[1]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12911,7 +12952,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[20]),
-        .Q(\sig_data_skid_reg_reg_n_0_[20] ),
+        .Q(sig_data_skid_reg[20]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12919,7 +12960,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[21]),
-        .Q(\sig_data_skid_reg_reg_n_0_[21] ),
+        .Q(sig_data_skid_reg[21]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12927,7 +12968,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[22]),
-        .Q(\sig_data_skid_reg_reg_n_0_[22] ),
+        .Q(sig_data_skid_reg[22]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12935,7 +12976,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[23]),
-        .Q(\sig_data_skid_reg_reg_n_0_[23] ),
+        .Q(sig_data_skid_reg[23]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12943,7 +12984,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[24]),
-        .Q(\sig_data_skid_reg_reg_n_0_[24] ),
+        .Q(sig_data_skid_reg[24]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12951,7 +12992,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[25]),
-        .Q(\sig_data_skid_reg_reg_n_0_[25] ),
+        .Q(sig_data_skid_reg[25]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12959,7 +13000,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[26]),
-        .Q(\sig_data_skid_reg_reg_n_0_[26] ),
+        .Q(sig_data_skid_reg[26]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12967,7 +13008,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[27]),
-        .Q(\sig_data_skid_reg_reg_n_0_[27] ),
+        .Q(sig_data_skid_reg[27]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12975,7 +13016,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[28]),
-        .Q(\sig_data_skid_reg_reg_n_0_[28] ),
+        .Q(sig_data_skid_reg[28]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12983,7 +13024,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[29]),
-        .Q(\sig_data_skid_reg_reg_n_0_[29] ),
+        .Q(sig_data_skid_reg[29]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12991,7 +13032,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[2]),
-        .Q(\sig_data_skid_reg_reg_n_0_[2] ),
+        .Q(sig_data_skid_reg[2]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -12999,7 +13040,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[30]),
-        .Q(\sig_data_skid_reg_reg_n_0_[30] ),
+        .Q(sig_data_skid_reg[30]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13007,7 +13048,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[31]),
-        .Q(\sig_data_skid_reg_reg_n_0_[31] ),
+        .Q(sig_data_skid_reg[31]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13015,7 +13056,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[3]),
-        .Q(\sig_data_skid_reg_reg_n_0_[3] ),
+        .Q(sig_data_skid_reg[3]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13023,7 +13064,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[4]),
-        .Q(\sig_data_skid_reg_reg_n_0_[4] ),
+        .Q(sig_data_skid_reg[4]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13031,7 +13072,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[5]),
-        .Q(\sig_data_skid_reg_reg_n_0_[5] ),
+        .Q(sig_data_skid_reg[5]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13039,7 +13080,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[6]),
-        .Q(\sig_data_skid_reg_reg_n_0_[6] ),
+        .Q(sig_data_skid_reg[6]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13047,7 +13088,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[7]),
-        .Q(\sig_data_skid_reg_reg_n_0_[7] ),
+        .Q(sig_data_skid_reg[7]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13055,7 +13096,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[8]),
-        .Q(\sig_data_skid_reg_reg_n_0_[8] ),
+        .Q(sig_data_skid_reg[8]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13063,7 +13104,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(D[9]),
-        .Q(\sig_data_skid_reg_reg_n_0_[9] ),
+        .Q(sig_data_skid_reg[9]),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -13083,14 +13124,14 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
         .R(SR));
   LUT6 #(
     .INIT(64'h0444444404040404)) 
-    sig_m_valid_dup_i_1__2
+    sig_m_valid_dup_i_1__1
        (.I0(sig_reset_reg),
         .I1(sig_stream_rst_reg_n),
         .I2(sig_m_valid_out_reg_0),
         .I3(sig_s_ready_dup),
         .I4(m_axi_s2mm_wready),
         .I5(sig_m_valid_dup),
-        .O(sig_m_valid_dup_i_1__2_n_0));
+        .O(sig_m_valid_dup_i_1__1_n_0));
   (* KEEP = "yes" *) 
   (* equivalent_register_removal = "no" *) 
   FDRE #(
@@ -13098,7 +13139,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     sig_m_valid_dup_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_m_valid_dup_i_1__2_n_0),
+        .D(sig_m_valid_dup_i_1__1_n_0),
         .Q(sig_m_valid_dup),
         .R(1'b0));
   (* KEEP = "yes" *) 
@@ -13108,7 +13149,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
     sig_m_valid_out_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_m_valid_dup_i_1__2_n_0),
+        .D(sig_m_valid_dup_i_1__1_n_0),
         .Q(sig_m_valid_out),
         .R(1'b0));
   FDRE #(
@@ -13155,7 +13196,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.I0(sig_strb_skid_reg[0]),
         .I1(\sig_strb_reg_out_reg[3]_0 [0]),
         .I2(sig_s_ready_dup),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\sig_strb_reg_out_reg[0]_0 ),
         .I5(sig_next_strt_strb_reg[0]),
         .O(sig_strb_skid_mux_out[0]));
@@ -13165,7 +13206,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.I0(sig_strb_skid_reg[1]),
         .I1(\sig_strb_reg_out_reg[3]_0 [1]),
         .I2(sig_s_ready_dup),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\sig_strb_reg_out_reg[0]_0 ),
         .I5(sig_next_strt_strb_reg[1]),
         .O(sig_strb_skid_mux_out[1]));
@@ -13175,17 +13216,17 @@ module design_1_axi_dma_0_0_axi_datamover_skid2mm_buf
        (.I0(sig_strb_skid_reg[2]),
         .I1(\sig_strb_reg_out_reg[3]_0 [2]),
         .I2(sig_s_ready_dup),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\sig_strb_reg_out_reg[0]_0 ),
         .I5(sig_next_strt_strb_reg[2]),
         .O(sig_strb_skid_mux_out[2]));
   LUT6 #(
     .INIT(64'hFACAFACAFACA0ACA)) 
-    \sig_strb_reg_out[3]_i_2__0 
+    \sig_strb_reg_out[3]_i_2 
        (.I0(sig_strb_skid_reg[3]),
         .I1(\sig_strb_reg_out_reg[3]_0 [3]),
         .I2(sig_s_ready_dup),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\sig_strb_reg_out_reg[0]_0 ),
         .I5(sig_next_strt_strb_reg[3]),
         .O(sig_strb_skid_mux_out[3]));
@@ -13528,9 +13569,15 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf
         .I1(sig_s_ready_dup),
         .I2(sig_data_skid_reg[30]),
         .O(sig_data_skid_mux_out[30]));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \sig_data_reg_out[31]_i_1 
+       (.I0(sig_mvalid_stop),
+        .I1(sig_mmap_rst_reg_n),
+        .O(sig_data_reg_out0));
   LUT3 #(
     .INIT(8'hB8)) 
-    \sig_data_reg_out[31]_i_1__1 
+    \sig_data_reg_out[31]_i_3 
        (.I0(s_axis_s2mm_tdata[31]),
         .I1(sig_s_ready_dup),
         .I2(sig_data_skid_reg[31]),
@@ -14112,7 +14159,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf
         .D(sig_last_skid_mux_out),
         .Q(skid2dre_wlast),
         .R(sig_data_reg_out0));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT2 #(
     .INIT(4'hE)) 
     sig_last_skid_reg_i_1
@@ -14195,7 +14242,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf
         .R(SR));
   LUT5 #(
     .INIT(32'hFFFFFF2A)) 
-    sig_s_ready_dup_i_2__0
+    sig_s_ready_dup_i_2__2
        (.I0(sig_s_ready_dup),
         .I1(s_axis_s2mm_tvalid),
         .I2(sig_m_valid_dup),
@@ -14254,15 +14301,9 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf
         .I2(sig_s_ready_dup),
         .I3(s_axis_s2mm_tkeep[2]),
         .O(sig_strb_skid_mux_out[2]));
-  LUT2 #(
-    .INIT(4'hB)) 
-    \sig_strb_reg_out[3]_i_1 
-       (.I0(sig_mvalid_stop),
-        .I1(sig_mmap_rst_reg_n),
-        .O(sig_data_reg_out0));
   LUT4 #(
     .INIT(16'hFCAC)) 
-    \sig_strb_reg_out[3]_i_3 
+    \sig_strb_reg_out[3]_i_1 
        (.I0(sig_stop_request),
         .I1(sig_strb_skid_reg[3]),
         .I2(sig_s_ready_dup),
@@ -14306,21 +14347,21 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf
        (.I0(sig_stop_request),
         .I1(s_axis_s2mm_tkeep[0]),
         .O(sig_sstrb_with_stop[0]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sig_strb_skid_reg[1]_i_1 
        (.I0(sig_stop_request),
         .I1(s_axis_s2mm_tkeep[1]),
         .O(sig_sstrb_with_stop[1]));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sig_strb_skid_reg[2]_i_1 
        (.I0(sig_stop_request),
         .I1(s_axis_s2mm_tkeep[2]),
         .O(sig_sstrb_with_stop[2]));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT2 #(
     .INIT(4'hE)) 
     \sig_strb_skid_reg[3]_i_1 
@@ -14364,133 +14405,85 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_skid_buf" *) 
 module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
    (out,
+    sig_m_valid_dup_reg_0,
     sig_m_valid_out_reg_0,
+    sig_m_valid_out_reg_1,
     rd_en,
-    \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ,
     Q,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ,
     \sig_data_reg_out_reg[34]_0 ,
     \sig_strb_reg_out_reg[4]_0 ,
     m_axi_s2mm_aclk,
     SR,
     dout,
-    sig_s_ready_out_reg_0,
+    sig_last_reg_out_reg_0,
+    \GEN_INDET_BTT.lsig_eop_reg_reg ,
+    sig_init_reg,
     empty,
     sig_mmap_rst_reg_n,
-    sig_init_reg,
-    sig_next_cmd_cmplt_reg,
     D,
-    \sig_data_reg_out_reg[34]_1 );
+    sig_next_cmd_cmplt_reg,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg ,
+    \sig_data_skid_reg_reg[34]_0 );
   output out;
+  output sig_m_valid_dup_reg_0;
   output sig_m_valid_out_reg_0;
+  output [0:0]sig_m_valid_out_reg_1;
   output rd_en;
-  output \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
   output [2:0]Q;
+  output \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
+  output [2:0]\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ;
   output [34:0]\sig_data_reg_out_reg[34]_0 ;
   output [4:0]\sig_strb_reg_out_reg[4]_0 ;
   input m_axi_s2mm_aclk;
   input [0:0]SR;
   input [37:0]dout;
-  input sig_s_ready_out_reg_0;
+  input [0:0]sig_last_reg_out_reg_0;
+  input \GEN_INDET_BTT.lsig_eop_reg_reg ;
+  input sig_init_reg;
   input empty;
   input sig_mmap_rst_reg_n;
-  input sig_init_reg;
-  input sig_next_cmd_cmplt_reg;
   input [2:0]D;
-  input [2:0]\sig_data_reg_out_reg[34]_1 ;
+  input sig_next_cmd_cmplt_reg;
+  input \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
+  input [2:0]\sig_data_skid_reg_reg[34]_0 ;
 
   wire [2:0]D;
+  wire \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
   wire \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
+  wire [2:0]\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg ;
+  wire \GEN_INDET_BTT.lsig_eop_reg_reg ;
   wire [2:0]Q;
   wire [0:0]SR;
   wire [37:0]dout;
   wire empty;
   wire m_axi_s2mm_aclk;
   wire rd_en;
-  wire \sig_data_reg_out[0]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[10]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[11]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[12]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[13]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[14]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[15]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[16]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[17]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[18]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[19]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[1]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[20]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[21]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[22]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[23]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[24]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[25]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[26]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[27]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[28]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[29]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[2]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[30]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[31]_i_1__2_n_0 ;
-  wire \sig_data_reg_out[3]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[4]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[5]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[6]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[7]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[8]_i_1__0_n_0 ;
-  wire \sig_data_reg_out[9]_i_1__0_n_0 ;
-  wire sig_data_reg_out_en;
   wire [34:0]\sig_data_reg_out_reg[34]_0 ;
-  wire [2:0]\sig_data_reg_out_reg[34]_1 ;
-  wire \sig_data_skid_reg_reg_n_0_[0] ;
-  wire \sig_data_skid_reg_reg_n_0_[10] ;
-  wire \sig_data_skid_reg_reg_n_0_[11] ;
-  wire \sig_data_skid_reg_reg_n_0_[12] ;
-  wire \sig_data_skid_reg_reg_n_0_[13] ;
-  wire \sig_data_skid_reg_reg_n_0_[14] ;
-  wire \sig_data_skid_reg_reg_n_0_[15] ;
-  wire \sig_data_skid_reg_reg_n_0_[16] ;
-  wire \sig_data_skid_reg_reg_n_0_[17] ;
-  wire \sig_data_skid_reg_reg_n_0_[18] ;
-  wire \sig_data_skid_reg_reg_n_0_[19] ;
-  wire \sig_data_skid_reg_reg_n_0_[1] ;
-  wire \sig_data_skid_reg_reg_n_0_[20] ;
-  wire \sig_data_skid_reg_reg_n_0_[21] ;
-  wire \sig_data_skid_reg_reg_n_0_[22] ;
-  wire \sig_data_skid_reg_reg_n_0_[23] ;
-  wire \sig_data_skid_reg_reg_n_0_[24] ;
-  wire \sig_data_skid_reg_reg_n_0_[25] ;
-  wire \sig_data_skid_reg_reg_n_0_[26] ;
-  wire \sig_data_skid_reg_reg_n_0_[27] ;
-  wire \sig_data_skid_reg_reg_n_0_[28] ;
-  wire \sig_data_skid_reg_reg_n_0_[29] ;
-  wire \sig_data_skid_reg_reg_n_0_[2] ;
-  wire \sig_data_skid_reg_reg_n_0_[30] ;
-  wire \sig_data_skid_reg_reg_n_0_[31] ;
-  wire \sig_data_skid_reg_reg_n_0_[3] ;
-  wire \sig_data_skid_reg_reg_n_0_[4] ;
-  wire \sig_data_skid_reg_reg_n_0_[5] ;
-  wire \sig_data_skid_reg_reg_n_0_[6] ;
-  wire \sig_data_skid_reg_reg_n_0_[7] ;
-  wire \sig_data_skid_reg_reg_n_0_[8] ;
-  wire \sig_data_skid_reg_reg_n_0_[9] ;
+  wire [31:0]sig_data_skid_mux_out;
+  wire [31:0]sig_data_skid_reg;
+  wire [2:0]\sig_data_skid_reg_reg[34]_0 ;
   wire sig_ibtt2wdc_tlast;
   wire sig_init_reg;
+  wire [0:0]sig_last_reg_out_reg_0;
   wire sig_last_skid_mux_out;
   wire sig_last_skid_reg;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_dup;
-  wire sig_m_valid_dup_i_1__1_n_0;
+  wire sig_m_valid_dup_i_1__2_n_0;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_m_valid_out;
+  wire [0:0]sig_m_valid_out_reg_1;
   wire sig_mmap_rst_reg_n;
   wire sig_next_cmd_cmplt_reg;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_dup;
   wire sig_s_ready_dup_i_1__0_n_0;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire sig_s_ready_out;
-  wire sig_s_ready_out_reg_0;
   wire [4:0]\sig_strb_reg_out_reg[4]_0 ;
   wire [4:0]sig_strb_skid_mux_out;
   wire [4:0]sig_strb_skid_reg;
 
   assign out = sig_s_ready_dup;
+  assign sig_m_valid_dup_reg_0 = sig_m_valid_dup;
   assign sig_m_valid_out_reg_0 = sig_m_valid_out;
   LUT2 #(
     .INIT(4'h2)) 
@@ -14498,520 +14491,544 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.I0(sig_s_ready_out),
         .I1(empty),
         .O(rd_en));
+  LUT4 #(
+    .INIT(16'h7F00)) 
+    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3 
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I1(sig_m_valid_out),
+        .I2(\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .I3(\sig_data_reg_out_reg[34]_0 [34]),
+        .O(\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg [2]));
+  LUT4 #(
+    .INIT(16'h7F00)) 
+    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4 
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I1(sig_m_valid_out),
+        .I2(\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .I3(\sig_data_reg_out_reg[34]_0 [33]),
+        .O(\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg [1]));
+  LUT4 #(
+    .INIT(16'h7F00)) 
+    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5 
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I1(sig_m_valid_out),
+        .I2(\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .I3(\sig_data_reg_out_reg[34]_0 [32]),
+        .O(\GEN_INDET_BTT.lsig_end_of_cmd_reg_reg [0]));
   LUT2 #(
     .INIT(4'h8)) 
     \GEN_INDET_BTT.lsig_end_of_cmd_reg_i_1 
        (.I0(sig_ibtt2wdc_tlast),
         .I1(sig_next_cmd_cmplt_reg),
         .O(\GEN_INDET_BTT.lsig_end_of_cmd_reg0 ));
+  LUT2 #(
+    .INIT(4'h8)) 
+    \GEN_INDET_BTT.lsig_eop_reg_i_1 
+       (.I0(sig_m_valid_out),
+        .I1(\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .O(sig_m_valid_out_reg_1));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[0]_i_1__0 
        (.I0(dout[0]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[0] ),
-        .O(\sig_data_reg_out[0]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[0]),
+        .O(sig_data_skid_mux_out[0]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[10]_i_1__0 
        (.I0(dout[10]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[10] ),
-        .O(\sig_data_reg_out[10]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[10]),
+        .O(sig_data_skid_mux_out[10]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[11]_i_1__0 
        (.I0(dout[11]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[11] ),
-        .O(\sig_data_reg_out[11]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[11]),
+        .O(sig_data_skid_mux_out[11]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[12]_i_1__0 
        (.I0(dout[12]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[12] ),
-        .O(\sig_data_reg_out[12]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[12]),
+        .O(sig_data_skid_mux_out[12]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[13]_i_1__0 
        (.I0(dout[13]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[13] ),
-        .O(\sig_data_reg_out[13]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[13]),
+        .O(sig_data_skid_mux_out[13]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[14]_i_1__0 
        (.I0(dout[14]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[14] ),
-        .O(\sig_data_reg_out[14]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[14]),
+        .O(sig_data_skid_mux_out[14]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[15]_i_1__0 
        (.I0(dout[15]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[15] ),
-        .O(\sig_data_reg_out[15]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[15]),
+        .O(sig_data_skid_mux_out[15]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[16]_i_1__0 
        (.I0(dout[16]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[16] ),
-        .O(\sig_data_reg_out[16]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[16]),
+        .O(sig_data_skid_mux_out[16]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[17]_i_1__0 
        (.I0(dout[17]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[17] ),
-        .O(\sig_data_reg_out[17]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[17]),
+        .O(sig_data_skid_mux_out[17]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[18]_i_1__0 
        (.I0(dout[18]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[18] ),
-        .O(\sig_data_reg_out[18]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[18]),
+        .O(sig_data_skid_mux_out[18]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[19]_i_1__0 
        (.I0(dout[19]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[19] ),
-        .O(\sig_data_reg_out[19]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[19]),
+        .O(sig_data_skid_mux_out[19]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[1]_i_1__0 
        (.I0(dout[1]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[1] ),
-        .O(\sig_data_reg_out[1]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[1]),
+        .O(sig_data_skid_mux_out[1]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[20]_i_1__0 
        (.I0(dout[20]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[20] ),
-        .O(\sig_data_reg_out[20]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[20]),
+        .O(sig_data_skid_mux_out[20]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[21]_i_1__0 
        (.I0(dout[21]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[21] ),
-        .O(\sig_data_reg_out[21]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[21]),
+        .O(sig_data_skid_mux_out[21]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[22]_i_1__0 
        (.I0(dout[22]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[22] ),
-        .O(\sig_data_reg_out[22]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[22]),
+        .O(sig_data_skid_mux_out[22]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[23]_i_1__0 
        (.I0(dout[23]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[23] ),
-        .O(\sig_data_reg_out[23]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[23]),
+        .O(sig_data_skid_mux_out[23]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[24]_i_1__0 
        (.I0(dout[24]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[24] ),
-        .O(\sig_data_reg_out[24]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[24]),
+        .O(sig_data_skid_mux_out[24]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[25]_i_1__0 
        (.I0(dout[25]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[25] ),
-        .O(\sig_data_reg_out[25]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[25]),
+        .O(sig_data_skid_mux_out[25]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[26]_i_1__0 
        (.I0(dout[26]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[26] ),
-        .O(\sig_data_reg_out[26]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[26]),
+        .O(sig_data_skid_mux_out[26]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[27]_i_1__0 
        (.I0(dout[27]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[27] ),
-        .O(\sig_data_reg_out[27]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[27]),
+        .O(sig_data_skid_mux_out[27]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[28]_i_1__0 
        (.I0(dout[28]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[28] ),
-        .O(\sig_data_reg_out[28]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[28]),
+        .O(sig_data_skid_mux_out[28]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[29]_i_1__0 
        (.I0(dout[29]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[29] ),
-        .O(\sig_data_reg_out[29]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[29]),
+        .O(sig_data_skid_mux_out[29]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[2]_i_1__0 
        (.I0(dout[2]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[2] ),
-        .O(\sig_data_reg_out[2]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[2]),
+        .O(sig_data_skid_mux_out[2]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[30]_i_1__0 
        (.I0(dout[30]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[30] ),
-        .O(\sig_data_reg_out[30]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[30]),
+        .O(sig_data_skid_mux_out[30]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[31]_i_1__2 
        (.I0(dout[31]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[31] ),
-        .O(\sig_data_reg_out[31]_i_1__2_n_0 ));
-  LUT2 #(
-    .INIT(4'h7)) 
-    \sig_data_reg_out[34]_i_1 
-       (.I0(sig_m_valid_dup),
-        .I1(sig_s_ready_out_reg_0),
-        .O(sig_data_reg_out_en));
+        .I2(sig_data_skid_reg[31]),
+        .O(sig_data_skid_mux_out[31]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[3]_i_1__0 
        (.I0(dout[3]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[3] ),
-        .O(\sig_data_reg_out[3]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[3]),
+        .O(sig_data_skid_mux_out[3]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[4]_i_1__0 
        (.I0(dout[4]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[4] ),
-        .O(\sig_data_reg_out[4]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[4]),
+        .O(sig_data_skid_mux_out[4]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[5]_i_1__0 
        (.I0(dout[5]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[5] ),
-        .O(\sig_data_reg_out[5]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[5]),
+        .O(sig_data_skid_mux_out[5]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[6]_i_1__0 
        (.I0(dout[6]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[6] ),
-        .O(\sig_data_reg_out[6]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[6]),
+        .O(sig_data_skid_mux_out[6]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[7]_i_1__0 
        (.I0(dout[7]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[7] ),
-        .O(\sig_data_reg_out[7]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[7]),
+        .O(sig_data_skid_mux_out[7]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[8]_i_1__0 
        (.I0(dout[8]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[8] ),
-        .O(\sig_data_reg_out[8]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[8]),
+        .O(sig_data_skid_mux_out[8]));
   LUT3 #(
     .INIT(8'hB8)) 
     \sig_data_reg_out[9]_i_1__0 
        (.I0(dout[9]),
         .I1(sig_s_ready_dup),
-        .I2(\sig_data_skid_reg_reg_n_0_[9] ),
-        .O(\sig_data_reg_out[9]_i_1__0_n_0 ));
+        .I2(sig_data_skid_reg[9]),
+        .O(sig_data_skid_mux_out[9]));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[0] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[0]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[0]),
         .Q(\sig_data_reg_out_reg[34]_0 [0]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[10] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[10]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[10]),
         .Q(\sig_data_reg_out_reg[34]_0 [10]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[11] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[11]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[11]),
         .Q(\sig_data_reg_out_reg[34]_0 [11]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[12] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[12]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[12]),
         .Q(\sig_data_reg_out_reg[34]_0 [12]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[13] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[13]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[13]),
         .Q(\sig_data_reg_out_reg[34]_0 [13]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[14] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[14]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[14]),
         .Q(\sig_data_reg_out_reg[34]_0 [14]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[15] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[15]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[15]),
         .Q(\sig_data_reg_out_reg[34]_0 [15]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[16] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[16]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[16]),
         .Q(\sig_data_reg_out_reg[34]_0 [16]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[17] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[17]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[17]),
         .Q(\sig_data_reg_out_reg[34]_0 [17]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[18] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[18]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[18]),
         .Q(\sig_data_reg_out_reg[34]_0 [18]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[19] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[19]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[19]),
         .Q(\sig_data_reg_out_reg[34]_0 [19]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[1] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[1]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[1]),
         .Q(\sig_data_reg_out_reg[34]_0 [1]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[20] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[20]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[20]),
         .Q(\sig_data_reg_out_reg[34]_0 [20]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[21] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[21]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[21]),
         .Q(\sig_data_reg_out_reg[34]_0 [21]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[22] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[22]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[22]),
         .Q(\sig_data_reg_out_reg[34]_0 [22]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[23] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[23]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[23]),
         .Q(\sig_data_reg_out_reg[34]_0 [23]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[24] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[24]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[24]),
         .Q(\sig_data_reg_out_reg[34]_0 [24]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[25] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[25]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[25]),
         .Q(\sig_data_reg_out_reg[34]_0 [25]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[26] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[26]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[26]),
         .Q(\sig_data_reg_out_reg[34]_0 [26]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[27] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[27]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[27]),
         .Q(\sig_data_reg_out_reg[34]_0 [27]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[28] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[28]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[28]),
         .Q(\sig_data_reg_out_reg[34]_0 [28]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[29] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[29]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[29]),
         .Q(\sig_data_reg_out_reg[34]_0 [29]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[2] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[2]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[2]),
         .Q(\sig_data_reg_out_reg[34]_0 [2]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[30] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[30]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[30]),
         .Q(\sig_data_reg_out_reg[34]_0 [30]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[31] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[31]_i_1__2_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[31]),
         .Q(\sig_data_reg_out_reg[34]_0 [31]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[32] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out_reg[34]_1 [0]),
+        .CE(sig_last_reg_out_reg_0),
+        .D(D[0]),
         .Q(\sig_data_reg_out_reg[34]_0 [32]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[33] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out_reg[34]_1 [1]),
+        .CE(sig_last_reg_out_reg_0),
+        .D(D[1]),
         .Q(\sig_data_reg_out_reg[34]_0 [33]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[34] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out_reg[34]_1 [2]),
+        .CE(sig_last_reg_out_reg_0),
+        .D(D[2]),
         .Q(\sig_data_reg_out_reg[34]_0 [34]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[3] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[3]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[3]),
         .Q(\sig_data_reg_out_reg[34]_0 [3]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[4] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[4]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[4]),
         .Q(\sig_data_reg_out_reg[34]_0 [4]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[5] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[5]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[5]),
         .Q(\sig_data_reg_out_reg[34]_0 [5]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[6] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[6]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[6]),
         .Q(\sig_data_reg_out_reg[34]_0 [6]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[7] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[7]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[7]),
         .Q(\sig_data_reg_out_reg[34]_0 [7]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[8] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[8]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[8]),
         .Q(\sig_data_reg_out_reg[34]_0 [8]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_reg_out_reg[9] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
-        .D(\sig_data_reg_out[9]_i_1__0_n_0 ),
+        .CE(sig_last_reg_out_reg_0),
+        .D(sig_data_skid_mux_out[9]),
         .Q(\sig_data_reg_out_reg[34]_0 [9]),
         .R(SR));
   FDRE #(
@@ -15020,7 +15037,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[0]),
-        .Q(\sig_data_skid_reg_reg_n_0_[0] ),
+        .Q(sig_data_skid_reg[0]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15028,7 +15045,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[10]),
-        .Q(\sig_data_skid_reg_reg_n_0_[10] ),
+        .Q(sig_data_skid_reg[10]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15036,7 +15053,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[11]),
-        .Q(\sig_data_skid_reg_reg_n_0_[11] ),
+        .Q(sig_data_skid_reg[11]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15044,7 +15061,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[12]),
-        .Q(\sig_data_skid_reg_reg_n_0_[12] ),
+        .Q(sig_data_skid_reg[12]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15052,7 +15069,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[13]),
-        .Q(\sig_data_skid_reg_reg_n_0_[13] ),
+        .Q(sig_data_skid_reg[13]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15060,7 +15077,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[14]),
-        .Q(\sig_data_skid_reg_reg_n_0_[14] ),
+        .Q(sig_data_skid_reg[14]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15068,7 +15085,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[15]),
-        .Q(\sig_data_skid_reg_reg_n_0_[15] ),
+        .Q(sig_data_skid_reg[15]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15076,7 +15093,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[16]),
-        .Q(\sig_data_skid_reg_reg_n_0_[16] ),
+        .Q(sig_data_skid_reg[16]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15084,7 +15101,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[17]),
-        .Q(\sig_data_skid_reg_reg_n_0_[17] ),
+        .Q(sig_data_skid_reg[17]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15092,7 +15109,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[18]),
-        .Q(\sig_data_skid_reg_reg_n_0_[18] ),
+        .Q(sig_data_skid_reg[18]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15100,7 +15117,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[19]),
-        .Q(\sig_data_skid_reg_reg_n_0_[19] ),
+        .Q(sig_data_skid_reg[19]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15108,7 +15125,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[1]),
-        .Q(\sig_data_skid_reg_reg_n_0_[1] ),
+        .Q(sig_data_skid_reg[1]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15116,7 +15133,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[20]),
-        .Q(\sig_data_skid_reg_reg_n_0_[20] ),
+        .Q(sig_data_skid_reg[20]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15124,7 +15141,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[21]),
-        .Q(\sig_data_skid_reg_reg_n_0_[21] ),
+        .Q(sig_data_skid_reg[21]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15132,7 +15149,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[22]),
-        .Q(\sig_data_skid_reg_reg_n_0_[22] ),
+        .Q(sig_data_skid_reg[22]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15140,7 +15157,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[23]),
-        .Q(\sig_data_skid_reg_reg_n_0_[23] ),
+        .Q(sig_data_skid_reg[23]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15148,7 +15165,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[24]),
-        .Q(\sig_data_skid_reg_reg_n_0_[24] ),
+        .Q(sig_data_skid_reg[24]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15156,7 +15173,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[25]),
-        .Q(\sig_data_skid_reg_reg_n_0_[25] ),
+        .Q(sig_data_skid_reg[25]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15164,7 +15181,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[26]),
-        .Q(\sig_data_skid_reg_reg_n_0_[26] ),
+        .Q(sig_data_skid_reg[26]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15172,7 +15189,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[27]),
-        .Q(\sig_data_skid_reg_reg_n_0_[27] ),
+        .Q(sig_data_skid_reg[27]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15180,7 +15197,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[28]),
-        .Q(\sig_data_skid_reg_reg_n_0_[28] ),
+        .Q(sig_data_skid_reg[28]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15188,7 +15205,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[29]),
-        .Q(\sig_data_skid_reg_reg_n_0_[29] ),
+        .Q(sig_data_skid_reg[29]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15196,7 +15213,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[2]),
-        .Q(\sig_data_skid_reg_reg_n_0_[2] ),
+        .Q(sig_data_skid_reg[2]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15204,7 +15221,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[30]),
-        .Q(\sig_data_skid_reg_reg_n_0_[30] ),
+        .Q(sig_data_skid_reg[30]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15212,14 +15229,14 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[31]),
-        .Q(\sig_data_skid_reg_reg_n_0_[31] ),
+        .Q(sig_data_skid_reg[31]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
     \sig_data_skid_reg_reg[32] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
-        .D(D[0]),
+        .D(\sig_data_skid_reg_reg[34]_0 [0]),
         .Q(Q[0]),
         .R(SR));
   FDRE #(
@@ -15227,7 +15244,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     \sig_data_skid_reg_reg[33] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
-        .D(D[1]),
+        .D(\sig_data_skid_reg_reg[34]_0 [1]),
         .Q(Q[1]),
         .R(SR));
   FDRE #(
@@ -15235,7 +15252,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     \sig_data_skid_reg_reg[34] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
-        .D(D[2]),
+        .D(\sig_data_skid_reg_reg[34]_0 [2]),
         .Q(Q[2]),
         .R(SR));
   FDRE #(
@@ -15244,7 +15261,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[3]),
-        .Q(\sig_data_skid_reg_reg_n_0_[3] ),
+        .Q(sig_data_skid_reg[3]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15252,7 +15269,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[4]),
-        .Q(\sig_data_skid_reg_reg_n_0_[4] ),
+        .Q(sig_data_skid_reg[4]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15260,7 +15277,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[5]),
-        .Q(\sig_data_skid_reg_reg_n_0_[5] ),
+        .Q(sig_data_skid_reg[5]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15268,7 +15285,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[6]),
-        .Q(\sig_data_skid_reg_reg_n_0_[6] ),
+        .Q(sig_data_skid_reg[6]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15276,7 +15293,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[7]),
-        .Q(\sig_data_skid_reg_reg_n_0_[7] ),
+        .Q(sig_data_skid_reg[7]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15284,7 +15301,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[8]),
-        .Q(\sig_data_skid_reg_reg_n_0_[8] ),
+        .Q(sig_data_skid_reg[8]),
         .R(SR));
   FDRE #(
     .INIT(1'b0)) 
@@ -15292,7 +15309,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(sig_s_ready_dup),
         .D(dout[9]),
-        .Q(\sig_data_skid_reg_reg_n_0_[9] ),
+        .Q(sig_data_skid_reg[9]),
         .R(SR));
   LUT3 #(
     .INIT(8'hB8)) 
@@ -15305,7 +15322,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     sig_last_reg_out_reg
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_last_skid_mux_out),
         .Q(sig_ibtt2wdc_tlast),
         .R(SR));
@@ -15318,15 +15335,15 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
         .Q(sig_last_skid_reg),
         .R(SR));
   LUT6 #(
-    .INIT(64'h00000000B0FF0000)) 
-    sig_m_valid_dup_i_1__1
-       (.I0(sig_s_ready_out_reg_0),
+    .INIT(64'h0000000070FF0000)) 
+    sig_m_valid_dup_i_1__2
+       (.I0(\GEN_INDET_BTT.lsig_eop_reg_reg ),
         .I1(sig_s_ready_dup),
         .I2(sig_m_valid_dup),
         .I3(empty),
         .I4(sig_mmap_rst_reg_n),
         .I5(sig_init_reg),
-        .O(sig_m_valid_dup_i_1__1_n_0));
+        .O(sig_m_valid_dup_i_1__2_n_0));
   (* KEEP = "yes" *) 
   (* equivalent_register_removal = "no" *) 
   FDRE #(
@@ -15334,7 +15351,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     sig_m_valid_dup_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_m_valid_dup_i_1__1_n_0),
+        .D(sig_m_valid_dup_i_1__2_n_0),
         .Q(sig_m_valid_dup),
         .R(1'b0));
   (* KEEP = "yes" *) 
@@ -15344,18 +15361,18 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     sig_m_valid_out_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_m_valid_dup_i_1__1_n_0),
+        .D(sig_m_valid_dup_i_1__2_n_0),
         .Q(sig_m_valid_out),
         .R(1'b0));
   LUT6 #(
-    .INIT(64'hEEAEFFFF00000000)) 
+    .INIT(64'hFEFF0000EEEE0000)) 
     sig_s_ready_dup_i_1__0
-       (.I0(sig_init_reg),
-        .I1(sig_s_ready_dup),
-        .I2(sig_m_valid_dup),
-        .I3(empty),
-        .I4(sig_s_ready_out_reg_0),
-        .I5(sig_mmap_rst_reg_n),
+       (.I0(\GEN_INDET_BTT.lsig_eop_reg_reg ),
+        .I1(sig_init_reg),
+        .I2(empty),
+        .I3(sig_m_valid_dup),
+        .I4(sig_mmap_rst_reg_n),
+        .I5(sig_s_ready_dup),
         .O(sig_s_ready_dup_i_1__0_n_0));
   (* KEEP = "yes" *) 
   (* equivalent_register_removal = "no" *) 
@@ -15416,7 +15433,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[0] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_strb_skid_mux_out[0]),
         .Q(\sig_strb_reg_out_reg[4]_0 [0]),
         .R(SR));
@@ -15424,7 +15441,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[1] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_strb_skid_mux_out[1]),
         .Q(\sig_strb_reg_out_reg[4]_0 [1]),
         .R(SR));
@@ -15432,7 +15449,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[2] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_strb_skid_mux_out[2]),
         .Q(\sig_strb_reg_out_reg[4]_0 [2]),
         .R(SR));
@@ -15440,7 +15457,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[3] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_strb_skid_mux_out[3]),
         .Q(\sig_strb_reg_out_reg[4]_0 [3]),
         .R(SR));
@@ -15448,7 +15465,7 @@ module design_1_axi_dma_0_0_axi_datamover_skid_buf__parameterized0
     .INIT(1'b0)) 
     \sig_strb_reg_out_reg[4] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_data_reg_out_en),
+        .CE(sig_last_reg_out_reg_0),
         .D(sig_strb_skid_mux_out[4]),
         .Q(\sig_strb_reg_out_reg[4]_0 [4]),
         .R(SR));
@@ -15605,7 +15622,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
         .D(\areset_d_reg_n_0_[0] ),
         .Q(p_1_in),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT3 #(
     .INIT(8'hF8)) 
     ld_btt_cntr_reg2_i_1
@@ -15637,7 +15654,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
         .D(m_valid_i_i_1_n_0),
         .Q(slice_insert_valid),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT4 #(
     .INIT(16'h4F44)) 
     \sig_btt_cntr[22]_i_2 
@@ -15669,7 +15686,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
        (.I0(out[1]),
         .I1(out[0]),
         .O(S[0]));
-  (* SOFT_HLUTNM = "soft_lutpair72" *) 
+  (* SOFT_HLUTNM = "soft_lutpair76" *) 
   LUT3 #(
     .INIT(8'hFD)) 
     \sig_curr_strt_offset[1]_i_1 
@@ -15677,7 +15694,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
         .I1(sig_eop_sent_reg),
         .I2(sig_valid_fifo_ld12_out),
         .O(sig_mmap_rst_reg_n_reg));
-  (* SOFT_HLUTNM = "soft_lutpair71" *) 
+  (* SOFT_HLUTNM = "soft_lutpair75" *) 
   LUT4 #(
     .INIT(16'hD0FF)) 
     \sig_max_first_increment[1]_i_1 
@@ -15692,7 +15709,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
        (.I0(\storage_data_reg[2]_0 [0]),
         .I1(\storage_data_reg[2]_0 [1]),
         .O(\I_SCATTER_STROBE_GEN/GEN_4BIT_CASE.lsig_start_vect ));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT4 #(
     .INIT(16'h3233)) 
     \storage_data[1]_i_1 
@@ -15701,7 +15718,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
         .I2(Q[1]),
         .I3(\storage_data[6]_i_2_n_0 ),
         .O(sig_stbgen_tstrb[1]));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT5 #(
     .INIT(32'h0F0FC8FF)) 
     \storage_data[2]_i_1 
@@ -15711,7 +15728,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
         .I3(\storage_data[6]_i_2_n_0 ),
         .I4(\storage_data_reg[2]_0 [1]),
         .O(sig_stbgen_tstrb[2]));
-  (* SOFT_HLUTNM = "soft_lutpair70" *) 
+  (* SOFT_HLUTNM = "soft_lutpair74" *) 
   LUT5 #(
     .INIT(32'hEC88FFFF)) 
     \storage_data[3]_i_1 
@@ -15727,7 +15744,7 @@ module design_1_axi_dma_0_0_axi_datamover_slice
        (.I0(sig_valid_fifo_ld12_out),
         .I1(CO),
         .O(\storage_data[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair69" *) 
+  (* SOFT_HLUTNM = "soft_lutpair73" *) 
   LUT5 #(
     .INIT(32'h05007F00)) 
     \storage_data[6]_i_1 
@@ -15750,10 +15767,10 @@ module design_1_axi_dma_0_0_axi_datamover_slice
   LUT5 #(
     .INIT(32'h00010000)) 
     \storage_data[6]_i_3 
-       (.I0(Q[16]),
-        .I1(Q[17]),
-        .I2(Q[18]),
-        .I3(Q[19]),
+       (.I0(Q[17]),
+        .I1(Q[18]),
+        .I2(Q[19]),
+        .I3(Q[21]),
         .I4(\storage_data[6]_i_6_n_0 ),
         .O(\storage_data[6]_i_3_n_0 ));
   LUT4 #(
@@ -15768,11 +15785,11 @@ module design_1_axi_dma_0_0_axi_datamover_slice
     .INIT(64'h0000000000000001)) 
     \storage_data[6]_i_5 
        (.I0(Q[9]),
-        .I1(Q[20]),
+        .I1(Q[16]),
         .I2(Q[6]),
         .I3(Q[7]),
         .I4(Q[22]),
-        .I5(Q[21]),
+        .I5(Q[20]),
         .O(\storage_data[6]_i_5_n_0 ));
   LUT4 #(
     .INIT(16'h0001)) 
@@ -15874,8 +15891,8 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
     m_axi_s2mm_aclk,
     Q,
     out,
-    \addr_i_reg[3]_2 ,
-    \addr_i_reg[1]_0 ,
+    \addr_i_reg[2]_0 ,
+    \addr_i_reg[0]_0 ,
     sig_coelsc_reg_empty,
     sig_inhibit_rdy_n,
     m_axi_s2mm_bvalid,
@@ -15894,8 +15911,8 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
   input m_axi_s2mm_aclk;
   input [3:0]Q;
   input out;
-  input \addr_i_reg[3]_2 ;
-  input [0:0]\addr_i_reg[1]_0 ;
+  input \addr_i_reg[2]_0 ;
+  input [0:0]\addr_i_reg[0]_0 ;
   input sig_coelsc_reg_empty;
   input sig_inhibit_rdy_n;
   input m_axi_s2mm_bvalid;
@@ -15914,10 +15931,10 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
   wire \USE_SRL_FIFO.sig_wr_fifo ;
   wire [2:0]addr_i;
   wire [3:0]addr_i_p1;
-  wire [0:0]\addr_i_reg[1]_0 ;
+  wire [0:0]\addr_i_reg[0]_0 ;
+  wire \addr_i_reg[2]_0 ;
   wire [0:0]\addr_i_reg[3]_0 ;
   wire [0:0]\addr_i_reg[3]_1 ;
-  wire \addr_i_reg[3]_2 ;
   wire fifo_full_p1;
   wire m_axi_s2mm_aclk;
   wire m_axi_s2mm_bready;
@@ -15932,14 +15949,14 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
   wire [1:0]sig_wresp_sfifo_out;
 
   LUT6 #(
-    .INIT(64'h0000000020080220)) 
+    .INIT(64'h0040000404000040)) 
     FIFO_Full_i_1
-       (.I0(addr_i[2]),
-        .I1(addr_i[1]),
+       (.I0(\addr_i_reg[3]_0 ),
+        .I1(addr_i[2]),
         .I2(addr_i[0]),
-        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I4(\addr_i_reg[3]_2 ),
-        .I5(\addr_i_reg[3]_0 ),
+        .I3(addr_i[1]),
+        .I4(\addr_i_reg[2]_0 ),
+        .I5(\USE_SRL_FIFO.sig_wr_fifo ),
         .O(fifo_full_p1));
   FDRE FIFO_Full_reg
        (.C(m_axi_s2mm_aclk),
@@ -15947,7 +15964,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
         .D(fifo_full_p1),
         .Q(FIFO_Full_reg_n_0),
         .R(\addr_i_reg[3]_1 ));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT4 #(
     .INIT(16'h0F08)) 
     \GEN_ENABLE_INDET_BTT.sig_coelsc_decerr_reg_i_1 
@@ -15965,7 +15982,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
         .I3(\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg ),
         .I4(\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg [2]),
         .O(\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ));
-  (* SOFT_HLUTNM = "soft_lutpair109" *) 
+  (* SOFT_HLUTNM = "soft_lutpair112" *) 
   LUT4 #(
     .INIT(16'h0F02)) 
     \GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_i_1 
@@ -15975,42 +15992,42 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo
         .I3(\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg [2]),
         .O(sig_coelsc_slverr_reg0));
   LUT5 #(
-    .INIT(32'h04FBFB04)) 
+    .INIT(32'h5565AA9A)) 
     \addr_i[0]_i_1 
-       (.I0(\addr_i_reg[1]_0 ),
-        .I1(sig_coelsc_reg_empty),
-        .I2(\addr_i_reg[3]_0 ),
-        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
+       (.I0(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(sig_coelsc_reg_empty),
+        .I3(\addr_i_reg[3]_0 ),
         .I4(addr_i[0]),
         .O(addr_i_p1[0]));
   LUT6 #(
-    .INIT(64'h04FFFFFBFB000004)) 
+    .INIT(64'h5575AA8AFFEF0010)) 
     \addr_i[1]_i_1 
-       (.I0(\addr_i_reg[1]_0 ),
-        .I1(sig_coelsc_reg_empty),
-        .I2(\addr_i_reg[3]_0 ),
-        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I4(addr_i[0]),
-        .I5(addr_i[1]),
+       (.I0(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(sig_coelsc_reg_empty),
+        .I3(\addr_i_reg[3]_0 ),
+        .I4(addr_i[1]),
+        .I5(addr_i[0]),
         .O(addr_i_p1[1]));
   LUT5 #(
-    .INIT(32'hF7EF0810)) 
+    .INIT(32'hFE7F0180)) 
     \addr_i[2]_i_1 
        (.I0(addr_i[0]),
-        .I1(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I2(\addr_i_reg[3]_2 ),
-        .I3(addr_i[1]),
+        .I1(addr_i[1]),
+        .I2(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I3(\addr_i_reg[2]_0 ),
         .I4(addr_i[2]),
         .O(addr_i_p1[2]));
   LUT6 #(
     .INIT(64'h9AAAAAAAAAAAAAAE)) 
-    \addr_i[3]_i_1 
+    \addr_i[3]_i_2 
        (.I0(\addr_i_reg[3]_0 ),
-        .I1(\addr_i_reg[3]_2 ),
-        .I2(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I3(addr_i[0]),
-        .I4(addr_i[1]),
-        .I5(addr_i[2]),
+        .I1(\addr_i_reg[2]_0 ),
+        .I2(addr_i[0]),
+        .I3(addr_i[1]),
+        .I4(addr_i[2]),
+        .I5(\USE_SRL_FIFO.sig_wr_fifo ),
         .O(addr_i_p1[3]));
   FDSE \addr_i_reg[0] 
        (.C(m_axi_s2mm_aclk),
@@ -16120,52 +16137,54 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_v5_1_37_srl_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
-   (Q,
+   (FIFO_Full_reg_0,
+    Q,
     \addr_i_reg[3]_0 ,
-    sig_inhibit_rdy_n_reg,
     E,
     D,
     out,
     \addr_i_reg[3]_1 ,
     sig_coelsc_interr_reg0,
-    sig_data2wsc_cmd_cmplt_reg,
+    p_0_in,
     \addr_i_reg[3]_2 ,
     m_axi_s2mm_aclk,
-    sig_inhibit_rdy_n,
+    \addr_i_reg[0]_0 ,
     sig_data2wsc_valid,
     \sig_wdc_statcnt_reg[3] ,
     sig_coelsc_reg_empty,
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ,
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ,
     \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ,
     in);
+  output FIFO_Full_reg_0;
   output [0:0]Q;
   output \addr_i_reg[3]_0 ;
-  output sig_inhibit_rdy_n_reg;
   output [0:0]E;
   output [2:0]D;
   output [25:0]out;
   output \addr_i_reg[3]_1 ;
   output sig_coelsc_interr_reg0;
-  output sig_data2wsc_cmd_cmplt_reg;
+  output p_0_in;
   input [0:0]\addr_i_reg[3]_2 ;
   input m_axi_s2mm_aclk;
-  input sig_inhibit_rdy_n;
+  input \addr_i_reg[0]_0 ;
   input sig_data2wsc_valid;
   input [3:0]\sig_wdc_statcnt_reg[3] ;
   input sig_coelsc_reg_empty;
-  input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ;
+  input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ;
   input [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ;
   input [25:0]in;
 
   wire [2:0]D;
   wire [0:0]E;
-  wire FIFO_Full_reg_n_0;
+  wire FIFO_Full_reg_0;
+  wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ;
   wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ;
-  wire [0:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ;
   wire [0:0]Q;
   wire \USE_SRL_FIFO.sig_wr_fifo ;
   wire [2:0]addr_i;
+  wire \addr_i[3]_i_2__0_n_0 ;
   wire [3:0]addr_i_p1;
+  wire \addr_i_reg[0]_0 ;
   wire \addr_i_reg[3]_0 ;
   wire \addr_i_reg[3]_1 ;
   wire [0:0]\addr_i_reg[3]_2 ;
@@ -16173,12 +16192,10 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
   wire [25:0]in;
   wire m_axi_s2mm_aclk;
   wire [25:0]out;
+  wire p_0_in;
   wire sig_coelsc_interr_reg0;
   wire sig_coelsc_reg_empty;
-  wire sig_data2wsc_cmd_cmplt_reg;
   wire sig_data2wsc_valid;
-  wire sig_inhibit_rdy_n;
-  wire sig_inhibit_rdy_n_reg;
   wire \sig_wdc_statcnt[3]_i_3_n_0 ;
   wire [3:0]\sig_wdc_statcnt_reg[3] ;
 
@@ -16187,7 +16204,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
     FIFO_Full_i_1__0
        (.I0(Q),
         .I1(\addr_i_reg[3]_0 ),
-        .I2(sig_inhibit_rdy_n_reg),
+        .I2(\addr_i[3]_i_2__0_n_0 ),
         .I3(addr_i[0]),
         .I4(addr_i[1]),
         .I5(addr_i[2]),
@@ -16196,35 +16213,35 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
         .D(fifo_full_p1),
-        .Q(FIFO_Full_reg_n_0),
+        .Q(FIFO_Full_reg_0),
         .R(\addr_i_reg[3]_2 ));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
-  LUT4 #(
-    .INIT(16'h4404)) 
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_2 
-       (.I0(Q),
-        .I1(sig_coelsc_reg_empty),
-        .I2(\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ),
-        .I3(out[0]),
-        .O(\addr_i_reg[3]_0 ));
   LUT2 #(
     .INIT(4'hE)) 
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_3 
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_1 
        (.I0(out[0]),
         .I1(\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg ),
         .O(sig_coelsc_interr_reg0));
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  LUT4 #(
+    .INIT(16'h4404)) 
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_2 
+       (.I0(Q),
+        .I1(sig_coelsc_reg_empty),
+        .I2(\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ),
+        .I3(out[0]),
+        .O(\addr_i_reg[3]_0 ));
   LUT1 #(
     .INIT(2'h1)) 
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_1 
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_3 
        (.I0(out[1]),
-        .O(sig_data2wsc_cmd_cmplt_reg));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+        .O(p_0_in));
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT5 #(
     .INIT(32'h5955A6AA)) 
     \addr_i[0]_i_1__0 
        (.I0(addr_i[0]),
-        .I1(sig_inhibit_rdy_n),
-        .I2(FIFO_Full_reg_n_0),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(FIFO_Full_reg_0),
         .I3(sig_data2wsc_valid),
         .I4(\addr_i_reg[3]_0 ),
         .O(addr_i_p1[0]));
@@ -16233,8 +16250,8 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
     \addr_i[1]_i_1__0 
        (.I0(\addr_i_reg[3]_0 ),
         .I1(sig_data2wsc_valid),
-        .I2(FIFO_Full_reg_n_0),
-        .I3(sig_inhibit_rdy_n),
+        .I2(FIFO_Full_reg_0),
+        .I3(\addr_i_reg[0]_0 ),
         .I4(addr_i[0]),
         .I5(addr_i[1]),
         .O(addr_i_p1[1]));
@@ -16243,7 +16260,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
     \addr_i[2]_i_1__0 
        (.I0(addr_i[1]),
         .I1(addr_i[0]),
-        .I2(sig_inhibit_rdy_n_reg),
+        .I2(\addr_i[3]_i_2__0_n_0 ),
         .I3(\addr_i_reg[3]_0 ),
         .I4(addr_i[2]),
         .O(addr_i_p1[2]));
@@ -16253,25 +16270,25 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
        (.I0(addr_i[2]),
         .I1(addr_i[1]),
         .I2(addr_i[0]),
-        .I3(sig_inhibit_rdy_n_reg),
+        .I3(\addr_i[3]_i_2__0_n_0 ),
         .I4(\addr_i_reg[3]_0 ),
         .I5(Q),
         .O(addr_i_p1[3]));
-  (* SOFT_HLUTNM = "soft_lutpair108" *) 
-  LUT3 #(
-    .INIT(8'h04)) 
-    \addr_i[3]_i_2 
-       (.I0(Q),
-        .I1(sig_coelsc_reg_empty),
-        .I2(\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg ),
-        .O(\addr_i_reg[3]_1 ));
   LUT3 #(
     .INIT(8'hDF)) 
     \addr_i[3]_i_2__0 
-       (.I0(sig_inhibit_rdy_n),
-        .I1(FIFO_Full_reg_n_0),
+       (.I0(\addr_i_reg[0]_0 ),
+        .I1(FIFO_Full_reg_0),
         .I2(sig_data2wsc_valid),
-        .O(sig_inhibit_rdy_n_reg));
+        .O(\addr_i[3]_i_2__0_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair111" *) 
+  LUT3 #(
+    .INIT(8'h04)) 
+    \addr_i[3]_i_3 
+       (.I0(Q),
+        .I1(sig_coelsc_reg_empty),
+        .I2(\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg ),
+        .O(\addr_i_reg[3]_1 ));
   FDSE \addr_i_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
@@ -16534,8 +16551,8 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
     .INIT(8'h20)) 
     \data_reg[5][25]_srl6_i_1 
        (.I0(sig_data2wsc_valid),
-        .I1(FIFO_Full_reg_n_0),
-        .I2(sig_inhibit_rdy_n),
+        .I1(FIFO_Full_reg_0),
+        .I2(\addr_i_reg[0]_0 ),
         .O(\USE_SRL_FIFO.sig_wr_fifo ));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_STATUS_CNTLR/GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[5][2]_srl6 " *) 
@@ -16641,7 +16658,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
         .CLK(m_axi_s2mm_aclk),
         .D(in[16]),
         .Q(out[16]));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT5 #(
     .INIT(32'hC2C33C3C)) 
     \sig_wdc_statcnt[1]_i_1 
@@ -16665,11 +16682,11 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
        (.I0(\sig_wdc_statcnt_reg[3] [1]),
         .I1(\sig_wdc_statcnt_reg[3] [2]),
         .I2(\addr_i_reg[3]_0 ),
-        .I3(sig_inhibit_rdy_n_reg),
+        .I3(\addr_i[3]_i_2__0_n_0 ),
         .I4(\sig_wdc_statcnt_reg[3] [0]),
         .I5(\sig_wdc_statcnt_reg[3] [3]),
         .O(E));
-  (* SOFT_HLUTNM = "soft_lutpair106" *) 
+  (* SOFT_HLUTNM = "soft_lutpair109" *) 
   LUT5 #(
     .INIT(32'hFE7F0180)) 
     \sig_wdc_statcnt[3]_i_2 
@@ -16679,14 +16696,14 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized0
         .I3(\sig_wdc_statcnt[3]_i_3_n_0 ),
         .I4(\sig_wdc_statcnt_reg[3] [3]),
         .O(D[2]));
-  (* SOFT_HLUTNM = "soft_lutpair107" *) 
+  (* SOFT_HLUTNM = "soft_lutpair110" *) 
   LUT4 #(
     .INIT(16'hFBFF)) 
     \sig_wdc_statcnt[3]_i_3 
        (.I0(\addr_i_reg[3]_0 ),
         .I1(sig_data2wsc_valid),
-        .I2(FIFO_Full_reg_n_0),
-        .I3(sig_inhibit_rdy_n),
+        .I2(FIFO_Full_reg_0),
+        .I3(\addr_i_reg[0]_0 ),
         .O(\sig_wdc_statcnt[3]_i_3_n_0 ));
 endmodule
 
@@ -16777,7 +16794,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
 
   LUT5 #(
     .INIT(32'h41100000)) 
-    FIFO_Full_i_1__1
+    FIFO_Full_i_1__3
        (.I0(Q),
         .I1(sig_sm_pop_cmd_fifo),
         .I2(addr_i[0]),
@@ -16800,7 +16817,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .I4(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [2]),
         .I5(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [1]),
         .O(\FSM_sequential_sig_cmdcntl_sm_state_reg[0] [0]));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \FSM_sequential_sig_cmdcntl_sm_state[0]_i_2 
@@ -16833,7 +16850,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .I4(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [1]),
         .I5(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [0]),
         .O(\FSM_sequential_sig_cmdcntl_sm_state[1]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair76" *) 
+  (* SOFT_HLUTNM = "soft_lutpair80" *) 
   LUT3 #(
     .INIT(8'h8A)) 
     \FSM_sequential_sig_cmdcntl_sm_state[1]_i_3 
@@ -16843,7 +16860,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .O(\FSM_sequential_sig_cmdcntl_sm_state[1]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'h003000300C380838)) 
-    \FSM_sequential_sig_cmdcntl_sm_state[2]_i_2 
+    \FSM_sequential_sig_cmdcntl_sm_state[2]_i_1 
        (.I0(sig_cmd_fifo_data_out[32]),
         .I1(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [0]),
         .I2(\FSM_sequential_sig_cmdcntl_sm_state_reg[2] [2]),
@@ -16852,7 +16869,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .I5(Q),
         .O(\FSM_sequential_sig_cmdcntl_sm_state_reg[0] [2]));
   LUT6 #(
-    .INIT(64'h00000000AAAA0020)) 
+    .INIT(64'hAAAA002000000000)) 
     \GEN_ENABLE_INDET_BTT.lsig_cmd_fetch_pause_i_1 
        (.I0(sig_mmap_rst_reg_n),
         .I1(sig_need_cmd_flush),
@@ -16863,7 +16880,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .O(sig_mmap_rst_reg_n_reg));
   LUT6 #(
     .INIT(64'hBF40BF4040BFBF40)) 
-    \addr_i[0]_i_1__1 
+    \addr_i[0]_i_1__3 
        (.I0(FIFO_Full_reg_0),
         .I1(\addr_i_reg[0]_0 ),
         .I2(sig_mstr2dre_cmd_valid),
@@ -16871,20 +16888,20 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized1
         .I4(sig_sm_pop_cmd_fifo),
         .I5(Q),
         .O(addr_i_p1[0]));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT5 #(
     .INIT(32'h6C6CC96C)) 
-    \addr_i[1]_i_1__1 
+    \addr_i[1]_i_1__3 
        (.I0(\USE_SRL_FIFO.sig_wr_fifo ),
         .I1(addr_i[1]),
         .I2(addr_i[0]),
         .I3(sig_sm_pop_cmd_fifo),
         .I4(Q),
         .O(addr_i_p1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair75" *) 
+  (* SOFT_HLUTNM = "soft_lutpair79" *) 
   LUT5 #(
     .INIT(32'h1AAAAAAE)) 
-    \addr_i[2]_i_1__1 
+    \addr_i[2]_i_1__3 
        (.I0(Q),
         .I1(sig_sm_pop_cmd_fifo),
         .I2(addr_i[0]),
@@ -17286,91 +17303,33 @@ endmodule
 module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
    (FIFO_Full_reg_0,
     SS,
-    sig_clr_dbc_reg_reg,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
     Q,
-    sig_eop_halt_xfer_reg,
-    out,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ,
-    sig_btt_eq_0_reg,
-    sig_btt_cntr0,
-    sig_eop_sent1_out,
-    \GEN_INDET_BTT.lsig_set_absorb2tlast ,
     din,
-    ld_btt_cntr_reg1_reg,
+    out,
     m_axi_s2mm_aclk,
-    wr_en,
-    sig_mmap_rst_reg_n,
+    \addr_i_reg[3]_0 ,
     slice_insert_valid,
     \addr_i_reg[1]_0 ,
-    \sig_btt_cntr_dup_reg[0] ,
-    sig_eop_halt_xfer,
-    \sig_btt_cntr_dup_reg[0]_0 ,
-    sig_btt_eq_0,
-    sig_btt_eq_0_reg_0,
-    sig_btt_eq_0_reg_1,
-    sig_btt_eq_0_reg_2,
-    E,
-    \GEN_INDET_BTT.lsig_absorb2tlast ,
-    full,
-    \sig_btt_cntr_dup_reg[0]_1 ,
-    sig_strm_tlast,
-    \sig_btt_cntr_dup_reg[0]_2 ,
     sig_eop_sent_reg,
+    sig_mmap_rst_reg_n,
     \gen_wr_a.gen_word_narrow.mem_reg ,
-    ld_btt_cntr_reg1,
-    sig_sm_ld_dre_cmd,
-    sig_cmd_full,
-    CO,
-    sig_valid_fifo_ld12_out,
     in);
   output FIFO_Full_reg_0;
   output [0:0]SS;
-  output [0:0]sig_clr_dbc_reg_reg;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
   output [0:0]Q;
-  output sig_eop_halt_xfer_reg;
-  output [7:0]out;
-  output [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
-  output sig_btt_eq_0_reg;
-  output sig_btt_cntr0;
-  output sig_eop_sent1_out;
-  output \GEN_INDET_BTT.lsig_set_absorb2tlast ;
   output [3:0]din;
-  output ld_btt_cntr_reg1_reg;
+  output [8:0]out;
   input m_axi_s2mm_aclk;
-  input wr_en;
-  input sig_mmap_rst_reg_n;
+  input \addr_i_reg[3]_0 ;
   input slice_insert_valid;
   input \addr_i_reg[1]_0 ;
-  input \sig_btt_cntr_dup_reg[0] ;
-  input sig_eop_halt_xfer;
-  input \sig_btt_cntr_dup_reg[0]_0 ;
-  input sig_btt_eq_0;
-  input sig_btt_eq_0_reg_0;
-  input sig_btt_eq_0_reg_1;
-  input sig_btt_eq_0_reg_2;
-  input [0:0]E;
-  input \GEN_INDET_BTT.lsig_absorb2tlast ;
-  input full;
-  input \sig_btt_cntr_dup_reg[0]_1 ;
-  input sig_strm_tlast;
-  input \sig_btt_cntr_dup_reg[0]_2 ;
   input sig_eop_sent_reg;
+  input sig_mmap_rst_reg_n;
   input [3:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  input ld_btt_cntr_reg1;
-  input sig_sm_ld_dre_cmd;
-  input sig_cmd_full;
-  input [0:0]CO;
-  input sig_valid_fifo_ld12_out;
   input [0:8]in;
 
-  wire [0:0]CO;
-  wire [0:0]E;
   wire FIFO_Full_i_2_n_0;
   wire FIFO_Full_reg_0;
-  wire \GEN_INDET_BTT.lsig_absorb2tlast ;
-  wire \GEN_INDET_BTT.lsig_set_absorb2tlast ;
   wire [0:0]Q;
   wire [0:0]SS;
   wire \USE_SRL_FIFO.sig_wr_fifo ;
@@ -17379,47 +17338,17 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
   wire \addr_i[4]_i_4_n_0 ;
   wire [4:0]addr_i_p1;
   wire \addr_i_reg[1]_0 ;
+  wire \addr_i_reg[3]_0 ;
   wire [3:0]din;
   wire fifo_full_p1;
-  wire full;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
   wire [3:0]\gen_wr_a.gen_word_narrow.mem_reg ;
   wire [0:8]in;
-  wire ld_btt_cntr_reg1;
-  wire ld_btt_cntr_reg1_reg;
   wire m_axi_s2mm_aclk;
-  wire [7:0]out;
-  wire sig_btt_cntr0;
-  wire \sig_btt_cntr_dup_reg[0] ;
-  wire \sig_btt_cntr_dup_reg[0]_0 ;
-  wire \sig_btt_cntr_dup_reg[0]_1 ;
-  wire \sig_btt_cntr_dup_reg[0]_2 ;
-  wire sig_btt_eq_0;
-  wire sig_btt_eq_0_reg;
-  wire sig_btt_eq_0_reg_0;
-  wire sig_btt_eq_0_reg_1;
-  wire sig_btt_eq_0_reg_2;
-  wire [0:0]sig_clr_dbc_reg_reg;
-  wire sig_cmd_full;
-  wire sig_eop_halt_xfer;
-  wire sig_eop_halt_xfer_reg;
-  wire sig_eop_sent1_out;
+  wire [8:0]out;
   wire sig_eop_sent_reg;
   wire sig_mmap_rst_reg_n;
-  wire sig_sm_ld_dre_cmd;
-  wire sig_strm_tlast;
-  wire [7:7]sig_tstrb_fifo_data_out;
-  wire sig_valid_fifo_ld12_out;
   wire slice_insert_valid;
-  wire wr_en;
 
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
-  LUT1 #(
-    .INIT(2'h1)) 
-    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_1 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ));
   LUT2 #(
     .INIT(4'h8)) 
     \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_4 
@@ -17445,33 +17374,23 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .I1(\gen_wr_a.gen_word_narrow.mem_reg [0]),
         .O(din[0]));
   LUT5 #(
-    .INIT(32'hFFFEFFFF)) 
-    \BLK_MEM.I_SYNC_FIFOGEN_FIFO_i_9 
-       (.I0(full),
-        .I1(\sig_btt_cntr_dup_reg[0]_1 ),
-        .I2(sig_eop_halt_xfer),
-        .I3(Q),
-        .I4(\sig_btt_cntr_dup_reg[0]_0 ),
-        .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ));
-  LUT6 #(
-    .INIT(64'h8222222822222222)) 
-    FIFO_Full_i_1__2
-       (.I0(FIFO_Full_i_2_n_0),
-        .I1(Q),
-        .I2(addr_i[3]),
-        .I3(addr_i[2]),
-        .I4(\addr_i[4]_i_4_n_0 ),
-        .I5(\addr_i[4]_i_3_n_0 ),
+    .INIT(32'h04404004)) 
+    FIFO_Full_i_1__4
+       (.I0(addr_i_p1[4]),
+        .I1(FIFO_Full_i_2_n_0),
+        .I2(\addr_i_reg[3]_0 ),
+        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I4(addr_i[0]),
         .O(fifo_full_p1));
   LUT6 #(
-    .INIT(64'h0080800080000001)) 
+    .INIT(64'h2AA8800000000001)) 
     FIFO_Full_i_2
-       (.I0(addr_i[2]),
-        .I1(addr_i[1]),
-        .I2(addr_i[3]),
-        .I3(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .I4(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I5(addr_i[0]),
+       (.I0(addr_i[3]),
+        .I1(\addr_i_reg[3]_0 ),
+        .I2(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I3(addr_i[0]),
+        .I4(addr_i[1]),
+        .I5(addr_i[2]),
         .O(FIFO_Full_i_2_n_0));
   FDRE FIFO_Full_reg
        (.C(m_axi_s2mm_aclk),
@@ -17479,11 +17398,11 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .D(fifo_full_p1),
         .Q(FIFO_Full_reg_0),
         .R(SS));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT5 #(
     .INIT(32'hAA6A5595)) 
-    \addr_i[0]_i_1__2 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+    \addr_i[0]_i_1__4 
+       (.I0(\addr_i_reg[3]_0 ),
         .I1(slice_insert_valid),
         .I2(\addr_i_reg[1]_0 ),
         .I3(FIFO_Full_reg_0),
@@ -17491,22 +17410,21 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .O(addr_i_p1[0]));
   LUT6 #(
     .INIT(64'hA9A9A9A96AA9A9A9)) 
-    \addr_i[1]_i_1__2 
+    \addr_i[1]_i_1__4 
        (.I0(addr_i[1]),
         .I1(addr_i[0]),
-        .I2(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+        .I2(\addr_i_reg[3]_0 ),
         .I3(slice_insert_valid),
         .I4(\addr_i_reg[1]_0 ),
         .I5(FIFO_Full_reg_0),
         .O(addr_i_p1[1]));
-  (* SOFT_HLUTNM = "soft_lutpair68" *) 
   LUT5 #(
     .INIT(32'h7FFE8001)) 
-    \addr_i[2]_i_1__2 
+    \addr_i[2]_i_1__4 
        (.I0(addr_i[1]),
         .I1(addr_i[0]),
         .I2(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I3(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+        .I3(\addr_i_reg[3]_0 ),
         .I4(addr_i[2]),
         .O(addr_i_p1[2]));
   LUT6 #(
@@ -17516,7 +17434,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .I1(addr_i[1]),
         .I2(addr_i[0]),
         .I3(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I4(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+        .I4(\addr_i_reg[3]_0 ),
         .I5(addr_i[3]),
         .O(addr_i_p1[3]));
   LUT2 #(
@@ -17537,18 +17455,18 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
   LUT6 #(
     .INIT(64'h0080000000005515)) 
     \addr_i[4]_i_3 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+       (.I0(\addr_i_reg[3]_0 ),
         .I1(slice_insert_valid),
         .I2(\addr_i_reg[1]_0 ),
         .I3(FIFO_Full_reg_0),
         .I4(addr_i[0]),
         .I5(addr_i[1]),
         .O(\addr_i[4]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair67" *) 
+  (* SOFT_HLUTNM = "soft_lutpair72" *) 
   LUT4 #(
     .INIT(16'hAAEA)) 
     \addr_i[4]_i_4 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
+       (.I0(\addr_i_reg[3]_0 ),
         .I1(slice_insert_valid),
         .I2(\addr_i_reg[1]_0 ),
         .I3(FIFO_Full_reg_0),
@@ -17595,7 +17513,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .CE(\USE_SRL_FIFO.sig_wr_fifo ),
         .CLK(m_axi_s2mm_aclk),
         .D(in[0]),
-        .Q(out[7]));
+        .Q(out[8]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15][1]_srl16 " *) 
   SRL16E #(
@@ -17608,7 +17526,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .CE(\USE_SRL_FIFO.sig_wr_fifo ),
         .CLK(m_axi_s2mm_aclk),
         .D(in[1]),
-        .Q(sig_tstrb_fifo_data_out));
+        .Q(out[7]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/GEN_INCLUDE_REALIGNER.I_S2MM_REALIGNER/GEN_INCLUDE_SCATTER.I_S2MM_SCATTER/I_TSTRB_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[15][2]_srl16 " *) 
   SRL16E #(
@@ -17707,131 +17625,67 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized2
         .I1(\addr_i_reg[1]_0 ),
         .I2(slice_insert_valid),
         .O(\USE_SRL_FIFO.sig_wr_fifo ));
-  LUT6 #(
-    .INIT(64'h000000AE00AE00AE)) 
-    ld_btt_cntr_reg1_i_1
-       (.I0(ld_btt_cntr_reg1),
-        .I1(sig_sm_ld_dre_cmd),
-        .I2(sig_cmd_full),
-        .I3(sig_btt_cntr0),
-        .I4(CO),
-        .I5(sig_valid_fifo_ld12_out),
-        .O(ld_btt_cntr_reg1_reg));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
-  LUT5 #(
-    .INIT(32'h4F44FFFF)) 
-    \sig_btt_cntr[22]_i_1__0 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .I1(\sig_btt_cntr_dup_reg[0] ),
-        .I2(\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .I3(\GEN_INDET_BTT.lsig_set_absorb2tlast ),
-        .I4(sig_mmap_rst_reg_n),
-        .O(sig_btt_cntr0));
-  LUT6 #(
-    .INIT(64'h4040004000400040)) 
-    \sig_btt_cntr[22]_i_4 
-       (.I0(Q),
-        .I1(\sig_btt_cntr_dup_reg[0]_0 ),
-        .I2(sig_tstrb_fifo_data_out),
-        .I3(sig_strm_tlast),
-        .I4(\sig_btt_cntr_dup_reg[0]_2 ),
-        .I5(out[6]),
-        .O(\GEN_INDET_BTT.lsig_set_absorb2tlast ));
-  LUT6 #(
-    .INIT(64'hFAAAAAAAEEEEEEEE)) 
-    sig_btt_eq_0_i_1
-       (.I0(sig_btt_cntr0),
-        .I1(sig_btt_eq_0),
-        .I2(sig_btt_eq_0_reg_0),
-        .I3(sig_btt_eq_0_reg_1),
-        .I4(sig_btt_eq_0_reg_2),
-        .I5(E),
-        .O(sig_btt_eq_0_reg));
-  LUT3 #(
-    .INIT(8'h8F)) 
-    \sig_byte_cntr[6]_i_1 
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .I1(wr_en),
-        .I2(sig_mmap_rst_reg_n),
-        .O(sig_clr_dbc_reg_reg));
-  LUT6 #(
-    .INIT(64'h00000000AAAEAAAA)) 
-    sig_cmd_full_i_2
-       (.I0(\sig_btt_cntr_dup_reg[0] ),
-        .I1(out[7]),
-        .I2(sig_eop_halt_xfer),
-        .I3(Q),
-        .I4(\sig_btt_cntr_dup_reg[0]_0 ),
-        .I5(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .O(sig_eop_halt_xfer_reg));
-  (* SOFT_HLUTNM = "soft_lutpair66" *) 
-  LUT4 #(
-    .INIT(16'h4F44)) 
-    sig_eop_sent_reg_i_1
-       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
-        .I1(\sig_btt_cntr_dup_reg[0] ),
-        .I2(\GEN_INDET_BTT.lsig_absorb2tlast ),
-        .I3(\GEN_INDET_BTT.lsig_set_absorb2tlast ),
-        .O(sig_eop_sent1_out));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_v5_1_37_srl_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
    (FIFO_Full_reg_0,
+    sig_cmd2addr_valid_reg,
     sig_push_addr_reg1_out,
     \addr_i_reg[2]_0 ,
-    sig_xfer_calc_err_reg_reg,
+    p_0_in,
     out,
     SR,
     m_axi_s2mm_aclk,
+    sig_halt_reg,
     FIFO_Full_reg_1,
-    sig_data2addr_stop_req,
     sig_mstr2addr_cmd_valid,
     \addr_i_reg[0]_0 ,
     sig_mmap_rst_reg_n,
     in);
   output FIFO_Full_reg_0;
+  output sig_cmd2addr_valid_reg;
   output sig_push_addr_reg1_out;
   output \addr_i_reg[2]_0 ;
-  output sig_xfer_calc_err_reg_reg;
-  output [39:0]out;
+  output p_0_in;
+  output [40:0]out;
   input [0:0]SR;
   input m_axi_s2mm_aclk;
+  input sig_halt_reg;
   input FIFO_Full_reg_1;
-  input sig_data2addr_stop_req;
   input sig_mstr2addr_cmd_valid;
   input \addr_i_reg[0]_0 ;
   input sig_mmap_rst_reg_n;
-  input [38:0]in;
+  input [39:0]in;
 
   wire FIFO_Full_reg_0;
   wire FIFO_Full_reg_1;
   wire [0:0]SR;
-  wire \USE_SRL_FIFO.sig_wr_fifo ;
   wire [1:0]addr_i;
   wire [2:0]addr_i_p1;
   wire \addr_i_reg[0]_0 ;
   wire \addr_i_reg[2]_0 ;
   wire \addr_i_reg_n_0_[2] ;
   wire fifo_full_p1;
-  wire [38:0]in;
+  wire [39:0]in;
   wire m_axi_s2mm_aclk;
-  wire [39:0]out;
-  wire sig_data2addr_stop_req;
+  wire [40:0]out;
+  wire p_0_in;
+  wire sig_cmd2addr_valid_reg;
+  wire sig_halt_reg;
   wire sig_mmap_rst_reg_n;
   wire sig_mstr2addr_cmd_valid;
   wire sig_push_addr_reg1_out;
-  wire sig_xfer_calc_err_reg_reg;
 
   LUT6 #(
-    .INIT(64'h000000002D00D000)) 
-    FIFO_Full_i_1__4
-       (.I0(FIFO_Full_reg_1),
-        .I1(sig_data2addr_stop_req),
-        .I2(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I3(addr_i[1]),
+    .INIT(64'h040B0B0000000000)) 
+    FIFO_Full_i_1__2
+       (.I0(sig_halt_reg),
+        .I1(FIFO_Full_reg_1),
+        .I2(\addr_i_reg_n_0_[2] ),
+        .I3(sig_cmd2addr_valid_reg),
         .I4(addr_i[0]),
-        .I5(\addr_i_reg_n_0_[2] ),
+        .I5(addr_i[1]),
         .O(fifo_full_p1));
   FDRE FIFO_Full_reg
        (.C(m_axi_s2mm_aclk),
@@ -17840,32 +17694,32 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .Q(FIFO_Full_reg_0),
         .R(SR));
   LUT5 #(
-    .INIT(32'h40BFBF40)) 
-    \addr_i[0]_i_1__4 
-       (.I0(FIFO_Full_reg_0),
+    .INIT(32'h5595AA6A)) 
+    \addr_i[0]_i_1__2 
+       (.I0(sig_push_addr_reg1_out),
         .I1(sig_mstr2addr_cmd_valid),
         .I2(\addr_i_reg[0]_0 ),
-        .I3(addr_i[0]),
-        .I4(sig_push_addr_reg1_out),
+        .I3(FIFO_Full_reg_0),
+        .I4(addr_i[0]),
         .O(addr_i_p1[0]));
   LUT6 #(
-    .INIT(64'hAAEAFF7F55150080)) 
-    \addr_i[1]_i_1__4 
-       (.I0(addr_i[0]),
-        .I1(\addr_i_reg[0]_0 ),
+    .INIT(64'hAAAA9AAA6666A666)) 
+    \addr_i[1]_i_1__2 
+       (.I0(addr_i[1]),
+        .I1(sig_push_addr_reg1_out),
         .I2(sig_mstr2addr_cmd_valid),
-        .I3(FIFO_Full_reg_0),
-        .I4(sig_push_addr_reg1_out),
-        .I5(addr_i[1]),
+        .I3(\addr_i_reg[0]_0 ),
+        .I4(FIFO_Full_reg_0),
+        .I5(addr_i[0]),
         .O(addr_i_p1[1]));
   LUT6 #(
     .INIT(64'h6AAA2AAB6AAA6AAA)) 
-    \addr_i[2]_i_1__4 
+    \addr_i[2]_i_1__2 
        (.I0(\addr_i_reg_n_0_[2] ),
         .I1(addr_i[0]),
         .I2(addr_i[1]),
-        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I4(sig_data2addr_stop_req),
+        .I3(sig_cmd2addr_valid_reg),
+        .I4(sig_halt_reg),
         .I5(FIFO_Full_reg_1),
         .O(addr_i_p1[2]));
   FDSE \addr_i_reg[0] 
@@ -17895,10 +17749,10 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
-        .D(in[37]),
-        .Q(out[38]));
+        .D(in[38]),
+        .Q(out[39]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][13]_srl4 " *) 
   SRL16E #(
@@ -17908,9 +17762,22 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(1'b1),
+        .Q(out[38]));
+  (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
+  (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][17]_srl4 " *) 
+  SRL16E #(
+    .INIT(16'h0000)) 
+    \data_reg[3][17]_srl4 
+       (.A0(addr_i[0]),
+        .A1(addr_i[1]),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(sig_cmd2addr_valid_reg),
+        .CLK(m_axi_s2mm_aclk),
+        .D(in[37]),
         .Q(out[37]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][18]_srl4 " *) 
@@ -17921,7 +17788,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[36]),
         .Q(out[36]));
@@ -17934,7 +17801,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[35]),
         .Q(out[35]));
@@ -17947,7 +17814,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[34]),
         .Q(out[34]));
@@ -17960,7 +17827,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[33]),
         .Q(out[33]));
@@ -17973,7 +17840,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[32]),
         .Q(out[32]));
@@ -17986,7 +17853,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[31]),
         .Q(out[31]));
@@ -17999,7 +17866,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[30]),
         .Q(out[30]));
@@ -18012,7 +17879,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[29]),
         .Q(out[29]));
@@ -18025,7 +17892,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[28]),
         .Q(out[28]));
@@ -18038,7 +17905,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[27]),
         .Q(out[27]));
@@ -18051,7 +17918,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[26]),
         .Q(out[26]));
@@ -18064,7 +17931,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[25]),
         .Q(out[25]));
@@ -18077,7 +17944,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[24]),
         .Q(out[24]));
@@ -18090,7 +17957,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[23]),
         .Q(out[23]));
@@ -18103,7 +17970,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[22]),
         .Q(out[22]));
@@ -18116,7 +17983,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[21]),
         .Q(out[21]));
@@ -18129,7 +17996,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[20]),
         .Q(out[20]));
@@ -18142,7 +18009,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[19]),
         .Q(out[19]));
@@ -18155,7 +18022,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[18]),
         .Q(out[18]));
@@ -18168,7 +18035,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[17]),
         .Q(out[17]));
@@ -18181,7 +18048,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[16]),
         .Q(out[16]));
@@ -18194,7 +18061,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[15]),
         .Q(out[15]));
@@ -18207,7 +18074,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[14]),
         .Q(out[14]));
@@ -18220,7 +18087,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[13]),
         .Q(out[13]));
@@ -18233,7 +18100,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[12]),
         .Q(out[12]));
@@ -18246,7 +18113,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[11]),
         .Q(out[11]));
@@ -18259,7 +18126,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[10]),
         .Q(out[10]));
@@ -18272,7 +18139,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[9]),
         .Q(out[9]));
@@ -18285,7 +18152,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[8]),
         .Q(out[8]));
@@ -18298,7 +18165,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[7]),
         .Q(out[7]));
@@ -18311,7 +18178,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[6]),
         .Q(out[6]));
@@ -18324,7 +18191,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[5]),
         .Q(out[5]));
@@ -18337,7 +18204,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[4]),
         .Q(out[4]));
@@ -18350,7 +18217,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[3]),
         .Q(out[3]));
@@ -18363,7 +18230,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[2]),
         .Q(out[2]));
@@ -18376,7 +18243,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[1]),
         .Q(out[1]));
@@ -18389,17 +18256,17 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
         .D(in[0]),
         .Q(out[0]));
   LUT3 #(
-    .INIT(8'h40)) 
+    .INIT(8'h08)) 
     \data_reg[3][54]_srl4_i_1 
-       (.I0(FIFO_Full_reg_0),
-        .I1(sig_mstr2addr_cmd_valid),
-        .I2(\addr_i_reg[0]_0 ),
-        .O(\USE_SRL_FIFO.sig_wr_fifo ));
+       (.I0(sig_mstr2addr_cmd_valid),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(FIFO_Full_reg_0),
+        .O(sig_cmd2addr_valid_reg));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_ADDR_CNTL/GEN_ADDR_FIFO.I_ADDR_QUAL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][8]_srl4 " *) 
   SRL16E #(
@@ -18409,30 +18276,30 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized3
         .A1(addr_i[1]),
         .A2(1'b0),
         .A3(1'b0),
-        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CE(sig_cmd2addr_valid_reg),
         .CLK(m_axi_s2mm_aclk),
-        .D(in[38]),
-        .Q(out[39]));
+        .D(in[39]),
+        .Q(out[40]));
   LUT1 #(
     .INIT(2'h1)) 
     sig_addr_valid_reg_i_1
-       (.I0(out[39]),
-        .O(sig_xfer_calc_err_reg_reg));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+       (.I0(out[40]),
+        .O(p_0_in));
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \sig_next_addr_reg[31]_i_2 
-       (.I0(sig_data2addr_stop_req),
+       (.I0(sig_halt_reg),
         .I1(FIFO_Full_reg_1),
         .I2(\addr_i_reg_n_0_[2] ),
         .O(sig_push_addr_reg1_out));
-  (* SOFT_HLUTNM = "soft_lutpair77" *) 
+  (* SOFT_HLUTNM = "soft_lutpair81" *) 
   LUT4 #(
     .INIT(16'h0400)) 
     sig_posted_to_axi_2_i_1
        (.I0(\addr_i_reg_n_0_[2] ),
         .I1(FIFO_Full_reg_1),
-        .I2(sig_data2addr_stop_req),
+        .I2(sig_halt_reg),
         .I3(sig_mmap_rst_reg_n),
         .O(\addr_i_reg[2]_0 ));
 endmodule
@@ -18440,114 +18307,110 @@ endmodule
 (* ORIG_REF_NAME = "axi_datamover_v5_1_37_srl_fifo" *) 
 module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
    (FIFO_Full_reg_0,
-    sig_first_dbeat_reg,
-    sig_s_ready_out_reg,
-    sig_mmap_rst_reg_n_reg,
-    E,
+    sig_last_dbeat_reg,
+    sig_last_dbeat3_out,
+    SR,
     D,
     sig_single_dbeat2_out,
-    sig_mmap_rst_reg_n_reg_0,
-    sig_m_valid_out_reg,
-    sig_halt_reg_dly3_reg,
+    sig_mmap_rst_reg_n_reg,
     \sig_addr_posted_cntr_reg[0] ,
+    FIFO_Full_reg_1,
     \sig_xfer_addr_reg_reg[0] ,
-    SR,
-    sig_last_dbeat3_out,
+    E,
+    sig_mmap_rst_reg_n_reg_0,
+    sig_first_dbeat_reg,
     out,
     \addr_i_reg[2]_0 ,
     m_axi_s2mm_aclk,
-    \sig_dbeat_cntr_reg[0] ,
-    sig_first_dbeat_reg_0,
+    \addr_i_reg[0]_0 ,
+    sig_mstr2data_cmd_valid,
     sig_mmap_rst_reg_n,
+    sig_last_dbeat_reg_0,
+    sig_next_cmd_cmplt_reg_reg,
     Q,
     \sig_dbeat_cntr_reg[6] ,
     sig_ld_new_cmd_reg,
-    \addr_i_reg[1]_0 ,
-    sig_mstr2data_cmd_valid,
     \sig_dbeat_cntr_reg[5] ,
     \sig_dbeat_cntr_reg[4] ,
     sig_dqual_reg_empty_reg,
     sig_dqual_reg_empty_reg_0,
     sig_next_sequential_reg,
     sig_dqual_reg_empty,
-    sig_dqual_reg_empty_reg_1,
-    sig_data2addr_stop_req,
+    sig_s_ready_dup_i_2__1,
     sig_last_mmap_dbeat_reg,
-    sig_halt_reg_dly3,
-    sig_dqual_reg_empty_reg_2,
-    sig_s_ready_dup_i_2,
-    sig_halt_cmplt_reg,
-    sig_s_ready_dup_i_3__0_0,
+    sig_halt_reg,
+    sig_s_ready_dup_i_3_0,
+    sig_dqual_reg_empty_reg_1,
+    sig_s_ready_dup_i_3_1,
     sig_wdc_status_going_full,
     sig_wsc2stat_status_valid,
     sig_stat2wsc_status_ready,
-    sig_next_cmd_cmplt_reg_reg,
-    sig_last_dbeat_reg,
+    sig_csm_ld_xfer,
+    sig_first_dbeat_reg_0,
+    sig_first_dbeat_reg_1,
     sig_next_calc_error_reg_reg);
   output FIFO_Full_reg_0;
-  output sig_first_dbeat_reg;
-  output sig_s_ready_out_reg;
-  output sig_mmap_rst_reg_n_reg;
-  output [0:0]E;
+  output sig_last_dbeat_reg;
+  output sig_last_dbeat3_out;
+  output [0:0]SR;
   output [7:0]D;
   output sig_single_dbeat2_out;
-  output sig_mmap_rst_reg_n_reg_0;
-  output sig_m_valid_out_reg;
-  output sig_halt_reg_dly3_reg;
+  output sig_mmap_rst_reg_n_reg;
   output \sig_addr_posted_cntr_reg[0] ;
+  output FIFO_Full_reg_1;
   output [2:0]\sig_xfer_addr_reg_reg[0] ;
-  output [0:0]SR;
-  output sig_last_dbeat3_out;
+  output [0:0]E;
+  output sig_mmap_rst_reg_n_reg_0;
+  output sig_first_dbeat_reg;
   output [2:0]out;
   input [0:0]\addr_i_reg[2]_0 ;
   input m_axi_s2mm_aclk;
-  input \sig_dbeat_cntr_reg[0] ;
-  input sig_first_dbeat_reg_0;
+  input \addr_i_reg[0]_0 ;
+  input sig_mstr2data_cmd_valid;
   input sig_mmap_rst_reg_n;
+  input sig_last_dbeat_reg_0;
+  input sig_next_cmd_cmplt_reg_reg;
   input [7:0]Q;
   input \sig_dbeat_cntr_reg[6] ;
   input sig_ld_new_cmd_reg;
-  input \addr_i_reg[1]_0 ;
-  input sig_mstr2data_cmd_valid;
   input \sig_dbeat_cntr_reg[5] ;
   input \sig_dbeat_cntr_reg[4] ;
   input sig_dqual_reg_empty_reg;
   input sig_dqual_reg_empty_reg_0;
   input sig_next_sequential_reg;
   input sig_dqual_reg_empty;
-  input sig_dqual_reg_empty_reg_1;
-  input sig_data2addr_stop_req;
+  input [2:0]sig_s_ready_dup_i_2__1;
   input sig_last_mmap_dbeat_reg;
-  input sig_halt_reg_dly3;
-  input sig_dqual_reg_empty_reg_2;
-  input sig_s_ready_dup_i_2;
-  input [2:0]sig_halt_cmplt_reg;
-  input sig_s_ready_dup_i_3__0_0;
+  input sig_halt_reg;
+  input sig_s_ready_dup_i_3_0;
+  input sig_dqual_reg_empty_reg_1;
+  input sig_s_ready_dup_i_3_1;
   input sig_wdc_status_going_full;
   input sig_wsc2stat_status_valid;
   input sig_stat2wsc_status_ready;
-  input sig_next_cmd_cmplt_reg_reg;
-  input sig_last_dbeat_reg;
-  input [9:0]sig_next_calc_error_reg_reg;
+  input sig_csm_ld_xfer;
+  input sig_first_dbeat_reg_0;
+  input sig_first_dbeat_reg_1;
+  input [10:0]sig_next_calc_error_reg_reg;
 
   wire [7:0]D;
   wire [0:0]E;
   wire FIFO_Full_reg_0;
+  wire FIFO_Full_reg_1;
   wire [7:0]Q;
   wire [0:0]SR;
   wire \USE_SRL_FIFO.sig_wr_fifo ;
   wire [1:0]addr_i;
   wire [2:0]addr_i_p1;
-  wire \addr_i_reg[1]_0 ;
+  wire \addr_i_reg[0]_0 ;
   wire [0:0]\addr_i_reg[2]_0 ;
   wire \addr_i_reg_n_0_[2] ;
   wire fifo_full_p1;
   wire m_axi_s2mm_aclk;
   wire [2:0]out;
   wire \sig_addr_posted_cntr_reg[0] ;
-  wire [10:4]sig_cmd_fifo_data_out;
-  wire sig_data2addr_stop_req;
-  wire \sig_dbeat_cntr_reg[0] ;
+  wire [11:4]sig_cmd_fifo_data_out;
+  wire sig_csm_ld_xfer;
   wire \sig_dbeat_cntr_reg[4] ;
   wire \sig_dbeat_cntr_reg[5] ;
   wire \sig_dbeat_cntr_reg[6] ;
@@ -18555,31 +18418,29 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
   wire sig_dqual_reg_empty_reg;
   wire sig_dqual_reg_empty_reg_0;
   wire sig_dqual_reg_empty_reg_1;
-  wire sig_dqual_reg_empty_reg_2;
   wire sig_first_dbeat_reg;
   wire sig_first_dbeat_reg_0;
-  wire [2:0]sig_halt_cmplt_reg;
-  wire sig_halt_reg_dly3;
-  wire sig_halt_reg_dly3_reg;
+  wire sig_first_dbeat_reg_1;
+  wire sig_halt_reg;
   wire sig_last_dbeat3_out;
   wire sig_last_dbeat_i_3_n_0;
   wire sig_last_dbeat_reg;
+  wire sig_last_dbeat_reg_0;
   wire sig_last_mmap_dbeat_reg;
   wire sig_ld_new_cmd_reg;
-  wire sig_m_valid_out_reg;
   wire sig_mmap_rst_reg_n;
   wire sig_mmap_rst_reg_n_reg;
   wire sig_mmap_rst_reg_n_reg_0;
   wire sig_mstr2data_cmd_valid;
-  wire sig_next_calc_error_reg_i_4_n_0;
   wire sig_next_calc_error_reg_i_5_n_0;
-  wire [9:0]sig_next_calc_error_reg_reg;
+  wire sig_next_calc_error_reg_i_6_n_0;
+  wire [10:0]sig_next_calc_error_reg_reg;
   wire sig_next_cmd_cmplt_reg_reg;
   wire sig_next_sequential_reg;
-  wire sig_s_ready_dup_i_2;
-  wire sig_s_ready_dup_i_3__0_0;
+  wire [2:0]sig_s_ready_dup_i_2__1;
+  wire sig_s_ready_dup_i_3_0;
+  wire sig_s_ready_dup_i_3_1;
   wire sig_s_ready_dup_i_4_n_0;
-  wire sig_s_ready_out_reg;
   wire sig_single_dbeat2_out;
   wire sig_stat2wsc_status_ready;
   wire sig_wdc_status_going_full;
@@ -18587,13 +18448,13 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
   wire [2:0]\sig_xfer_addr_reg_reg[0] ;
 
   LUT5 #(
-    .INIT(32'h40140000)) 
-    FIFO_Full_i_1__3
-       (.I0(\addr_i_reg_n_0_[2] ),
-        .I1(addr_i[0]),
-        .I2(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I3(sig_s_ready_out_reg),
-        .I4(addr_i[1]),
+    .INIT(32'h20020240)) 
+    FIFO_Full_i_1__1
+       (.I0(addr_i[1]),
+        .I1(\addr_i_reg_n_0_[2] ),
+        .I2(sig_last_dbeat_reg),
+        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I4(addr_i[0]),
         .O(fifo_full_p1));
   FDRE FIFO_Full_reg
        (.C(m_axi_s2mm_aclk),
@@ -18602,32 +18463,32 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
         .Q(FIFO_Full_reg_0),
         .R(\addr_i_reg[2]_0 ));
   LUT5 #(
-    .INIT(32'h40BFBF40)) 
-    \addr_i[0]_i_1__3 
-       (.I0(FIFO_Full_reg_0),
-        .I1(sig_mstr2data_cmd_valid),
-        .I2(\addr_i_reg[1]_0 ),
-        .I3(sig_s_ready_out_reg),
+    .INIT(32'h5595AA6A)) 
+    \addr_i[0]_i_1__1 
+       (.I0(sig_last_dbeat_reg),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(sig_mstr2data_cmd_valid),
+        .I3(FIFO_Full_reg_0),
         .I4(addr_i[0]),
         .O(addr_i_p1[0]));
   LUT6 #(
-    .INIT(64'hC6C6C6C69CC6C6C6)) 
-    \addr_i[1]_i_1__3 
-       (.I0(sig_s_ready_out_reg),
-        .I1(addr_i[1]),
-        .I2(addr_i[0]),
-        .I3(\addr_i_reg[1]_0 ),
-        .I4(sig_mstr2data_cmd_valid),
-        .I5(FIFO_Full_reg_0),
+    .INIT(64'hEFFF755510008AAA)) 
+    \addr_i[1]_i_1__1 
+       (.I0(sig_last_dbeat_reg),
+        .I1(FIFO_Full_reg_0),
+        .I2(sig_mstr2data_cmd_valid),
+        .I3(\addr_i_reg[0]_0 ),
+        .I4(addr_i[0]),
+        .I5(addr_i[1]),
         .O(addr_i_p1[1]));
   LUT5 #(
-    .INIT(32'hAAAB6AAA)) 
-    \addr_i[2]_i_1__3 
+    .INIT(32'hA6AAAA9A)) 
+    \addr_i[2]_i_1__1 
        (.I0(\addr_i_reg_n_0_[2] ),
-        .I1(\USE_SRL_FIFO.sig_wr_fifo ),
-        .I2(addr_i[0]),
-        .I3(addr_i[1]),
-        .I4(sig_s_ready_out_reg),
+        .I1(addr_i[1]),
+        .I2(sig_last_dbeat_reg),
+        .I3(\USE_SRL_FIFO.sig_wr_fifo ),
+        .I4(addr_i[0]),
         .O(addr_i_p1[2]));
   FDSE \addr_i_reg[0] 
        (.C(m_axi_s2mm_aclk),
@@ -18658,8 +18519,21 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
         .A3(1'b0),
         .CE(\USE_SRL_FIFO.sig_wr_fifo ),
         .CLK(m_axi_s2mm_aclk),
-        .D(sig_next_calc_error_reg_reg[9]),
+        .D(sig_next_calc_error_reg_reg[10]),
         .Q(out[2]));
+  (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
+  (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][15]_srl4 " *) 
+  SRL16E #(
+    .INIT(16'h0000)) 
+    \data_reg[3][15]_srl4 
+       (.A0(addr_i[0]),
+        .A1(addr_i[1]),
+        .A2(1'b0),
+        .A3(1'b0),
+        .CE(\USE_SRL_FIFO.sig_wr_fifo ),
+        .CLK(m_axi_s2mm_aclk),
+        .D(sig_next_calc_error_reg_reg[7]),
+        .Q(sig_cmd_fifo_data_out[11]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][16]_srl4 " *) 
   SRL16E #(
@@ -18723,7 +18597,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
         .A3(1'b0),
         .CE(\USE_SRL_FIFO.sig_wr_fifo ),
         .CLK(m_axi_s2mm_aclk),
-        .D(sig_next_calc_error_reg_reg[8]),
+        .D(sig_next_calc_error_reg_reg[9]),
         .Q(out[1]));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][20]_srl4 " *) 
@@ -18769,7 +18643,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
     \data_reg[3][22]_srl4_i_1 
        (.I0(FIFO_Full_reg_0),
         .I1(sig_mstr2data_cmd_valid),
-        .I2(\addr_i_reg[1]_0 ),
+        .I2(\addr_i_reg[0]_0 ),
         .O(\USE_SRL_FIFO.sig_wr_fifo ));
   (* srl_bus_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3] " *) 
   (* srl_name = "U0/\\I_PRMRY_DATAMOVER/GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_WR_DATA_CNTL/GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO/USE_SRL_FIFO.I_SYNC_FIFO/data_reg[3][2]_srl4 " *) 
@@ -18782,23 +18656,23 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
         .A3(1'b0),
         .CE(\USE_SRL_FIFO.sig_wr_fifo ),
         .CLK(m_axi_s2mm_aclk),
-        .D(sig_next_calc_error_reg_reg[7]),
+        .D(sig_next_calc_error_reg_reg[8]),
         .Q(out[0]));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT3 #(
     .INIT(8'h8B)) 
     \sig_dbeat_cntr[0]_i_1 
        (.I0(sig_cmd_fifo_data_out[6]),
-        .I1(sig_s_ready_out_reg),
+        .I1(sig_last_dbeat_reg),
         .I2(Q[0]),
         .O(D[0]));
-  (* SOFT_HLUTNM = "soft_lutpair96" *) 
+  (* SOFT_HLUTNM = "soft_lutpair100" *) 
   LUT4 #(
     .INIT(16'hF909)) 
     \sig_dbeat_cntr[1]_i_1 
        (.I0(Q[1]),
         .I1(Q[0]),
-        .I2(sig_s_ready_out_reg),
+        .I2(sig_last_dbeat_reg),
         .I3(sig_cmd_fifo_data_out[7]),
         .O(D[1]));
   LUT5 #(
@@ -18807,7 +18681,7 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
        (.I0(Q[2]),
         .I1(Q[0]),
         .I2(Q[1]),
-        .I3(sig_s_ready_out_reg),
+        .I3(sig_last_dbeat_reg),
         .I4(sig_cmd_fifo_data_out[8]),
         .O(D[2]));
   LUT6 #(
@@ -18817,148 +18691,131 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
         .I1(Q[1]),
         .I2(Q[0]),
         .I3(Q[2]),
-        .I4(sig_s_ready_out_reg),
+        .I4(sig_last_dbeat_reg),
         .I5(sig_cmd_fifo_data_out[9]),
         .O(D[3]));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
   LUT4 #(
     .INIT(16'hF909)) 
     \sig_dbeat_cntr[4]_i_1 
        (.I0(Q[4]),
         .I1(\sig_dbeat_cntr_reg[4] ),
-        .I2(sig_s_ready_out_reg),
+        .I2(sig_last_dbeat_reg),
         .I3(sig_cmd_fifo_data_out[10]),
         .O(D[4]));
+  LUT4 #(
+    .INIT(16'hF909)) 
+    \sig_dbeat_cntr[5]_i_1 
+       (.I0(Q[5]),
+        .I1(\sig_dbeat_cntr_reg[5] ),
+        .I2(sig_last_dbeat_reg),
+        .I3(sig_cmd_fifo_data_out[11]),
+        .O(D[5]));
   (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT3 #(
     .INIT(8'h41)) 
-    \sig_dbeat_cntr[5]_i_1 
-       (.I0(sig_s_ready_out_reg),
-        .I1(\sig_dbeat_cntr_reg[5] ),
-        .I2(Q[5]),
-        .O(D[5]));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
-  LUT3 #(
-    .INIT(8'h41)) 
     \sig_dbeat_cntr[6]_i_1 
-       (.I0(sig_s_ready_out_reg),
+       (.I0(sig_last_dbeat_reg),
         .I1(\sig_dbeat_cntr_reg[6] ),
         .I2(Q[6]),
         .O(D[6]));
-  (* SOFT_HLUTNM = "soft_lutpair95" *) 
-  LUT2 #(
-    .INIT(4'hB)) 
+  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+  LUT3 #(
+    .INIT(8'hF8)) 
     \sig_dbeat_cntr[7]_i_1 
-       (.I0(sig_s_ready_out_reg),
-        .I1(\sig_dbeat_cntr_reg[0] ),
+       (.I0(sig_first_dbeat_reg_0),
+        .I1(sig_dqual_reg_empty_reg),
+        .I2(sig_last_dbeat_reg),
         .O(E));
-  (* SOFT_HLUTNM = "soft_lutpair94" *) 
+  (* SOFT_HLUTNM = "soft_lutpair98" *) 
   LUT4 #(
     .INIT(16'h5401)) 
     \sig_dbeat_cntr[7]_i_2 
-       (.I0(sig_s_ready_out_reg),
+       (.I0(sig_last_dbeat_reg),
         .I1(Q[6]),
         .I2(\sig_dbeat_cntr_reg[6] ),
         .I3(Q[7]),
         .O(D[7]));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
-  LUT5 #(
-    .INIT(32'hF8080000)) 
+  LUT6 #(
+    .INIT(64'hFF70007000000000)) 
     sig_first_dbeat_i_1
-       (.I0(\sig_dbeat_cntr_reg[0] ),
-        .I1(sig_first_dbeat_reg_0),
-        .I2(sig_s_ready_out_reg),
-        .I3(sig_last_dbeat_i_3_n_0),
-        .I4(sig_mmap_rst_reg_n),
+       (.I0(sig_first_dbeat_reg_0),
+        .I1(sig_dqual_reg_empty_reg),
+        .I2(sig_first_dbeat_reg_1),
+        .I3(sig_last_dbeat_reg),
+        .I4(sig_last_dbeat_i_3_n_0),
+        .I5(sig_mmap_rst_reg_n),
         .O(sig_first_dbeat_reg));
   (* SOFT_HLUTNM = "soft_lutpair97" *) 
-  LUT3 #(
-    .INIT(8'hFE)) 
-    sig_halt_cmplt_i_4
-       (.I0(sig_halt_cmplt_reg[0]),
-        .I1(sig_halt_cmplt_reg[1]),
-        .I2(sig_halt_cmplt_reg[2]),
-        .O(\sig_addr_posted_cntr_reg[0] ));
-  (* SOFT_HLUTNM = "soft_lutpair93" *) 
-  LUT3 #(
-    .INIT(8'hF7)) 
+  LUT4 #(
+    .INIT(16'hFF8F)) 
     sig_last_dbeat_i_1
-       (.I0(sig_mmap_rst_reg_n),
-        .I1(\sig_dbeat_cntr_reg[0] ),
-        .I2(sig_s_ready_out_reg),
-        .O(sig_mmap_rst_reg_n_reg));
-  LUT6 #(
-    .INIT(64'h0F0044440F000000)) 
-    sig_last_dbeat_i_2
-       (.I0(sig_m_valid_out_reg),
+       (.I0(sig_first_dbeat_reg_0),
         .I1(sig_dqual_reg_empty_reg),
-        .I2(sig_last_dbeat_i_3_n_0),
-        .I3(sig_mmap_rst_reg_n),
-        .I4(sig_s_ready_out_reg),
-        .I5(sig_last_dbeat_reg),
+        .I2(sig_mmap_rst_reg_n),
+        .I3(sig_last_dbeat_reg),
+        .O(sig_mmap_rst_reg_n_reg_0));
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  LUT4 #(
+    .INIT(16'h4F40)) 
+    sig_last_dbeat_i_2
+       (.I0(sig_last_dbeat_i_3_n_0),
+        .I1(sig_mmap_rst_reg_n),
+        .I2(sig_last_dbeat_reg),
+        .I3(sig_last_dbeat_reg_0),
         .O(sig_last_dbeat3_out));
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
     sig_last_dbeat_i_3
-       (.I0(sig_cmd_fifo_data_out[8]),
-        .I1(sig_cmd_fifo_data_out[6]),
+       (.I0(sig_cmd_fifo_data_out[9]),
+        .I1(sig_cmd_fifo_data_out[10]),
         .I2(sig_cmd_fifo_data_out[7]),
-        .I3(sig_cmd_fifo_data_out[10]),
-        .I4(sig_cmd_fifo_data_out[9]),
+        .I3(sig_cmd_fifo_data_out[8]),
+        .I4(sig_cmd_fifo_data_out[11]),
+        .I5(sig_cmd_fifo_data_out[6]),
         .O(sig_last_dbeat_i_3_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
   LUT3 #(
     .INIT(8'h08)) 
     sig_ld_new_cmd_reg_i_1
        (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_s_ready_out_reg),
+        .I1(sig_last_dbeat_reg),
         .I2(sig_ld_new_cmd_reg),
-        .O(sig_mmap_rst_reg_n_reg_0));
-  LUT5 #(
-    .INIT(32'h0004FFFF)) 
+        .O(sig_mmap_rst_reg_n_reg));
+  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  LUT3 #(
+    .INIT(8'h1F)) 
     sig_next_calc_error_reg_i_1
-       (.I0(sig_m_valid_out_reg),
-        .I1(sig_dqual_reg_empty_reg),
-        .I2(sig_s_ready_out_reg),
-        .I3(sig_next_cmd_cmplt_reg_reg),
-        .I4(sig_mmap_rst_reg_n),
+       (.I0(sig_last_dbeat_reg),
+        .I1(sig_next_cmd_cmplt_reg_reg),
+        .I2(sig_mmap_rst_reg_n),
         .O(SR));
-  LUT6 #(
-    .INIT(64'h0000FFFF00004000)) 
+  LUT5 #(
+    .INIT(32'h00FF0080)) 
     sig_next_calc_error_reg_i_2
-       (.I0(sig_m_valid_out_reg),
-        .I1(sig_dqual_reg_empty_reg),
-        .I2(sig_dqual_reg_empty_reg_0),
-        .I3(sig_next_sequential_reg),
-        .I4(sig_next_calc_error_reg_i_4_n_0),
-        .I5(sig_dqual_reg_empty),
-        .O(sig_s_ready_out_reg));
-  LUT4 #(
-    .INIT(16'hFBAB)) 
-    sig_next_calc_error_reg_i_3
-       (.I0(sig_halt_reg_dly3_reg),
-        .I1(sig_dqual_reg_empty_reg_1),
-        .I2(sig_data2addr_stop_req),
-        .I3(sig_last_mmap_dbeat_reg),
-        .O(sig_m_valid_out_reg));
+       (.I0(sig_dqual_reg_empty_reg),
+        .I1(sig_dqual_reg_empty_reg_0),
+        .I2(sig_next_sequential_reg),
+        .I3(sig_next_calc_error_reg_i_5_n_0),
+        .I4(sig_dqual_reg_empty),
+        .O(sig_last_dbeat_reg));
   LUT6 #(
     .INIT(64'hFFFDFFFDFFFFFFFD)) 
-    sig_next_calc_error_reg_i_4
-       (.I0(sig_next_calc_error_reg_i_5_n_0),
-        .I1(sig_dqual_reg_empty_reg_2),
+    sig_next_calc_error_reg_i_5
+       (.I0(sig_next_calc_error_reg_i_6_n_0),
+        .I1(\addr_i_reg_n_0_[2] ),
         .I2(sig_wdc_status_going_full),
-        .I3(\addr_i_reg_n_0_[2] ),
+        .I3(sig_dqual_reg_empty_reg_1),
         .I4(sig_wsc2stat_status_valid),
         .I5(sig_stat2wsc_status_ready),
-        .O(sig_next_calc_error_reg_i_4_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair97" *) 
+        .O(sig_next_calc_error_reg_i_5_n_0));
   LUT3 #(
     .INIT(8'h7F)) 
-    sig_next_calc_error_reg_i_5
-       (.I0(sig_halt_cmplt_reg[0]),
-        .I1(sig_halt_cmplt_reg[1]),
-        .I2(sig_halt_cmplt_reg[2]),
-        .O(sig_next_calc_error_reg_i_5_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+    sig_next_calc_error_reg_i_6
+       (.I0(sig_s_ready_dup_i_2__1[0]),
+        .I1(sig_s_ready_dup_i_2__1[1]),
+        .I2(sig_s_ready_dup_i_2__1[2]),
+        .O(sig_next_calc_error_reg_i_6_n_0));
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT2 #(
     .INIT(4'h1)) 
     \sig_next_strt_strb_reg[0]_i_1 
@@ -18970,147 +18827,166 @@ module design_1_axi_dma_0_0_axi_datamover_v5_1_37_srl_fifo__parameterized4
     \sig_next_strt_strb_reg[1]_i_1 
        (.I0(sig_cmd_fifo_data_out[5]),
         .O(\sig_xfer_addr_reg_reg[0] [1]));
-  (* SOFT_HLUTNM = "soft_lutpair99" *) 
+  (* SOFT_HLUTNM = "soft_lutpair102" *) 
   LUT2 #(
     .INIT(4'h7)) 
     \sig_next_strt_strb_reg[2]_i_1 
        (.I0(sig_cmd_fifo_data_out[4]),
         .I1(sig_cmd_fifo_data_out[5]),
         .O(\sig_xfer_addr_reg_reg[0] [2]));
-  LUT5 #(
-    .INIT(32'hEAFFFFFF)) 
-    sig_s_ready_dup_i_3__0
+  LUT6 #(
+    .INIT(64'hFFFFAAABAAABAAAB)) 
+    sig_s_ready_dup_i_3
        (.I0(sig_s_ready_dup_i_4_n_0),
-        .I1(sig_halt_reg_dly3),
-        .I2(sig_dqual_reg_empty_reg_2),
-        .I3(sig_s_ready_dup_i_2),
-        .I4(\sig_addr_posted_cntr_reg[0] ),
-        .O(sig_halt_reg_dly3_reg));
-  LUT5 #(
-    .INIT(32'hFFFF0002)) 
+        .I1(sig_s_ready_dup_i_2__1[0]),
+        .I2(sig_s_ready_dup_i_2__1[1]),
+        .I3(sig_s_ready_dup_i_2__1[2]),
+        .I4(sig_last_mmap_dbeat_reg),
+        .I5(sig_halt_reg),
+        .O(\sig_addr_posted_cntr_reg[0] ));
+  LUT6 #(
+    .INIT(64'hDDDDDDDDDDDFDDDD)) 
     sig_s_ready_dup_i_4
-       (.I0(sig_last_mmap_dbeat_reg),
-        .I1(sig_s_ready_dup_i_3__0_0),
-        .I2(sig_halt_cmplt_reg[1]),
-        .I3(sig_halt_cmplt_reg[2]),
-        .I4(sig_dqual_reg_empty_reg_2),
+       (.I0(sig_s_ready_dup_i_3_0),
+        .I1(sig_dqual_reg_empty_reg_1),
+        .I2(sig_s_ready_dup_i_2__1[2]),
+        .I3(sig_s_ready_dup_i_3_1),
+        .I4(sig_last_mmap_dbeat_reg),
+        .I5(sig_s_ready_dup_i_2__1[1]),
         .O(sig_s_ready_dup_i_4_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair98" *) 
+  (* SOFT_HLUTNM = "soft_lutpair99" *) 
   LUT3 #(
     .INIT(8'h08)) 
     sig_single_dbeat_i_1
        (.I0(sig_mmap_rst_reg_n),
-        .I1(sig_s_ready_out_reg),
+        .I1(sig_last_dbeat_reg),
         .I2(sig_last_dbeat_i_3_n_0),
         .O(sig_single_dbeat2_out));
+  LUT3 #(
+    .INIT(8'h04)) 
+    \sig_xfer_addr_reg[31]_i_2 
+       (.I0(FIFO_Full_reg_0),
+        .I1(\addr_i_reg[0]_0 ),
+        .I2(sig_csm_ld_xfer),
+        .O(FIFO_Full_reg_1));
 endmodule
 
 (* ORIG_REF_NAME = "axi_datamover_wr_status_cntl" *) 
 module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
-   (\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ,
+   (FIFO_Full_reg,
+    sig_wsc2stat_status_valid,
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ,
+    sig_wdc_status_going_full,
     sig_init_reg,
-    sig_data2addr_stop_req,
+    sig_halt_reg,
     sig_halt_reg_dly2,
     sig_halt_reg_dly3,
-    sig_wsc2stat_status_valid,
-    sig_wdc_status_going_full,
-    sig_mmap_rst_reg_n_reg,
-    sig_mmap_rst_reg_n_reg_0,
-    sig_mmap_rst_reg_n_reg_1,
-    sig_inhibit_rdy_n_reg,
+    sig_inhibit_rdy_n,
     \sig_addr_posted_cntr_reg[3]_0 ,
+    sig_next_calc_error_reg_reg,
     m_axi_s2mm_bready,
     sig_input_cache_type_reg0,
     sig_init_reg_reg,
     SR,
     sig_init_reg_reg_0,
+    sig_halt_reg_reg_0,
+    sig_m_valid_dup_reg,
+    sig_halt_reg_reg_1,
     sig_halt_reg_dly3_reg_0,
     sig_sready_stop_reg_reg,
-    m_axi_s2mm_aclk,
     \addr_i_reg[3] ,
+    m_axi_s2mm_aclk,
+    sig_halt_reg_reg_2,
     out,
     m_axi_s2mm_bvalid,
     sig_mmap_rst_reg_n,
-    sig_init_done,
-    sig_init_done_0,
-    sig_init_done_1,
+    sig_init_reg2,
     sig_data2wsc_valid,
-    sig_addr_reg_empty,
+    sig_halt_cmplt_reg,
+    sig_next_calc_error_reg,
     sig_addr2wsc_calc_error,
     sig_psm_pop_input_cmd,
     \sig_realigner_btt2_reg[22] ,
     sig_csm_pop_child_cmd,
     sig_mvalid_stop,
-    sig_m_valid_dup_reg,
-    sig_stop_request,
     sig_m_valid_dup_reg_0,
+    sig_stop_request,
     sig_m_valid_dup_reg_1,
+    sig_m_valid_dup_reg_2,
+    sig_dqual_reg_empty_reg,
+    sig_dqual_reg_empty_reg_0,
+    sig_dqual_reg_empty_reg_1,
+    sig_last_reg_out_reg,
     sig_s_ready_dup_reg,
     sig_stat2wsc_status_ready,
     m_axi_s2mm_bresp,
-    in,
-    sig_s_h_halt_reg);
+    in);
+  output FIFO_Full_reg;
+  output sig_wsc2stat_status_valid;
   output [27:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ;
+  output sig_wdc_status_going_full;
   output sig_init_reg;
-  output sig_data2addr_stop_req;
+  output sig_halt_reg;
   output sig_halt_reg_dly2;
   output sig_halt_reg_dly3;
-  output sig_wsc2stat_status_valid;
-  output sig_wdc_status_going_full;
-  output sig_mmap_rst_reg_n_reg;
-  output sig_mmap_rst_reg_n_reg_0;
-  output sig_mmap_rst_reg_n_reg_1;
-  output sig_inhibit_rdy_n_reg;
+  output sig_inhibit_rdy_n;
   output \sig_addr_posted_cntr_reg[3]_0 ;
+  output sig_next_calc_error_reg_reg;
   output m_axi_s2mm_bready;
   output sig_input_cache_type_reg0;
   output [0:0]sig_init_reg_reg;
   output [0:0]SR;
   output sig_init_reg_reg_0;
+  output sig_halt_reg_reg_0;
+  output [0:0]sig_m_valid_dup_reg;
+  output sig_halt_reg_reg_1;
   output sig_halt_reg_dly3_reg_0;
   output sig_sready_stop_reg_reg;
-  input m_axi_s2mm_aclk;
   input [0:0]\addr_i_reg[3] ;
+  input m_axi_s2mm_aclk;
+  input sig_halt_reg_reg_2;
   input out;
   input m_axi_s2mm_bvalid;
   input sig_mmap_rst_reg_n;
-  input sig_init_done;
-  input sig_init_done_0;
-  input sig_init_done_1;
+  input sig_init_reg2;
   input sig_data2wsc_valid;
-  input sig_addr_reg_empty;
+  input sig_halt_cmplt_reg;
+  input sig_next_calc_error_reg;
   input sig_addr2wsc_calc_error;
   input sig_psm_pop_input_cmd;
   input \sig_realigner_btt2_reg[22] ;
   input sig_csm_pop_child_cmd;
   input sig_mvalid_stop;
-  input sig_m_valid_dup_reg;
-  input sig_stop_request;
   input sig_m_valid_dup_reg_0;
+  input sig_stop_request;
   input sig_m_valid_dup_reg_1;
+  input sig_m_valid_dup_reg_2;
+  input sig_dqual_reg_empty_reg;
+  input sig_dqual_reg_empty_reg_0;
+  input sig_dqual_reg_empty_reg_1;
+  input sig_last_reg_out_reg;
   input sig_s_ready_dup_reg;
   input sig_stat2wsc_status_ready;
   input [1:0]m_axi_s2mm_bresp;
   input [25:0]in;
-  input sig_s_h_halt_reg;
 
   wire \ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set ;
-  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1 ;
-  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34 ;
-  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36 ;
-  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ;
+  wire FIFO_Full_reg;
+  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2 ;
+  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35 ;
   wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ;
   wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6 ;
   wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7 ;
+  wire \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8 ;
   wire [27:0]\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 ;
   wire [29:4]\GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out ;
   wire I_WRESP_STATUS_FIFO_n_1;
-  wire I_WRESP_STATUS_FIFO_n_17;
+  wire I_WRESP_STATUS_FIFO_n_14;
   wire I_WRESP_STATUS_FIFO_n_2;
   wire I_WRESP_STATUS_FIFO_n_3;
   wire I_WRESP_STATUS_FIFO_n_4;
   wire I_WRESP_STATUS_FIFO_n_5;
-  wire I_WRESP_STATUS_FIFO_n_8;
+  wire I_WRESP_STATUS_FIFO_n_6;
   wire [0:0]SR;
   wire [0:0]\addr_i_reg[3] ;
   wire [25:0]in;
@@ -19119,45 +18995,50 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
   wire [1:0]m_axi_s2mm_bresp;
   wire m_axi_s2mm_bvalid;
   wire out;
+  wire p_0_in;
   wire sig_addr2wsc_calc_error;
   wire \sig_addr_posted_cntr[0]_i_1_n_0 ;
   wire [3:0]sig_addr_posted_cntr_reg;
   wire \sig_addr_posted_cntr_reg[3]_0 ;
-  wire sig_addr_reg_empty;
   wire sig_coelsc_decerr_reg0;
   wire sig_coelsc_interr_reg0;
   wire sig_coelsc_reg_empty;
   wire sig_coelsc_slverr_reg0;
   wire sig_coelsc_tag_reg0;
   wire sig_csm_pop_child_cmd;
-  wire sig_data2addr_stop_req;
   wire sig_data2wsc_valid;
+  wire sig_dqual_reg_empty_reg;
+  wire sig_dqual_reg_empty_reg_0;
+  wire sig_dqual_reg_empty_reg_1;
+  wire sig_halt_cmplt_i_5_n_0;
+  wire sig_halt_cmplt_reg;
+  wire sig_halt_reg;
   wire sig_halt_reg_dly1;
   wire sig_halt_reg_dly2;
   wire sig_halt_reg_dly3;
   wire sig_halt_reg_dly3_reg_0;
-  wire sig_halt_reg_i_1_n_0;
-  wire sig_inhibit_rdy_n_reg;
+  wire sig_halt_reg_reg_0;
+  wire sig_halt_reg_reg_1;
+  wire sig_halt_reg_reg_2;
+  wire sig_inhibit_rdy_n;
   wire sig_init_done;
-  wire sig_init_done_0;
-  wire sig_init_done_1;
-  wire sig_init_done_2;
   wire sig_init_reg;
+  wire sig_init_reg2;
   wire [0:0]sig_init_reg_reg;
   wire sig_init_reg_reg_0;
   wire sig_input_cache_type_reg0;
-  wire sig_m_valid_dup_reg;
+  wire sig_last_reg_out_reg;
+  wire [0:0]sig_m_valid_dup_reg;
   wire sig_m_valid_dup_reg_0;
   wire sig_m_valid_dup_reg_1;
+  wire sig_m_valid_dup_reg_2;
   wire sig_mmap_rst_reg_n;
-  wire sig_mmap_rst_reg_n_reg;
-  wire sig_mmap_rst_reg_n_reg_0;
-  wire sig_mmap_rst_reg_n_reg_1;
   wire sig_mvalid_stop;
+  wire sig_next_calc_error_reg;
+  wire sig_next_calc_error_reg_reg;
   wire sig_psm_pop_input_cmd;
   wire sig_push_coelsc_reg;
   wire \sig_realigner_btt2_reg[22] ;
-  wire sig_s_h_halt_reg;
   wire sig_s_ready_dup_reg;
   wire sig_sready_stop_reg_reg;
   wire sig_stat2wsc_status_ready;
@@ -19169,23 +19050,24 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
   wire sig_wsc2stat_status_valid;
 
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized2 \GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO 
-       (.D({\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ,\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6 ,\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7 }),
-        .E(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ),
+       (.D({\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6 ,\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7 ,\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8 }),
+        .E(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
+        .FIFO_Full_reg(FIFO_Full_reg),
+        .\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg (I_WRESP_STATUS_FIFO_n_5),
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 [0]),
-        .\GEN_ENABLE_INDET_BTT.sig_coelsc_reg_full_reg (I_WRESP_STATUS_FIFO_n_5),
-        .Q(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1 ),
-        .\addr_i_reg[3] (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34 ),
+        .Q(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2 ),
+        .\addr_i_reg[3] (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35 ),
         .\addr_i_reg[3]_0 (\addr_i_reg[3] ),
         .in(in),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(\GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out ),
+        .p_0_in(p_0_in),
         .sig_coelsc_interr_reg0(sig_coelsc_interr_reg0),
         .sig_coelsc_reg_empty(sig_coelsc_reg_empty),
-        .sig_data2wsc_cmd_cmplt_reg(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36 ),
         .sig_data2wsc_valid(sig_data2wsc_valid),
-        .sig_inhibit_rdy_n_reg_0(sig_inhibit_rdy_n_reg),
-        .sig_init_done(sig_init_done_2),
-        .sig_init_done_reg_0(I_WRESP_STATUS_FIFO_n_8),
+        .sig_inhibit_rdy_n_reg_0(sig_inhibit_rdy_n),
+        .sig_init_done(sig_init_done),
+        .sig_init_done_reg_0(I_WRESP_STATUS_FIFO_n_6),
         .sig_push_coelsc_reg(sig_push_coelsc_reg),
         .\sig_wdc_statcnt_reg[3] (sig_wdc_statcnt_reg));
   FDRE #(
@@ -19388,13 +19270,6 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
         .D(\GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out [29]),
         .Q(\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 [27]),
         .R(sig_coelsc_tag_reg0));
-  LUT3 #(
-    .INIT(8'h8F)) 
-    \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_i_1 
-       (.I0(sig_wsc2stat_status_valid),
-        .I1(sig_stat2wsc_status_ready),
-        .I2(sig_mmap_rst_reg_n),
-        .O(sig_coelsc_tag_reg0));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg 
@@ -19408,15 +19283,22 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
     \GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_coelsc_reg),
-        .D(I_WRESP_STATUS_FIFO_n_17),
+        .D(I_WRESP_STATUS_FIFO_n_14),
         .Q(\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 [3]),
         .S(sig_coelsc_tag_reg0));
+  LUT3 #(
+    .INIT(8'h8F)) 
+    \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_i_1 
+       (.I0(sig_wsc2stat_status_valid),
+        .I1(sig_stat2wsc_status_ready),
+        .I2(sig_mmap_rst_reg_n),
+        .O(sig_coelsc_tag_reg0));
   FDSE #(
     .INIT(1'b0)) 
     \GEN_ENABLE_INDET_BTT.sig_coelsc_reg_empty_reg 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_coelsc_reg),
-        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_36 ),
+        .D(p_0_in),
         .Q(sig_coelsc_reg_empty),
         .S(sig_coelsc_tag_reg0));
   FDRE #(
@@ -19438,18 +19320,18 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized1 I_WRESP_STATUS_FIFO
        (.D({I_WRESP_STATUS_FIFO_n_1,I_WRESP_STATUS_FIFO_n_2,I_WRESP_STATUS_FIFO_n_3}),
         .E(I_WRESP_STATUS_FIFO_n_4),
-        .\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg (I_WRESP_STATUS_FIFO_n_17),
+        .\GEN_ENABLE_INDET_BTT.sig_coelsc_interr_reg_reg (I_WRESP_STATUS_FIFO_n_14),
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_okay_reg_reg (\GEN_ENABLE_INDET_BTT.sig_dcntl_sfifo_out [4]),
         .\GEN_ENABLE_INDET_BTT.sig_coelsc_slverr_reg_reg (\GEN_ENABLE_INDET_BTT.sig_coelsc_eop_reg_0 [2:0]),
         .Q(sig_addr_posted_cntr_reg),
         .SR(SR),
-        .\addr_i_reg[1] (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_1 ),
+        .\addr_i_reg[0] (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_2 ),
+        .\addr_i_reg[2] (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_35 ),
         .\addr_i_reg[3] (I_WRESP_STATUS_FIFO_n_5),
         .\addr_i_reg[3]_0 (\addr_i_reg[3] ),
-        .\addr_i_reg[3]_1 (\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_34 ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .m_axi_s2mm_bready(m_axi_s2mm_bready),
-        .m_axi_s2mm_bready_0(sig_data2addr_stop_req),
+        .m_axi_s2mm_bready_0(sig_halt_reg),
         .m_axi_s2mm_bresp(m_axi_s2mm_bresp),
         .m_axi_s2mm_bvalid(m_axi_s2mm_bvalid),
         .out(out),
@@ -19458,23 +19340,19 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
         .sig_coelsc_slverr_reg0(sig_coelsc_slverr_reg0),
         .sig_csm_pop_child_cmd(sig_csm_pop_child_cmd),
         .sig_init_done(sig_init_done),
-        .sig_init_done_0(sig_init_done_0),
-        .sig_init_done_1(sig_init_done_1),
-        .sig_init_done_2(sig_init_done_2),
+        .sig_init_reg2(sig_init_reg2),
         .sig_init_reg_reg_0(sig_init_reg),
         .sig_init_reg_reg_1(sig_init_reg_reg),
         .sig_init_reg_reg_2(sig_init_reg_reg_0),
         .sig_input_cache_type_reg0(sig_input_cache_type_reg0),
-        .sig_m_valid_dup_reg(sig_m_valid_dup_reg),
+        .sig_m_valid_dup_reg(sig_m_valid_dup_reg_0),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg(sig_mmap_rst_reg_n_reg),
-        .sig_mmap_rst_reg_n_reg_0(sig_mmap_rst_reg_n_reg_0),
-        .sig_mmap_rst_reg_n_reg_1(I_WRESP_STATUS_FIFO_n_8),
-        .sig_mmap_rst_reg_n_reg_2(sig_mmap_rst_reg_n_reg_1),
+        .sig_mmap_rst_reg_n_reg(I_WRESP_STATUS_FIFO_n_6),
         .sig_mvalid_stop(sig_mvalid_stop),
         .sig_mvalid_stop_set(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set ),
         .sig_psm_pop_input_cmd(sig_psm_pop_input_cmd),
         .\sig_realigner_btt2_reg[22] (\sig_realigner_btt2_reg[22] ));
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \sig_addr_posted_cntr[0]_i_1 
@@ -19512,22 +19390,46 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
         .D(I_WRESP_STATUS_FIFO_n_1),
         .Q(sig_addr_posted_cntr_reg[3]),
         .R(\addr_i_reg[3] ));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \sig_data_reg_out[34]_i_1 
+       (.I0(sig_halt_reg_reg_1),
+        .I1(sig_last_reg_out_reg),
+        .O(sig_m_valid_dup_reg));
   LUT6 #(
-    .INIT(64'h0010001000010000)) 
+    .INIT(64'hFFFFAEFFAEAEAEAE)) 
     sig_halt_cmplt_i_3
+       (.I0(sig_halt_cmplt_i_5_n_0),
+        .I1(sig_halt_cmplt_reg),
+        .I2(sig_next_calc_error_reg),
+        .I3(sig_addr_posted_cntr_reg[0]),
+        .I4(sig_addr_posted_cntr_reg[1]),
+        .I5(sig_addr2wsc_calc_error),
+        .O(sig_next_calc_error_reg_reg));
+  (* SOFT_HLUTNM = "soft_lutpair117" *) 
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    sig_halt_cmplt_i_4
        (.I0(sig_addr_posted_cntr_reg[3]),
         .I1(sig_addr_posted_cntr_reg[2]),
         .I2(sig_addr_posted_cntr_reg[0]),
         .I3(sig_addr_posted_cntr_reg[1]),
-        .I4(sig_addr_reg_empty),
-        .I5(sig_addr2wsc_calc_error),
         .O(\sig_addr_posted_cntr_reg[3]_0 ));
+  LUT5 #(
+    .INIT(32'hF7F7F777)) 
+    sig_halt_cmplt_i_5
+       (.I0(sig_halt_reg_dly3),
+        .I1(sig_halt_reg),
+        .I2(sig_addr2wsc_calc_error),
+        .I3(sig_addr_posted_cntr_reg[2]),
+        .I4(sig_addr_posted_cntr_reg[3]),
+        .O(sig_halt_cmplt_i_5_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_halt_reg_dly1_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_data2addr_stop_req),
+        .D(sig_halt_reg),
         .Q(sig_halt_reg_dly1),
         .R(\addr_i_reg[3] ));
   FDRE #(
@@ -19546,30 +19448,33 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
         .D(sig_halt_reg_dly2),
         .Q(sig_halt_reg_dly3),
         .R(\addr_i_reg[3] ));
-  LUT2 #(
-    .INIT(4'hE)) 
-    sig_halt_reg_i_1
-       (.I0(sig_s_h_halt_reg),
-        .I1(sig_data2addr_stop_req),
-        .O(sig_halt_reg_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_halt_reg_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(sig_halt_reg_i_1_n_0),
-        .Q(sig_data2addr_stop_req),
+        .D(sig_halt_reg_reg_2),
+        .Q(sig_halt_reg),
         .R(\addr_i_reg[3] ));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT5 #(
     .INIT(32'hF400F0F0)) 
     sig_m_valid_dup_i_2
        (.I0(sig_halt_reg_dly3),
         .I1(sig_halt_reg_dly2),
         .I2(sig_stop_request),
-        .I3(sig_m_valid_dup_reg_0),
-        .I4(sig_m_valid_dup_reg_1),
+        .I3(sig_m_valid_dup_reg_1),
+        .I4(sig_m_valid_dup_reg_2),
         .O(\ENABLE_AXIS_SKID.I_S2MM_STRM_SKID_BUF/sig_mvalid_stop_set ));
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  LUT4 #(
+    .INIT(16'h00E0)) 
+    sig_next_calc_error_reg_i_4
+       (.I0(sig_halt_reg),
+        .I1(sig_dqual_reg_empty_reg),
+        .I2(sig_dqual_reg_empty_reg_0),
+        .I3(sig_dqual_reg_empty_reg_1),
+        .O(sig_halt_reg_reg_0));
   LUT5 #(
     .INIT(32'h00B00000)) 
     sig_s_ready_dup_i_1__2
@@ -19579,7 +19484,15 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
         .I3(sig_stop_request),
         .I4(sig_s_ready_dup_reg),
         .O(sig_halt_reg_dly3_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair114" *) 
+  (* SOFT_HLUTNM = "soft_lutpair116" *) 
+  LUT3 #(
+    .INIT(8'hAE)) 
+    sig_s_ready_dup_i_2__1
+       (.I0(sig_halt_reg),
+        .I1(sig_dqual_reg_empty_reg_0),
+        .I2(sig_dqual_reg_empty_reg_1),
+        .O(sig_halt_reg_reg_1));
+  (* SOFT_HLUTNM = "soft_lutpair115" *) 
   LUT3 #(
     .INIT(8'hAE)) 
     sig_sready_stop_reg_i_1
@@ -19596,7 +19509,7 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
     .INIT(1'b0)) 
     \sig_wdc_statcnt_reg[0] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ),
+        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
         .D(\sig_wdc_statcnt[0]_i_1_n_0 ),
         .Q(sig_wdc_statcnt_reg[0]),
         .R(\addr_i_reg[3] ));
@@ -19604,24 +19517,24 @@ module design_1_axi_dma_0_0_axi_datamover_wr_status_cntl
     .INIT(1'b0)) 
     \sig_wdc_statcnt_reg[1] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ),
-        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7 ),
+        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
+        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_8 ),
         .Q(sig_wdc_statcnt_reg[1]),
         .R(\addr_i_reg[3] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_wdc_statcnt_reg[2] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ),
-        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6 ),
+        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
+        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_7 ),
         .Q(sig_wdc_statcnt_reg[2]),
         .R(\addr_i_reg[3] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_wdc_statcnt_reg[3] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_4 ),
-        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
+        .CE(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_5 ),
+        .D(\GEN_ENABLE_INDET_BTT.I_SF_DATA_CNTL_STATUS_FIFO_n_6 ),
         .Q(sig_wdc_statcnt_reg[3]),
         .R(\addr_i_reg[3] ));
   LUT2 #(
@@ -19647,80 +19560,101 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     sig_data2wsc_valid,
     in,
     sig_next_cmd_cmplt_reg,
+    \GEN_INDET_BTT.lsig_end_of_cmd_reg ,
     sig_next_strt_strb_reg,
     sig_init_done,
-    sig_halt_reg_reg,
-    sig_m_valid_out_reg,
     sig_inhibit_rdy_n,
+    sig_halt_reg_reg,
     \sig_addr_posted_cntr_reg[0]_0 ,
+    \sig_addr_posted_cntr_reg[0]_1 ,
     sig_last_skid_mux_out,
     sig_data2skid_wlast,
+    FIFO_Full_reg_0,
     sig_first_dbeat_reg_0,
     sig_single_dbeat_reg_0,
     \addr_i_reg[2] ,
     m_axi_s2mm_aclk,
+    E,
     \GEN_INDET_BTT.lsig_eop_reg_reg_0 ,
     \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ,
     sig_init_done_reg,
+    sig_data2wsc_cmd_cmplt_reg_0,
+    sig_inhibit_rdy_n_0,
     sig_mmap_rst_reg_n,
-    sig_data2addr_stop_req,
-    sig_dqual_reg_empty_reg_0,
-    out,
     sig_mstr2data_cmd_valid,
+    out,
+    sig_halt_reg,
     \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ,
-    sig_halt_reg_dly3,
+    sig_dqual_reg_empty_reg_0,
+    \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ,
     sig_wdc_status_going_full,
     sig_wsc2stat_status_valid,
     sig_stat2wsc_status_ready,
     sig_last_reg_out_reg,
     sig_last_skid_reg,
+    sig_csm_ld_xfer,
     \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 ,
-    sig_data2wsc_cmd_cmplt_reg_0,
-    sig_next_calc_error_reg_reg_0);
+    sig_next_calc_error_reg_reg_0,
+    \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1 );
   output FIFO_Full_reg;
   output sig_next_calc_error_reg;
   output sig_data2wsc_valid;
   output [25:0]in;
   output sig_next_cmd_cmplt_reg;
+  output \GEN_INDET_BTT.lsig_end_of_cmd_reg ;
   output [3:0]sig_next_strt_strb_reg;
   output sig_init_done;
-  output sig_halt_reg_reg;
-  output sig_m_valid_out_reg;
   output sig_inhibit_rdy_n;
+  output sig_halt_reg_reg;
   output \sig_addr_posted_cntr_reg[0]_0 ;
+  output \sig_addr_posted_cntr_reg[0]_1 ;
   output sig_last_skid_mux_out;
   output sig_data2skid_wlast;
+  output FIFO_Full_reg_0;
   output [3:0]sig_first_dbeat_reg_0;
   output sig_single_dbeat_reg_0;
   input [0:0]\addr_i_reg[2] ;
   input m_axi_s2mm_aclk;
+  input [0:0]E;
   input [4:0]\GEN_INDET_BTT.lsig_eop_reg_reg_0 ;
   input \GEN_INDET_BTT.lsig_end_of_cmd_reg0 ;
   input sig_init_done_reg;
+  input sig_data2wsc_cmd_cmplt_reg_0;
+  input sig_inhibit_rdy_n_0;
   input sig_mmap_rst_reg_n;
-  input sig_data2addr_stop_req;
-  input sig_dqual_reg_empty_reg_0;
-  input out;
   input sig_mstr2data_cmd_valid;
+  input out;
+  input sig_halt_reg;
   input \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ;
-  input sig_halt_reg_dly3;
+  input sig_dqual_reg_empty_reg_0;
+  input \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ;
   input sig_wdc_status_going_full;
   input sig_wsc2stat_status_valid;
   input sig_stat2wsc_status_ready;
   input sig_last_reg_out_reg;
   input sig_last_skid_reg;
+  input sig_csm_ld_xfer;
   input [2:0]\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 ;
-  input sig_data2wsc_cmd_cmplt_reg_0;
-  input [9:0]sig_next_calc_error_reg_reg_0;
+  input [10:0]sig_next_calc_error_reg_reg_0;
+  input [2:0]\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1 ;
 
+  wire [0:0]E;
   wire FIFO_Full_reg;
+  wire FIFO_Full_reg_0;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13 ;
   wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18 ;
-  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2 ;
-  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23 ;
   wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ;
   wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 ;
-  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4 ;
-  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8 ;
+  wire \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_2_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_3_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_4_n_0 ;
@@ -19729,8 +19663,8 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_7_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_8_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[15]_i_9_n_0 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0 ;
@@ -19742,14 +19676,12 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_12_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_13_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_6_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_7_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_8_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr[7]_i_9_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_1 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_10 ;
@@ -19766,20 +19698,21 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_7 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_8 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_9 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_2 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_3 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_4 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_5 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_6 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_7 ;
-  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_2 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_3 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_4 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_5 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_6 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_7 ;
+  wire \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9 ;
   wire [2:0]\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 ;
+  wire [2:0]\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_0 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_1 ;
   wire \GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10 ;
@@ -19804,16 +19737,16 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire [25:0]in;
   wire m_axi_s2mm_aclk;
   wire out;
-  wire [7:0]p_1_in;
   wire [2:0]sig_addr_posted_cntr;
   wire \sig_addr_posted_cntr[0]_i_1__0_n_0 ;
   wire \sig_addr_posted_cntr[1]_i_1__0_n_0 ;
   wire \sig_addr_posted_cntr[2]_i_1__0_n_0 ;
   wire \sig_addr_posted_cntr[2]_i_2_n_0 ;
   wire \sig_addr_posted_cntr_reg[0]_0 ;
+  wire \sig_addr_posted_cntr_reg[0]_1 ;
   wire sig_clr_dqual_reg;
   wire [26:24]sig_cmd_fifo_data_out;
-  wire sig_data2addr_stop_req;
+  wire sig_csm_ld_xfer;
   wire sig_data2skid_wlast;
   wire sig_data2wsc_cmd_cmplt_reg_0;
   wire sig_data2wsc_valid;
@@ -19821,15 +19754,14 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire \sig_dbeat_cntr[4]_i_2_n_0 ;
   wire \sig_dbeat_cntr[5]_i_2_n_0 ;
   wire \sig_dbeat_cntr[7]_i_3_n_0 ;
-  wire \sig_dbeat_cntr[7]_i_4_n_0 ;
   wire sig_dqual_reg_empty;
   wire sig_dqual_reg_empty_reg_0;
   wire [3:0]sig_first_dbeat_reg_0;
   wire sig_first_dbeat_reg_n_0;
-  wire sig_good_strm_dbeat9_out;
-  wire sig_halt_reg_dly3;
+  wire sig_halt_reg;
   wire sig_halt_reg_reg;
   wire sig_inhibit_rdy_n;
+  wire sig_inhibit_rdy_n_0;
   wire sig_init_done;
   wire sig_init_done_reg;
   wire sig_last_dbeat3_out;
@@ -19843,11 +19775,11 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire sig_last_skid_mux_out;
   wire sig_last_skid_reg;
   wire sig_ld_new_cmd_reg;
-  wire sig_m_valid_out_reg;
   wire sig_mmap_rst_reg_n;
   wire sig_mstr2data_cmd_valid;
   wire sig_next_calc_error_reg;
-  wire [9:0]sig_next_calc_error_reg_reg_0;
+  wire sig_next_calc_error_reg_i_3_n_0;
+  wire [10:0]sig_next_calc_error_reg_reg_0;
   wire sig_next_cmd_cmplt_reg;
   wire sig_next_sequential_reg;
   wire [3:0]sig_next_strt_strb_reg;
@@ -19863,34 +19795,32 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
   wire sig_stat2wsc_status_ready;
   wire sig_wdc_status_going_full;
   wire sig_wsc2stat_status_valid;
-  wire [7:6]\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_CO_UNCONNECTED ;
-  wire [7:7]\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_O_UNCONNECTED ;
+  wire [7:6]\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_CO_UNCONNECTED ;
+  wire [7:7]\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_O_UNCONNECTED ;
 
   design_1_axi_dma_0_0_axi_datamover_fifo__parameterized6 \GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO 
-       (.D(p_1_in),
-        .E(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
+       (.D({\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13 }),
+        .E(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
         .FIFO_Full_reg(FIFO_Full_reg),
+        .FIFO_Full_reg_0(FIFO_Full_reg_0),
         .Q(sig_dbeat_cntr),
         .SR(sig_clr_dqual_reg),
         .\addr_i_reg[2] (\addr_i_reg[2] ),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .out(sig_cmd_fifo_data_out),
         .\sig_addr_posted_cntr_reg[0] (\sig_addr_posted_cntr_reg[0]_0 ),
-        .sig_data2addr_stop_req(sig_data2addr_stop_req),
-        .\sig_dbeat_cntr_reg[0] (\sig_dbeat_cntr[7]_i_3_n_0 ),
+        .sig_csm_ld_xfer(sig_csm_ld_xfer),
         .\sig_dbeat_cntr_reg[4] (\sig_dbeat_cntr[4]_i_2_n_0 ),
         .\sig_dbeat_cntr_reg[5] (\sig_dbeat_cntr[5]_i_2_n_0 ),
-        .\sig_dbeat_cntr_reg[6] (\sig_dbeat_cntr[7]_i_4_n_0 ),
+        .\sig_dbeat_cntr_reg[6] (\sig_dbeat_cntr[7]_i_3_n_0 ),
         .sig_dqual_reg_empty(sig_dqual_reg_empty),
         .sig_dqual_reg_empty_reg(sig_dqual_reg_empty_reg_0),
         .sig_dqual_reg_empty_reg_0(sig_last_dbeat_reg_n_0),
-        .sig_dqual_reg_empty_reg_1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .sig_dqual_reg_empty_reg_2(sig_next_calc_error_reg),
-        .sig_first_dbeat_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2 ),
-        .sig_first_dbeat_reg_0(sig_first_dbeat_reg_n_0),
-        .sig_halt_cmplt_reg(sig_addr_posted_cntr),
-        .sig_halt_reg_dly3(sig_halt_reg_dly3),
-        .sig_halt_reg_dly3_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21 ),
+        .sig_dqual_reg_empty_reg_1(sig_next_calc_error_reg),
+        .sig_first_dbeat_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26 ),
+        .sig_first_dbeat_reg_0(sig_last_reg_out_i_2_n_0),
+        .sig_first_dbeat_reg_1(sig_first_dbeat_reg_n_0),
+        .sig_halt_reg(sig_halt_reg),
         .sig_inhibit_rdy_n_reg_0(sig_inhibit_rdy_n),
         .sig_init_done(sig_init_done),
         .sig_init_done_reg_0(sig_init_done_reg),
@@ -19898,85 +19828,85 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .sig_last_dbeat_reg(sig_last_dbeat_i_4_n_0),
         .sig_last_mmap_dbeat_reg(sig_last_mmap_dbeat_reg),
         .sig_ld_new_cmd_reg(sig_ld_new_cmd_reg),
-        .sig_m_valid_out_reg(sig_m_valid_out_reg),
         .sig_mmap_rst_reg_n(sig_mmap_rst_reg_n),
-        .sig_mmap_rst_reg_n_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4 ),
-        .sig_mmap_rst_reg_n_reg_0(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18 ),
+        .sig_mmap_rst_reg_n_reg(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18 ),
+        .sig_mmap_rst_reg_n_reg_0(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 ),
         .sig_mstr2data_cmd_valid(sig_mstr2data_cmd_valid),
         .sig_next_calc_error_reg_reg(sig_next_calc_error_reg_reg_0),
-        .sig_next_cmd_cmplt_reg_reg(sig_last_reg_out_i_2_n_0),
+        .sig_next_cmd_cmplt_reg_reg(sig_next_calc_error_reg_i_3_n_0),
         .sig_next_sequential_reg(sig_next_sequential_reg),
         .sig_push_dqual_reg(sig_push_dqual_reg),
-        .sig_s_ready_dup_i_2(sig_next_strt_strb_reg[3]),
-        .sig_s_ready_dup_i_3__0(out),
+        .sig_s_ready_dup_i_2__1(sig_addr_posted_cntr),
+        .sig_s_ready_dup_i_3(sig_next_strt_strb_reg[3]),
+        .sig_s_ready_dup_i_3_0(out),
         .sig_single_dbeat2_out(sig_single_dbeat2_out),
         .sig_stat2wsc_status_ready(sig_stat2wsc_status_ready),
         .sig_wdc_status_going_full(sig_wdc_status_going_full),
         .sig_wsc2stat_status_valid(sig_wsc2stat_status_valid),
-        .\sig_xfer_addr_reg_reg[0] ({sig_sfhalt_next_strt_strb,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 }));
+        .\sig_xfer_addr_reg_reg[0] ({sig_sfhalt_next_strt_strb,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22 ,\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23 }));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_2 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[17]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[17]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_2_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_3 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[16]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[16]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_3_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_4 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[15]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[15]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_4_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_5 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[14]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[14]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_5_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_6 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[13]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[13]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_6_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_7 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[12]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[12]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_7_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_8 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[11]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[11]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_8_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[15]_i_9 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[10]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[10]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[15]_i_9_n_0 ));
   LUT2 #(
     .INIT(4'hB)) 
@@ -19985,171 +19915,141 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .I1(sig_mmap_rst_reg_n),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
-    \GEN_INDET_BTT.lsig_byte_cntr[22]_i_10 
-       (.I0(sig_halt_reg_reg),
+    .INIT(16'h7F00)) 
+    \GEN_INDET_BTT.lsig_byte_cntr[22]_i_3 
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[18]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
-        .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0 ));
-  LUT2 #(
-    .INIT(4'h4)) 
-    \GEN_INDET_BTT.lsig_byte_cntr[22]_i_2 
-       (.I0(sig_halt_reg_reg),
-        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .O(sig_good_strm_dbeat9_out));
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[24]),
+        .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_4 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[24]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[23]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_5 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[23]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[22]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_6 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[22]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[21]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_7 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[21]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[20]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_8 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[20]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[19]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[22]_i_9 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[19]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[18]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0 ));
   LUT4 #(
-    .INIT(16'hB0FF)) 
+    .INIT(16'h2AFF)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_1 
-       (.I0(sig_halt_reg_reg),
-        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
         .I3(sig_mmap_rst_reg_n),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_10 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[5]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[5]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_10_n_0 ));
   LUT5 #(
-    .INIT(32'h4F0FB0F0)) 
+    .INIT(32'h80FF7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_11 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[4]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[4]),
         .I4(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [2]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_11_n_0 ));
   LUT5 #(
-    .INIT(32'h4F0FB0F0)) 
+    .INIT(32'h80FF7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_12 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[3]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[3]),
         .I4(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [1]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_12_n_0 ));
   LUT5 #(
-    .INIT(32'h4F0FB0F0)) 
+    .INIT(32'h80FF7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_13 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[2]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[2]),
         .I4(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [0]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_13_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
-    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_3 
-       (.I0(sig_halt_reg_reg),
-        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [2]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
-        .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0 ));
-  LUT4 #(
-    .INIT(16'hB0F0)) 
-    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_4 
-       (.I0(sig_halt_reg_reg),
-        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [1]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
-        .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0 ));
-  LUT4 #(
-    .INIT(16'hB0F0)) 
-    \GEN_INDET_BTT.lsig_byte_cntr[7]_i_5 
-       (.I0(sig_halt_reg_reg),
-        .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_0 [0]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
-        .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0 ));
-  LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_6 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[9]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[9]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_6_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_7 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[8]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[8]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_7_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_8 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[7]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[7]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_8_n_0 ));
   LUT4 #(
-    .INIT(16'hB0F0)) 
+    .INIT(16'h7F00)) 
     \GEN_INDET_BTT.lsig_byte_cntr[7]_i_9 
-       (.I0(sig_halt_reg_reg),
+       (.I0(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .I1(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
-        .I2(in[6]),
-        .I3(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_1 ),
+        .I3(in[6]),
         .O(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_9_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[0] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_15 ),
         .Q(in[2]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20157,7 +20057,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[10] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_13 ),
         .Q(in[12]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20165,7 +20065,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[11] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_12 ),
         .Q(in[13]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20173,7 +20073,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[12] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_11 ),
         .Q(in[14]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20181,7 +20081,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[13] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_10 ),
         .Q(in[15]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20189,7 +20089,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[14] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_9 ),
         .Q(in[16]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20197,7 +20097,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[15] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_8 ),
         .Q(in[17]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20212,39 +20112,39 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[16] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15 ),
         .Q(in[18]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[17] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14 ),
         .Q(in[19]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[18] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13 ),
         .Q(in[20]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[19] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12 ),
         .Q(in[21]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[1] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_14 ),
         .Q(in[3]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20252,38 +20152,38 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[20] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11 ),
         .Q(in[22]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[21] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10 ),
         .Q(in[23]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[22] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
-        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9 ),
+        .CE(E),
+        .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9 ),
         .Q(in[24]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
-  CARRY8 \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3 
+  CARRY8 \GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2 
        (.CI(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_0 ),
         .CI_TOP(1'b0),
-        .CO({\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_CO_UNCONNECTED [7:6],\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_2 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_3 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_4 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_5 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_6 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_7 }),
+        .CO({\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_CO_UNCONNECTED [7:6],\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_2 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_3 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_4 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_5 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_6 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_7 }),
         .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .O({\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_O_UNCONNECTED [7],\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_9 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_10 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_11 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_12 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_13 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_14 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_3_n_15 }),
-        .S({1'b0,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_10_n_0 }));
+        .O({\NLW_GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_O_UNCONNECTED [7],\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_9 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_10 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_11 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_12 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_13 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_14 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[22]_i_2_n_15 }),
+        .S({1'b0,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_3_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_4_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_5_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_6_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_7_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_8_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[22]_i_9_n_0 }));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[2] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_13 ),
         .Q(in[4]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20291,7 +20191,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[3] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_12 ),
         .Q(in[5]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20299,7 +20199,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[4] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_11 ),
         .Q(in[6]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20307,7 +20207,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[5] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10 ),
         .Q(in[7]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20315,7 +20215,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[6] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_9 ),
         .Q(in[8]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20323,7 +20223,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[7] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_8 ),
         .Q(in[9]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[7]_i_1_n_0 ));
@@ -20331,14 +20231,14 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
        (.CI(1'b0),
         .CI_TOP(1'b0),
         .CO({\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_1 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_2 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_3 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_4 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_5 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_6 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_7 }),
-        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_3_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_4_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_5_n_0 }),
+        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_1 }),
         .O({\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_8 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_9 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_10 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_11 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_12 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_13 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_14 ,\GEN_INDET_BTT.lsig_byte_cntr_reg[7]_i_2_n_15 }),
         .S({\GEN_INDET_BTT.lsig_byte_cntr[7]_i_6_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_7_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_8_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_9_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_10_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_11_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_12_n_0 ,\GEN_INDET_BTT.lsig_byte_cntr[7]_i_13_n_0 }));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[8] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_15 ),
         .Q(in[10]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20346,7 +20246,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_byte_cntr_reg[9] 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_byte_cntr_reg[15]_i_1_n_14 ),
         .Q(in[11]),
         .R(\GEN_INDET_BTT.lsig_byte_cntr[22]_i_1_n_0 ));
@@ -20354,7 +20254,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_end_of_cmd_reg_reg 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_end_of_cmd_reg0 ),
         .Q(\GEN_INDET_BTT.lsig_end_of_cmd_reg ),
         .R(\addr_i_reg[2] ));
@@ -20362,23 +20262,24 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     \GEN_INDET_BTT.lsig_eop_reg_reg 
        (.C(m_axi_s2mm_aclk),
-        .CE(sig_good_strm_dbeat9_out),
+        .CE(E),
         .D(\GEN_INDET_BTT.lsig_eop_reg_reg_0 [4]),
         .Q(\GEN_INDET_BTT.lsig_eop_reg ),
         .R(\addr_i_reg[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \data_reg[5][0]_srl6_i_1 
        (.I0(\GEN_INDET_BTT.lsig_eop_reg ),
         .I1(sig_next_calc_error_reg),
         .O(in[25]));
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \sig_addr_posted_cntr[0]_i_1__0 
        (.I0(sig_addr_posted_cntr[0]),
         .O(\sig_addr_posted_cntr[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT5 #(
     .INIT(32'hF44BB44B)) 
     \sig_addr_posted_cntr[1]_i_1__0 
@@ -20397,7 +20298,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .I3(sig_addr_posted_cntr[1]),
         .I4(sig_addr_posted_cntr[2]),
         .O(\sig_addr_posted_cntr[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair102" *) 
+  (* SOFT_HLUTNM = "soft_lutpair105" *) 
   LUT5 #(
     .INIT(32'hF4F0F04B)) 
     \sig_addr_posted_cntr[2]_i_2 
@@ -20447,7 +20348,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .D(sig_next_cmd_cmplt_reg),
         .Q(in[1]),
         .R(sig_push_to_wsc0));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
     \sig_dbeat_cntr[4]_i_2 
@@ -20456,7 +20357,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .I2(sig_dbeat_cntr[1]),
         .I3(sig_dbeat_cntr[3]),
         .O(\sig_dbeat_cntr[4]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair100" *) 
+  (* SOFT_HLUTNM = "soft_lutpair103" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
     \sig_dbeat_cntr[5]_i_2 
@@ -20466,86 +20367,78 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .I3(sig_dbeat_cntr[2]),
         .I4(sig_dbeat_cntr[4]),
         .O(\sig_dbeat_cntr[5]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
-  LUT3 #(
-    .INIT(8'hDF)) 
-    \sig_dbeat_cntr[7]_i_3 
-       (.I0(sig_dqual_reg_empty_reg_0),
-        .I1(sig_m_valid_out_reg),
-        .I2(sig_last_reg_out_i_2_n_0),
-        .O(\sig_dbeat_cntr[7]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \sig_dbeat_cntr[7]_i_4 
+    \sig_dbeat_cntr[7]_i_3 
        (.I0(sig_dbeat_cntr[4]),
         .I1(sig_dbeat_cntr[2]),
         .I2(sig_dbeat_cntr[0]),
         .I3(sig_dbeat_cntr[1]),
         .I4(sig_dbeat_cntr[3]),
         .I5(sig_dbeat_cntr[5]),
-        .O(\sig_dbeat_cntr[7]_i_4_n_0 ));
+        .O(\sig_dbeat_cntr[7]_i_3_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[0] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[0]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_13 ),
         .Q(sig_dbeat_cntr[0]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[1] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[1]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_12 ),
         .Q(sig_dbeat_cntr[1]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[2] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[2]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_11 ),
         .Q(sig_dbeat_cntr[2]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[3] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[3]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_10 ),
         .Q(sig_dbeat_cntr[3]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[4] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[4]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_9 ),
         .Q(sig_dbeat_cntr[4]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[5] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[5]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_8 ),
         .Q(sig_dbeat_cntr[5]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[6] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[6]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_7 ),
         .Q(sig_dbeat_cntr[6]),
         .R(\addr_i_reg[2] ));
   FDRE #(
     .INIT(1'b0)) 
     \sig_dbeat_cntr_reg[7] 
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_5 ),
-        .D(p_1_in[7]),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_6 ),
         .Q(sig_dbeat_cntr[7]),
         .R(\addr_i_reg[2] ));
   FDSE #(
@@ -20561,16 +20454,25 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     sig_first_dbeat_reg
        (.C(m_axi_s2mm_aclk),
         .CE(1'b1),
-        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_2 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_26 ),
         .Q(sig_first_dbeat_reg_n_0),
         .R(1'b0));
-  LUT4 #(
-    .INIT(16'h0008)) 
+  (* SOFT_HLUTNM = "soft_lutpair108" *) 
+  LUT3 #(
+    .INIT(8'hFE)) 
+    sig_halt_cmplt_i_6
+       (.I0(sig_addr_posted_cntr[0]),
+        .I1(sig_addr_posted_cntr[1]),
+        .I2(sig_addr_posted_cntr[2]),
+        .O(\sig_addr_posted_cntr_reg[0]_1 ));
+  LUT5 #(
+    .INIT(32'h10000000)) 
     sig_last_dbeat_i_4
-       (.I0(sig_last_dbeat_i_5_n_0),
-        .I1(sig_dbeat_cntr[0]),
-        .I2(sig_dbeat_cntr[1]),
-        .I3(sig_dbeat_cntr[2]),
+       (.I0(sig_dbeat_cntr[2]),
+        .I1(sig_dbeat_cntr[1]),
+        .I2(sig_dbeat_cntr[0]),
+        .I3(sig_last_dbeat_i_5_n_0),
+        .I4(sig_dqual_reg_empty_reg_0),
         .O(sig_last_dbeat_i_4_n_0));
   LUT6 #(
     .INIT(64'h0000000100000000)) 
@@ -20586,17 +20488,14 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(1'b0)) 
     sig_last_dbeat_reg
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4 ),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 ),
         .D(sig_last_dbeat3_out),
         .Q(sig_last_dbeat_reg_n_0),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair105" *) 
-  LUT3 #(
-    .INIT(8'h04)) 
+  LUT1 #(
+    .INIT(2'h1)) 
     sig_last_mmap_dbeat_reg_i_1
-       (.I0(sig_m_valid_out_reg),
-        .I1(sig_dqual_reg_empty_reg_0),
-        .I2(sig_last_reg_out_i_2_n_0),
+       (.I0(sig_next_calc_error_reg_i_3_n_0),
         .O(sig_last_mmap_dbeat));
   FDRE #(
     .INIT(1'b0)) 
@@ -20606,7 +20505,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .D(sig_last_mmap_dbeat),
         .Q(sig_last_mmap_dbeat_reg),
         .R(\addr_i_reg[2] ));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT4 #(
     .INIT(16'h4F40)) 
     sig_last_reg_out_i_1__1
@@ -20619,10 +20518,10 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     .INIT(8'hFE)) 
     sig_last_reg_out_i_2
        (.I0(sig_dbeat_cntr[6]),
-        .I1(\sig_dbeat_cntr[7]_i_4_n_0 ),
+        .I1(\sig_dbeat_cntr[7]_i_3_n_0 ),
         .I2(sig_dbeat_cntr[7]),
         .O(sig_last_reg_out_i_2_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair103" *) 
+  (* SOFT_HLUTNM = "soft_lutpair106" *) 
   LUT2 #(
     .INIT(4'h2)) 
     sig_last_skid_reg_i_1__0
@@ -20637,6 +20536,12 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_18 ),
         .Q(sig_ld_new_cmd_reg),
         .R(1'b0));
+  LUT2 #(
+    .INIT(4'hB)) 
+    sig_next_calc_error_reg_i_3
+       (.I0(sig_last_reg_out_i_2_n_0),
+        .I1(sig_dqual_reg_empty_reg_0),
+        .O(sig_next_calc_error_reg_i_3_n_0));
   FDRE #(
     .INIT(1'b0)) 
     sig_next_calc_error_reg_reg
@@ -20666,7 +20571,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     \sig_next_strt_strb_reg_reg[0] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_dqual_reg),
-        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_23 ),
         .Q(sig_next_strt_strb_reg[0]),
         .R(sig_clr_dqual_reg));
   FDRE #(
@@ -20674,7 +20579,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
     \sig_next_strt_strb_reg_reg[1] 
        (.C(m_axi_s2mm_aclk),
         .CE(sig_push_dqual_reg),
-        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_24 ),
+        .D(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_22 ),
         .Q(sig_next_strt_strb_reg[1]),
         .R(sig_clr_dqual_reg));
   FDRE #(
@@ -20693,7 +20598,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .D(1'b1),
         .Q(sig_next_strt_strb_reg[3]),
         .R(sig_clr_dqual_reg));
-  (* SOFT_HLUTNM = "soft_lutpair104" *) 
+  (* SOFT_HLUTNM = "soft_lutpair107" *) 
   LUT4 #(
     .INIT(16'h2000)) 
     sig_push_err2wsc_i_1
@@ -20711,22 +20616,20 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .Q(sig_push_err2wsc),
         .R(1'b0));
   LUT6 #(
-    .INIT(64'h000000FBFFFFFFFF)) 
+    .INIT(64'h00000800FFFFFFFF)) 
     sig_push_to_wsc_i_1
-       (.I0(sig_m_valid_out_reg),
-        .I1(sig_dqual_reg_empty_reg_0),
-        .I2(sig_last_reg_out_i_2_n_0),
-        .I3(sig_data2wsc_cmd_cmplt_reg_0),
+       (.I0(sig_next_calc_error_reg_i_3_n_0),
+        .I1(sig_data2wsc_valid),
+        .I2(sig_data2wsc_cmd_cmplt_reg_0),
+        .I3(sig_inhibit_rdy_n_0),
         .I4(sig_push_err2wsc),
         .I5(sig_mmap_rst_reg_n),
         .O(sig_push_to_wsc0));
-  LUT4 #(
-    .INIT(16'hF0F4)) 
+  LUT2 #(
+    .INIT(4'hB)) 
     sig_push_to_wsc_i_2
-       (.I0(sig_m_valid_out_reg),
-        .I1(sig_dqual_reg_empty_reg_0),
-        .I2(sig_push_err2wsc),
-        .I3(sig_last_reg_out_i_2_n_0),
+       (.I0(sig_push_err2wsc),
+        .I1(sig_next_calc_error_reg_i_3_n_0),
         .O(sig_set_push2wsc));
   FDRE #(
     .INIT(1'b0)) 
@@ -20737,35 +20640,35 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
         .Q(sig_data2wsc_valid),
         .R(sig_push_to_wsc0));
   LUT3 #(
-    .INIT(8'h23)) 
-    sig_s_ready_dup_i_2
-       (.I0(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_21 ),
-        .I1(sig_data2addr_stop_req),
-        .I2(sig_dqual_reg_empty_reg_0),
+    .INIT(8'hAB)) 
+    sig_s_ready_dup_i_2__0
+       (.I0(\sig_addr_posted_cntr_reg[0]_0 ),
+        .I1(sig_halt_reg),
+        .I2(\GEN_INDET_BTT.lsig_byte_cntr_reg[0]_0 ),
         .O(sig_halt_reg_reg));
   FDRE #(
     .INIT(1'b0)) 
     sig_single_dbeat_reg
        (.C(m_axi_s2mm_aclk),
-        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_4 ),
+        .CE(\GEN_DATA_CNTL_FIFO.I_DATA_CNTL_FIFO_n_25 ),
         .D(sig_single_dbeat2_out),
         .Q(sig_single_dbeat_reg_n_0),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT2 #(
     .INIT(4'h1)) 
-    \sig_strb_reg_out[3]_i_3__0 
+    \sig_strb_reg_out[3]_i_3 
        (.I0(sig_single_dbeat_reg_n_0),
         .I1(sig_first_dbeat_reg_n_0),
         .O(sig_single_dbeat_reg_0));
-  (* SOFT_HLUTNM = "soft_lutpair101" *) 
+  (* SOFT_HLUTNM = "soft_lutpair104" *) 
   LUT5 #(
     .INIT(32'hF1FFF100)) 
     \sig_strb_skid_reg[0]_i_1__0 
        (.I0(sig_first_dbeat_reg_n_0),
         .I1(sig_single_dbeat_reg_n_0),
         .I2(sig_next_strt_strb_reg[0]),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\GEN_INDET_BTT.lsig_eop_reg_reg_0 [0]),
         .O(sig_first_dbeat_reg_0[0]));
   LUT5 #(
@@ -20774,7 +20677,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
        (.I0(sig_first_dbeat_reg_n_0),
         .I1(sig_single_dbeat_reg_n_0),
         .I2(sig_next_strt_strb_reg[1]),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\GEN_INDET_BTT.lsig_eop_reg_reg_0 [1]),
         .O(sig_first_dbeat_reg_0[1]));
   LUT5 #(
@@ -20783,7 +20686,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
        (.I0(sig_first_dbeat_reg_n_0),
         .I1(sig_single_dbeat_reg_n_0),
         .I2(sig_next_strt_strb_reg[2]),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\GEN_INDET_BTT.lsig_eop_reg_reg_0 [2]),
         .O(sig_first_dbeat_reg_0[2]));
   LUT5 #(
@@ -20792,7 +20695,7 @@ module design_1_axi_dma_0_0_axi_datamover_wrdata_cntl
        (.I0(sig_first_dbeat_reg_n_0),
         .I1(sig_single_dbeat_reg_n_0),
         .I2(sig_next_strt_strb_reg[3]),
-        .I3(sig_data2addr_stop_req),
+        .I3(sig_halt_reg),
         .I4(\GEN_INDET_BTT.lsig_eop_reg_reg_0 [3]),
         .O(sig_first_dbeat_reg_0[3]));
 endmodule
@@ -20805,7 +20708,7 @@ endmodule
 (* C_M_AXIS_MM2S_TDATA_WIDTH = "32" *) (* C_M_AXI_MM2S_ADDR_WIDTH = "32" *) (* C_M_AXI_MM2S_DATA_WIDTH = "32" *) 
 (* C_M_AXI_S2MM_ADDR_WIDTH = "32" *) (* C_M_AXI_S2MM_DATA_WIDTH = "32" *) (* C_M_AXI_SG_ADDR_WIDTH = "32" *) 
 (* C_M_AXI_SG_DATA_WIDTH = "32" *) (* C_NUM_MM2S_CHANNELS = "1" *) (* C_NUM_S2MM_CHANNELS = "1" *) 
-(* C_PRMRY_IS_ACLK_ASYNC = "0" *) (* C_S2MM_BURST_SIZE = "16" *) (* C_SG_INCLUDE_STSCNTRL_STRM = "0" *) 
+(* C_PRMRY_IS_ACLK_ASYNC = "0" *) (* C_S2MM_BURST_SIZE = "32" *) (* C_SG_INCLUDE_STSCNTRL_STRM = "0" *) 
 (* C_SG_LENGTH_WIDTH = "23" *) (* C_SG_USE_STSAPP_LENGTH = "0" *) (* C_S_AXIS_S2MM_STS_TDATA_WIDTH = "32" *) 
 (* C_S_AXIS_S2MM_TDATA_WIDTH = "32" *) (* C_S_AXI_LITE_ADDR_WIDTH = "10" *) (* C_S_AXI_LITE_DATA_WIDTH = "32" *) 
 (* ORIG_REF_NAME = "axi_dma" *) (* downgradeipidentifiedwarnings = "yes" *) 
@@ -21051,18 +20954,35 @@ module design_1_axi_dma_0_0_axi_dma
   wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_slverr_i ;
   wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow ;
   wire \GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0 ;
+  wire \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request ;
   wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1 ;
-  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10 ;
-  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34 ;
-  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35 ;
-  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36 ;
-  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9 ;
-  wire I_AXI_DMA_REG_MODULE_n_10;
-  wire I_AXI_DMA_REG_MODULE_n_2;
-  wire I_AXI_DMA_REG_MODULE_n_3;
-  wire I_AXI_DMA_REG_MODULE_n_4;
-  wire I_AXI_DMA_REG_MODULE_n_70;
-  wire I_PRMRY_DATAMOVER_n_37;
+  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11 ;
+  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12 ;
+  wire \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3 ;
+  wire I_AXI_DMA_REG_MODULE_n_67;
+  wire I_PRMRY_DATAMOVER_n_14;
+  wire I_PRMRY_DATAMOVER_n_15;
+  wire I_PRMRY_DATAMOVER_n_16;
+  wire I_PRMRY_DATAMOVER_n_17;
+  wire I_PRMRY_DATAMOVER_n_18;
+  wire I_PRMRY_DATAMOVER_n_19;
+  wire I_PRMRY_DATAMOVER_n_20;
+  wire I_PRMRY_DATAMOVER_n_21;
+  wire I_PRMRY_DATAMOVER_n_22;
+  wire I_PRMRY_DATAMOVER_n_23;
+  wire I_PRMRY_DATAMOVER_n_24;
+  wire I_PRMRY_DATAMOVER_n_25;
+  wire I_PRMRY_DATAMOVER_n_26;
+  wire I_PRMRY_DATAMOVER_n_27;
+  wire I_PRMRY_DATAMOVER_n_28;
+  wire I_PRMRY_DATAMOVER_n_29;
+  wire I_PRMRY_DATAMOVER_n_30;
+  wire I_PRMRY_DATAMOVER_n_31;
+  wire I_PRMRY_DATAMOVER_n_32;
+  wire I_PRMRY_DATAMOVER_n_33;
+  wire I_PRMRY_DATAMOVER_n_34;
+  wire I_PRMRY_DATAMOVER_n_35;
+  wire I_PRMRY_DATAMOVER_n_36;
   wire I_PRMRY_DATAMOVER_n_9;
   wire I_RST_MODULE_n_10;
   wire I_RST_MODULE_n_9;
@@ -21070,11 +20990,12 @@ module design_1_axi_dma_0_0_axi_dma
   wire axi_lite_reset_n;
   wire axi_resetn;
   wire dma_s2mm_error;
+  wire idle;
   wire m_axi_s2mm_aclk;
   wire m_axi_s2mm_aresetn;
   wire [31:0]m_axi_s2mm_awaddr;
   wire [0:0]\^m_axi_s2mm_awburst ;
-  wire [4:0]\^m_axi_s2mm_awlen ;
+  wire [5:0]\^m_axi_s2mm_awlen ;
   wire m_axi_s2mm_awready;
   wire [1:1]\^m_axi_s2mm_awsize ;
   wire m_axi_s2mm_awvalid;
@@ -21087,9 +21008,9 @@ module design_1_axi_dma_0_0_axi_dma
   wire [3:0]m_axi_s2mm_wstrb;
   wire m_axi_s2mm_wvalid;
   wire m_axi_sg_aresetn;
+  wire [34:34]m_axis_s2mm_sts_tdata_int;
   wire m_axis_s2mm_sts_tready;
   wire m_axis_s2mm_sts_tvalid_int;
-  wire [22:0]p_1_in;
   wire [22:0]p_2_in;
   wire s2mm_all_idle;
   wire s2mm_bytes_rcvd_wren;
@@ -21102,6 +21023,8 @@ module design_1_axi_dma_0_0_axi_dma
   wire s2mm_length_wren;
   wire s2mm_prmry_reset_out_n;
   wire s2mm_prmry_resetn;
+  wire s2mm_smpl_decerr_set;
+  wire s2mm_smpl_slverr_set;
   wire s2mm_stop;
   wire s2mm_sts_received;
   wire s2mm_sts_reset_out_n;
@@ -21110,6 +21033,7 @@ module design_1_axi_dma_0_0_axi_dma
   wire s_axi_lite_arready;
   wire s_axi_lite_arvalid;
   wire [9:0]s_axi_lite_awaddr;
+  wire s_axi_lite_awready;
   wire s_axi_lite_awvalid;
   wire s_axi_lite_bready;
   wire s_axi_lite_bvalid;
@@ -21117,7 +21041,6 @@ module design_1_axi_dma_0_0_axi_dma
   wire s_axi_lite_rready;
   wire s_axi_lite_rvalid;
   wire [31:0]s_axi_lite_wdata;
-  wire s_axi_lite_wready;
   wire s_axi_lite_wvalid;
   wire [66:0]s_axis_s2mm_cmd_tdata_split;
   wire s_axis_s2mm_cmd_tready;
@@ -21127,7 +21050,6 @@ module design_1_axi_dma_0_0_axi_dma
   wire s_axis_s2mm_tlast;
   wire s_axis_s2mm_tready;
   wire s_axis_s2mm_tvalid;
-  wire sig_s_h_halt_reg;
   wire soft_reset;
   wire soft_reset_clr;
 
@@ -21228,8 +21150,7 @@ module design_1_axi_dma_0_0_axi_dma
   assign m_axi_s2mm_awcache[0] = \<const0> ;
   assign m_axi_s2mm_awlen[7] = \<const0> ;
   assign m_axi_s2mm_awlen[6] = \<const0> ;
-  assign m_axi_s2mm_awlen[5] = \<const0> ;
-  assign m_axi_s2mm_awlen[4:0] = \^m_axi_s2mm_awlen [4:0];
+  assign m_axi_s2mm_awlen[5:0] = \^m_axi_s2mm_awlen [5:0];
   assign m_axi_s2mm_awprot[2] = \<const0> ;
   assign m_axi_s2mm_awprot[1] = \<const0> ;
   assign m_axi_s2mm_awprot[0] = \<const0> ;
@@ -21487,34 +21408,29 @@ module design_1_axi_dma_0_0_axi_dma
   assign mm2s_cntrl_reset_out_n = \<const0> ;
   assign mm2s_introut = \<const0> ;
   assign mm2s_prmry_reset_out_n = \<const0> ;
-  assign s_axi_lite_awready = s_axi_lite_wready;
   assign s_axi_lite_bresp[1] = \<const0> ;
   assign s_axi_lite_bresp[0] = \<const0> ;
   assign s_axi_lite_rresp[1] = \<const0> ;
   assign s_axi_lite_rresp[0] = \<const0> ;
+  assign s_axi_lite_wready = s_axi_lite_awready;
   assign s_axis_s2mm_sts_tready = \<const0> ;
   GND GND
        (.G(\<const0> ));
   design_1_axi_dma_0_0_axi_dma_s2mm_mngr \INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR 
        (.D(p_2_in),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22] (s2mm_length),
-        .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[26] (I_AXI_DMA_REG_MODULE_n_70),
+        .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[26] (I_AXI_DMA_REG_MODULE_n_67),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66] ({s_axis_s2mm_cmd_tdata_split[66:35],s_axis_s2mm_cmd_tdata_split[33],s_axis_s2mm_cmd_tdata_split[26],s_axis_s2mm_cmd_tdata_split[22:0]}),
-        .\GNE_SYNC_RESET.scndry_resetn_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10 ),
-        .\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34 ),
-        .\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 (I_PRMRY_DATAMOVER_n_37),
-        .\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] (p_1_in),
-        .\INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36 ),
+        .\GNE_SYNC_RESET.scndry_resetn_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12 ),
+        .\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg (m_axis_s2mm_sts_tdata_int),
+        .\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ({I_PRMRY_DATAMOVER_n_14,I_PRMRY_DATAMOVER_n_15,I_PRMRY_DATAMOVER_n_16,I_PRMRY_DATAMOVER_n_17,I_PRMRY_DATAMOVER_n_18,I_PRMRY_DATAMOVER_n_19,I_PRMRY_DATAMOVER_n_20,I_PRMRY_DATAMOVER_n_21,I_PRMRY_DATAMOVER_n_22,I_PRMRY_DATAMOVER_n_23,I_PRMRY_DATAMOVER_n_24,I_PRMRY_DATAMOVER_n_25,I_PRMRY_DATAMOVER_n_26,I_PRMRY_DATAMOVER_n_27,I_PRMRY_DATAMOVER_n_28,I_PRMRY_DATAMOVER_n_29,I_PRMRY_DATAMOVER_n_30,I_PRMRY_DATAMOVER_n_31,I_PRMRY_DATAMOVER_n_32,I_PRMRY_DATAMOVER_n_33,I_PRMRY_DATAMOVER_n_34,I_PRMRY_DATAMOVER_n_35,I_PRMRY_DATAMOVER_n_36}),
         .\INDETERMINATE_BTT_MODE.s2mm_done_reg (I_PRMRY_DATAMOVER_n_9),
-        .\INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35 ),
+        .\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg (\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3 ),
         .Q(s2mm_da),
         .axi_dma_tstvec(\^axi_dma_tstvec [5]),
-        .dma_decerr_reg(I_AXI_DMA_REG_MODULE_n_4),
-        .dma_interr_reg(I_AXI_DMA_REG_MODULE_n_2),
         .dma_s2mm_error(dma_s2mm_error),
-        .dma_slverr_reg(I_AXI_DMA_REG_MODULE_n_3),
         .halted1(\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1 ),
-        .idle_reg(I_AXI_DMA_REG_MODULE_n_10),
+        .idle(idle),
         .m_axis_s2mm_sts_tready(m_axis_s2mm_sts_tready),
         .m_axis_s2mm_sts_tvalid_int(m_axis_s2mm_sts_tvalid_int),
         .out(m_axi_sg_aresetn),
@@ -21524,10 +21440,12 @@ module design_1_axi_dma_0_0_axi_dma
         .s2mm_dmacr(s2mm_dmacr),
         .s2mm_dmasr(s2mm_dmasr),
         .s2mm_halted_set0(\GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0 ),
-        .s2mm_halted_set_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9 ),
+        .s2mm_halted_set_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11 ),
         .s2mm_interr_i(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_interr_i ),
         .s2mm_length_wren(s2mm_length_wren),
         .s2mm_slverr_i(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/s2mm_slverr_i ),
+        .s2mm_smpl_decerr_set(s2mm_smpl_decerr_set),
+        .s2mm_smpl_slverr_set(s2mm_smpl_slverr_set),
         .s2mm_stop(s2mm_stop),
         .s2mm_sts_received(s2mm_sts_received),
         .s_axi_lite_aclk(s_axi_lite_aclk),
@@ -21546,25 +21464,20 @@ module design_1_axi_dma_0_0_axi_dma
         .s_axis_s2mm_tvalid(s_axis_s2mm_tvalid));
   design_1_axi_dma_0_0_axi_dma_reg_module I_AXI_DMA_REG_MODULE
        (.D(p_2_in),
-        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] (s2mm_length),
+        .\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] (s2mm_da),
         .\GEN_SYNC_READ.s_axi_lite_rvalid_i_reg (s_axi_lite_rvalid),
         .\GEN_SYNC_WRITE.rdy_reg (axi_lite_reset_n),
-        .Q(s2mm_da),
+        .Q(s2mm_length),
         .SR(I_RST_MODULE_n_9),
         .axi_dma_tstvec(\^axi_dma_tstvec [5]),
-        .dma_decerr_reg(I_AXI_DMA_REG_MODULE_n_4),
-        .dma_decerr_reg_0(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_36 ),
-        .dma_interr_reg(I_AXI_DMA_REG_MODULE_n_2),
-        .dma_interr_reg_0(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_34 ),
+        .dma_interr_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_3 ),
         .dma_s2mm_error(dma_s2mm_error),
-        .dma_slverr_reg(I_AXI_DMA_REG_MODULE_n_3),
-        .dma_slverr_reg_0(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_35 ),
         .\dmacr_i_reg[0] (s2mm_dmacr),
-        .\dmacr_i_reg[3] (I_AXI_DMA_REG_MODULE_n_70),
+        .\dmacr_i_reg[3] (I_AXI_DMA_REG_MODULE_n_67),
         .\dmacr_i_reg[4] (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/halted1 ),
-        .halted_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_10 ),
-        .idle_reg(I_AXI_DMA_REG_MODULE_n_10),
-        .idle_reg_0(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_9 ),
+        .halted_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_12 ),
+        .idle(idle),
+        .idle_reg(\INCLUDE_S2MM_SOF_EOF_GENERATOR.I_S2MM_DMA_MNGR_n_11 ),
         .out(m_axi_sg_aresetn),
         .s2mm_all_idle(s2mm_all_idle),
         .s2mm_bytes_rcvd_wren(s2mm_bytes_rcvd_wren),
@@ -21573,29 +21486,30 @@ module design_1_axi_dma_0_0_axi_dma
         .s2mm_halted_set0(\GEN_S2MM_DMA_CONTROL.I_S2MM_STS_MNGR/s2mm_halted_set0 ),
         .s2mm_introut(s2mm_introut),
         .s2mm_length_wren(s2mm_length_wren),
+        .s2mm_smpl_decerr_set(s2mm_smpl_decerr_set),
+        .s2mm_smpl_slverr_set(s2mm_smpl_slverr_set),
         .s2mm_stop(s2mm_stop),
         .s_axi_lite_aclk(s_axi_lite_aclk),
         .s_axi_lite_araddr(s_axi_lite_araddr),
         .s_axi_lite_arready(s_axi_lite_arready),
         .s_axi_lite_arvalid(s_axi_lite_arvalid),
         .s_axi_lite_awaddr(s_axi_lite_awaddr[6:2]),
+        .s_axi_lite_awready(s_axi_lite_awready),
         .s_axi_lite_awvalid(s_axi_lite_awvalid),
         .s_axi_lite_bready(s_axi_lite_bready),
         .s_axi_lite_bvalid(s_axi_lite_bvalid),
         .s_axi_lite_rdata(s_axi_lite_rdata),
         .s_axi_lite_rready(s_axi_lite_rready),
         .s_axi_lite_wdata(s_axi_lite_wdata),
-        .s_axi_lite_wready(s_axi_lite_wready),
         .s_axi_lite_wvalid(s_axi_lite_wvalid),
+        .smpl_dma_overflow(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow ),
         .soft_reset(soft_reset),
         .soft_reset_clr(soft_reset_clr),
         .soft_reset_d1(\GEN_RESET_FOR_S2MM.RESET_I/soft_reset_d1 ),
         .soft_reset_re0(\GEN_RESET_FOR_S2MM.RESET_I/soft_reset_re0 ));
   design_1_axi_dma_0_0_axi_datamover I_PRMRY_DATAMOVER
        (.D({s_axis_s2mm_cmd_tdata_split[66:35],s_axis_s2mm_cmd_tdata_split[33],s_axis_s2mm_cmd_tdata_split[26],s_axis_s2mm_cmd_tdata_split[22:0]}),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[30] (p_1_in),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[34] (I_PRMRY_DATAMOVER_n_37),
-        .\USE_SINGLE_REG.sig_regfifo_dout_reg_reg[7] (I_PRMRY_DATAMOVER_n_9),
+        .Q(m_axis_s2mm_sts_tdata_int),
         .m_axi_s2mm_aclk(m_axi_s2mm_aclk),
         .m_axi_s2mm_awaddr(m_axi_s2mm_awaddr),
         .m_axi_s2mm_awburst(\^m_axi_s2mm_awburst ),
@@ -21627,9 +21541,10 @@ module design_1_axi_dma_0_0_axi_dma
         .s_axis_s2mm_tlast(s_axis_s2mm_tlast),
         .s_axis_s2mm_tready(s_axis_s2mm_tready),
         .s_axis_s2mm_tvalid(s_axis_s2mm_tvalid),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
+        .sig_rst2all_stop_request(\GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request ),
         .sig_s_h_halt_reg_reg(I_RST_MODULE_n_10),
-        .smpl_dma_overflow(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS/smpl_dma_overflow ));
+        .sts_received_i_reg(I_PRMRY_DATAMOVER_n_9),
+        .sts_received_i_reg_0({I_PRMRY_DATAMOVER_n_14,I_PRMRY_DATAMOVER_n_15,I_PRMRY_DATAMOVER_n_16,I_PRMRY_DATAMOVER_n_17,I_PRMRY_DATAMOVER_n_18,I_PRMRY_DATAMOVER_n_19,I_PRMRY_DATAMOVER_n_20,I_PRMRY_DATAMOVER_n_21,I_PRMRY_DATAMOVER_n_22,I_PRMRY_DATAMOVER_n_23,I_PRMRY_DATAMOVER_n_24,I_PRMRY_DATAMOVER_n_25,I_PRMRY_DATAMOVER_n_26,I_PRMRY_DATAMOVER_n_27,I_PRMRY_DATAMOVER_n_28,I_PRMRY_DATAMOVER_n_29,I_PRMRY_DATAMOVER_n_30,I_PRMRY_DATAMOVER_n_31,I_PRMRY_DATAMOVER_n_32,I_PRMRY_DATAMOVER_n_33,I_PRMRY_DATAMOVER_n_34,I_PRMRY_DATAMOVER_n_35,I_PRMRY_DATAMOVER_n_36}));
   design_1_axi_dma_0_0_axi_dma_rst_module I_RST_MODULE
        (.\GNE_SYNC_RESET.halt_i_reg (I_RST_MODULE_n_10),
         .\GNE_SYNC_RESET.prmry_resetn_reg (s2mm_prmry_resetn),
@@ -21644,7 +21559,7 @@ module design_1_axi_dma_0_0_axi_dma
         .s2mm_stop(s2mm_stop),
         .s2mm_sts_reset_out_n(s2mm_sts_reset_out_n),
         .s_axi_lite_aclk(s_axi_lite_aclk),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
+        .sig_rst2all_stop_request(\GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/sig_rst2all_stop_request ),
         .soft_reset(soft_reset),
         .soft_reset_clr(soft_reset_clr),
         .soft_reset_d1(\GEN_RESET_FOR_S2MM.RESET_I/soft_reset_d1 ),
@@ -21654,7 +21569,7 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_dma_lite_if" *) 
 module design_1_axi_dma_0_0_axi_dma_lite_if
-   (s_axi_lite_wready,
+   (s_axi_lite_awready,
     s_axi_lite_arready,
     s_axi_lite_bvalid,
     \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0 ,
@@ -21664,13 +21579,12 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
     \GEN_SYNC_WRITE.axi2ip_wrce_reg[22]_0 ,
     SS,
     buffer_length_wren0,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0 ,
-    \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ,
+    \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5 ,
     s_axi_lite_rdata,
     s_axi_lite_aclk,
     SR,
@@ -21682,20 +21596,21 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
     s_axi_lite_wdata,
     out,
     D,
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ,
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ,
     Q,
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ,
+    idle,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 ,
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ,
     \GEN_SYNC_WRITE.rdy_reg_0 ,
     s_axi_lite_bready,
     s_axi_lite_rready,
     s_axi_lite_awaddr,
     s_axi_lite_araddr);
-  output s_axi_lite_wready;
+  output s_axi_lite_awready;
   output s_axi_lite_arready;
   output s_axi_lite_bvalid;
   output \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0 ;
@@ -21705,13 +21620,12 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   output [0:0]\GEN_SYNC_WRITE.axi2ip_wrce_reg[22]_0 ;
   output [0:0]SS;
   output buffer_length_wren0;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ;
-  output [0:0]\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0 ;
-  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ;
+  output \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5 ;
   output [31:0]s_axi_lite_rdata;
   input s_axi_lite_aclk;
   input [0:0]SR;
@@ -21722,38 +21636,45 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   input \dmacr_i_reg[23] ;
   input [16:0]s_axi_lite_wdata;
   input out;
-  input [19:0]D;
-  input [11:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ;
-  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ;
-  input [11:0]Q;
+  input [18:0]D;
+  input [12:0]Q;
+  input [12:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ;
+  input idle;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 ;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 ;
   input [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 ;
   input [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 ;
   input [6:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 ;
+  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ;
   input \GEN_SYNC_WRITE.rdy_reg_0 ;
   input s_axi_lite_bready;
   input s_axi_lite_rready;
   input [4:0]s_axi_lite_awaddr;
   input [9:0]s_axi_lite_araddr;
 
-  wire [19:0]D;
+  wire [18:0]D;
   wire [0:0]E;
   wire \GEN_REG_FOR_SMPL.buffer_length_wren_i_2_n_0 ;
   wire \GEN_REG_FOR_SMPL.buffer_length_wren_i_3_n_0 ;
   wire \GEN_REG_FOR_SMPL.buffer_length_wren_i_4_n_0 ;
   wire \GEN_REG_FOR_SMPL.buffer_length_wren_i_5_n_0 ;
-  wire [0:0]\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ;
-  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ;
+  wire \GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0 ;
   wire [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 ;
-  wire [11:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ;
+  wire [12:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ;
   wire [6:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 ;
   wire [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 ;
@@ -21777,7 +21698,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   wire \GEN_SYNC_WRITE.wr_addr_cap_i_1_n_0 ;
   wire \GEN_SYNC_WRITE.wr_data_cap_i_1_n_0 ;
   wire \GEN_SYNC_WRITE.wr_in_progress_i_1_n_0 ;
-  wire [11:0]Q;
+  wire [12:0]Q;
   wire [0:0]SR;
   wire [0:0]SS;
   wire [9:0]araddr;
@@ -21792,7 +21713,8 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   wire [22:22]axi2ip_wrce;
   wire buffer_length_wren0;
   wire \dmacr_i_reg[23] ;
-  wire [22:2]ip2axi_rddata1_out;
+  wire idle;
+  wire [22:1]ip2axi_rddata1_out;
   wire out;
   wire p_0_in1_in;
   wire rdy;
@@ -21803,13 +21725,13 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   wire s_axi_lite_arready;
   wire s_axi_lite_arvalid;
   wire [4:0]s_axi_lite_awaddr;
+  wire s_axi_lite_awready;
   wire s_axi_lite_awvalid;
   wire s_axi_lite_bready;
   wire s_axi_lite_bvalid;
   wire [31:0]s_axi_lite_rdata;
   wire s_axi_lite_rready;
   wire [16:0]s_axi_lite_wdata;
-  wire s_axi_lite_wready;
   wire s_axi_lite_wvalid;
   wire wr_addr_cap;
   wire wr_data_cap;
@@ -21836,8 +21758,8 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   LUT5 #(
     .INIT(32'hFFFFFFE0)) 
     \GEN_REG_FOR_SMPL.buffer_length_wren_i_2 
-       (.I0(s_axi_lite_wdata[12]),
-        .I1(s_axi_lite_wdata[13]),
+       (.I0(s_axi_lite_wdata[14]),
+        .I1(s_axi_lite_wdata[15]),
         .I2(axi2ip_wrce),
         .I3(\GEN_REG_FOR_SMPL.buffer_length_wren_i_4_n_0 ),
         .I4(\GEN_REG_FOR_SMPL.buffer_length_wren_i_5_n_0 ),
@@ -21848,14 +21770,14 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
        (.I0(s_axi_lite_wdata[11]),
         .I1(s_axi_lite_wdata[10]),
         .I2(axi2ip_wrce),
-        .I3(s_axi_lite_wdata[5]),
-        .I4(s_axi_lite_wdata[4]),
+        .I3(s_axi_lite_wdata[7]),
+        .I4(s_axi_lite_wdata[6]),
         .O(\GEN_REG_FOR_SMPL.buffer_length_wren_i_3_n_0 ));
   LUT5 #(
     .INIT(32'hF0F0F0E0)) 
     \GEN_REG_FOR_SMPL.buffer_length_wren_i_4 
-       (.I0(s_axi_lite_wdata[7]),
-        .I1(s_axi_lite_wdata[6]),
+       (.I0(s_axi_lite_wdata[5]),
+        .I1(s_axi_lite_wdata[4]),
         .I2(axi2ip_wrce),
         .I3(s_axi_lite_wdata[1]),
         .I4(s_axi_lite_wdata[0]),
@@ -21863,8 +21785,8 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   LUT5 #(
     .INIT(32'hF0F0F0E0)) 
     \GEN_REG_FOR_SMPL.buffer_length_wren_i_5 
-       (.I0(s_axi_lite_wdata[15]),
-        .I1(s_axi_lite_wdata[14]),
+       (.I0(s_axi_lite_wdata[13]),
+        .I1(s_axi_lite_wdata[12]),
         .I2(axi2ip_wrce),
         .I3(s_axi_lite_wdata[9]),
         .I4(s_axi_lite_wdata[8]),
@@ -21965,7 +21887,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(axi2ip_rdaddr_i[2]),
-        .Q(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
+        .Q(axi2ip_rdaddr[2]),
         .R(SR));
   FDRE \GEN_SYNC_READ.axi2ip_rdaddr_reg[3] 
        (.C(s_axi_lite_aclk),
@@ -22020,131 +21942,151 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[13]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [4]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 ),
-        .I4(Q[4]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[5]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [5]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 ),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[13]));
-  LUT6 #(
-    .INIT(64'h0400000000000000)) 
-    \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2 
-       (.I0(axi2ip_rdaddr[3]),
-        .I1(axi2ip_rdaddr[4]),
-        .I2(axi2ip_rdaddr[6]),
-        .I3(axi2ip_rdaddr[5]),
-        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[16]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [5]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [0]),
-        .I4(Q[5]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[6]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [6]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [0]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[16]));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[17]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [6]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [1]),
-        .I4(Q[6]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[7]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [7]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [1]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[17]));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[18]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [7]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [2]),
-        .I4(Q[7]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[8]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [8]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [2]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[18]));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[19]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [8]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [3]),
-        .I4(Q[8]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[9]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [9]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [3]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[19]));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFF888)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_1 
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[0]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [0]),
+        .I4(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 ),
+        .I5(\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0 ),
+        .O(ip2axi_rddata1_out[1]));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
   LUT5 #(
-    .INIT(32'h00000800)) 
+    .INIT(32'h00000002)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2 
+       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0 ),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ),
+        .I2(axi2ip_rdaddr[9]),
+        .I3(axi2ip_rdaddr[8]),
+        .I4(axi2ip_rdaddr[7]),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 ));
+  LUT5 #(
+    .INIT(32'h00020000)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3 
-       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I1(axi2ip_rdaddr[5]),
-        .I2(axi2ip_rdaddr[6]),
-        .I3(axi2ip_rdaddr[4]),
-        .I4(axi2ip_rdaddr[3]),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0 ));
+       (.I0(idle),
+        .I1(axi2ip_rdaddr[9]),
+        .I2(axi2ip_rdaddr[8]),
+        .I3(axi2ip_rdaddr[7]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0 ),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_3_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[20]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [9]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [4]),
-        .I4(Q[9]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[10]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [10]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [4]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[20]));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[21]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [10]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [5]),
-        .I4(Q[10]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[11]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [11]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [5]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[21]));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [11]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [6]),
-        .I4(Q[11]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[12]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [12]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 [6]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[22]));
-  LUT6 #(
-    .INIT(64'h0000200000000000)) 
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT5 #(
+    .INIT(32'h00000100)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_2 
-       (.I0(axi2ip_rdaddr[6]),
-        .I1(axi2ip_rdaddr[5]),
-        .I2(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I3(axi2ip_rdaddr[3]),
-        .I4(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
-        .I5(axi2ip_rdaddr[4]),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ));
-  LUT6 #(
-    .INIT(64'h0000000000002000)) 
+       (.I0(axi2ip_rdaddr[9]),
+        .I1(axi2ip_rdaddr[8]),
+        .I2(axi2ip_rdaddr[7]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0 ),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT5 #(
+    .INIT(32'h01000000)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_3 
-       (.I0(axi2ip_rdaddr[6]),
-        .I1(axi2ip_rdaddr[5]),
-        .I2(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I3(axi2ip_rdaddr[3]),
-        .I4(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
+       (.I0(axi2ip_rdaddr[9]),
+        .I1(axi2ip_rdaddr[8]),
+        .I2(axi2ip_rdaddr[7]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0 ),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ));
+  LUT6 #(
+    .INIT(64'hFFEFFCFFFFFFFFFF)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4 
+       (.I0(axi2ip_rdaddr[2]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0 ),
+        .I2(axi2ip_rdaddr[6]),
+        .I3(axi2ip_rdaddr[5]),
+        .I4(axi2ip_rdaddr[3]),
         .I5(axi2ip_rdaddr[4]),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ));
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[22]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[2]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [0]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 ),
-        .I4(Q[0]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[1]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [1]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 ),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[2]));
   LUT3 #(
     .INIT(8'h8F)) 
@@ -22153,65 +22095,118 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I1(\GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0 ),
         .I2(\GEN_SYNC_WRITE.rdy_reg_0 ),
         .O(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
-  LUT6 #(
-    .INIT(64'h0000000000200000)) 
+  LUT5 #(
+    .INIT(32'h00000100)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_3 
-       (.I0(axi2ip_rdaddr[6]),
-        .I1(axi2ip_rdaddr[5]),
-        .I2(axi2ip_rdaddr[3]),
-        .I3(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
-        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I5(axi2ip_rdaddr[4]),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2 ));
-  LUT6 #(
-    .INIT(64'h0000000004000000)) 
-    \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_4 
-       (.I0(axi2ip_rdaddr[3]),
-        .I1(axi2ip_rdaddr[4]),
-        .I2(axi2ip_rdaddr[6]),
-        .I3(axi2ip_rdaddr[5]),
-        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 ),
-        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ));
+       (.I0(axi2ip_rdaddr[9]),
+        .I1(axi2ip_rdaddr[8]),
+        .I2(axi2ip_rdaddr[7]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5 ));
   LUT5 #(
     .INIT(32'h00000001)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_4 
+       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ),
+        .I1(axi2ip_rdaddr[9]),
+        .I2(axi2ip_rdaddr[8]),
+        .I3(axi2ip_rdaddr[7]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0 ),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ));
+  LUT6 #(
+    .INIT(64'h0000010000000000)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5 
-       (.I0(axi2ip_rdaddr[0]),
+       (.I0(axi2ip_rdaddr[2]),
         .I1(axi2ip_rdaddr[1]),
-        .I2(axi2ip_rdaddr[7]),
-        .I3(axi2ip_rdaddr[9]),
-        .I4(axi2ip_rdaddr[8]),
+        .I2(axi2ip_rdaddr[0]),
+        .I3(axi2ip_rdaddr[6]),
+        .I4(axi2ip_rdaddr[5]),
+        .I5(axi2ip_rdaddr[3]),
         .O(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_5_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFBDF)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6 
+       (.I0(axi2ip_rdaddr[4]),
+        .I1(axi2ip_rdaddr[3]),
+        .I2(axi2ip_rdaddr[5]),
+        .I3(axi2ip_rdaddr[6]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0 ),
+        .I5(axi2ip_rdaddr[2]),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFDFFFFFFFF)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7 
+       (.I0(axi2ip_rdaddr[4]),
+        .I1(axi2ip_rdaddr[1]),
+        .I2(axi2ip_rdaddr[0]),
+        .I3(axi2ip_rdaddr[6]),
+        .I4(axi2ip_rdaddr[3]),
+        .I5(axi2ip_rdaddr[5]),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0 ));
+  LUT2 #(
+    .INIT(4'hE)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8 
+       (.I0(axi2ip_rdaddr[1]),
+        .I1(axi2ip_rdaddr[0]),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[3]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [1]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 ),
-        .I4(Q[1]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[2]),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [2]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 ),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 ),
         .O(ip2axi_rddata1_out[3]));
-  LUT6 #(
-    .INIT(64'hFFFFF888F888F888)) 
+  LUT5 #(
+    .INIT(32'hFFF8F8F8)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [2]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ),
-        .I4(Q[2]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I1(Q[3]),
+        .I2(\GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0 ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [3]),
+        .I4(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
         .O(ip2axi_rddata1_out[5]));
+  LUT6 #(
+    .INIT(64'h0000000000000040)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2 
+       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_7_n_0 ),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 ),
+        .I2(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ),
+        .I3(axi2ip_rdaddr[9]),
+        .I4(axi2ip_rdaddr[8]),
+        .I5(axi2ip_rdaddr[7]),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[5]_i_2_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFF888F888F888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_1 
-       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [3]),
-        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 ),
-        .I4(Q[3]),
-        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 ),
+       (.I0(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 ),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 ),
+        .I2(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 ),
+        .I3(Q[4]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 [4]),
+        .I5(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 ),
         .O(ip2axi_rddata1_out[6]));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  LUT5 #(
+    .INIT(32'h00020000)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_2 
+       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_6_n_0 ),
+        .I1(axi2ip_rdaddr[9]),
+        .I2(axi2ip_rdaddr[8]),
+        .I3(axi2ip_rdaddr[7]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0 ),
+        .O(\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 ));
+  LUT5 #(
+    .INIT(32'h00000020)) 
+    \GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3 
+       (.I0(axi2ip_rdaddr[4]),
+        .I1(axi2ip_rdaddr[3]),
+        .I2(axi2ip_rdaddr[5]),
+        .I3(axi2ip_rdaddr[6]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_8_n_0 ),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[6]_i_3_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[0] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
@@ -22221,19 +22216,19 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[10] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[6]),
+        .D(D[5]),
         .Q(s_axi_lite_rdata[10]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[11] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[7]),
+        .D(D[6]),
         .Q(s_axi_lite_rdata[11]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[12] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[8]),
+        .D(D[7]),
         .Q(s_axi_lite_rdata[12]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[13] 
@@ -22245,13 +22240,13 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[14] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[9]),
+        .D(D[8]),
         .Q(s_axi_lite_rdata[14]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[15] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[10]),
+        .D(D[9]),
         .Q(s_axi_lite_rdata[15]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[16] 
@@ -22281,7 +22276,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[1] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[1]),
+        .D(ip2axi_rddata1_out[1]),
         .Q(s_axi_lite_rdata[1]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[20] 
@@ -22305,43 +22300,43 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[23] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[11]),
+        .D(D[10]),
         .Q(s_axi_lite_rdata[23]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[24] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[12]),
+        .D(D[11]),
         .Q(s_axi_lite_rdata[24]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[25] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[13]),
+        .D(D[12]),
         .Q(s_axi_lite_rdata[25]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[26] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[14]),
+        .D(D[13]),
         .Q(s_axi_lite_rdata[26]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[27] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[15]),
+        .D(D[14]),
         .Q(s_axi_lite_rdata[27]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[28] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[16]),
+        .D(D[15]),
         .Q(s_axi_lite_rdata[28]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[29] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[17]),
+        .D(D[16]),
         .Q(s_axi_lite_rdata[29]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[2] 
@@ -22353,13 +22348,13 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[30] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[18]),
+        .D(D[17]),
         .Q(s_axi_lite_rdata[30]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[31] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[19]),
+        .D(D[18]),
         .Q(s_axi_lite_rdata[31]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[3] 
@@ -22371,7 +22366,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[4] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[2]),
+        .D(D[1]),
         .Q(s_axi_lite_rdata[4]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[5] 
@@ -22389,22 +22384,22 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[7] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[3]),
+        .D(D[2]),
         .Q(s_axi_lite_rdata[7]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[8] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[4]),
+        .D(D[3]),
         .Q(s_axi_lite_rdata[8]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
   FDRE \GEN_SYNC_READ.s_axi_lite_rdata_reg[9] 
        (.C(s_axi_lite_aclk),
         .CE(rvalid),
-        .D(D[5]),
+        .D(D[4]),
         .Q(s_axi_lite_rdata[9]),
         .R(\GEN_SYNC_READ.s_axi_lite_rdata[31]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT4 #(
     .INIT(16'h0C88)) 
     \GEN_SYNC_READ.s_axi_lite_rvalid_i_i_1 
@@ -22435,7 +22430,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .D(awvalid),
         .Q(awvalid_d1),
         .R(\GEN_SYNC_WRITE.awvalid_d1_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT4 #(
     .INIT(16'h0020)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[12]_i_1 
@@ -22444,7 +22439,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I2(s_axi_lite_awaddr[2]),
         .I3(s_axi_lite_awaddr[1]),
         .O(\GEN_SYNC_WRITE.axi2ip_wrce[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
   LUT4 #(
     .INIT(16'h0080)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_1 
@@ -22453,7 +22448,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I2(s_axi_lite_awaddr[2]),
         .I3(s_axi_lite_awaddr[1]),
         .O(\GEN_SYNC_WRITE.axi2ip_wrce[13]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[13]_i_2 
@@ -22462,7 +22457,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I2(s_axi_lite_awaddr[4]),
         .I3(s_axi_lite_awaddr[3]),
         .O(\GEN_SYNC_WRITE.axi2ip_wrce[13]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT4 #(
     .INIT(16'h0020)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[18]_i_1 
@@ -22471,7 +22466,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I2(s_axi_lite_awaddr[1]),
         .I3(s_axi_lite_awaddr[2]),
         .O(\GEN_SYNC_WRITE.axi2ip_wrce[18]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT4 #(
     .INIT(16'h2000)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_1 
@@ -22480,7 +22475,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .I2(s_axi_lite_awaddr[1]),
         .I3(s_axi_lite_awaddr[2]),
         .O(\GEN_SYNC_WRITE.axi2ip_wrce[22]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
   LUT4 #(
     .INIT(16'h0800)) 
     \GEN_SYNC_WRITE.axi2ip_wrce[22]_i_2 
@@ -22516,7 +22511,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
   LUT4 #(
     .INIT(16'h0C88)) 
     \GEN_SYNC_WRITE.bvalid_i_i_1 
-       (.I0(s_axi_lite_wready),
+       (.I0(s_axi_lite_awready),
         .I1(\GEN_SYNC_WRITE.rdy_reg_0 ),
         .I2(s_axi_lite_bready),
         .I3(s_axi_lite_bvalid),
@@ -22535,7 +22530,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
        (.I0(rdy),
         .I1(\GEN_SYNC_WRITE.rdy_reg_0 ),
         .O(\GEN_SYNC_WRITE.rdy_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT2 #(
     .INIT(4'h8)) 
     \GEN_SYNC_WRITE.rdy_i_2 
@@ -22550,7 +22545,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .D(\GEN_SYNC_WRITE.rdy_i_2_n_0 ),
         .Q(rdy),
         .R(\GEN_SYNC_WRITE.rdy_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT4 #(
     .INIT(16'hFF10)) 
     \GEN_SYNC_WRITE.wr_addr_cap_i_1 
@@ -22603,7 +22598,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(rdy),
-        .Q(s_axi_lite_wready),
+        .Q(s_axi_lite_awready),
         .R(1'b0));
   FDRE #(
     .INIT(1'b0)) 
@@ -22708,7 +22703,7 @@ module design_1_axi_dma_0_0_axi_dma_lite_if
         .D(arvalid_re),
         .Q(s_axi_lite_arready),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
   LUT3 #(
     .INIT(8'h40)) 
     arvalid_d1_i_1
@@ -22760,23 +22755,20 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_dma_reg_module" *) 
 module design_1_axi_dma_0_0_axi_dma_reg_module
-   (s_axi_lite_wready,
+   (s_axi_lite_awready,
     s_axi_lite_arready,
-    dma_interr_reg,
-    dma_slverr_reg,
-    dma_decerr_reg,
     s2mm_length_wren,
     s_axi_lite_bvalid,
     \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg ,
     \dmacr_i_reg[0] ,
     s2mm_dmasr,
-    idle_reg,
+    idle,
     s2mm_introut,
     soft_reset,
     soft_reset_re0,
     s2mm_halted_set0,
     Q,
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22] ,
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31] ,
     \dmacr_i_reg[3] ,
     s_axi_lite_rdata,
     s_axi_lite_aclk,
@@ -22785,11 +22777,8 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
     s_axi_lite_wvalid,
     s_axi_lite_arvalid,
     \dmacr_i_reg[4] ,
-    dma_interr_reg_0,
-    dma_slverr_reg_0,
-    dma_decerr_reg_0,
     halted_reg,
-    idle_reg_0,
+    idle_reg,
     out,
     s_axi_lite_wdata,
     s2mm_stop,
@@ -22802,27 +22791,28 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
     s_axi_lite_bready,
     s_axi_lite_rready,
     s_axi_lite_awaddr,
-    s_axi_lite_araddr,
     soft_reset_clr,
+    s_axi_lite_araddr,
+    smpl_dma_overflow,
+    dma_interr_reg,
+    s2mm_smpl_slverr_set,
+    s2mm_smpl_decerr_set,
     axi_dma_tstvec,
     D);
-  output s_axi_lite_wready;
+  output s_axi_lite_awready;
   output s_axi_lite_arready;
-  output dma_interr_reg;
-  output dma_slverr_reg;
-  output dma_decerr_reg;
   output s2mm_length_wren;
   output s_axi_lite_bvalid;
   output \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg ;
   output [0:0]\dmacr_i_reg[0] ;
   output s2mm_dmasr;
-  output idle_reg;
+  output idle;
   output s2mm_introut;
   output soft_reset;
   output soft_reset_re0;
   output s2mm_halted_set0;
-  output [31:0]Q;
-  output [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] ;
+  output [22:0]Q;
+  output [31:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] ;
   output \dmacr_i_reg[3] ;
   output [31:0]s_axi_lite_rdata;
   input s_axi_lite_aclk;
@@ -22831,11 +22821,8 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
   input s_axi_lite_wvalid;
   input s_axi_lite_arvalid;
   input [0:0]\dmacr_i_reg[4] ;
-  input dma_interr_reg_0;
-  input dma_slverr_reg_0;
-  input dma_decerr_reg_0;
   input halted_reg;
-  input idle_reg_0;
+  input idle_reg;
   input out;
   input [31:0]s_axi_lite_wdata;
   input s2mm_stop;
@@ -22848,8 +22835,12 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
   input s_axi_lite_bready;
   input s_axi_lite_rready;
   input [4:0]s_axi_lite_awaddr;
-  input [9:0]s_axi_lite_araddr;
   input soft_reset_clr;
+  input [9:0]s_axi_lite_araddr;
+  input smpl_dma_overflow;
+  input dma_interr_reg;
+  input s2mm_smpl_slverr_set;
+  input s2mm_smpl_decerr_set;
   input [0:0]axi_dma_tstvec;
   input [22:0]D;
 
@@ -22857,41 +22848,31 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10 ;
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11 ;
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12 ;
+  wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13 ;
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14 ;
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15 ;
-  wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16 ;
   wire \GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7 ;
-  wire [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93 ;
+  wire [31:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] ;
+  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10 ;
+  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5 ;
+  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6 ;
   wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95 ;
-  wire \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96 ;
   wire \GEN_SYNC_READ.s_axi_lite_rvalid_i_reg ;
   wire \GEN_SYNC_WRITE.rdy_reg ;
-  wire [31:0]Q;
+  wire [22:0]Q;
   wire [0:0]SR;
-  wire [2:2]axi2ip_rdaddr;
   wire [12:12]axi2ip_wrce;
   wire [0:0]axi_dma_tstvec;
   wire buffer_length_wren0;
-  wire dma_decerr_reg;
-  wire dma_decerr_reg_0;
   wire dma_interr_reg;
-  wire dma_interr_reg_0;
   wire dma_s2mm_error;
-  wire dma_slverr_reg;
-  wire dma_slverr_reg_0;
   wire [0:0]\dmacr_i_reg[0] ;
   wire \dmacr_i_reg[3] ;
   wire [0:0]\dmacr_i_reg[4] ;
+  wire [6:0]dmacr_i_reg__0;
   wire halted_reg;
+  wire idle;
   wire idle_reg;
-  wire idle_reg_0;
   wire [31:0]ip2axi_rddata1_out;
   wire out;
   wire [7:7]p_0_in;
@@ -22905,20 +22886,23 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
   wire s2mm_halted_set0;
   wire s2mm_introut;
   wire s2mm_length_wren;
+  wire s2mm_smpl_decerr_set;
+  wire s2mm_smpl_slverr_set;
   wire s2mm_stop;
   wire s_axi_lite_aclk;
   wire [9:0]s_axi_lite_araddr;
   wire s_axi_lite_arready;
   wire s_axi_lite_arvalid;
   wire [4:0]s_axi_lite_awaddr;
+  wire s_axi_lite_awready;
   wire s_axi_lite_awvalid;
   wire s_axi_lite_bready;
   wire s_axi_lite_bvalid;
   wire [31:0]s_axi_lite_rdata;
   wire s_axi_lite_rready;
   wire [31:0]s_axi_lite_wdata;
-  wire s_axi_lite_wready;
   wire s_axi_lite_wvalid;
+  wire smpl_dma_overflow;
   wire soft_reset;
   wire soft_reset_clr;
   wire soft_reset_d1;
@@ -22927,31 +22911,31 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
   (* async_reg = "true" *) wire strm_valid_int_cdc_to;
 
   design_1_axi_dma_0_0_axi_dma_lite_if \GEN_AXI_LITE_IF.AXI_LITE_IF_I 
-       (.D({ip2axi_rddata1_out[31:23],ip2axi_rddata1_out[15:14],ip2axi_rddata1_out[12:7],ip2axi_rddata1_out[4],ip2axi_rddata1_out[1:0]}),
+       (.D({ip2axi_rddata1_out[31:23],ip2axi_rddata1_out[15:14],ip2axi_rddata1_out[12:7],ip2axi_rddata1_out[4],ip2axi_rddata1_out[0]}),
         .E(p_1_in),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[2]_0 (axi2ip_rdaddr),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11 ),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[3]_1 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14 ),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[5]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15 ),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10 ),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_1 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12 ),
-        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[6]_2 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ({\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] [22:16],\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] [13],\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] [6:5],\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] [3:2]}),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 ({\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96 }),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10 ),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_1 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11 ),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_2 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12 ),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_3 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13 ),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_4 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14 ),
+        .\GEN_SYNC_READ.axi2ip_rdaddr_reg[9]_5 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[13]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_0 ({\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] [22:16],\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] [13],\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] [6:5],\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] [3:1]}),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[22]_1 (dmacr_i_reg__0),
         .\GEN_SYNC_READ.s_axi_lite_rdata_reg[2]_0 (soft_reset),
         .\GEN_SYNC_READ.s_axi_lite_rdata_reg[3]_0 (s2mm_dmacr),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 (dma_slverr_reg),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 (dma_decerr_reg),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[5]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[6]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5 ),
         .\GEN_SYNC_READ.s_axi_lite_rvalid_i_reg_0 (\GEN_SYNC_READ.s_axi_lite_rvalid_i_reg ),
         .\GEN_SYNC_WRITE.axi2ip_wrce_reg[12]_0 (axi2ip_wrce),
         .\GEN_SYNC_WRITE.axi2ip_wrce_reg[22]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7 ),
         .\GEN_SYNC_WRITE.rdy_reg_0 (\GEN_SYNC_WRITE.rdy_reg ),
-        .Q({Q[22:16],Q[13],Q[6:5],Q[3:2]}),
+        .Q({Q[22:16],Q[13],Q[6:5],Q[3:1]}),
         .SR(SR),
         .SS(p_0_in),
         .buffer_length_wren0(buffer_length_wren0),
-        .\dmacr_i_reg[23] (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11 ),
+        .\dmacr_i_reg[23] (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10 ),
+        .idle(idle),
         .out(out),
         .p_0_in1_in(p_0_in1_in),
         .s2mm_bytes_rcvd_wren(s2mm_bytes_rcvd_wren),
@@ -22960,49 +22944,45 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
         .s_axi_lite_arready(s_axi_lite_arready),
         .s_axi_lite_arvalid(s_axi_lite_arvalid),
         .s_axi_lite_awaddr(s_axi_lite_awaddr),
+        .s_axi_lite_awready(s_axi_lite_awready),
         .s_axi_lite_awvalid(s_axi_lite_awvalid),
         .s_axi_lite_bready(s_axi_lite_bready),
         .s_axi_lite_bvalid(s_axi_lite_bvalid),
         .s_axi_lite_rdata(s_axi_lite_rdata),
         .s_axi_lite_rready(s_axi_lite_rready),
         .s_axi_lite_wdata({s_axi_lite_wdata[23],s_axi_lite_wdata[15:0]}),
-        .s_axi_lite_wready(s_axi_lite_wready),
         .s_axi_lite_wvalid(s_axi_lite_wvalid));
   design_1_axi_dma_0_0_axi_dma_register_s2mm \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER 
-       (.D({ip2axi_rddata1_out[31:23],ip2axi_rddata1_out[15:14],ip2axi_rddata1_out[12:7],ip2axi_rddata1_out[4],ip2axi_rddata1_out[1:0]}),
+       (.D({ip2axi_rddata1_out[31:23],ip2axi_rddata1_out[15:14],ip2axi_rddata1_out[12:7],ip2axi_rddata1_out[4],ip2axi_rddata1_out[0]}),
         .E(axi2ip_wrce),
-        .\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 (p_1_in),
-        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 (\GEN_REG_FOR_SMPL.buffer_length_i_reg[22] ),
-        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7 ),
-        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 (D),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12 ),
+        .\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 (\GEN_REG_FOR_SMPL.buffer_address_i_reg[31] ),
+        .\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 (p_1_in),
+        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_7 ),
+        .\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 (D),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10 ),
         .\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_11 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[1] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0 (axi2ip_rdaddr),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_16 ),
-        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_10 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_13 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_12 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_15 ),
+        .\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 (\GEN_AXI_LITE_IF.AXI_LITE_IF_I_n_14 ),
         .Q(Q),
         .SS(p_0_in),
         .axi_dma_tstvec(axi_dma_tstvec),
         .buffer_length_wren0(buffer_length_wren0),
-        .dma_decerr_reg_0(dma_decerr_reg),
-        .dma_decerr_reg_1(dma_decerr_reg_0),
+        .dma_decerr_reg_0(\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_5 ),
         .dma_interr_reg_0(dma_interr_reg),
-        .dma_interr_reg_1(dma_interr_reg_0),
         .dma_s2mm_error(dma_s2mm_error),
-        .dma_slverr_reg_0(dma_slverr_reg),
-        .dma_slverr_reg_1(dma_slverr_reg_0),
+        .dma_slverr_reg_0(\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_6 ),
         .\dmacr_i_reg[0]_0 (\dmacr_i_reg[0] ),
-        .\dmacr_i_reg[13]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_89 ),
-        .\dmacr_i_reg[22]_0 ({\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_90 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_91 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_92 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_93 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_95 ,\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_96 }),
+        .\dmacr_i_reg[13]_0 (\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_94 ),
+        .\dmacr_i_reg[22]_0 (dmacr_i_reg__0),
         .\dmacr_i_reg[2]_0 (soft_reset),
         .\dmacr_i_reg[3]_0 (\dmacr_i_reg[3] ),
         .\dmacr_i_reg[3]_1 (s2mm_dmacr),
         .\dmacr_i_reg[4]_0 (\dmacr_i_reg[4] ),
         .halted_reg_0(halted_reg),
+        .idle(idle),
         .idle_reg_0(idle_reg),
-        .idle_reg_1(idle_reg_0),
         .out(out),
         .p_0_in1_in(p_0_in1_in),
         .s2mm_all_idle(s2mm_all_idle),
@@ -23011,10 +22991,13 @@ module design_1_axi_dma_0_0_axi_dma_reg_module
         .s2mm_halted_set0(s2mm_halted_set0),
         .s2mm_introut(s2mm_introut),
         .s2mm_length_wren(s2mm_length_wren),
+        .s2mm_smpl_decerr_set(s2mm_smpl_decerr_set),
+        .s2mm_smpl_slverr_set(s2mm_smpl_slverr_set),
         .s2mm_stop(s2mm_stop),
         .s_axi_lite_aclk(s_axi_lite_aclk),
         .s_axi_lite_wdata(s_axi_lite_wdata),
-        .s_axi_lite_wdata_16_sp_1(\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_11 ),
+        .s_axi_lite_wdata_16_sp_1(\GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER_n_10 ),
+        .smpl_dma_overflow(smpl_dma_overflow),
         .soft_reset_clr(soft_reset_clr),
         .soft_reset_d1(soft_reset_d1),
         .soft_reset_re0(soft_reset_re0));
@@ -23032,33 +23015,29 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_dma_register_s2mm" *) 
 module design_1_axi_dma_0_0_axi_dma_register_s2mm
-   (dma_interr_reg_0,
-    dma_slverr_reg_0,
-    dma_decerr_reg_0,
-    s2mm_length_wren,
+   (s2mm_length_wren,
     \dmacr_i_reg[0]_0 ,
     s2mm_dmasr,
-    idle_reg_0,
+    idle,
     s2mm_introut,
+    dma_decerr_reg_0,
+    dma_slverr_reg_0,
     \dmacr_i_reg[2]_0 ,
     soft_reset_re0,
     s2mm_halted_set0,
     s_axi_lite_wdata_16_sp_1,
     D,
     Q,
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ,
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ,
+    \dmacr_i_reg[22]_0 ,
     \dmacr_i_reg[3]_0 ,
     \dmacr_i_reg[3]_1 ,
     \dmacr_i_reg[13]_0 ,
-    \dmacr_i_reg[22]_0 ,
     \dmacr_i_reg[4]_0 ,
-    dma_interr_reg_1,
     s_axi_lite_aclk,
-    dma_slverr_reg_1,
-    dma_decerr_reg_1,
     buffer_length_wren0,
     halted_reg_0,
-    idle_reg_1,
+    idle_reg_0,
     out,
     s_axi_lite_wdata,
     E,
@@ -23067,47 +23046,46 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
     s2mm_halt_cmplt,
     dma_s2mm_error,
     s2mm_all_idle,
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[1] ,
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ,
-    \GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ,
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ,
+    \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ,
     \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ,
     soft_reset_clr,
     SS,
+    smpl_dma_overflow,
+    dma_interr_reg_0,
+    s2mm_smpl_slverr_set,
+    s2mm_smpl_decerr_set,
     p_0_in1_in,
     axi_dma_tstvec,
-    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ,
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ,
-    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 );
-  output dma_interr_reg_0;
-  output dma_slverr_reg_0;
-  output dma_decerr_reg_0;
+    \GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ,
+    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ,
+    \GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 );
   output s2mm_length_wren;
   output \dmacr_i_reg[0]_0 ;
   output s2mm_dmasr;
-  output idle_reg_0;
+  output idle;
   output s2mm_introut;
+  output dma_decerr_reg_0;
+  output dma_slverr_reg_0;
   output \dmacr_i_reg[2]_0 ;
   output soft_reset_re0;
   output s2mm_halted_set0;
   output s_axi_lite_wdata_16_sp_1;
-  output [19:0]D;
-  output [31:0]Q;
-  output [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ;
+  output [18:0]D;
+  output [22:0]Q;
+  output [31:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ;
+  output [6:0]\dmacr_i_reg[22]_0 ;
   output \dmacr_i_reg[3]_0 ;
   output [0:0]\dmacr_i_reg[3]_1 ;
   output [0:0]\dmacr_i_reg[13]_0 ;
-  output [6:0]\dmacr_i_reg[22]_0 ;
   input [0:0]\dmacr_i_reg[4]_0 ;
-  input dma_interr_reg_1;
   input s_axi_lite_aclk;
-  input dma_slverr_reg_1;
-  input dma_decerr_reg_1;
   input buffer_length_wren0;
   input halted_reg_0;
-  input idle_reg_1;
+  input idle_reg_0;
   input out;
   input [31:0]s_axi_lite_wdata;
   input [0:0]E;
@@ -23116,50 +23094,52 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
   input s2mm_halt_cmplt;
   input dma_s2mm_error;
   input s2mm_all_idle;
-  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[1] ;
-  input [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0 ;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ;
-  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ;
+  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ;
+  input \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ;
   input \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ;
   input soft_reset_clr;
   input [0:0]SS;
+  input smpl_dma_overflow;
+  input dma_interr_reg_0;
+  input s2mm_smpl_slverr_set;
+  input s2mm_smpl_decerr_set;
   input p_0_in1_in;
   input [0:0]axi_dma_tstvec;
-  input [0:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ;
-  input [0:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ;
-  input [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 ;
+  input [0:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ;
+  input [0:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ;
+  input [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ;
 
-  wire [19:0]D;
+  wire [18:0]D;
   wire [0:0]E;
-  wire [0:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ;
-  wire [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ;
-  wire [0:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ;
-  wire [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 ;
+  wire [31:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ;
+  wire [0:0]\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ;
+  wire [0:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ;
+  wire [22:0]\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0 ;
-  wire \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0 ;
-  wire \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ;
-  wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[1] ;
-  wire [0:0]\GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ;
+  wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ;
   wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ;
-  wire \GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ;
-  wire [31:0]Q;
+  wire [22:0]Q;
   wire [0:0]SS;
   wire [0:0]axi_dma_tstvec;
   wire buffer_length_wren0;
+  wire dma_decerr_i_1_n_0;
   wire dma_decerr_reg_0;
-  wire dma_decerr_reg_1;
+  wire dma_interr_i_1_n_0;
   wire dma_interr_reg_0;
-  wire dma_interr_reg_1;
+  wire dma_interr_reg_n_0;
   wire dma_s2mm_error;
+  wire dma_slverr_i_1_n_0;
   wire dma_slverr_reg_0;
-  wire dma_slverr_reg_1;
   wire \dmacr_i[0]_i_1_n_0 ;
   wire \dmacr_i[0]_i_2_n_0 ;
   wire \dmacr_i[23]_i_3_n_0 ;
@@ -23171,9 +23151,9 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
   wire \dmacr_i_reg[3]_0 ;
   wire [0:0]\dmacr_i_reg[3]_1 ;
   wire [0:0]\dmacr_i_reg[4]_0 ;
+  wire [7:7]dmacr_i_reg__0;
   wire \dmacr_i_reg_n_0_[12] ;
   wire \dmacr_i_reg_n_0_[14] ;
-  wire \dmacr_i_reg_n_0_[23] ;
   wire \dmacr_i_reg_n_0_[24] ;
   wire \dmacr_i_reg_n_0_[25] ;
   wire \dmacr_i_reg_n_0_[26] ;
@@ -23188,8 +23168,8 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
   wire error_d1;
   wire error_d1_i_1_n_0;
   wire halted_reg_0;
+  wire idle;
   wire idle_reg_0;
-  wire idle_reg_1;
   wire introut_i_1_n_0;
   wire ioc_irq_i_1_n_0;
   wire ioc_irq_reg_n_0;
@@ -23201,10 +23181,13 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
   wire s2mm_halted_set0;
   wire s2mm_introut;
   wire s2mm_length_wren;
+  wire s2mm_smpl_decerr_set;
+  wire s2mm_smpl_slverr_set;
   wire s2mm_stop;
   wire s_axi_lite_aclk;
   wire [31:0]s_axi_lite_wdata;
   wire s_axi_lite_wdata_16_sn_1;
+  wire smpl_dma_overflow;
   wire soft_reset_clr;
   wire soft_reset_d1;
   wire soft_reset_re0;
@@ -23219,441 +23202,441 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[0] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[0]),
-        .Q(Q[0]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [0]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[10] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[10]),
-        .Q(Q[10]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [10]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[11] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[11]),
-        .Q(Q[11]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [11]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[12] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[12]),
-        .Q(Q[12]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [12]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[13] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[13]),
-        .Q(Q[13]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [13]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[14] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[14]),
-        .Q(Q[14]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [14]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[15] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[15]),
-        .Q(Q[15]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [15]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[16] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[16]),
-        .Q(Q[16]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [16]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[17] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[17]),
-        .Q(Q[17]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [17]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[18] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[18]),
-        .Q(Q[18]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [18]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[19] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[19]),
-        .Q(Q[19]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [19]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[1] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[1]),
-        .Q(Q[1]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [1]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[20] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[20]),
-        .Q(Q[20]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [20]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[21] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[21]),
-        .Q(Q[21]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [21]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[22] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[22]),
-        .Q(Q[22]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [22]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[23] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[23]),
-        .Q(Q[23]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [23]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[24] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[24]),
-        .Q(Q[24]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [24]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[25] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[25]),
-        .Q(Q[25]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [25]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[26] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[26]),
-        .Q(Q[26]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [26]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[27] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[27]),
-        .Q(Q[27]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [27]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[28] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[28]),
-        .Q(Q[28]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [28]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[29] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[29]),
-        .Q(Q[29]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [29]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[2] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[2]),
-        .Q(Q[2]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [2]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[30] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[30]),
-        .Q(Q[30]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [30]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[31] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[31]),
-        .Q(Q[31]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [31]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[3] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[3]),
-        .Q(Q[3]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [3]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[4] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[4]),
-        .Q(Q[4]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [4]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[5] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[5]),
-        .Q(Q[5]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [5]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[6] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[6]),
-        .Q(Q[6]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [6]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[7] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[7]),
-        .Q(Q[7]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [7]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[8] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[8]),
-        .Q(Q[8]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [8]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_address_i_reg[9] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 ),
+        .CE(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_1 ),
         .D(s_axi_lite_wdata[9]),
-        .Q(Q[9]),
+        .Q(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [9]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[0] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [0]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [0]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [0]),
+        .Q(Q[0]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[10] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [10]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [10]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [10]),
+        .Q(Q[10]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[11] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [11]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [11]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [11]),
+        .Q(Q[11]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[12] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [12]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [12]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [12]),
+        .Q(Q[12]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[13] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [13]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [13]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [13]),
+        .Q(Q[13]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[14] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [14]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [14]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [14]),
+        .Q(Q[14]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[15] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [15]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [15]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [15]),
+        .Q(Q[15]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[16] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [16]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [16]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [16]),
+        .Q(Q[16]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[17] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [17]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [17]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [17]),
+        .Q(Q[17]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[18] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [18]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [18]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [18]),
+        .Q(Q[18]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[19] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [19]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [19]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [19]),
+        .Q(Q[19]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[1] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [1]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [1]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [1]),
+        .Q(Q[1]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[20] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [20]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [20]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [20]),
+        .Q(Q[20]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[21] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [21]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [21]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [21]),
+        .Q(Q[21]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[22] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [22]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [22]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [22]),
+        .Q(Q[22]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[2] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [2]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [2]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [2]),
+        .Q(Q[2]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[3] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [3]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [3]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [3]),
+        .Q(Q[3]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[4] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [4]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [4]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [4]),
+        .Q(Q[4]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[5] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [5]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [5]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [5]),
+        .Q(Q[5]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[6] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [6]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [6]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [6]),
+        .Q(Q[6]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[7] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [7]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [7]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [7]),
+        .Q(Q[7]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[8] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [8]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [8]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [8]),
+        .Q(Q[8]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \GEN_REG_FOR_SMPL.buffer_length_i_reg[9] 
        (.C(s_axi_lite_aclk),
-        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 ),
-        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_2 [9]),
-        .Q(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [9]),
+        .CE(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 ),
+        .D(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_1 [9]),
+        .Q(Q[9]),
         .R(\dmacr_i_reg[4]_0 ));
   FDRE \GEN_REG_FOR_SMPL.buffer_length_wren_reg 
        (.C(s_axi_lite_aclk),
@@ -23667,49 +23650,49 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
        (.I0(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
         .I1(Q[0]),
         .I2(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
-        .I3(s2mm_dmasr),
+        .I3(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [0]),
         .I4(\GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0 ),
         .O(D[0]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2 
-       (.I0(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [0]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
+       (.I0(s2mm_dmasr),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ),
         .I2(\dmacr_i_reg[0]_0 ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ),
         .O(\GEN_SYNC_READ.s_axi_lite_rdata[0]_i_2_n_0 ));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[10]_i_1 
-       (.I0(Q[10]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [10]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[6]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [10]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[10]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[5]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[11]_i_1 
-       (.I0(Q[11]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [11]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[7]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [11]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[11]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[6]));
   LUT5 #(
     .INIT(32'hFFFFF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_1 
        (.I0(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
         .I1(Q[12]),
         .I2(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
-        .I3(ioc_irq_reg_n_0),
+        .I3(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [12]),
         .I4(\GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0 ),
-        .O(D[8]));
+        .O(D[7]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2 
-       (.I0(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [12]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
+       (.I0(ioc_irq_reg_n_0),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ),
         .I2(\dmacr_i_reg_n_0_[12] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ),
         .O(\GEN_SYNC_READ.s_axi_lite_rdata[12]_i_2_n_0 ));
   LUT5 #(
     .INIT(32'hFFFFF888)) 
@@ -23717,186 +23700,189 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
        (.I0(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
         .I1(Q[14]),
         .I2(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
-        .I3(err_irq_reg_n_0),
-        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0 ),
-        .O(D[9]));
+        .I3(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [14]),
+        .I4(\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0 ),
+        .O(D[8]));
   LUT4 #(
     .INIT(16'hF888)) 
-    \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3 
-       (.I0(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [14]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
+    \GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2 
+       (.I0(err_irq_reg_n_0),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ),
         .I2(\dmacr_i_reg_n_0_[14] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_3_n_0 ));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ),
+        .O(\GEN_SYNC_READ.s_axi_lite_rdata[14]_i_2_n_0 ));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[15]_i_1 
-       (.I0(Q[15]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [15]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[10]));
-  LUT4 #(
-    .INIT(16'hEEAE)) 
-    \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_1 
-       (.I0(\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0 ),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[1] ),
-        .I2(\GEN_SYNC_READ.s_axi_lite_rdata_reg[1]_0 ),
-        .I3(idle_reg_0),
-        .O(D[1]));
-  LUT4 #(
-    .INIT(16'hF888)) 
-    \GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2 
-       (.I0(Q[1]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [1]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(\GEN_SYNC_READ.s_axi_lite_rdata[1]_i_2_n_0 ));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [15]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[15]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[9]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[23]_i_1 
-       (.I0(Q[23]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
-        .I2(\dmacr_i_reg_n_0_[23] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[11]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [23]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
+        .I2(dmacr_i_reg__0),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[10]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[24]_i_1 
-       (.I0(Q[24]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [24]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[24] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[12]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[11]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[25]_i_1 
-       (.I0(Q[25]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [25]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[25] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[13]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[12]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[26]_i_1 
-       (.I0(Q[26]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [26]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[26] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[14]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[13]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[27]_i_1 
-       (.I0(Q[27]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [27]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[27] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[15]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[14]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[28]_i_1 
-       (.I0(Q[28]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [28]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[28] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[16]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[15]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[29]_i_1 
-       (.I0(Q[29]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [29]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[29] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[17]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[16]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[30]_i_1 
-       (.I0(\dmacr_i_reg_n_0_[30] ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [30]),
         .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .I2(Q[30]),
+        .I2(\dmacr_i_reg_n_0_[30] ),
         .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
-        .O(D[18]));
+        .O(D[17]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[31]_i_2 
-       (.I0(Q[31]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [31]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
         .I2(\dmacr_i_reg_n_0_[31] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
-        .O(D[19]));
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23]_0 ),
+        .O(D[18]));
   LUT5 #(
     .INIT(32'hFFFFF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_1 
        (.I0(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
         .I1(Q[4]),
         .I2(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
-        .I3(dma_interr_reg_0),
+        .I3(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [4]),
         .I4(\GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0 ),
-        .O(D[2]));
+        .O(D[1]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2 
-       (.I0(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [4]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
+       (.I0(dma_interr_reg_n_0),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_1 ),
         .I2(\dmacr_i_reg_n_0_[4] ),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[23] ),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_2 ),
         .O(\GEN_SYNC_READ.s_axi_lite_rdata[4]_i_2_n_0 ));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[7]_i_1 
-       (.I0(Q[7]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [7]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[3]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [7]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[7]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[2]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[8]_i_1 
-       (.I0(Q[8]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [8]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[4]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [8]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[8]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[3]));
   LUT4 #(
     .INIT(16'hF888)) 
     \GEN_SYNC_READ.s_axi_lite_rdata[9]_i_1 
-       (.I0(Q[9]),
-        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
-        .I2(\GEN_REG_FOR_SMPL.buffer_length_i_reg[22]_0 [9]),
-        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[7] ),
-        .O(D[5]));
+       (.I0(\GEN_REG_FOR_SMPL.buffer_address_i_reg[31]_0 [9]),
+        .I1(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0]_0 ),
+        .I2(Q[9]),
+        .I3(\GEN_SYNC_READ.s_axi_lite_rdata_reg[0] ),
+        .O(D[4]));
+  LUT2 #(
+    .INIT(4'hE)) 
+    dma_decerr_i_1
+       (.I0(s2mm_smpl_decerr_set),
+        .I1(dma_decerr_reg_0),
+        .O(dma_decerr_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
     dma_decerr_reg
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
-        .D(dma_decerr_reg_1),
+        .D(dma_decerr_i_1_n_0),
         .Q(dma_decerr_reg_0),
         .R(\dmacr_i_reg[4]_0 ));
+  LUT3 #(
+    .INIT(8'hFE)) 
+    dma_interr_i_1
+       (.I0(smpl_dma_overflow),
+        .I1(dma_interr_reg_0),
+        .I2(dma_interr_reg_n_0),
+        .O(dma_interr_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
     dma_interr_reg
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
-        .D(dma_interr_reg_1),
-        .Q(dma_interr_reg_0),
+        .D(dma_interr_i_1_n_0),
+        .Q(dma_interr_reg_n_0),
         .R(\dmacr_i_reg[4]_0 ));
+  LUT2 #(
+    .INIT(4'hE)) 
+    dma_slverr_i_1
+       (.I0(s2mm_smpl_slverr_set),
+        .I1(dma_slverr_reg_0),
+        .O(dma_slverr_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 
     dma_slverr_reg
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
-        .D(dma_slverr_reg_1),
+        .D(dma_slverr_i_1_n_0),
         .Q(dma_slverr_reg_0),
         .R(\dmacr_i_reg[4]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT4 #(
     .INIT(16'h0002)) 
     \dmacr_i[0]_i_1 
        (.I0(\dmacr_i[0]_i_2_n_0 ),
         .I1(dma_decerr_reg_0),
         .I2(dma_slverr_reg_0),
-        .I3(dma_interr_reg_0),
+        .I3(dma_interr_reg_n_0),
         .O(\dmacr_i[0]_i_1_n_0 ));
   LUT6 #(
     .INIT(64'h0000000000008A80)) 
@@ -23924,7 +23910,7 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
         .I2(s_axi_lite_wdata[20]),
         .I3(s_axi_lite_wdata[19]),
         .O(\dmacr_i[23]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT4 #(
     .INIT(16'h00EA)) 
     \dmacr_i[2]_i_1 
@@ -24027,7 +24013,7 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
        (.C(s_axi_lite_aclk),
         .CE(E),
         .D(s_axi_lite_wdata[23]),
-        .Q(\dmacr_i_reg_n_0_[23] ),
+        .Q(dmacr_i_reg__0),
         .R(SS));
   FDRE #(
     .INIT(1'b0)) 
@@ -24134,11 +24120,11 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
         .D(err_irq_i_1_n_0),
         .Q(err_irq_reg_n_0),
         .R(\dmacr_i_reg[4]_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT3 #(
     .INIT(8'hFE)) 
     error_d1_i_1
-       (.I0(dma_interr_reg_0),
+       (.I0(dma_interr_reg_n_0),
         .I1(dma_slverr_reg_0),
         .I2(dma_decerr_reg_0),
         .O(error_d1_i_1_n_0));
@@ -24163,8 +24149,8 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
     idle_reg
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
-        .D(idle_reg_1),
-        .Q(idle_reg_0),
+        .D(idle_reg_0),
+        .Q(idle),
         .R(1'b0));
   LUT6 #(
     .INIT(64'h4444400040004000)) 
@@ -24207,7 +24193,7 @@ module design_1_axi_dma_0_0_axi_dma_register_s2mm
         .I3(dma_s2mm_error),
         .I4(s2mm_all_idle),
         .O(s2mm_halted_set0));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT2 #(
     .INIT(4'h2)) 
     soft_reset_re_i_1
@@ -24235,7 +24221,7 @@ module design_1_axi_dma_0_0_axi_dma_reset
     soft_reset_clr,
     dest_rst,
     s2mm_stop,
-    sig_s_h_halt_reg);
+    sig_rst2all_stop_request);
   output out;
   output \GNE_SYNC_RESET.prmry_resetn_reg_0 ;
   output \GNE_SYNC_RESET.s_soft_reset_i_reg_0 ;
@@ -24253,7 +24239,7 @@ module design_1_axi_dma_0_0_axi_dma_reset
   input soft_reset_clr;
   input dest_rst;
   input s2mm_stop;
-  input sig_s_h_halt_reg;
+  input sig_rst2all_stop_request;
 
   wire \GNE_SYNC_RESET.halt_i_i_1_n_0 ;
   wire \GNE_SYNC_RESET.halt_i_reg_0 ;
@@ -24268,7 +24254,7 @@ module design_1_axi_dma_0_0_axi_dma_reset
   wire dest_rst;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire dm_s2mm_scndry_resetn;
   wire min_assert_sftrst;
-  wire n_0_831;
+  wire n_0_859;
   (* RTL_KEEP = "true" *) (* equivalent_register_removal = "no" *) wire out;
   wire s2mm_all_idle;
   wire s2mm_halt;
@@ -24287,14 +24273,19 @@ module design_1_axi_dma_0_0_axi_dma_reset
   wire sft_rst_dly5;
   wire sft_rst_dly6;
   wire sft_rst_dly7;
-  wire sig_s_h_halt_reg;
+  wire sig_rst2all_stop_request;
   wire soft_reset;
   wire soft_reset_clr;
   wire soft_reset_d1;
   wire soft_reset_re;
   wire soft_reset_re0;
 
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  LUT1 #(
+    .INIT(2'h1)) 
+    \FSM_sequential_smpl_cs[1]_i_1 
+       (.I0(out),
+        .O(\GNE_SYNC_RESET.scndry_resetn_reg_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT4 #(
     .INIT(16'h0040)) 
     \GEN_RESET_FOR_S2MM.s2mm_soft_reset_done_i_1 
@@ -24303,12 +24294,6 @@ module design_1_axi_dma_0_0_axi_dma_reset
         .I2(dest_rst),
         .I3(soft_reset_clr),
         .O(\GNE_SYNC_RESET.min_assert_sftrst_reg_0 ));
-  LUT2 #(
-    .INIT(4'hE)) 
-    \GEN_S2MM_FULL.I_S2MM_FULL_WRAPPER/I_RESET/sig_s_h_halt_reg_i_1 
-       (.I0(s2mm_halt),
-        .I1(sig_s_h_halt_reg),
-        .O(\GNE_SYNC_RESET.halt_i_reg_0 ));
   LUT6 #(
     .INIT(64'h0404040404040400)) 
     \GNE_SYNC_RESET.halt_i_i_1 
@@ -24343,7 +24328,7 @@ module design_1_axi_dma_0_0_axi_dma_reset
         .D(\GNE_SYNC_RESET.min_assert_sftrst_i_1_n_0 ),
         .Q(min_assert_sftrst),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair115" *) 
+  (* SOFT_HLUTNM = "soft_lutpair118" *) 
   LUT3 #(
     .INIT(8'h04)) 
     \GNE_SYNC_RESET.prmry_reset_out_n_i_1 
@@ -24460,6 +24445,12 @@ module design_1_axi_dma_0_0_axi_dma_reset
         .D(sft_rst_dly6),
         .Q(sft_rst_dly7),
         .R(s_soft_reset_i_re));
+  LUT2 #(
+    .INIT(4'hE)) 
+    \I_RESET/sig_s_h_halt_reg_i_1 
+       (.I0(s2mm_halt),
+        .I1(sig_rst2all_stop_request),
+        .O(\GNE_SYNC_RESET.halt_i_reg_0 ));
   FDRE #(
     .INIT(1'b0)) 
     assert_sftrst_d1_reg
@@ -24474,20 +24465,15 @@ module design_1_axi_dma_0_0_axi_dma_reset
        (.I0(dm_s2mm_scndry_resetn),
         .O(\GNE_SYNC_RESET.s_soft_reset_i_reg_0 ));
   LUT1 #(
-    .INIT(2'h1)) 
-    \dmacr_i[4]_i_1 
-       (.I0(out),
-        .O(\GNE_SYNC_RESET.scndry_resetn_reg_0 ));
-  LUT1 #(
     .INIT(2'h2)) 
     i_0
        (.I0(1'b1),
         .O(s2mm_sts_reset_out_n));
   LUT1 #(
     .INIT(2'h1)) 
-    i_831
+    i_859
        (.I0(out),
-        .O(n_0_831));
+        .O(n_0_859));
   LUT3 #(
     .INIT(8'h04)) 
     resetn_i
@@ -24541,7 +24527,7 @@ module design_1_axi_dma_0_0_axi_dma_rst_module
     soft_reset_re0,
     s2mm_halt_cmplt,
     s2mm_stop,
-    sig_s_h_halt_reg);
+    sig_rst2all_stop_request);
   output out;
   output \GNE_SYNC_RESET.prmry_resetn_reg ;
   output \GNE_SYNC_RESET.s_soft_reset_i_reg ;
@@ -24560,7 +24546,7 @@ module design_1_axi_dma_0_0_axi_dma_rst_module
   input soft_reset_re0;
   input s2mm_halt_cmplt;
   input s2mm_stop;
-  input sig_s_h_halt_reg;
+  input sig_rst2all_stop_request;
 
   wire \GEN_RESET_FOR_S2MM.RESET_I_n_8 ;
   wire \GNE_SYNC_RESET.halt_i_reg ;
@@ -24577,7 +24563,7 @@ module design_1_axi_dma_0_0_axi_dma_rst_module
   wire s2mm_stop;
   wire s2mm_sts_reset_out_n;
   wire s_axi_lite_aclk;
-  wire sig_s_h_halt_reg;
+  wire sig_rst2all_stop_request;
   wire soft_reset;
   wire soft_reset_clr;
   wire soft_reset_d1;
@@ -24598,7 +24584,7 @@ module design_1_axi_dma_0_0_axi_dma_rst_module
         .s2mm_stop(s2mm_stop),
         .s2mm_sts_reset_out_n(s2mm_sts_reset_out_n),
         .s_axi_lite_aclk(s_axi_lite_aclk),
-        .sig_s_h_halt_reg(sig_s_h_halt_reg),
+        .sig_rst2all_stop_request(sig_rst2all_stop_request),
         .soft_reset(soft_reset),
         .soft_reset_clr(soft_reset_clr),
         .soft_reset_d1(soft_reset_d1),
@@ -24644,8 +24630,10 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_dma_s2mm_cmdsts_if" *) 
 module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
-   (\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ,
-    smpl_dma_overflow,
+   (s2mm_smpl_slverr_set,
+    s2mm_smpl_decerr_set,
+    \INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ,
+    \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 ,
     \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0 ,
     sts_received_i_reg_0,
     m_axis_s2mm_sts_tready,
@@ -24656,15 +24644,12 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
     write_cmnd_cmb,
     s2mm_stop_i,
     \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 ,
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ,
-    \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0 ,
-    \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0 ,
+    smpl_dma_overflow,
     halted1,
-    \INDETERMINATE_BTT_MODE.s2mm_done_reg_1 ,
+    s2mm_slverr_i,
     s_axi_lite_aclk,
     s2mm_decerr_i,
-    s2mm_slverr_i,
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1 ,
+    \INDETERMINATE_BTT_MODE.s2mm_done_reg_1 ,
     s2mm_interr_i,
     \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1 ,
     sts_received_i_reg_1,
@@ -24675,12 +24660,12 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
     Q,
     m_axis_s2mm_sts_tvalid_int,
     s_axi_lite_wdata,
-    dma_interr_reg,
-    dma_slverr_reg,
-    dma_decerr_reg,
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 );
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 ,
+    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 );
+  output s2mm_smpl_slverr_set;
+  output s2mm_smpl_decerr_set;
   output \INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ;
-  output smpl_dma_overflow;
+  output \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 ;
   output \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0 ;
   output sts_received_i_reg_0;
   output m_axis_s2mm_sts_tready;
@@ -24691,15 +24676,12 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   output write_cmnd_cmb;
   output s2mm_stop_i;
   output [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 ;
-  output \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
-  output \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0 ;
-  output \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0 ;
+  output smpl_dma_overflow;
   input halted1;
-  input \INDETERMINATE_BTT_MODE.s2mm_done_reg_1 ;
+  input s2mm_slverr_i;
   input s_axi_lite_aclk;
   input s2mm_decerr_i;
-  input s2mm_slverr_i;
-  input \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1 ;
+  input \INDETERMINATE_BTT_MODE.s2mm_done_reg_1 ;
   input s2mm_interr_i;
   input \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1 ;
   input sts_received_i_reg_1;
@@ -24710,35 +24692,28 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   input [1:0]Q;
   input m_axis_s2mm_sts_tvalid_int;
   input [22:0]s_axi_lite_wdata;
-  input dma_interr_reg;
-  input dma_slverr_reg;
-  input dma_decerr_reg;
   input [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 ;
+  input [0:0]\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
 
   wire [1:0]D;
   wire \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0 ;
   wire \GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1 ;
   wire \GNE_SYNC_RESET.scndry_resetn_reg ;
-  wire \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
-  wire \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1 ;
+  wire \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0 ;
+  wire [0:0]\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
   wire [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 ;
   wire [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 ;
-  wire \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0 ;
   wire \INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ;
   wire \INDETERMINATE_BTT_MODE.s2mm_done_reg_1 ;
-  wire \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0 ;
-  wire \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0 ;
+  wire \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 ;
   wire [1:0]Q;
   wire cmnds_queued;
-  wire dma_decerr_reg;
-  wire dma_interr_reg;
-  wire dma_slverr_reg;
   wire \dmacr_i_reg[2] ;
   wire halted1;
   wire m_axis_s2mm_sts_tready;
   wire m_axis_s2mm_sts_tvalid_int;
   wire out;
-  wire [22:0]s2mm_bytes_rcvd;
+  wire [22:0]s2mm_brcvd;
   wire s2mm_cmnd_wr;
   wire s2mm_decerr_i;
   wire s2mm_error_i_1_n_0;
@@ -24769,7 +24744,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
         .O(D[0]));
   LUT6 #(
     .INIT(64'h0000010000030100)) 
-    \FSM_sequential_smpl_cs[1]_i_2 
+    \FSM_sequential_smpl_cs[1]_i_3 
        (.I0(sts_received_i_reg_0),
         .I1(soft_reset),
         .I2(s2mm_error_reg_0),
@@ -24806,7 +24781,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[0]_i_1 
-       (.I0(s2mm_bytes_rcvd[0]),
+       (.I0(s2mm_brcvd[0]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[0]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [0]));
@@ -24814,7 +24789,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[10]_i_1 
-       (.I0(s2mm_bytes_rcvd[10]),
+       (.I0(s2mm_brcvd[10]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[10]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [10]));
@@ -24822,7 +24797,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[11]_i_1 
-       (.I0(s2mm_bytes_rcvd[11]),
+       (.I0(s2mm_brcvd[11]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[11]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [11]));
@@ -24830,7 +24805,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[12]_i_1 
-       (.I0(s2mm_bytes_rcvd[12]),
+       (.I0(s2mm_brcvd[12]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[12]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [12]));
@@ -24838,7 +24813,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[13]_i_1 
-       (.I0(s2mm_bytes_rcvd[13]),
+       (.I0(s2mm_brcvd[13]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[13]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [13]));
@@ -24846,7 +24821,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[14]_i_1 
-       (.I0(s2mm_bytes_rcvd[14]),
+       (.I0(s2mm_brcvd[14]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[14]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [14]));
@@ -24854,7 +24829,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[15]_i_1 
-       (.I0(s2mm_bytes_rcvd[15]),
+       (.I0(s2mm_brcvd[15]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[15]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [15]));
@@ -24862,7 +24837,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[16]_i_1 
-       (.I0(s2mm_bytes_rcvd[16]),
+       (.I0(s2mm_brcvd[16]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[16]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [16]));
@@ -24870,7 +24845,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[17]_i_1 
-       (.I0(s2mm_bytes_rcvd[17]),
+       (.I0(s2mm_brcvd[17]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[17]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [17]));
@@ -24878,7 +24853,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[18]_i_1 
-       (.I0(s2mm_bytes_rcvd[18]),
+       (.I0(s2mm_brcvd[18]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[18]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [18]));
@@ -24886,7 +24861,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[19]_i_1 
-       (.I0(s2mm_bytes_rcvd[19]),
+       (.I0(s2mm_brcvd[19]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[19]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [19]));
@@ -24894,7 +24869,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[1]_i_1 
-       (.I0(s2mm_bytes_rcvd[1]),
+       (.I0(s2mm_brcvd[1]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[1]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [1]));
@@ -24902,7 +24877,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[20]_i_1 
-       (.I0(s2mm_bytes_rcvd[20]),
+       (.I0(s2mm_brcvd[20]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[20]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [20]));
@@ -24910,7 +24885,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[21]_i_1 
-       (.I0(s2mm_bytes_rcvd[21]),
+       (.I0(s2mm_brcvd[21]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[21]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [21]));
@@ -24918,7 +24893,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[22]_i_2 
-       (.I0(s2mm_bytes_rcvd[22]),
+       (.I0(s2mm_brcvd[22]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[22]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [22]));
@@ -24926,7 +24901,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[2]_i_1 
-       (.I0(s2mm_bytes_rcvd[2]),
+       (.I0(s2mm_brcvd[2]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[2]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [2]));
@@ -24934,7 +24909,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[3]_i_1 
-       (.I0(s2mm_bytes_rcvd[3]),
+       (.I0(s2mm_brcvd[3]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[3]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [3]));
@@ -24942,7 +24917,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[4]_i_1 
-       (.I0(s2mm_bytes_rcvd[4]),
+       (.I0(s2mm_brcvd[4]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[4]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [4]));
@@ -24950,7 +24925,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[5]_i_1 
-       (.I0(s2mm_bytes_rcvd[5]),
+       (.I0(s2mm_brcvd[5]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[5]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [5]));
@@ -24958,7 +24933,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[6]_i_1 
-       (.I0(s2mm_bytes_rcvd[6]),
+       (.I0(s2mm_brcvd[6]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[6]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [6]));
@@ -24966,7 +24941,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[7]_i_1 
-       (.I0(s2mm_bytes_rcvd[7]),
+       (.I0(s2mm_brcvd[7]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[7]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [7]));
@@ -24974,7 +24949,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[8]_i_1 
-       (.I0(s2mm_bytes_rcvd[8]),
+       (.I0(s2mm_brcvd[8]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[8]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [8]));
@@ -24982,7 +24957,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
   LUT3 #(
     .INIT(8'hB8)) 
     \GEN_REG_FOR_SMPL.buffer_length_i[9]_i_1 
-       (.I0(s2mm_bytes_rcvd[9]),
+       (.I0(s2mm_brcvd[9]),
         .I1(\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 ),
         .I2(s_axi_lite_wdata[9]),
         .O(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 [9]));
@@ -24992,170 +24967,159 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
        (.I0(s2mm_error_reg_0),
         .I1(soft_reset),
         .O(s2mm_stop_i));
-  LUT2 #(
-    .INIT(4'hE)) 
-    \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_decerr_i_1 
-       (.I0(s2mm_smpl_decerr_set),
-        .I1(dma_decerr_reg),
-        .O(\INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0 ));
-  LUT3 #(
-    .INIT(8'hFE)) 
-    \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_interr_i_1 
-       (.I0(smpl_dma_overflow),
-        .I1(\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0 ),
-        .I2(dma_interr_reg),
-        .O(\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ));
-  LUT2 #(
-    .INIT(4'hE)) 
-    \GEN_S2MM_REGISTERS.I_S2MM_DMA_REGISTER/dma_slverr_i_1 
-       (.I0(s2mm_smpl_slverr_set),
-        .I1(dma_slverr_reg),
-        .O(\INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0 ));
+  LUT4 #(
+    .INIT(16'hFF04)) 
+    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1 
+       (.I0(\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ),
+        .I1(m_axis_s2mm_sts_tvalid_int),
+        .I2(sts_received_i_reg_0),
+        .I3(smpl_dma_overflow),
+        .O(\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
-        .D(\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1 ),
+        .D(\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_i_1_n_0 ),
         .Q(smpl_dma_overflow),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[0] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [0]),
-        .Q(s2mm_bytes_rcvd[0]),
+        .Q(s2mm_brcvd[0]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[10] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [10]),
-        .Q(s2mm_bytes_rcvd[10]),
+        .Q(s2mm_brcvd[10]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[11] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [11]),
-        .Q(s2mm_bytes_rcvd[11]),
+        .Q(s2mm_brcvd[11]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[12] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [12]),
-        .Q(s2mm_bytes_rcvd[12]),
+        .Q(s2mm_brcvd[12]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[13] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [13]),
-        .Q(s2mm_bytes_rcvd[13]),
+        .Q(s2mm_brcvd[13]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[14] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [14]),
-        .Q(s2mm_bytes_rcvd[14]),
+        .Q(s2mm_brcvd[14]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[15] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [15]),
-        .Q(s2mm_bytes_rcvd[15]),
+        .Q(s2mm_brcvd[15]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[16] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [16]),
-        .Q(s2mm_bytes_rcvd[16]),
+        .Q(s2mm_brcvd[16]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[17] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [17]),
-        .Q(s2mm_bytes_rcvd[17]),
+        .Q(s2mm_brcvd[17]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[18] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [18]),
-        .Q(s2mm_bytes_rcvd[18]),
+        .Q(s2mm_brcvd[18]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[19] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [19]),
-        .Q(s2mm_bytes_rcvd[19]),
+        .Q(s2mm_brcvd[19]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[1] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [1]),
-        .Q(s2mm_bytes_rcvd[1]),
+        .Q(s2mm_brcvd[1]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[20] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [20]),
-        .Q(s2mm_bytes_rcvd[20]),
+        .Q(s2mm_brcvd[20]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[21] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [21]),
-        .Q(s2mm_bytes_rcvd[21]),
+        .Q(s2mm_brcvd[21]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [22]),
-        .Q(s2mm_bytes_rcvd[22]),
+        .Q(s2mm_brcvd[22]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[2] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [2]),
-        .Q(s2mm_bytes_rcvd[2]),
+        .Q(s2mm_brcvd[2]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[3] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [3]),
-        .Q(s2mm_bytes_rcvd[3]),
+        .Q(s2mm_brcvd[3]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[4] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [4]),
-        .Q(s2mm_bytes_rcvd[4]),
+        .Q(s2mm_brcvd[4]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[5] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [5]),
-        .Q(s2mm_bytes_rcvd[5]),
+        .Q(s2mm_brcvd[5]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[6] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [6]),
-        .Q(s2mm_bytes_rcvd[6]),
+        .Q(s2mm_brcvd[6]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[7] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [7]),
-        .Q(s2mm_bytes_rcvd[7]),
+        .Q(s2mm_brcvd[7]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[8] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [8]),
-        .Q(s2mm_bytes_rcvd[8]),
+        .Q(s2mm_brcvd[8]),
         .R(halted1));
   FDRE \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[9] 
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 [9]),
-        .Q(s2mm_bytes_rcvd[9]),
+        .Q(s2mm_brcvd[9]),
         .R(halted1));
   FDRE #(
     .INIT(1'b0)) 
@@ -25177,7 +25141,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
        (.C(s_axi_lite_aclk),
         .CE(1'b1),
         .D(s2mm_interr_i),
-        .Q(\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0 ),
+        .Q(\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 ),
         .R(halted1));
   FDRE #(
     .INIT(1'b0)) 
@@ -25202,7 +25166,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if
     s2mm_error_i_1
        (.I0(s2mm_smpl_slverr_set),
         .I1(s2mm_smpl_decerr_set),
-        .I2(\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_n_0 ),
+        .I2(\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 ),
         .I3(smpl_dma_overflow),
         .I4(s2mm_error_reg_0),
         .O(s2mm_error_i_1_n_0));
@@ -25240,8 +25204,10 @@ endmodule
 
 (* ORIG_REF_NAME = "axi_dma_s2mm_mngr" *) 
 module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
-   (s2mm_bytes_rcvd_wren,
-    smpl_dma_overflow,
+   (s2mm_smpl_slverr_set,
+    s2mm_smpl_decerr_set,
+    s2mm_bytes_rcvd_wren,
+    \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg ,
     s2mm_all_idle,
     s2mm_stop,
     s_axis_s2mm_cmd_tvalid_split,
@@ -25252,36 +25218,33 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
     s2mm_halted_set_reg,
     \GNE_SYNC_RESET.scndry_resetn_reg ,
     D,
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ,
-    \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg ,
-    \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg ,
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[66] ,
+    smpl_dma_overflow,
     halted1,
-    s_axi_lite_aclk,
-    \INDETERMINATE_BTT_MODE.s2mm_done_reg ,
-    s2mm_decerr_i,
-    s2mm_slverr_i,
-    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ,
-    s2mm_interr_i,
     s2mm_dmacr,
+    s_axi_lite_aclk,
+    s2mm_slverr_i,
+    s2mm_decerr_i,
+    \INDETERMINATE_BTT_MODE.s2mm_done_reg ,
+    s2mm_interr_i,
     s2mm_halted_set0,
     out,
     soft_reset,
     s2mm_dmasr,
     s2mm_length_wren,
-    idle_reg,
+    idle,
     m_axis_s2mm_sts_tvalid_int,
     s_axi_lite_wdata,
     s_axis_s2mm_cmd_tready,
-    dma_interr_reg,
-    dma_slverr_reg,
-    dma_decerr_reg,
+    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ,
     Q,
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26] ,
     \GEN_CMD_BTT_LESS_23.cmnd_data_reg[22] ,
-    \INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] );
+    \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg );
+  output s2mm_smpl_slverr_set;
+  output s2mm_smpl_decerr_set;
   output s2mm_bytes_rcvd_wren;
-  output smpl_dma_overflow;
+  output \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg ;
   output s2mm_all_idle;
   output s2mm_stop;
   output s_axis_s2mm_cmd_tvalid_split;
@@ -25292,34 +25255,29 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
   output s2mm_halted_set_reg;
   output \GNE_SYNC_RESET.scndry_resetn_reg ;
   output [22:0]D;
-  output \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ;
-  output \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg ;
-  output \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg ;
   output [56:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66] ;
+  output smpl_dma_overflow;
   input halted1;
-  input s_axi_lite_aclk;
-  input \INDETERMINATE_BTT_MODE.s2mm_done_reg ;
-  input s2mm_decerr_i;
-  input s2mm_slverr_i;
-  input \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
-  input s2mm_interr_i;
   input [0:0]s2mm_dmacr;
+  input s_axi_lite_aclk;
+  input s2mm_slverr_i;
+  input s2mm_decerr_i;
+  input \INDETERMINATE_BTT_MODE.s2mm_done_reg ;
+  input s2mm_interr_i;
   input s2mm_halted_set0;
   input out;
   input soft_reset;
   input s2mm_dmasr;
   input s2mm_length_wren;
-  input idle_reg;
+  input idle;
   input m_axis_s2mm_sts_tvalid_int;
   input [22:0]s_axi_lite_wdata;
   input s_axis_s2mm_cmd_tready;
-  input dma_interr_reg;
-  input dma_slverr_reg;
-  input dma_decerr_reg;
+  input [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ;
   input [31:0]Q;
   input \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26] ;
   input [22:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22] ;
-  input [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ;
+  input [0:0]\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ;
 
   wire [22:0]D;
   wire [22:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22] ;
@@ -25327,25 +25285,20 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
   wire [56:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66] ;
   wire \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_6 ;
   wire \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7 ;
-  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5 ;
-  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8 ;
-  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9 ;
+  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10 ;
+  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11 ;
+  wire \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7 ;
   wire \GNE_SYNC_RESET.scndry_resetn_reg ;
-  wire \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ;
-  wire \INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ;
+  wire [0:0]\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ;
   wire [22:0]\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ;
-  wire \INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg ;
   wire \INDETERMINATE_BTT_MODE.s2mm_done_reg ;
-  wire \INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg ;
+  wire \INDETERMINATE_BTT_MODE.s2mm_interr_i_reg ;
   wire [31:0]Q;
   wire [0:0]axi_dma_tstvec;
   wire cmnds_queued;
-  wire dma_decerr_reg;
-  wire dma_interr_reg;
   wire dma_s2mm_error;
-  wire dma_slverr_reg;
   wire halted1;
-  wire idle_reg;
+  wire idle;
   wire m_axis_s2mm_sts_tready;
   wire m_axis_s2mm_sts_tvalid_int;
   wire out;
@@ -25360,6 +25313,8 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
   wire s2mm_interr_i;
   wire s2mm_length_wren;
   wire s2mm_slverr_i;
+  wire s2mm_smpl_decerr_set;
+  wire s2mm_smpl_slverr_set;
   wire s2mm_stop;
   wire s2mm_stop_i;
   wire s2mm_sts_received;
@@ -25375,17 +25330,17 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
   wire write_cmnd_cmb;
 
   design_1_axi_dma_0_0_axi_dma_smple_sm \GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM 
-       (.D({smpl_ns,\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8 }),
+       (.D({smpl_ns,\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10 }),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]_0 (\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22] ),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]_0 (\GEN_CMD_BTT_LESS_23.cmnd_data_reg[26] ),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_0 (\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66] ),
-        .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_1 (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9 ),
+        .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_1 (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11 ),
         .\GEN_CMD_BTT_LESS_23.cmnd_data_reg[66]_2 (Q),
         .\GEN_CMD_BTT_LESS_23.cmnd_wr_i_reg_0 (\GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7 ),
         .\GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg (s_axis_s2mm_cmd_tvalid_split),
         .Q(smpl_cs),
         .cmnds_queued(cmnds_queued),
-        .cmnds_queued_reg_0(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5 ),
+        .cmnds_queued_reg_0(\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7 ),
         .halted1(halted1),
         .m_axis_s2mm_sts_tvalid_int(m_axis_s2mm_sts_tvalid_int),
         .out(out),
@@ -25403,24 +25358,19 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
         .sts_received_i_reg(s2mm_sts_received),
         .write_cmnd_cmb(write_cmnd_cmb));
   design_1_axi_dma_0_0_axi_dma_s2mm_cmdsts_if \GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS 
-       (.D({smpl_ns,\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_8 }),
+       (.D({smpl_ns,\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_10 }),
         .\GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_0 (s_axis_s2mm_cmd_tvalid_split),
         .\GEN_HOLD_NO_DATA.s_axis_s2mm_cmd_tvalid_reg_1 (\GEN_S2MM_DMA_CONTROL.GEN_SIMPLE_DMA_MODE.I_S2MM_SMPL_SM_n_7 ),
-        .\GNE_SYNC_RESET.scndry_resetn_reg (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_5 ),
+        .\GNE_SYNC_RESET.scndry_resetn_reg (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_7 ),
         .\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 (\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg ),
-        .\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_1 (\INDETERMINATE_BTT_MODE.GEN_OVERFLOW_SMPL_DMA.smpl_dma_overflow_reg_0 ),
         .\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_0 (D),
         .\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22]_1 (\INDETERMINATE_BTT_MODE.s2mm_brcvd_reg[22] ),
-        .\INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg_0 (\INDETERMINATE_BTT_MODE.s2mm_decerr_i_reg ),
         .\INDETERMINATE_BTT_MODE.s2mm_done_reg_0 (s2mm_bytes_rcvd_wren),
         .\INDETERMINATE_BTT_MODE.s2mm_done_reg_1 (\INDETERMINATE_BTT_MODE.s2mm_done_reg ),
-        .\INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg_0 (\INDETERMINATE_BTT_MODE.s2mm_slverr_i_reg ),
+        .\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg_0 (\INDETERMINATE_BTT_MODE.s2mm_interr_i_reg ),
         .Q(smpl_cs),
         .cmnds_queued(cmnds_queued),
-        .dma_decerr_reg(dma_decerr_reg),
-        .dma_interr_reg(dma_interr_reg),
-        .dma_slverr_reg(dma_slverr_reg),
-        .\dmacr_i_reg[2] (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_9 ),
+        .\dmacr_i_reg[2] (\GEN_S2MM_DMA_CONTROL.I_S2MM_CMDSTS_n_11 ),
         .halted1(halted1),
         .m_axis_s2mm_sts_tready(m_axis_s2mm_sts_tready),
         .m_axis_s2mm_sts_tvalid_int(m_axis_s2mm_sts_tvalid_int),
@@ -25430,6 +25380,8 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
         .s2mm_error_reg_0(dma_s2mm_error),
         .s2mm_interr_i(s2mm_interr_i),
         .s2mm_slverr_i(s2mm_slverr_i),
+        .s2mm_smpl_decerr_set(s2mm_smpl_decerr_set),
+        .s2mm_smpl_slverr_set(s2mm_smpl_slverr_set),
         .s2mm_stop_i(s2mm_stop_i),
         .s_axi_lite_aclk(s_axi_lite_aclk),
         .s_axi_lite_wdata(s_axi_lite_wdata),
@@ -25443,7 +25395,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_mngr
         .axi_dma_tstvec(axi_dma_tstvec),
         .dma_s2mm_error(dma_s2mm_error),
         .halted1(halted1),
-        .idle_reg(idle_reg),
+        .idle(idle),
         .out(out),
         .s2mm_all_idle(s2mm_all_idle),
         .s2mm_dmacr(s2mm_dmacr),
@@ -25476,7 +25428,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_sts_mngr
     soft_reset,
     s2mm_sts_received_clr,
     out,
-    idle_reg);
+    idle);
   output [0:0]axi_dma_tstvec;
   output s2mm_halted_set_reg_0;
   output \GNE_SYNC_RESET.scndry_resetn_reg ;
@@ -25490,14 +25442,14 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_sts_mngr
   input soft_reset;
   input s2mm_sts_received_clr;
   input out;
-  input idle_reg;
+  input idle;
 
   wire \GNE_SYNC_RESET.scndry_resetn_reg ;
   wire all_is_idle_d1;
   wire [0:0]axi_dma_tstvec;
   wire dma_s2mm_error;
   wire halted1;
-  wire idle_reg;
+  wire idle;
   wire out;
   wire s2mm_all_idle;
   wire [0:0]s2mm_dmacr;
@@ -25541,7 +25493,7 @@ module design_1_axi_dma_0_0_axi_dma_s2mm_sts_mngr
        (.I0(s2mm_halted_set),
         .I1(out),
         .I2(s2mm_dmacr),
-        .I3(idle_reg),
+        .I3(idle),
         .I4(all_is_idle_d1),
         .I5(s2mm_all_idle),
         .O(s2mm_halted_set_reg_0));
@@ -25617,7 +25569,7 @@ module design_1_axi_dma_0_0_axi_dma_smple_sm
   input [22:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]_0 ;
 
   wire [1:0]D;
-  wire \FSM_sequential_smpl_cs[1]_i_1_n_0 ;
+  wire \FSM_sequential_smpl_cs[1]_i_2_n_0 ;
   wire \GEN_CMD_BTT_LESS_23.cmnd_data[33]_i_1_n_0 ;
   wire [22:0]\GEN_CMD_BTT_LESS_23.cmnd_data_reg[22]_0 ;
   wire \GEN_CMD_BTT_LESS_23.cmnd_data_reg[26]_0 ;
@@ -25649,20 +25601,20 @@ module design_1_axi_dma_0_0_axi_dma_smple_sm
 
   LUT6 #(
     .INIT(64'h6667666666666666)) 
-    \FSM_sequential_smpl_cs[1]_i_1 
+    \FSM_sequential_smpl_cs[1]_i_2 
        (.I0(Q[1]),
         .I1(Q[0]),
         .I2(s2mm_stop_i),
         .I3(cmnds_queued),
         .I4(s2mm_dmacr),
         .I5(s2mm_length_wren),
-        .O(\FSM_sequential_smpl_cs[1]_i_1_n_0 ));
+        .O(\FSM_sequential_smpl_cs[1]_i_2_n_0 ));
   (* FSM_ENCODED_STATES = "execute_xfer:01,wait_status:10,idle:00" *) 
   FDRE #(
     .INIT(1'b0)) 
     \FSM_sequential_smpl_cs_reg[0] 
        (.C(s_axi_lite_aclk),
-        .CE(\FSM_sequential_smpl_cs[1]_i_1_n_0 ),
+        .CE(\FSM_sequential_smpl_cs[1]_i_2_n_0 ),
         .D(D[0]),
         .Q(Q[0]),
         .R(halted1));
@@ -25671,7 +25623,7 @@ module design_1_axi_dma_0_0_axi_dma_smple_sm
     .INIT(1'b0)) 
     \FSM_sequential_smpl_cs_reg[1] 
        (.C(s_axi_lite_aclk),
-        .CE(\FSM_sequential_smpl_cs[1]_i_1_n_0 ),
+        .CE(\FSM_sequential_smpl_cs[1]_i_2_n_0 ),
         .D(D[1]),
         .Q(Q[1]),
         .R(halted1));
@@ -26041,7 +25993,7 @@ module design_1_axi_dma_0_0_axi_dma_smple_sm
         .O(\GEN_CMD_BTT_LESS_23.cmnd_wr_i_reg_0 ));
   LUT6 #(
     .INIT(64'h00000000000000F7)) 
-    all_is_idle_d1_i_1
+    \GNE_SYNC_RESET.sft_rst_dly1_i_2 
        (.I0(s2mm_length_wren),
         .I1(s2mm_dmacr),
         .I2(s2mm_stop_i),
@@ -26483,7 +26435,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
   wire rd_en;
   wire wr_clk;
 
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT4 #(
     .INIT(16'h10EF)) 
     \count_value_i[0]_i_1__1 
@@ -26492,7 +26444,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
         .I2(\count_value_i_reg[0]_0 [1]),
         .I3(Q[0]),
         .O(\count_value_i[0]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair35" *) 
   LUT5 #(
     .INIT(32'h02FFFD00)) 
     \count_value_i[1]_i_1__1 
@@ -26509,7 +26461,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__1 
@@ -26518,7 +26470,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2
         .I2(Q[2]),
         .I3(Q[3]),
         .O(\count_value_i[3]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair34" *) 
+  (* SOFT_HLUTNM = "soft_lutpair36" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1__0 
@@ -26711,14 +26663,14 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
     \count_value_i[0]_i_1 
        (.I0(\count_value_i_reg[4]_0 [0]),
         .O(\count_value_i[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \count_value_i[1]_i_1 
        (.I0(\count_value_i_reg[4]_0 [0]),
         .I1(\count_value_i_reg[4]_0 [1]),
         .O(\count_value_i[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair38" *) 
+  (* SOFT_HLUTNM = "soft_lutpair40" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \count_value_i[2]_i_1 
@@ -26726,7 +26678,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
         .I1(\count_value_i_reg[4]_0 [1]),
         .I2(\count_value_i_reg[4]_0 [2]),
         .O(\count_value_i[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1 
@@ -26735,7 +26687,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
         .I2(\count_value_i_reg[4]_0 [2]),
         .I3(\count_value_i_reg[4]_0 [3]),
         .O(\count_value_i[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair36" *) 
+  (* SOFT_HLUTNM = "soft_lutpair38" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1 
@@ -26805,14 +26757,14 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
         .I4(\count_value_i_reg[4]_0 [0]),
         .I5(Q[0]),
         .O(leaving_empty0));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT2 #(
     .INIT(4'h9)) 
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5 
        (.I0(\count_value_i_reg[4]_0 [3]),
         .I1(Q[3]),
         .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT2 #(
     .INIT(4'h9)) 
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6 
@@ -26828,7 +26780,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
         .I3(E),
         .I4(ram_empty_i),
         .O(ram_empty_i0));
-  (* SOFT_HLUTNM = "soft_lutpair37" *) 
+  (* SOFT_HLUTNM = "soft_lutpair39" *) 
   LUT3 #(
     .INIT(8'h90)) 
     \gen_pntr_flags_cc.ram_empty_i_i_2 
@@ -26856,7 +26808,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized2_0
         .I4(\gwdc.wr_data_count_i_reg[1] [0]),
         .I5(Q[0]),
         .O(D));
-  (* SOFT_HLUTNM = "soft_lutpair39" *) 
+  (* SOFT_HLUTNM = "soft_lutpair41" *) 
   LUT2 #(
     .INIT(4'h2)) 
     \gwdc.wr_data_count_i[4]_i_3 
@@ -26908,7 +26860,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized3
         .I3(Q[0]),
         .I4(Q[1]),
         .O(\count_value_i[1]_i_1__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \count_value_i[2]_i_1__2 
@@ -26916,7 +26868,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized3
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair35" *) 
+  (* SOFT_HLUTNM = "soft_lutpair37" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__2 
@@ -26990,7 +26942,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized3_1
        (.I0(Q[0]),
         .I1(Q[1]),
         .O(\count_value_i[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \count_value_i[2]_i_1__0 
@@ -26998,7 +26950,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized3_1
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair40" *) 
+  (* SOFT_HLUTNM = "soft_lutpair42" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__0 
@@ -27046,34 +26998,33 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
    (Q,
     leaving_empty0,
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
-    enb,
     \count_value_i_reg[0]_0 ,
+    \count_value_i_reg[1]_0 ,
     rd_en,
     ram_empty_i,
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ,
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ,
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2 ,
-    E,
+    ram_wr_en_pf,
     clr_full,
     \count_value_i_reg[0]_1 ,
     wr_clk);
-  output [6:0]Q;
+  output [7:0]Q;
   output leaving_empty0;
   output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  output enb;
-  input [1:0]\count_value_i_reg[0]_0 ;
+  input \count_value_i_reg[0]_0 ;
+  input [1:0]\count_value_i_reg[1]_0 ;
   input rd_en;
   input ram_empty_i;
-  input [6:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
-  input [6:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ;
+  input [7:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
+  input [7:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ;
   input \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2 ;
-  input [0:0]E;
+  input ram_wr_en_pf;
   input clr_full;
   input [0:0]\count_value_i_reg[0]_1 ;
   input wr_clk;
 
-  wire [0:0]E;
-  wire [6:0]Q;
+  wire [7:0]Q;
   wire clr_full;
   wire \count_value_i[0]_i_1__1_n_0 ;
   wire \count_value_i[1]_i_1__1_n_0 ;
@@ -27083,38 +27034,41 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
   wire \count_value_i[5]_i_1__1_n_0 ;
   wire \count_value_i[6]_i_1__1_n_0 ;
   wire \count_value_i[6]_i_2__1_n_0 ;
-  wire [1:0]\count_value_i_reg[0]_0 ;
+  wire \count_value_i[7]_i_1__1_n_0 ;
+  wire \count_value_i[7]_i_2__1_n_0 ;
+  wire \count_value_i_reg[0]_0 ;
   wire [0:0]\count_value_i_reg[0]_1 ;
-  wire enb;
+  wire [1:0]\count_value_i_reg[1]_0 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [6:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
-  wire [6:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ;
+  wire [7:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 ;
+  wire [7:0]\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ;
   wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2 ;
   wire going_full1;
   wire leaving_empty0;
   wire ram_empty_i;
+  wire ram_wr_en_pf;
   wire rd_en;
   wire wr_clk;
 
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT4 #(
     .INIT(16'h10EF)) 
     \count_value_i[0]_i_1__1 
        (.I0(rd_en),
-        .I1(\count_value_i_reg[0]_0 [0]),
-        .I2(\count_value_i_reg[0]_0 [1]),
+        .I1(\count_value_i_reg[1]_0 [0]),
+        .I2(\count_value_i_reg[1]_0 [1]),
         .I3(Q[0]),
         .O(\count_value_i[0]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT5 #(
     .INIT(32'h02FFFD00)) 
     \count_value_i[1]_i_1__1 
-       (.I0(\count_value_i_reg[0]_0 [1]),
-        .I1(\count_value_i_reg[0]_0 [0]),
+       (.I0(\count_value_i_reg[1]_0 [1]),
+        .I1(\count_value_i_reg[1]_0 [0]),
         .I2(rd_en),
         .I3(Q[0]),
         .I4(Q[1]),
@@ -27126,7 +27080,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__1 
@@ -27135,7 +27089,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
         .I2(Q[2]),
         .I3(Q[3]),
         .O(\count_value_i[3]_i_1__1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1__1 
@@ -27168,17 +27122,35 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(64'h0000AAA200000000)) 
     \count_value_i[6]_i_2__1 
        (.I0(Q[1]),
-        .I1(\count_value_i_reg[0]_0 [1]),
-        .I2(\count_value_i_reg[0]_0 [0]),
+        .I1(\count_value_i_reg[1]_0 [1]),
+        .I2(\count_value_i_reg[1]_0 [0]),
         .I3(rd_en),
         .I4(ram_empty_i),
         .I5(Q[0]),
         .O(\count_value_i[6]_i_2__1_n_0 ));
+  LUT4 #(
+    .INIT(16'h7F80)) 
+    \count_value_i[7]_i_1__1 
+       (.I0(Q[5]),
+        .I1(\count_value_i[7]_i_2__1_n_0 ),
+        .I2(Q[6]),
+        .I3(Q[7]),
+        .O(\count_value_i[7]_i_1__1_n_0 ));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    \count_value_i[7]_i_2__1 
+       (.I0(Q[4]),
+        .I1(Q[2]),
+        .I2(Q[0]),
+        .I3(\count_value_i_reg[0]_0 ),
+        .I4(Q[1]),
+        .I5(Q[3]),
+        .O(\count_value_i[7]_i_2__1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[0] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[0]_i_1__1_n_0 ),
         .Q(Q[0]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27186,7 +27158,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[1] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[1]_i_1__1_n_0 ),
         .Q(Q[1]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27194,7 +27166,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[2] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[2]_i_1__1_n_0 ),
         .Q(Q[2]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27202,7 +27174,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[3] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[3]_i_1__1_n_0 ),
         .Q(Q[3]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27210,7 +27182,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[4] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[4]_i_1__1_n_0 ),
         .Q(Q[4]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27218,7 +27190,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[5] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[5]_i_1__1_n_0 ),
         .Q(Q[5]),
         .R(\count_value_i_reg[0]_1 ));
@@ -27226,35 +27198,47 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
     .INIT(1'b0)) 
     \count_value_i_reg[6] 
        (.C(wr_clk),
-        .CE(enb),
+        .CE(\count_value_i_reg[0]_0 ),
         .D(\count_value_i[6]_i_1__1_n_0 ),
         .Q(Q[6]),
+        .R(\count_value_i_reg[0]_1 ));
+  FDRE #(
+    .INIT(1'b0)) 
+    \count_value_i_reg[7] 
+       (.C(wr_clk),
+        .CE(\count_value_i_reg[0]_0 ),
+        .D(\count_value_i[7]_i_1__1_n_0 ),
+        .Q(Q[7]),
         .R(\count_value_i_reg[0]_1 ));
   LUT6 #(
     .INIT(64'h000000003B2A2A2A)) 
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_1 
        (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2 ),
-        .I1(enb),
+        .I1(\count_value_i_reg[0]_0 ),
         .I2(leaving_empty0),
         .I3(going_full1),
-        .I4(E),
+        .I4(ram_wr_en_pf),
         .I5(clr_full),
         .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ));
-  LUT4 #(
-    .INIT(16'h9000)) 
+  LUT6 #(
+    .INIT(64'h9009000000000000)) 
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_2 
-       (.I0(Q[6]),
-        .I1(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 [6]),
-        .I2(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0 ),
-        .I3(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0 ),
+       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 [7]),
+        .I1(Q[7]),
+        .I2(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 [6]),
+        .I3(Q[6]),
+        .I4(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_5_n_0 ),
+        .I5(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_6_n_0 ),
         .O(leaving_empty0));
-  LUT4 #(
-    .INIT(16'h9000)) 
+  LUT6 #(
+    .INIT(64'h9009000000000000)) 
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_3 
-       (.I0(Q[6]),
-        .I1(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 [6]),
-        .I2(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0 ),
-        .I3(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0 ),
+       (.I0(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 [7]),
+        .I1(Q[7]),
+        .I2(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 [6]),
+        .I3(Q[6]),
+        .I4(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_7_n_0 ),
+        .I5(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0 ),
         .O(going_full1));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
@@ -27296,45 +27280,36 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6
         .I4(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 [1]),
         .I5(Q[1]),
         .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_i_8_n_0 ));
-  LUT4 #(
-    .INIT(16'h00FD)) 
-    \gen_sdpram.xpm_memory_base_inst_i_2 
-       (.I0(\count_value_i_reg[0]_0 [1]),
-        .I1(\count_value_i_reg[0]_0 [0]),
-        .I2(rd_en),
-        .I3(ram_empty_i),
-        .O(enb));
 endmodule
 
 (* ORIG_REF_NAME = "xpm_counter_updn" *) 
 module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
    (ram_empty_i0,
     Q,
-    enb,
+    \gen_pntr_flags_cc.ram_empty_i_reg ,
     leaving_empty0,
-    E,
+    ram_wr_en_pf,
     ram_empty_i,
     wr_en,
     \count_value_i_reg[5]_0 ,
-    \count_value_i_reg[6]_0 ,
+    \count_value_i_reg[7]_0 ,
     rst_d1,
-    \gen_pntr_flags_cc.ram_empty_i_reg ,
+    \gen_pntr_flags_cc.ram_empty_i_reg_0 ,
     wr_clk);
   output ram_empty_i0;
-  output [6:0]Q;
-  input enb;
+  output [7:0]Q;
+  input \gen_pntr_flags_cc.ram_empty_i_reg ;
   input leaving_empty0;
-  input [0:0]E;
+  input ram_wr_en_pf;
   input ram_empty_i;
   input wr_en;
   input \count_value_i_reg[5]_0 ;
-  input [0:0]\count_value_i_reg[6]_0 ;
+  input [0:0]\count_value_i_reg[7]_0 ;
   input rst_d1;
-  input [6:0]\gen_pntr_flags_cc.ram_empty_i_reg ;
+  input [7:0]\gen_pntr_flags_cc.ram_empty_i_reg_0 ;
   input wr_clk;
 
-  wire [0:0]E;
-  wire [6:0]Q;
+  wire [7:0]Q;
   wire \count_value_i[0]_i_1_n_0 ;
   wire \count_value_i[1]_i_1_n_0 ;
   wire \count_value_i[2]_i_1_n_0 ;
@@ -27343,16 +27318,19 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
   wire \count_value_i[5]_i_1__0_n_0 ;
   wire \count_value_i[6]_i_1__0_n_0 ;
   wire \count_value_i[6]_i_2__0_n_0 ;
+  wire \count_value_i[7]_i_1__0_n_0 ;
+  wire \count_value_i[7]_i_2__0_n_0 ;
   wire \count_value_i_reg[5]_0 ;
-  wire [0:0]\count_value_i_reg[6]_0 ;
-  wire enb;
+  wire [0:0]\count_value_i_reg[7]_0 ;
   wire \gen_pntr_flags_cc.ram_empty_i_i_3_n_0 ;
   wire \gen_pntr_flags_cc.ram_empty_i_i_4_n_0 ;
-  wire [6:0]\gen_pntr_flags_cc.ram_empty_i_reg ;
+  wire \gen_pntr_flags_cc.ram_empty_i_reg ;
+  wire [7:0]\gen_pntr_flags_cc.ram_empty_i_reg_0 ;
   wire going_empty1;
   wire leaving_empty0;
   wire ram_empty_i;
   wire ram_empty_i0;
+  wire ram_wr_en_pf;
   wire rst_d1;
   wire wr_clk;
   wire wr_en;
@@ -27362,14 +27340,14 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
     \count_value_i[0]_i_1 
        (.I0(Q[0]),
         .O(\count_value_i[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \count_value_i[1]_i_1 
        (.I0(Q[0]),
         .I1(Q[1]),
         .O(\count_value_i[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \count_value_i[2]_i_1 
@@ -27377,7 +27355,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1 
@@ -27386,7 +27364,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
         .I2(Q[2]),
         .I3(Q[3]),
         .O(\count_value_i[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1 
@@ -27421,101 +27399,129 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3
        (.I0(Q[1]),
         .I1(wr_en),
         .I2(\count_value_i_reg[5]_0 ),
-        .I3(\count_value_i_reg[6]_0 ),
+        .I3(\count_value_i_reg[7]_0 ),
         .I4(rst_d1),
         .I5(Q[0]),
         .O(\count_value_i[6]_i_2__0_n_0 ));
+  LUT4 #(
+    .INIT(16'h7F80)) 
+    \count_value_i[7]_i_1__0 
+       (.I0(Q[5]),
+        .I1(\count_value_i[7]_i_2__0_n_0 ),
+        .I2(Q[6]),
+        .I3(Q[7]),
+        .O(\count_value_i[7]_i_1__0_n_0 ));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    \count_value_i[7]_i_2__0 
+       (.I0(Q[4]),
+        .I1(Q[2]),
+        .I2(Q[0]),
+        .I3(ram_wr_en_pf),
+        .I4(Q[1]),
+        .I5(Q[3]),
+        .O(\count_value_i[7]_i_2__0_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[0] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[0]_i_1_n_0 ),
         .Q(Q[0]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[1] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[1]_i_1_n_0 ),
         .Q(Q[1]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[2] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[2]_i_1_n_0 ),
         .Q(Q[2]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[3] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[3]_i_1_n_0 ),
         .Q(Q[3]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[4] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[4]_i_1_n_0 ),
         .Q(Q[4]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[5] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[5]_i_1__0_n_0 ),
         .Q(Q[5]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[6] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[6]_i_1__0_n_0 ),
         .Q(Q[6]),
-        .R(\count_value_i_reg[6]_0 ));
+        .R(\count_value_i_reg[7]_0 ));
+  FDRE #(
+    .INIT(1'b0)) 
+    \count_value_i_reg[7] 
+       (.C(wr_clk),
+        .CE(ram_wr_en_pf),
+        .D(\count_value_i[7]_i_1__0_n_0 ),
+        .Q(Q[7]),
+        .R(\count_value_i_reg[7]_0 ));
   LUT5 #(
     .INIT(32'h0FFF0088)) 
     \gen_pntr_flags_cc.ram_empty_i_i_1 
-       (.I0(enb),
+       (.I0(\gen_pntr_flags_cc.ram_empty_i_reg ),
         .I1(going_empty1),
         .I2(leaving_empty0),
-        .I3(E),
+        .I3(ram_wr_en_pf),
         .I4(ram_empty_i),
         .O(ram_empty_i0));
-  LUT4 #(
-    .INIT(16'h9000)) 
+  LUT6 #(
+    .INIT(64'h9009000000000000)) 
     \gen_pntr_flags_cc.ram_empty_i_i_2 
-       (.I0(Q[6]),
-        .I1(\gen_pntr_flags_cc.ram_empty_i_reg [6]),
-        .I2(\gen_pntr_flags_cc.ram_empty_i_i_3_n_0 ),
-        .I3(\gen_pntr_flags_cc.ram_empty_i_i_4_n_0 ),
+       (.I0(\gen_pntr_flags_cc.ram_empty_i_reg_0 [7]),
+        .I1(Q[7]),
+        .I2(\gen_pntr_flags_cc.ram_empty_i_reg_0 [6]),
+        .I3(Q[6]),
+        .I4(\gen_pntr_flags_cc.ram_empty_i_i_3_n_0 ),
+        .I5(\gen_pntr_flags_cc.ram_empty_i_i_4_n_0 ),
         .O(going_empty1));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \gen_pntr_flags_cc.ram_empty_i_i_3 
        (.I0(Q[3]),
-        .I1(\gen_pntr_flags_cc.ram_empty_i_reg [3]),
-        .I2(\gen_pntr_flags_cc.ram_empty_i_reg [5]),
+        .I1(\gen_pntr_flags_cc.ram_empty_i_reg_0 [3]),
+        .I2(\gen_pntr_flags_cc.ram_empty_i_reg_0 [5]),
         .I3(Q[5]),
-        .I4(\gen_pntr_flags_cc.ram_empty_i_reg [4]),
+        .I4(\gen_pntr_flags_cc.ram_empty_i_reg_0 [4]),
         .I5(Q[4]),
         .O(\gen_pntr_flags_cc.ram_empty_i_i_3_n_0 ));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     \gen_pntr_flags_cc.ram_empty_i_i_4 
        (.I0(Q[0]),
-        .I1(\gen_pntr_flags_cc.ram_empty_i_reg [0]),
-        .I2(\gen_pntr_flags_cc.ram_empty_i_reg [2]),
+        .I1(\gen_pntr_flags_cc.ram_empty_i_reg_0 [0]),
+        .I2(\gen_pntr_flags_cc.ram_empty_i_reg_0 [2]),
         .I3(Q[2]),
-        .I4(\gen_pntr_flags_cc.ram_empty_i_reg [1]),
+        .I4(\gen_pntr_flags_cc.ram_empty_i_reg_0 [1]),
         .I5(Q[1]),
         .O(\gen_pntr_flags_cc.ram_empty_i_i_4_n_0 ));
 endmodule
@@ -27523,22 +27529,22 @@ endmodule
 (* ORIG_REF_NAME = "xpm_counter_updn" *) 
 module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
    (Q,
-    \count_value_i_reg[1]_0 ,
+    \FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ,
+    \count_value_i_reg[0]_0 ,
     rd_en,
     ram_empty_i,
-    \count_value_i_reg[0]_0 ,
-    E,
+    \count_value_i_reg[0]_1 ,
     wr_clk);
-  output [6:0]Q;
-  input [1:0]\count_value_i_reg[1]_0 ;
+  output [7:0]Q;
+  output \FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ;
+  input [1:0]\count_value_i_reg[0]_0 ;
   input rd_en;
   input ram_empty_i;
-  input [0:0]\count_value_i_reg[0]_0 ;
-  input [0:0]E;
+  input [0:0]\count_value_i_reg[0]_1 ;
   input wr_clk;
 
-  wire [0:0]E;
-  wire [6:0]Q;
+  wire \FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ;
+  wire [7:0]Q;
   wire \count_value_i[0]_i_1__2_n_0 ;
   wire \count_value_i[1]_i_1__2_n_0 ;
   wire \count_value_i[2]_i_1__2_n_0 ;
@@ -27547,8 +27553,10 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
   wire \count_value_i[5]_i_1__2_n_0 ;
   wire \count_value_i[6]_i_1__2_n_0 ;
   wire \count_value_i[6]_i_2__2_n_0 ;
-  wire [0:0]\count_value_i_reg[0]_0 ;
-  wire [1:0]\count_value_i_reg[1]_0 ;
+  wire \count_value_i[7]_i_1__2_n_0 ;
+  wire \count_value_i[7]_i_2__2_n_0 ;
+  wire [1:0]\count_value_i_reg[0]_0 ;
+  wire [0:0]\count_value_i_reg[0]_1 ;
   wire ram_empty_i;
   wire rd_en;
   wire wr_clk;
@@ -27557,15 +27565,15 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
     .INIT(16'h10EF)) 
     \count_value_i[0]_i_1__2 
        (.I0(rd_en),
-        .I1(\count_value_i_reg[1]_0 [0]),
-        .I2(\count_value_i_reg[1]_0 [1]),
+        .I1(\count_value_i_reg[0]_0 [0]),
+        .I2(\count_value_i_reg[0]_0 [1]),
         .I3(Q[0]),
         .O(\count_value_i[0]_i_1__2_n_0 ));
   LUT5 #(
     .INIT(32'h02FFFD00)) 
     \count_value_i[1]_i_1__2 
-       (.I0(\count_value_i_reg[1]_0 [1]),
-        .I1(\count_value_i_reg[1]_0 [0]),
+       (.I0(\count_value_i_reg[0]_0 [1]),
+        .I1(\count_value_i_reg[0]_0 [0]),
         .I2(rd_en),
         .I3(Q[0]),
         .I4(Q[1]),
@@ -27577,7 +27585,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__2 
@@ -27586,7 +27594,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
         .I2(Q[2]),
         .I3(Q[3]),
         .O(\count_value_i[3]_i_1__2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1__2 
@@ -27619,89 +27627,122 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7
     .INIT(64'h0000AAA200000000)) 
     \count_value_i[6]_i_2__2 
        (.I0(Q[1]),
-        .I1(\count_value_i_reg[1]_0 [1]),
-        .I2(\count_value_i_reg[1]_0 [0]),
+        .I1(\count_value_i_reg[0]_0 [1]),
+        .I2(\count_value_i_reg[0]_0 [0]),
         .I3(rd_en),
         .I4(ram_empty_i),
         .I5(Q[0]),
         .O(\count_value_i[6]_i_2__2_n_0 ));
+  LUT4 #(
+    .INIT(16'h7F80)) 
+    \count_value_i[7]_i_1__2 
+       (.I0(Q[5]),
+        .I1(\count_value_i[7]_i_2__2_n_0 ),
+        .I2(Q[6]),
+        .I3(Q[7]),
+        .O(\count_value_i[7]_i_1__2_n_0 ));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    \count_value_i[7]_i_2__2 
+       (.I0(Q[4]),
+        .I1(Q[2]),
+        .I2(Q[0]),
+        .I3(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
+        .I4(Q[1]),
+        .I5(Q[3]),
+        .O(\count_value_i[7]_i_2__2_n_0 ));
   FDSE #(
     .INIT(1'b1)) 
     \count_value_i_reg[0] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[0]_i_1__2_n_0 ),
         .Q(Q[0]),
-        .S(\count_value_i_reg[0]_0 ));
+        .S(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[1] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[1]_i_1__2_n_0 ),
         .Q(Q[1]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[2] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[2]_i_1__2_n_0 ),
         .Q(Q[2]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[3] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[3]_i_1__2_n_0 ),
         .Q(Q[3]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[4] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[4]_i_1__2_n_0 ),
         .Q(Q[4]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[5] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[5]_i_1__2_n_0 ),
         .Q(Q[5]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
   FDRE #(
     .INIT(1'b0)) 
     \count_value_i_reg[6] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
         .D(\count_value_i[6]_i_1__2_n_0 ),
         .Q(Q[6]),
-        .R(\count_value_i_reg[0]_0 ));
+        .R(\count_value_i_reg[0]_1 ));
+  FDRE #(
+    .INIT(1'b0)) 
+    \count_value_i_reg[7] 
+       (.C(wr_clk),
+        .CE(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ),
+        .D(\count_value_i[7]_i_1__2_n_0 ),
+        .Q(Q[7]),
+        .R(\count_value_i_reg[0]_1 ));
+  LUT4 #(
+    .INIT(16'h00FD)) 
+    \gen_sdpram.xpm_memory_base_inst_i_2 
+       (.I0(\count_value_i_reg[0]_0 [1]),
+        .I1(\count_value_i_reg[0]_0 [0]),
+        .I2(rd_en),
+        .I3(ram_empty_i),
+        .O(\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] ));
 endmodule
 
 (* ORIG_REF_NAME = "xpm_counter_updn" *) 
 module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
    (Q,
+    ram_wr_en_pf,
     wr_en,
     \count_value_i_reg[5]_0 ,
     \count_value_i_reg[0]_0 ,
     rst_d1,
-    E,
     wr_clk);
-  output [6:0]Q;
+  output [7:0]Q;
+  input ram_wr_en_pf;
   input wr_en;
   input \count_value_i_reg[5]_0 ;
   input [0:0]\count_value_i_reg[0]_0 ;
   input rst_d1;
-  input [0:0]E;
   input wr_clk;
 
-  wire [0:0]E;
-  wire [6:0]Q;
+  wire [7:0]Q;
   wire \count_value_i[0]_i_1__0_n_0 ;
   wire \count_value_i[1]_i_1__0_n_0 ;
   wire \count_value_i[2]_i_1__0_n_0 ;
@@ -27710,8 +27751,11 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
   wire \count_value_i[5]_i_1_n_0 ;
   wire \count_value_i[6]_i_1_n_0 ;
   wire \count_value_i[6]_i_2_n_0 ;
+  wire \count_value_i[7]_i_1_n_0 ;
+  wire \count_value_i[7]_i_2_n_0 ;
   wire [0:0]\count_value_i_reg[0]_0 ;
   wire \count_value_i_reg[5]_0 ;
+  wire ram_wr_en_pf;
   wire rst_d1;
   wire wr_clk;
   wire wr_en;
@@ -27721,14 +27765,14 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     \count_value_i[0]_i_1__0 
        (.I0(Q[0]),
         .O(\count_value_i[0]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \count_value_i[1]_i_1__0 
        (.I0(Q[0]),
         .I1(Q[1]),
         .O(\count_value_i[1]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT3 #(
     .INIT(8'h78)) 
     \count_value_i[2]_i_1__0 
@@ -27736,7 +27780,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
         .I1(Q[1]),
         .I2(Q[2]),
         .O(\count_value_i[2]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT4 #(
     .INIT(16'h7F80)) 
     \count_value_i[3]_i_1__0 
@@ -27745,7 +27789,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
         .I2(Q[2]),
         .I3(Q[3]),
         .O(\count_value_i[3]_i_1__0_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT5 #(
     .INIT(32'h7FFF8000)) 
     \count_value_i[4]_i_1__0 
@@ -27784,11 +27828,29 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
         .I4(rst_d1),
         .I5(Q[0]),
         .O(\count_value_i[6]_i_2_n_0 ));
+  LUT4 #(
+    .INIT(16'h7F80)) 
+    \count_value_i[7]_i_1 
+       (.I0(Q[5]),
+        .I1(\count_value_i[7]_i_2_n_0 ),
+        .I2(Q[6]),
+        .I3(Q[7]),
+        .O(\count_value_i[7]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    \count_value_i[7]_i_2 
+       (.I0(Q[4]),
+        .I1(Q[2]),
+        .I2(Q[0]),
+        .I3(ram_wr_en_pf),
+        .I4(Q[1]),
+        .I5(Q[3]),
+        .O(\count_value_i[7]_i_2_n_0 ));
   FDSE #(
     .INIT(1'b1)) 
     \count_value_i_reg[0] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[0]_i_1__0_n_0 ),
         .Q(Q[0]),
         .S(\count_value_i_reg[0]_0 ));
@@ -27796,7 +27858,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[1] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[1]_i_1__0_n_0 ),
         .Q(Q[1]),
         .R(\count_value_i_reg[0]_0 ));
@@ -27804,7 +27866,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[2] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[2]_i_1__0_n_0 ),
         .Q(Q[2]),
         .R(\count_value_i_reg[0]_0 ));
@@ -27812,7 +27874,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[3] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[3]_i_1__0_n_0 ),
         .Q(Q[3]),
         .R(\count_value_i_reg[0]_0 ));
@@ -27820,7 +27882,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[4] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[4]_i_1__0_n_0 ),
         .Q(Q[4]),
         .R(\count_value_i_reg[0]_0 ));
@@ -27828,7 +27890,7 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[5] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[5]_i_1_n_0 ),
         .Q(Q[5]),
         .R(\count_value_i_reg[0]_0 ));
@@ -27836,9 +27898,17 @@ module design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4
     .INIT(1'b0)) 
     \count_value_i_reg[6] 
        (.C(wr_clk),
-        .CE(E),
+        .CE(ram_wr_en_pf),
         .D(\count_value_i[6]_i_1_n_0 ),
         .Q(Q[6]),
+        .R(\count_value_i_reg[0]_0 ));
+  FDRE #(
+    .INIT(1'b0)) 
+    \count_value_i_reg[7] 
+       (.C(wr_clk),
+        .CE(ram_wr_en_pf),
+        .D(\count_value_i[7]_i_1_n_0 ),
+        .Q(Q[7]),
         .R(\count_value_i_reg[0]_0 ));
 endmodule
 
@@ -27849,17 +27919,17 @@ endmodule
 (* EN_PF = "1'b1" *) (* EN_RDC = "1'b1" *) (* EN_SIM_ASSERT_ERR = "warning" *) 
 (* EN_UF = "1'b1" *) (* EN_WACK = "1'b1" *) (* EN_WDC = "1'b1" *) 
 (* FG_EQ_ASYM_DOUT = "1'b0" *) (* FIFO_MEMORY_TYPE = "0" *) (* FIFO_MEM_TYPE = "0" *) 
-(* FIFO_READ_DEPTH = "16" *) (* FIFO_READ_LATENCY = "0" *) (* FIFO_SIZE = "144" *) 
+(* FIFO_READ_DEPTH = "16" *) (* FIFO_READ_LATENCY = "0" *) (* FIFO_SIZE = "160" *) 
 (* FIFO_WRITE_DEPTH = "16" *) (* FULL_RESET_VALUE = "1" *) (* FULL_RST_VAL = "1'b1" *) 
 (* ORIG_REF_NAME = "xpm_fifo_base" *) (* PE_THRESH_ADJ = "8" *) (* PE_THRESH_MAX = "11" *) 
 (* PE_THRESH_MIN = "5" *) (* PF_THRESH_ADJ = "8" *) (* PF_THRESH_MAX = "11" *) 
 (* PF_THRESH_MIN = "5" *) (* PROG_EMPTY_THRESH = "10" *) (* PROG_FULL_THRESH = "10" *) 
 (* RD_DATA_COUNT_WIDTH = "5" *) (* RD_DC_WIDTH_EXT = "5" *) (* RD_LATENCY = "2" *) 
-(* RD_MODE = "1" *) (* RD_PNTR_WIDTH = "4" *) (* READ_DATA_WIDTH = "9" *) 
+(* RD_MODE = "1" *) (* RD_PNTR_WIDTH = "4" *) (* READ_DATA_WIDTH = "10" *) 
 (* READ_MODE = "1" *) (* READ_MODE_LL = "1" *) (* RELATED_CLOCKS = "0" *) 
 (* REMOVE_WR_RD_PROT_LOGIC = "0" *) (* SIM_ASSERT_CHK = "0" *) (* USE_ADV_FEATURES = "1F1F" *) 
 (* VERSION = "0" *) (* WAKEUP_TIME = "0" *) (* WIDTH_RATIO = "1" *) 
-(* WRITE_DATA_WIDTH = "9" *) (* WR_DATA_COUNT_WIDTH = "5" *) (* WR_DC_WIDTH_EXT = "5" *) 
+(* WRITE_DATA_WIDTH = "10" *) (* WR_DATA_COUNT_WIDTH = "5" *) (* WR_DC_WIDTH_EXT = "5" *) 
 (* WR_DEPTH_LOG = "4" *) (* WR_PNTR_WIDTH = "4" *) (* WR_RD_RATIO = "0" *) 
 (* WR_WIDTH_LOG = "4" *) (* XPM_MODULE = "TRUE" *) (* both_stages_valid = "3" *) 
 (* invalid = "0" *) (* keep_hierarchy = "soft" *) (* stage1_valid = "2" *) 
@@ -27896,7 +27966,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   input rst;
   input wr_clk;
   input wr_en;
-  input [8:0]din;
+  input [9:0]din;
   output full;
   output full_n;
   output prog_full;
@@ -27907,7 +27977,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   output wr_ack;
   input rd_clk;
   input rd_en;
-  output [8:0]dout;
+  output [9:0]dout;
   output empty;
   output prog_empty;
   output [4:0]rd_data_count;
@@ -27925,8 +27995,8 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   wire [1:0]count_value_i;
   wire [1:0]curr_fwft_state;
   wire data_valid_fwft1;
-  wire [8:0]din;
-  wire [8:0]dout;
+  wire [9:0]din;
+  wire [9:0]dout;
   wire empty;
   wire full;
   wire \gen_fwft.count_rst ;
@@ -27964,7 +28034,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   wire \NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED ;
   wire \NLW_gen_sdpram.xpm_memory_base_inst_sbiterra_UNCONNECTED ;
   wire \NLW_gen_sdpram.xpm_memory_base_inst_sbiterrb_UNCONNECTED ;
-  wire [8:0]\NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED ;
+  wire [9:0]\NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED ;
 
   assign almost_empty = \<const0> ;
   assign almost_full = \<const0> ;
@@ -27984,7 +28054,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   assign underflow = \<const0> ;
   assign wr_ack = \<const0> ;
   assign wr_rst_busy = \<const0> ;
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT4 #(
     .INIT(16'h6A85)) 
     \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1 
@@ -27993,7 +28063,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
         .I2(curr_fwft_state[1]),
         .I3(ram_empty_i),
         .O(next_fwft_state__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair42" *) 
+  (* SOFT_HLUTNM = "soft_lutpair44" *) 
   LUT3 #(
     .INIT(8'h7C)) 
     \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1 
@@ -28021,7 +28091,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
         .R(xpm_fifo_rst_inst_n_1));
   GND GND
        (.G(\<const0> ));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT4 #(
     .INIT(16'hF380)) 
     \gen_fwft.empty_fwft_i_i_1 
@@ -28067,8 +28137,8 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   (* ADDR_WIDTH_A = "4" *) 
   (* ADDR_WIDTH_B = "4" *) 
   (* AUTO_SLEEP_TIME = "0" *) 
-  (* BYTE_WRITE_WIDTH_A = "9" *) 
-  (* BYTE_WRITE_WIDTH_B = "9" *) 
+  (* BYTE_WRITE_WIDTH_A = "10" *) 
+  (* BYTE_WRITE_WIDTH_B = "10" *) 
   (* CASCADE_HEIGHT = "0" *) 
   (* CLOCKING_MODE = "0" *) 
   (* ECC_BIT_RANGE = "[7:0]" *) 
@@ -28081,7 +28151,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   (* MEMORY_INIT_PARAM = "" *) 
   (* MEMORY_OPTIMIZATION = "true" *) 
   (* MEMORY_PRIMITIVE = "0" *) 
-  (* MEMORY_SIZE = "144" *) 
+  (* MEMORY_SIZE = "160" *) 
   (* MEMORY_TYPE = "1" *) 
   (* MESSAGE_CONTROL = "0" *) 
   (* NUM_CHAR_LOC = "0" *) 
@@ -28091,12 +28161,12 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   (* P_MAX_DEPTH_DATA = "16" *) 
   (* P_MEMORY_OPT = "yes" *) 
   (* P_MEMORY_PRIMITIVE = "auto" *) 
-  (* P_MIN_WIDTH_DATA = "9" *) 
-  (* P_MIN_WIDTH_DATA_A = "9" *) 
-  (* P_MIN_WIDTH_DATA_B = "9" *) 
-  (* P_MIN_WIDTH_DATA_ECC = "9" *) 
+  (* P_MIN_WIDTH_DATA = "10" *) 
+  (* P_MIN_WIDTH_DATA_A = "10" *) 
+  (* P_MIN_WIDTH_DATA_B = "10" *) 
+  (* P_MIN_WIDTH_DATA_ECC = "10" *) 
   (* P_MIN_WIDTH_DATA_LDW = "4" *) 
-  (* P_MIN_WIDTH_DATA_SHFT = "9" *) 
+  (* P_MIN_WIDTH_DATA_SHFT = "10" *) 
   (* P_NUM_COLS_WRITE_A = "1" *) 
   (* P_NUM_COLS_WRITE_B = "1" *) 
   (* P_NUM_COL_READ_A = "1" *) 
@@ -28120,11 +28190,11 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   (* P_WIDTH_ADDR_READ_B = "4" *) 
   (* P_WIDTH_ADDR_WRITE_A = "4" *) 
   (* P_WIDTH_ADDR_WRITE_B = "4" *) 
-  (* P_WIDTH_COL_WRITE_A = "9" *) 
-  (* P_WIDTH_COL_WRITE_B = "9" *) 
+  (* P_WIDTH_COL_WRITE_A = "10" *) 
+  (* P_WIDTH_COL_WRITE_B = "10" *) 
   (* RAM_DECOMP = "auto" *) 
-  (* READ_DATA_WIDTH_A = "9" *) 
-  (* READ_DATA_WIDTH_B = "9" *) 
+  (* READ_DATA_WIDTH_A = "10" *) 
+  (* READ_DATA_WIDTH_B = "10" *) 
   (* READ_LATENCY_A = "2" *) 
   (* READ_LATENCY_B = "2" *) 
   (* READ_RESET_VALUE_A = "0" *) 
@@ -28137,8 +28207,8 @@ module design_1_axi_dma_0_0_xpm_fifo_base
   (* USE_MEM_INIT_MMI = "0" *) 
   (* VERSION = "0" *) 
   (* WAKEUP_TIME = "0" *) 
-  (* WRITE_DATA_WIDTH_A = "9" *) 
-  (* WRITE_DATA_WIDTH_B = "9" *) 
+  (* WRITE_DATA_WIDTH_A = "10" *) 
+  (* WRITE_DATA_WIDTH_B = "10" *) 
   (* WRITE_MODE_A = "2" *) 
   (* WRITE_MODE_B = "2" *) 
   (* WRITE_PROTECT = "1" *) 
@@ -28153,8 +28223,8 @@ module design_1_axi_dma_0_0_xpm_fifo_base
         .dbiterra(\NLW_gen_sdpram.xpm_memory_base_inst_dbiterra_UNCONNECTED ),
         .dbiterrb(\NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED ),
         .dina(din),
-        .dinb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .douta(\NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED [8:0]),
+        .dinb({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .douta(\NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED [9:0]),
         .doutb(dout),
         .ena(1'b0),
         .enb(rdp_inst_n_8),
@@ -28171,7 +28241,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base
         .sleep(sleep),
         .wea(ram_wr_en_pf),
         .web(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair41" *) 
+  (* SOFT_HLUTNM = "soft_lutpair43" *) 
   LUT3 #(
     .INIT(8'h62)) 
     \gen_sdpram.xpm_memory_base_inst_i_3 
@@ -28278,18 +28348,18 @@ endmodule
 (* EN_PF = "1'b1" *) (* EN_RDC = "1'b1" *) (* EN_SIM_ASSERT_ERR = "warning" *) 
 (* EN_UF = "1'b1" *) (* EN_WACK = "1'b1" *) (* EN_WDC = "1'b1" *) 
 (* FG_EQ_ASYM_DOUT = "1'b0" *) (* FIFO_MEMORY_TYPE = "2" *) (* FIFO_MEM_TYPE = "2" *) 
-(* FIFO_READ_DEPTH = "128" *) (* FIFO_READ_LATENCY = "0" *) (* FIFO_SIZE = "4864" *) 
-(* FIFO_WRITE_DEPTH = "128" *) (* FULL_RESET_VALUE = "1" *) (* FULL_RST_VAL = "1'b1" *) 
-(* ORIG_REF_NAME = "xpm_fifo_base" *) (* PE_THRESH_ADJ = "8" *) (* PE_THRESH_MAX = "123" *) 
-(* PE_THRESH_MIN = "5" *) (* PF_THRESH_ADJ = "8" *) (* PF_THRESH_MAX = "123" *) 
+(* FIFO_READ_DEPTH = "256" *) (* FIFO_READ_LATENCY = "0" *) (* FIFO_SIZE = "9728" *) 
+(* FIFO_WRITE_DEPTH = "256" *) (* FULL_RESET_VALUE = "1" *) (* FULL_RST_VAL = "1'b1" *) 
+(* ORIG_REF_NAME = "xpm_fifo_base" *) (* PE_THRESH_ADJ = "8" *) (* PE_THRESH_MAX = "251" *) 
+(* PE_THRESH_MIN = "5" *) (* PF_THRESH_ADJ = "8" *) (* PF_THRESH_MAX = "251" *) 
 (* PF_THRESH_MIN = "5" *) (* PROG_EMPTY_THRESH = "10" *) (* PROG_FULL_THRESH = "10" *) 
-(* RD_DATA_COUNT_WIDTH = "8" *) (* RD_DC_WIDTH_EXT = "8" *) (* RD_LATENCY = "2" *) 
-(* RD_MODE = "1" *) (* RD_PNTR_WIDTH = "7" *) (* READ_DATA_WIDTH = "38" *) 
+(* RD_DATA_COUNT_WIDTH = "9" *) (* RD_DC_WIDTH_EXT = "9" *) (* RD_LATENCY = "2" *) 
+(* RD_MODE = "1" *) (* RD_PNTR_WIDTH = "8" *) (* READ_DATA_WIDTH = "38" *) 
 (* READ_MODE = "1" *) (* READ_MODE_LL = "1" *) (* RELATED_CLOCKS = "0" *) 
 (* REMOVE_WR_RD_PROT_LOGIC = "0" *) (* SIM_ASSERT_CHK = "0" *) (* USE_ADV_FEATURES = "1F1F" *) 
 (* VERSION = "0" *) (* WAKEUP_TIME = "0" *) (* WIDTH_RATIO = "1" *) 
-(* WRITE_DATA_WIDTH = "38" *) (* WR_DATA_COUNT_WIDTH = "8" *) (* WR_DC_WIDTH_EXT = "8" *) 
-(* WR_DEPTH_LOG = "7" *) (* WR_PNTR_WIDTH = "7" *) (* WR_RD_RATIO = "0" *) 
+(* WRITE_DATA_WIDTH = "38" *) (* WR_DATA_COUNT_WIDTH = "9" *) (* WR_DC_WIDTH_EXT = "9" *) 
+(* WR_DEPTH_LOG = "8" *) (* WR_PNTR_WIDTH = "8" *) (* WR_RD_RATIO = "0" *) 
 (* WR_WIDTH_LOG = "6" *) (* XPM_MODULE = "TRUE" *) (* both_stages_valid = "3" *) 
 (* invalid = "0" *) (* keep_hierarchy = "soft" *) (* stage1_valid = "2" *) 
 (* stage2_valid = "1" *) 
@@ -28329,7 +28399,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   output full;
   output full_n;
   output prog_full;
-  output [7:0]wr_data_count;
+  output [8:0]wr_data_count;
   output overflow;
   output wr_rst_busy;
   output almost_full;
@@ -28339,7 +28409,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   output [37:0]dout;
   output empty;
   output prog_empty;
-  output [7:0]rd_data_count;
+  output [8:0]rd_data_count;
   output underflow;
   output rd_rst_busy;
   output almost_empty;
@@ -28364,8 +28434,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   wire ram_empty_i0;
   wire ram_wr_en_pf;
   wire rd_en;
-  wire [6:0]rd_pntr_ext;
-  wire rdp_inst_n_8;
+  wire [7:0]rd_pntr_ext;
   wire rdp_inst_n_9;
   wire rdpp1_inst_n_0;
   wire rdpp1_inst_n_1;
@@ -28374,12 +28443,14 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   wire rdpp1_inst_n_4;
   wire rdpp1_inst_n_5;
   wire rdpp1_inst_n_6;
+  wire rdpp1_inst_n_7;
+  wire rdpp1_inst_n_8;
   wire rst;
   wire rst_d1;
   wire sleep;
   wire wr_clk;
   wire wr_en;
-  wire [6:0]wr_pntr_ext;
+  wire [7:0]wr_pntr_ext;
   wire wrpp1_inst_n_0;
   wire wrpp1_inst_n_1;
   wire wrpp1_inst_n_2;
@@ -28387,6 +28458,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   wire wrpp1_inst_n_4;
   wire wrpp1_inst_n_5;
   wire wrpp1_inst_n_6;
+  wire wrpp1_inst_n_7;
   wire xpm_fifo_rst_inst_n_1;
   wire \NLW_gen_sdpram.xpm_memory_base_inst_dbiterra_UNCONNECTED ;
   wire \NLW_gen_sdpram.xpm_memory_base_inst_dbiterrb_UNCONNECTED ;
@@ -28402,6 +28474,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   assign overflow = \<const0> ;
   assign prog_empty = \<const0> ;
   assign prog_full = \<const0> ;
+  assign rd_data_count[8] = \<const0> ;
   assign rd_data_count[7] = \<const0> ;
   assign rd_data_count[6] = \<const0> ;
   assign rd_data_count[5] = \<const0> ;
@@ -28414,6 +28487,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   assign sbiterr = \<const0> ;
   assign underflow = \<const0> ;
   assign wr_ack = \<const0> ;
+  assign wr_data_count[8] = \<const0> ;
   assign wr_data_count[7] = \<const0> ;
   assign wr_data_count[6] = \<const0> ;
   assign wr_data_count[5] = \<const0> ;
@@ -28423,7 +28497,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   assign wr_data_count[1] = \<const0> ;
   assign wr_data_count[0] = \<const0> ;
   assign wr_rst_busy = \<const0> ;
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT4 #(
     .INIT(16'h6A85)) 
     \FSM_sequential_gen_fwft.curr_fwft_state[0]_i_1 
@@ -28432,7 +28506,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .I2(curr_fwft_state[1]),
         .I3(ram_empty_i),
         .O(next_fwft_state__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
+  (* SOFT_HLUTNM = "soft_lutpair32" *) 
   LUT3 #(
     .INIT(8'h7C)) 
     \FSM_sequential_gen_fwft.curr_fwft_state[1]_i_1 
@@ -28460,7 +28534,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .R(xpm_fifo_rst_inst_n_1));
   GND GND
        (.G(\<const0> ));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT4 #(
     .INIT(16'hF380)) 
     \gen_fwft.empty_fwft_i_i_1 
@@ -28482,7 +28556,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
     \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg 
        (.C(wr_clk),
         .CE(1'b1),
-        .D(rdp_inst_n_8),
+        .D(rdp_inst_n_9),
         .Q(full),
         .S(xpm_fifo_rst_inst_n_1));
   FDSE #(
@@ -28493,8 +28567,8 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .D(ram_empty_i0),
         .Q(ram_empty_i),
         .S(xpm_fifo_rst_inst_n_1));
-  (* ADDR_WIDTH_A = "7" *) 
-  (* ADDR_WIDTH_B = "7" *) 
+  (* ADDR_WIDTH_A = "8" *) 
+  (* ADDR_WIDTH_B = "8" *) 
   (* AUTO_SLEEP_TIME = "0" *) 
   (* BYTE_WRITE_WIDTH_A = "38" *) 
   (* BYTE_WRITE_WIDTH_B = "38" *) 
@@ -28516,14 +28590,14 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   (* MEMORY_INIT_PARAM = "" *) 
   (* MEMORY_OPTIMIZATION = "true" *) 
   (* MEMORY_PRIMITIVE = "2" *) 
-  (* MEMORY_SIZE = "4864" *) 
+  (* MEMORY_SIZE = "9728" *) 
   (* MEMORY_TYPE = "1" *) 
   (* MESSAGE_CONTROL = "0" *) 
   (* NUM_CHAR_LOC = "0" *) 
   (* P_ECC_MODE = "no_ecc" *) 
   (* P_ENABLE_BYTE_WRITE_A = "0" *) 
   (* P_ENABLE_BYTE_WRITE_B = "0" *) 
-  (* P_MAX_DEPTH_DATA = "128" *) 
+  (* P_MAX_DEPTH_DATA = "256" *) 
   (* P_MEMORY_OPT = "yes" *) 
   (* P_MEMORY_PRIMITIVE = "block" *) 
   (* P_MIN_WIDTH_DATA = "38" *) 
@@ -28551,10 +28625,10 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
   (* P_WIDTH_ADDR_LSB_WRITE_B = "0" *) 
   (* P_WIDTH_ADDR_LSB_WRITE_COLL_A = "1" *) 
   (* P_WIDTH_ADDR_LSB_WRITE_COLL_B = "1" *) 
-  (* P_WIDTH_ADDR_READ_A = "7" *) 
-  (* P_WIDTH_ADDR_READ_B = "7" *) 
-  (* P_WIDTH_ADDR_WRITE_A = "7" *) 
-  (* P_WIDTH_ADDR_WRITE_B = "7" *) 
+  (* P_WIDTH_ADDR_READ_A = "8" *) 
+  (* P_WIDTH_ADDR_READ_B = "8" *) 
+  (* P_WIDTH_ADDR_WRITE_A = "8" *) 
+  (* P_WIDTH_ADDR_WRITE_B = "8" *) 
   (* P_WIDTH_COL_WRITE_A = "38" *) 
   (* P_WIDTH_COL_WRITE_B = "38" *) 
   (* RAM_DECOMP = "auto" *) 
@@ -28592,7 +28666,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .douta(\NLW_gen_sdpram.xpm_memory_base_inst_douta_UNCONNECTED [37:0]),
         .doutb(dout),
         .ena(1'b0),
-        .enb(rdp_inst_n_9),
+        .enb(rdpp1_inst_n_8),
         .injectdbiterra(1'b0),
         .injectdbiterrb(1'b0),
         .injectsbiterra(1'b0),
@@ -28606,7 +28680,7 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .sleep(sleep),
         .wea(ram_wr_en_pf),
         .web(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
+  (* SOFT_HLUTNM = "soft_lutpair31" *) 
   LUT3 #(
     .INIT(8'h62)) 
     \gen_sdpram.xpm_memory_base_inst_i_3 
@@ -28615,25 +28689,25 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .I2(rd_en),
         .O(\gen_fwft.ram_regout_en ));
   design_1_axi_dma_0_0_xpm_counter_updn__parameterized6 rdp_inst
-       (.E(ram_wr_en_pf),
-        .Q(rd_pntr_ext),
+       (.Q(rd_pntr_ext),
         .clr_full(clr_full),
-        .\count_value_i_reg[0]_0 (curr_fwft_state),
+        .\count_value_i_reg[0]_0 (rdpp1_inst_n_8),
         .\count_value_i_reg[0]_1 (xpm_fifo_rst_inst_n_1),
-        .enb(rdp_inst_n_9),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (rdp_inst_n_8),
+        .\count_value_i_reg[1]_0 (curr_fwft_state),
+        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (rdp_inst_n_9),
         .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_0 (wr_pntr_ext),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ({wrpp1_inst_n_0,wrpp1_inst_n_1,wrpp1_inst_n_2,wrpp1_inst_n_3,wrpp1_inst_n_4,wrpp1_inst_n_5,wrpp1_inst_n_6}),
+        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_1 ({wrpp1_inst_n_0,wrpp1_inst_n_1,wrpp1_inst_n_2,wrpp1_inst_n_3,wrpp1_inst_n_4,wrpp1_inst_n_5,wrpp1_inst_n_6,wrpp1_inst_n_7}),
         .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg_2 (full),
         .leaving_empty0(leaving_empty0),
         .ram_empty_i(ram_empty_i),
+        .ram_wr_en_pf(ram_wr_en_pf),
         .rd_en(rd_en),
         .wr_clk(wr_clk));
   design_1_axi_dma_0_0_xpm_counter_updn__parameterized7 rdpp1_inst
-       (.E(rdp_inst_n_9),
-        .Q({rdpp1_inst_n_0,rdpp1_inst_n_1,rdpp1_inst_n_2,rdpp1_inst_n_3,rdpp1_inst_n_4,rdpp1_inst_n_5,rdpp1_inst_n_6}),
-        .\count_value_i_reg[0]_0 (xpm_fifo_rst_inst_n_1),
-        .\count_value_i_reg[1]_0 (curr_fwft_state),
+       (.\FSM_sequential_gen_fwft.curr_fwft_state_reg[1] (rdpp1_inst_n_8),
+        .Q({rdpp1_inst_n_0,rdpp1_inst_n_1,rdpp1_inst_n_2,rdpp1_inst_n_3,rdpp1_inst_n_4,rdpp1_inst_n_5,rdpp1_inst_n_6,rdpp1_inst_n_7}),
+        .\count_value_i_reg[0]_0 (curr_fwft_state),
+        .\count_value_i_reg[0]_1 (xpm_fifo_rst_inst_n_1),
         .ram_empty_i(ram_empty_i),
         .rd_en(rd_en),
         .wr_clk(wr_clk));
@@ -28644,30 +28718,30 @@ module design_1_axi_dma_0_0_xpm_fifo_base__parameterized0
         .rst_d1(rst_d1),
         .wr_clk(wr_clk));
   design_1_axi_dma_0_0_xpm_counter_updn__parameterized6_3 wrp_inst
-       (.E(ram_wr_en_pf),
-        .Q(wr_pntr_ext),
+       (.Q(wr_pntr_ext),
         .\count_value_i_reg[5]_0 (full),
-        .\count_value_i_reg[6]_0 (xpm_fifo_rst_inst_n_1),
-        .enb(rdp_inst_n_9),
-        .\gen_pntr_flags_cc.ram_empty_i_reg ({rdpp1_inst_n_0,rdpp1_inst_n_1,rdpp1_inst_n_2,rdpp1_inst_n_3,rdpp1_inst_n_4,rdpp1_inst_n_5,rdpp1_inst_n_6}),
+        .\count_value_i_reg[7]_0 (xpm_fifo_rst_inst_n_1),
+        .\gen_pntr_flags_cc.ram_empty_i_reg (rdpp1_inst_n_8),
+        .\gen_pntr_flags_cc.ram_empty_i_reg_0 ({rdpp1_inst_n_0,rdpp1_inst_n_1,rdpp1_inst_n_2,rdpp1_inst_n_3,rdpp1_inst_n_4,rdpp1_inst_n_5,rdpp1_inst_n_6,rdpp1_inst_n_7}),
         .leaving_empty0(leaving_empty0),
         .ram_empty_i(ram_empty_i),
         .ram_empty_i0(ram_empty_i0),
+        .ram_wr_en_pf(ram_wr_en_pf),
         .rst_d1(rst_d1),
         .wr_clk(wr_clk),
         .wr_en(wr_en));
   design_1_axi_dma_0_0_xpm_counter_updn__parameterized7_4 wrpp1_inst
-       (.E(ram_wr_en_pf),
-        .Q({wrpp1_inst_n_0,wrpp1_inst_n_1,wrpp1_inst_n_2,wrpp1_inst_n_3,wrpp1_inst_n_4,wrpp1_inst_n_5,wrpp1_inst_n_6}),
+       (.Q({wrpp1_inst_n_0,wrpp1_inst_n_1,wrpp1_inst_n_2,wrpp1_inst_n_3,wrpp1_inst_n_4,wrpp1_inst_n_5,wrpp1_inst_n_6,wrpp1_inst_n_7}),
         .\count_value_i_reg[0]_0 (xpm_fifo_rst_inst_n_1),
         .\count_value_i_reg[5]_0 (full),
+        .ram_wr_en_pf(ram_wr_en_pf),
         .rst_d1(rst_d1),
         .wr_clk(wr_clk),
         .wr_en(wr_en));
   design_1_axi_dma_0_0_xpm_fifo_rst_5 xpm_fifo_rst_inst
-       (.E(ram_wr_en_pf),
-        .Q(xpm_fifo_rst_inst_n_1),
-        .\count_value_i_reg[6] (full),
+       (.Q(xpm_fifo_rst_inst_n_1),
+        .\count_value_i_reg[7] (full),
+        .ram_wr_en_pf(ram_wr_en_pf),
         .rst(rst),
         .rst_d1(rst_d1),
         .wr_clk(wr_clk),
@@ -28850,27 +28924,27 @@ endmodule
 
 (* ORIG_REF_NAME = "xpm_fifo_rst" *) 
 module design_1_axi_dma_0_0_xpm_fifo_rst_5
-   (E,
+   (ram_wr_en_pf,
     Q,
     rst,
     wr_en,
-    \count_value_i_reg[6] ,
+    \count_value_i_reg[7] ,
     rst_d1,
     wr_clk);
-  output [0:0]E;
+  output ram_wr_en_pf;
   output [0:0]Q;
   input rst;
   input wr_en;
-  input \count_value_i_reg[6] ;
+  input \count_value_i_reg[7] ;
   input rst_d1;
   input wr_clk;
 
-  wire [0:0]E;
   wire [0:0]Q;
-  wire \count_value_i_reg[6] ;
+  wire \count_value_i_reg[7] ;
   wire [1:0]\gen_rst_cc.fifo_wr_rst_cc ;
   wire p_0_in;
   wire \power_on_rst_reg_n_0_[0] ;
+  wire ram_wr_en_pf;
   wire rst;
   wire rst_d1;
   wire rst_i;
@@ -28911,10 +28985,10 @@ module design_1_axi_dma_0_0_xpm_fifo_rst_5
     .INIT(16'h0002)) 
     \gen_sdpram.xpm_memory_base_inst_i_1 
        (.I0(wr_en),
-        .I1(\count_value_i_reg[6] ),
+        .I1(\count_value_i_reg[7] ),
         .I2(Q),
         .I3(rst_d1),
-        .O(E));
+        .O(ram_wr_en_pf));
   FDRE #(
     .INIT(1'b1)) 
     \power_on_rst_reg[0] 
@@ -28939,8 +29013,8 @@ endmodule
 (* ORIG_REF_NAME = "xpm_fifo_sync" *) (* PROG_EMPTY_THRESH = "10" *) (* PROG_FULL_THRESH = "10" *) 
 (* P_COMMON_CLOCK = "1" *) (* P_ECC_MODE = "0" *) (* P_FIFO_MEMORY_TYPE = "0" *) 
 (* P_READ_MODE = "1" *) (* P_WAKEUP_TIME = "2" *) (* RD_DATA_COUNT_WIDTH = "5" *) 
-(* READ_DATA_WIDTH = "9" *) (* READ_MODE = "fwft" *) (* SIM_ASSERT_CHK = "0" *) 
-(* USE_ADV_FEATURES = "1F1F" *) (* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH = "9" *) 
+(* READ_DATA_WIDTH = "10" *) (* READ_MODE = "fwft" *) (* SIM_ASSERT_CHK = "0" *) 
+(* USE_ADV_FEATURES = "1F1F" *) (* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH = "10" *) 
 (* WR_DATA_COUNT_WIDTH = "5" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) 
 module design_1_axi_dma_0_0_xpm_fifo_sync
    (sleep,
@@ -28972,7 +29046,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   input rst;
   input wr_clk;
   input wr_en;
-  input [8:0]din;
+  input [9:0]din;
   output full;
   output prog_full;
   output [4:0]wr_data_count;
@@ -28981,7 +29055,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   output almost_full;
   output wr_ack;
   input rd_en;
-  output [8:0]dout;
+  output [9:0]dout;
   output empty;
   output prog_empty;
   output [4:0]rd_data_count;
@@ -28995,8 +29069,8 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   output dbiterr;
 
   wire \<const0> ;
-  wire [8:0]din;
-  wire [8:0]dout;
+  wire [9:0]din;
+  wire [9:0]dout;
   wire empty;
   wire full;
   wire rd_en;
@@ -29062,7 +29136,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   (* FIFO_MEM_TYPE = "0" *) 
   (* FIFO_READ_DEPTH = "16" *) 
   (* FIFO_READ_LATENCY = "0" *) 
-  (* FIFO_SIZE = "144" *) 
+  (* FIFO_SIZE = "160" *) 
   (* FIFO_WRITE_DEPTH = "16" *) 
   (* FULL_RESET_VALUE = "1" *) 
   (* FULL_RST_VAL = "1'b1" *) 
@@ -29080,7 +29154,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   (* RD_LATENCY = "2" *) 
   (* RD_MODE = "1" *) 
   (* RD_PNTR_WIDTH = "4" *) 
-  (* READ_DATA_WIDTH = "9" *) 
+  (* READ_DATA_WIDTH = "10" *) 
   (* READ_MODE = "1" *) 
   (* READ_MODE_LL = "1" *) 
   (* RELATED_CLOCKS = "0" *) 
@@ -29090,7 +29164,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync
   (* VERSION = "0" *) 
   (* WAKEUP_TIME = "0" *) 
   (* WIDTH_RATIO = "1" *) 
-  (* WRITE_DATA_WIDTH = "9" *) 
+  (* WRITE_DATA_WIDTH = "10" *) 
   (* WR_DATA_COUNT_WIDTH = "5" *) 
   (* WR_DC_WIDTH_EXT = "5" *) 
   (* WR_DEPTH_LOG = "4" *) 
@@ -29134,13 +29208,13 @@ endmodule
 
 (* CASCADE_HEIGHT = "0" *) (* DOUT_RESET_VALUE = "0" *) (* ECC_MODE = "no_ecc" *) 
 (* EN_ADV_FEATURE_SYNC = "16'b0001111100011111" *) (* EN_SIM_ASSERT_ERR = "warning" *) (* FIFO_MEMORY_TYPE = "block" *) 
-(* FIFO_READ_LATENCY = "0" *) (* FIFO_WRITE_DEPTH = "128" *) (* FULL_RESET_VALUE = "1" *) 
+(* FIFO_READ_LATENCY = "0" *) (* FIFO_WRITE_DEPTH = "256" *) (* FULL_RESET_VALUE = "1" *) 
 (* ORIG_REF_NAME = "xpm_fifo_sync" *) (* PROG_EMPTY_THRESH = "10" *) (* PROG_FULL_THRESH = "10" *) 
 (* P_COMMON_CLOCK = "1" *) (* P_ECC_MODE = "0" *) (* P_FIFO_MEMORY_TYPE = "2" *) 
-(* P_READ_MODE = "1" *) (* P_WAKEUP_TIME = "2" *) (* RD_DATA_COUNT_WIDTH = "8" *) 
+(* P_READ_MODE = "1" *) (* P_WAKEUP_TIME = "2" *) (* RD_DATA_COUNT_WIDTH = "9" *) 
 (* READ_DATA_WIDTH = "38" *) (* READ_MODE = "fwft" *) (* SIM_ASSERT_CHK = "0" *) 
 (* USE_ADV_FEATURES = "1F1F" *) (* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH = "38" *) 
-(* WR_DATA_COUNT_WIDTH = "8" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) 
+(* WR_DATA_COUNT_WIDTH = "9" *) (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) 
 module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
    (sleep,
     rst,
@@ -29174,7 +29248,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   input [37:0]din;
   output full;
   output prog_full;
-  output [7:0]wr_data_count;
+  output [8:0]wr_data_count;
   output overflow;
   output wr_rst_busy;
   output almost_full;
@@ -29183,7 +29257,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   output [37:0]dout;
   output empty;
   output prog_empty;
-  output [7:0]rd_data_count;
+  output [8:0]rd_data_count;
   output underflow;
   output rd_rst_busy;
   output almost_empty;
@@ -29216,8 +29290,8 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   wire NLW_xpm_fifo_base_inst_underflow_UNCONNECTED;
   wire NLW_xpm_fifo_base_inst_wr_ack_UNCONNECTED;
   wire NLW_xpm_fifo_base_inst_wr_rst_busy_UNCONNECTED;
-  wire [7:0]NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED;
-  wire [7:0]NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED;
+  wire [8:0]NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED;
+  wire [8:0]NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED;
 
   assign almost_empty = \<const0> ;
   assign almost_full = \<const0> ;
@@ -29226,6 +29300,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   assign overflow = \<const0> ;
   assign prog_empty = \<const0> ;
   assign prog_full = \<const0> ;
+  assign rd_data_count[8] = \<const0> ;
   assign rd_data_count[7] = \<const0> ;
   assign rd_data_count[6] = \<const0> ;
   assign rd_data_count[5] = \<const0> ;
@@ -29238,6 +29313,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   assign sbiterr = \<const0> ;
   assign underflow = \<const0> ;
   assign wr_ack = \<const0> ;
+  assign wr_data_count[8] = \<const0> ;
   assign wr_data_count[7] = \<const0> ;
   assign wr_data_count[6] = \<const0> ;
   assign wr_data_count[5] = \<const0> ;
@@ -29270,26 +29346,26 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   (* FG_EQ_ASYM_DOUT = "1'b0" *) 
   (* FIFO_MEMORY_TYPE = "2" *) 
   (* FIFO_MEM_TYPE = "2" *) 
-  (* FIFO_READ_DEPTH = "128" *) 
+  (* FIFO_READ_DEPTH = "256" *) 
   (* FIFO_READ_LATENCY = "0" *) 
-  (* FIFO_SIZE = "4864" *) 
-  (* FIFO_WRITE_DEPTH = "128" *) 
+  (* FIFO_SIZE = "9728" *) 
+  (* FIFO_WRITE_DEPTH = "256" *) 
   (* FULL_RESET_VALUE = "1" *) 
   (* FULL_RST_VAL = "1'b1" *) 
   (* KEEP_HIERARCHY = "soft" *) 
   (* PE_THRESH_ADJ = "8" *) 
-  (* PE_THRESH_MAX = "123" *) 
+  (* PE_THRESH_MAX = "251" *) 
   (* PE_THRESH_MIN = "5" *) 
   (* PF_THRESH_ADJ = "8" *) 
-  (* PF_THRESH_MAX = "123" *) 
+  (* PF_THRESH_MAX = "251" *) 
   (* PF_THRESH_MIN = "5" *) 
   (* PROG_EMPTY_THRESH = "10" *) 
   (* PROG_FULL_THRESH = "10" *) 
-  (* RD_DATA_COUNT_WIDTH = "8" *) 
-  (* RD_DC_WIDTH_EXT = "8" *) 
+  (* RD_DATA_COUNT_WIDTH = "9" *) 
+  (* RD_DC_WIDTH_EXT = "9" *) 
   (* RD_LATENCY = "2" *) 
   (* RD_MODE = "1" *) 
-  (* RD_PNTR_WIDTH = "7" *) 
+  (* RD_PNTR_WIDTH = "8" *) 
   (* READ_DATA_WIDTH = "38" *) 
   (* READ_MODE = "1" *) 
   (* READ_MODE_LL = "1" *) 
@@ -29301,10 +29377,10 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
   (* WAKEUP_TIME = "0" *) 
   (* WIDTH_RATIO = "1" *) 
   (* WRITE_DATA_WIDTH = "38" *) 
-  (* WR_DATA_COUNT_WIDTH = "8" *) 
-  (* WR_DC_WIDTH_EXT = "8" *) 
-  (* WR_DEPTH_LOG = "7" *) 
-  (* WR_PNTR_WIDTH = "7" *) 
+  (* WR_DATA_COUNT_WIDTH = "9" *) 
+  (* WR_DC_WIDTH_EXT = "9" *) 
+  (* WR_DEPTH_LOG = "8" *) 
+  (* WR_PNTR_WIDTH = "8" *) 
   (* WR_RD_RATIO = "0" *) 
   (* WR_WIDTH_LOG = "6" *) 
   (* XPM_MODULE = "TRUE" *) 
@@ -29328,7 +29404,7 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
         .prog_empty(NLW_xpm_fifo_base_inst_prog_empty_UNCONNECTED),
         .prog_full(NLW_xpm_fifo_base_inst_prog_full_UNCONNECTED),
         .rd_clk(1'b0),
-        .rd_data_count(NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED[7:0]),
+        .rd_data_count(NLW_xpm_fifo_base_inst_rd_data_count_UNCONNECTED[8:0]),
         .rd_en(rd_en),
         .rd_rst_busy(NLW_xpm_fifo_base_inst_rd_rst_busy_UNCONNECTED),
         .rst(rst),
@@ -29337,22 +29413,22 @@ module design_1_axi_dma_0_0_xpm_fifo_sync__parameterized1
         .underflow(NLW_xpm_fifo_base_inst_underflow_UNCONNECTED),
         .wr_ack(NLW_xpm_fifo_base_inst_wr_ack_UNCONNECTED),
         .wr_clk(wr_clk),
-        .wr_data_count(NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED[7:0]),
+        .wr_data_count(NLW_xpm_fifo_base_inst_wr_data_count_UNCONNECTED[8:0]),
         .wr_en(wr_en),
         .wr_rst_busy(NLW_xpm_fifo_base_inst_wr_rst_busy_UNCONNECTED));
 endmodule
 
 (* ADDR_WIDTH_A = "4" *) (* ADDR_WIDTH_B = "4" *) (* AUTO_SLEEP_TIME = "0" *) 
-(* BYTE_WRITE_WIDTH_A = "9" *) (* BYTE_WRITE_WIDTH_B = "9" *) (* CASCADE_HEIGHT = "0" *) 
+(* BYTE_WRITE_WIDTH_A = "10" *) (* BYTE_WRITE_WIDTH_B = "10" *) (* CASCADE_HEIGHT = "0" *) 
 (* CLOCKING_MODE = "0" *) (* ECC_BIT_RANGE = "[7:0]" *) (* ECC_MODE = "0" *) 
 (* ECC_TYPE = "NONE" *) (* IGNORE_INIT_SYNTH = "0" *) (* MAX_NUM_CHAR = "0" *) 
 (* MEMORY_INIT_FILE = "none" *) (* MEMORY_INIT_PARAM = "" *) (* MEMORY_OPTIMIZATION = "true" *) 
-(* MEMORY_PRIMITIVE = "0" *) (* MEMORY_SIZE = "144" *) (* MEMORY_TYPE = "1" *) 
+(* MEMORY_PRIMITIVE = "0" *) (* MEMORY_SIZE = "160" *) (* MEMORY_TYPE = "1" *) 
 (* MESSAGE_CONTROL = "0" *) (* NUM_CHAR_LOC = "0" *) (* ORIG_REF_NAME = "xpm_memory_base" *) 
 (* P_ECC_MODE = "0" *) (* P_ENABLE_BYTE_WRITE_A = "0" *) (* P_ENABLE_BYTE_WRITE_B = "0" *) 
 (* P_MAX_DEPTH_DATA = "16" *) (* P_MEMORY_OPT = "yes" *) (* P_MEMORY_PRIMITIVE = "auto" *) 
-(* P_MIN_WIDTH_DATA = "9" *) (* P_MIN_WIDTH_DATA_A = "9" *) (* P_MIN_WIDTH_DATA_B = "9" *) 
-(* P_MIN_WIDTH_DATA_ECC = "9" *) (* P_MIN_WIDTH_DATA_LDW = "4" *) (* P_MIN_WIDTH_DATA_SHFT = "9" *) 
+(* P_MIN_WIDTH_DATA = "10" *) (* P_MIN_WIDTH_DATA_A = "10" *) (* P_MIN_WIDTH_DATA_B = "10" *) 
+(* P_MIN_WIDTH_DATA_ECC = "10" *) (* P_MIN_WIDTH_DATA_LDW = "4" *) (* P_MIN_WIDTH_DATA_SHFT = "10" *) 
 (* P_NUM_COLS_WRITE_A = "1" *) (* P_NUM_COLS_WRITE_B = "1" *) (* P_NUM_COL_READ_A = "1" *) 
 (* P_NUM_COL_READ_B = "1" *) (* P_NUM_COL_WRITE_A = "1" *) (* P_NUM_COL_WRITE_B = "1" *) 
 (* P_NUM_ROWS_READ_A = "1" *) (* P_NUM_ROWS_READ_B = "1" *) (* P_NUM_ROWS_WRITE_A = "1" *) 
@@ -29360,13 +29436,13 @@ endmodule
 (* P_WIDTH_ADDR_LSB_READ_B = "0" *) (* P_WIDTH_ADDR_LSB_READ_COLL_A = "1" *) (* P_WIDTH_ADDR_LSB_READ_COLL_B = "1" *) 
 (* P_WIDTH_ADDR_LSB_WRITE_A = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_B = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_COLL_A = "1" *) 
 (* P_WIDTH_ADDR_LSB_WRITE_COLL_B = "1" *) (* P_WIDTH_ADDR_READ_A = "4" *) (* P_WIDTH_ADDR_READ_B = "4" *) 
-(* P_WIDTH_ADDR_WRITE_A = "4" *) (* P_WIDTH_ADDR_WRITE_B = "4" *) (* P_WIDTH_COL_WRITE_A = "9" *) 
-(* P_WIDTH_COL_WRITE_B = "9" *) (* RAM_DECOMP = "auto" *) (* READ_DATA_WIDTH_A = "9" *) 
-(* READ_DATA_WIDTH_B = "9" *) (* READ_LATENCY_A = "2" *) (* READ_LATENCY_B = "2" *) 
+(* P_WIDTH_ADDR_WRITE_A = "4" *) (* P_WIDTH_ADDR_WRITE_B = "4" *) (* P_WIDTH_COL_WRITE_A = "10" *) 
+(* P_WIDTH_COL_WRITE_B = "10" *) (* RAM_DECOMP = "auto" *) (* READ_DATA_WIDTH_A = "10" *) 
+(* READ_DATA_WIDTH_B = "10" *) (* READ_LATENCY_A = "2" *) (* READ_LATENCY_B = "2" *) 
 (* READ_RESET_VALUE_A = "0" *) (* READ_RESET_VALUE_B = "0" *) (* RST_MODE_A = "SYNC" *) 
 (* RST_MODE_B = "SYNC" *) (* SIM_ASSERT_CHK = "0" *) (* USE_EMBEDDED_CONSTRAINT = "0" *) 
 (* USE_MEM_INIT = "0" *) (* USE_MEM_INIT_MMI = "0" *) (* VERSION = "0" *) 
-(* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH_A = "9" *) (* WRITE_DATA_WIDTH_B = "9" *) 
+(* WAKEUP_TIME = "0" *) (* WRITE_DATA_WIDTH_A = "10" *) (* WRITE_DATA_WIDTH_B = "10" *) 
 (* WRITE_MODE_A = "2" *) (* WRITE_MODE_B = "2" *) (* WRITE_PROTECT = "1" *) 
 (* XPM_MODULE = "TRUE" *) (* keep_hierarchy = "soft" *) (* rsta_loop_iter = "12" *) 
 (* rstb_loop_iter = "12" *) 
@@ -29403,10 +29479,10 @@ module design_1_axi_dma_0_0_xpm_memory_base
   input regcea;
   input [0:0]wea;
   input [3:0]addra;
-  input [8:0]dina;
+  input [9:0]dina;
   input injectsbiterra;
   input injectdbiterra;
-  output [8:0]douta;
+  output [9:0]douta;
   output sbiterra;
   output dbiterra;
   input clkb;
@@ -29415,10 +29491,10 @@ module design_1_axi_dma_0_0_xpm_memory_base
   input regceb;
   input [0:0]web;
   input [3:0]addrb;
-  input [8:0]dinb;
+  input [9:0]dinb;
   input injectsbiterrb;
   input injectdbiterrb;
-  output [8:0]doutb;
+  output [9:0]doutb;
   output sbiterrb;
   output dbiterrb;
 
@@ -29426,22 +29502,22 @@ module design_1_axi_dma_0_0_xpm_memory_base
   wire [3:0]addra;
   wire [3:0]addrb;
   wire clka;
-  wire [8:0]dina;
-  wire [8:0]doutb;
+  wire [9:0]dina;
+  wire [9:0]doutb;
   wire enb;
-  wire [8:0]\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg ;
-  wire [8:0]\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 ;
+  wire [9:0]\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg ;
+  wire [9:0]\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 ;
   wire regceb;
   wire rstb;
   wire sleep;
   wire [0:0]wea;
-  wire [1:1]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOE_UNCONNECTED ;
-  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOF_UNCONNECTED ;
-  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOG_UNCONNECTED ;
-  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOH_UNCONNECTED ;
+  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOF_UNCONNECTED ;
+  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOG_UNCONNECTED ;
+  wire [1:0]\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOH_UNCONNECTED ;
 
   assign dbiterra = \<const0> ;
   assign dbiterrb = \<const0> ;
+  assign douta[9] = \<const0> ;
   assign douta[8] = \<const0> ;
   assign douta[7] = \<const0> ;
   assign douta[6] = \<const0> ;
@@ -29527,6 +29603,14 @@ module design_1_axi_dma_0_0_xpm_memory_base
         .D(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg [8]),
         .Q(doutb[8]),
         .R(rstb));
+  FDRE #(
+    .INIT(1'b0)) 
+    \gen_rd_b.gen_doutb_pipe.gen_stage.doutb_pipe_reg[0][9] 
+       (.C(clka),
+        .CE(regceb),
+        .D(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg [9]),
+        .Q(doutb[9]),
+        .R(rstb));
   (* dram_emb_xdc = "no" *) 
   FDRE #(
     .INIT(1'b0)) 
@@ -29608,8 +29692,17 @@ module design_1_axi_dma_0_0_xpm_memory_base
         .D(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [8]),
         .Q(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg [8]),
         .R(1'b0));
+  (* dram_emb_xdc = "no" *) 
+  FDRE #(
+    .INIT(1'b0)) 
+    \gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg[9] 
+       (.C(clka),
+        .CE(enb),
+        .D(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [9]),
+        .Q(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg [9]),
+        .R(1'b0));
   (* METHODOLOGY_DRC_VIOS = "" *) 
-  (* RTL_RAM_BITS = "144" *) 
+  (* RTL_RAM_BITS = "160" *) 
   (* RTL_RAM_NAME = "xpm_memory_base/gen_wr_a.gen_word_narrow.mem_reg" *) 
   (* RTL_RAM_STYLE = "auto" *) 
   (* RTL_RAM_TYPE = "RAM_SDP" *) 
@@ -29617,7 +29710,7 @@ module design_1_axi_dma_0_0_xpm_memory_base
   (* ram_addr_end = "15" *) 
   (* ram_offset = "0" *) 
   (* ram_slice_begin = "0" *) 
-  (* ram_slice_end = "8" *) 
+  (* ram_slice_end = "9" *) 
   RAM32M16 #(
     .INIT_A(64'h0000000000000000),
     .INIT_B(64'h0000000000000000),
@@ -29627,7 +29720,7 @@ module design_1_axi_dma_0_0_xpm_memory_base
     .INIT_F(64'h0000000000000000),
     .INIT_G(64'h0000000000000000),
     .INIT_H(64'h0000000000000000)) 
-    \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8 
+    \gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9 
        (.ADDRA({1'b0,addrb}),
         .ADDRB({1'b0,addrb}),
         .ADDRC({1'b0,addrb}),
@@ -29640,7 +29733,7 @@ module design_1_axi_dma_0_0_xpm_memory_base
         .DIB(dina[3:2]),
         .DIC(dina[5:4]),
         .DID(dina[7:6]),
-        .DIE({1'b0,dina[8]}),
+        .DIE(dina[9:8]),
         .DIF({1'b0,1'b0}),
         .DIG({1'b0,1'b0}),
         .DIH({1'b0,1'b0}),
@@ -29648,23 +29741,23 @@ module design_1_axi_dma_0_0_xpm_memory_base
         .DOB(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [3:2]),
         .DOC(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [5:4]),
         .DOD(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [7:6]),
-        .DOE({\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOE_UNCONNECTED [1],\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [8]}),
-        .DOF(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOF_UNCONNECTED [1:0]),
-        .DOG(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOG_UNCONNECTED [1:0]),
-        .DOH(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_8_DOH_UNCONNECTED [1:0]),
+        .DOE(\gen_rd_b.gen_rd_b_synth_template.gen_nc_narrow_pipe.doutb_reg_reg0 [9:8]),
+        .DOF(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOF_UNCONNECTED [1:0]),
+        .DOG(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOG_UNCONNECTED [1:0]),
+        .DOH(\NLW_gen_wr_a.gen_word_narrow.mem_reg_0_15_0_9_DOH_UNCONNECTED [1:0]),
         .WCLK(clka),
         .WE(wea));
 endmodule
 
-(* ADDR_WIDTH_A = "7" *) (* ADDR_WIDTH_B = "7" *) (* AUTO_SLEEP_TIME = "0" *) 
+(* ADDR_WIDTH_A = "8" *) (* ADDR_WIDTH_B = "8" *) (* AUTO_SLEEP_TIME = "0" *) 
 (* BYTE_WRITE_WIDTH_A = "38" *) (* BYTE_WRITE_WIDTH_B = "38" *) (* CASCADE_HEIGHT = "0" *) 
 (* CLOCKING_MODE = "0" *) (* ECC_BIT_RANGE = "[7:0]" *) (* ECC_MODE = "0" *) 
 (* ECC_TYPE = "NONE" *) (* IGNORE_INIT_SYNTH = "0" *) (* MAX_NUM_CHAR = "0" *) 
 (* MEMORY_INIT_FILE = "none" *) (* MEMORY_INIT_PARAM = "" *) (* MEMORY_OPTIMIZATION = "true" *) 
-(* MEMORY_PRIMITIVE = "2" *) (* MEMORY_SIZE = "4864" *) (* MEMORY_TYPE = "1" *) 
+(* MEMORY_PRIMITIVE = "2" *) (* MEMORY_SIZE = "9728" *) (* MEMORY_TYPE = "1" *) 
 (* MESSAGE_CONTROL = "0" *) (* NUM_CHAR_LOC = "0" *) (* ORIG_REF_NAME = "xpm_memory_base" *) 
 (* P_ECC_MODE = "0" *) (* P_ENABLE_BYTE_WRITE_A = "0" *) (* P_ENABLE_BYTE_WRITE_B = "0" *) 
-(* P_MAX_DEPTH_DATA = "128" *) (* P_MEMORY_OPT = "yes" *) (* P_MEMORY_PRIMITIVE = "block" *) 
+(* P_MAX_DEPTH_DATA = "256" *) (* P_MEMORY_OPT = "yes" *) (* P_MEMORY_PRIMITIVE = "block" *) 
 (* P_MIN_WIDTH_DATA = "38" *) (* P_MIN_WIDTH_DATA_A = "38" *) (* P_MIN_WIDTH_DATA_B = "38" *) 
 (* P_MIN_WIDTH_DATA_ECC = "38" *) (* P_MIN_WIDTH_DATA_LDW = "4" *) (* P_MIN_WIDTH_DATA_SHFT = "38" *) 
 (* P_NUM_COLS_WRITE_A = "1" *) (* P_NUM_COLS_WRITE_B = "1" *) (* P_NUM_COL_READ_A = "1" *) 
@@ -29673,8 +29766,8 @@ endmodule
 (* P_NUM_ROWS_WRITE_B = "1" *) (* P_SDP_WRITE_MODE = "no" *) (* P_WIDTH_ADDR_LSB_READ_A = "0" *) 
 (* P_WIDTH_ADDR_LSB_READ_B = "0" *) (* P_WIDTH_ADDR_LSB_READ_COLL_A = "1" *) (* P_WIDTH_ADDR_LSB_READ_COLL_B = "1" *) 
 (* P_WIDTH_ADDR_LSB_WRITE_A = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_B = "0" *) (* P_WIDTH_ADDR_LSB_WRITE_COLL_A = "1" *) 
-(* P_WIDTH_ADDR_LSB_WRITE_COLL_B = "1" *) (* P_WIDTH_ADDR_READ_A = "7" *) (* P_WIDTH_ADDR_READ_B = "7" *) 
-(* P_WIDTH_ADDR_WRITE_A = "7" *) (* P_WIDTH_ADDR_WRITE_B = "7" *) (* P_WIDTH_COL_WRITE_A = "38" *) 
+(* P_WIDTH_ADDR_LSB_WRITE_COLL_B = "1" *) (* P_WIDTH_ADDR_READ_A = "8" *) (* P_WIDTH_ADDR_READ_B = "8" *) 
+(* P_WIDTH_ADDR_WRITE_A = "8" *) (* P_WIDTH_ADDR_WRITE_B = "8" *) (* P_WIDTH_COL_WRITE_A = "38" *) 
 (* P_WIDTH_COL_WRITE_B = "38" *) (* RAM_DECOMP = "auto" *) (* READ_DATA_WIDTH_A = "38" *) 
 (* READ_DATA_WIDTH_B = "38" *) (* READ_LATENCY_A = "2" *) (* READ_LATENCY_B = "2" *) 
 (* READ_RESET_VALUE_A = "0" *) (* READ_RESET_VALUE_B = "0" *) (* RST_MODE_A = "SYNC" *) 
@@ -29716,7 +29809,7 @@ module design_1_axi_dma_0_0_xpm_memory_base__parameterized0
   input ena;
   input regcea;
   input [0:0]wea;
-  input [6:0]addra;
+  input [7:0]addra;
   input [37:0]dina;
   input injectsbiterra;
   input injectdbiterra;
@@ -29728,7 +29821,7 @@ module design_1_axi_dma_0_0_xpm_memory_base__parameterized0
   input enb;
   input regceb;
   input [0:0]web;
-  input [6:0]addrb;
+  input [7:0]addrb;
   input [37:0]dinb;
   input injectsbiterrb;
   input injectdbiterrb;
@@ -29737,8 +29830,8 @@ module design_1_axi_dma_0_0_xpm_memory_base__parameterized0
   output dbiterrb;
 
   wire \<const0> ;
-  wire [6:0]addra;
-  wire [6:0]addrb;
+  wire [7:0]addra;
+  wire [7:0]addrb;
   wire clka;
   wire [37:0]dina;
   wire [37:0]doutb;
@@ -29821,7 +29914,7 @@ module design_1_axi_dma_0_0_xpm_memory_base__parameterized0
   (* \MEM.PORTB.DATA_MSB  = "37" *) 
   (* METHODOLOGY_DRC_VIOS = "" *) 
   (* RDADDR_COLLISION_HWCONFIG = "DELAYED_WRITE" *) 
-  (* RTL_RAM_BITS = "4864" *) 
+  (* RTL_RAM_BITS = "9728" *) 
   (* RTL_RAM_NAME = "xpm_memory_base/gen_wr_a.gen_word_narrow.mem_reg" *) 
   (* RTL_RAM_STYLE = "block" *) 
   (* RTL_RAM_TYPE = "RAM_SDP" *) 
@@ -30003,8 +30096,8 @@ module design_1_axi_dma_0_0_xpm_memory_base__parameterized0
     .WRITE_WIDTH_A(0),
     .WRITE_WIDTH_B(72)) 
     \gen_wr_a.gen_word_narrow.mem_reg 
-       (.ADDRARDADDR({1'b0,1'b0,addrb,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
-        .ADDRBWRADDR({1'b0,1'b0,addra,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+       (.ADDRARDADDR({1'b0,addrb,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
+        .ADDRBWRADDR({1'b0,addra,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .ADDRENA(1'b1),
         .ADDRENB(1'b1),
         .CASDIMUXA(1'b0),

@@ -82,8 +82,8 @@ module design_1_usp_rf_data_converter_0_0_device_rom (
        30'h17230000,  // Clock Network Control 0 (ADC2)
        30'h17240000,  // Clock Network Control 1 (ADC2)
        30'h17222000,  // Clock Distribution Control (ADC2)
-       30'h17170016,  // PLL FB Div (ADC2)
-       30'h170c00c2,  // PLL Output Divide (ADC2)
+       30'h17170017,  // PLL FB Div (ADC2)
+       30'h170c00c4,  // PLL Output Divide (ADC2)
        30'h17100010,  // PLL Ref clock divide (ADC2)
        30'h17000080,  // PLL SDM CONFIG0 (ADC2)
        30'h17060111,  // PLL SDM seed (ADC2)
@@ -91,14 +91,14 @@ module design_1_usp_rf_data_converter_0_0_device_rom (
        30'h170e0d37,  // PLL ChargePump setup (ADC2)
        30'h170f2080,  // PLL temprature sensor control (ADC2)
        30'h1712ffff,  // PLL ChargePump setup (ADC2)
-       30'h17137f95,  // PLL loop filter setup (ADC2)
+       30'h17137fe9,  // PLL loop filter setup (ADC2)
        30'h17140006,  // PLL loop filter setup (ADC2)
        30'h17155800,  // PLL VCO setup (ADC2)
        30'h17160008,  // PLL VCO setup (ADC2)
        30'h170a7a20,  // PLL Coarse Frequency setup (ADC2)
        30'h170b7008,  // PLL Coarse Frequency setup (ADC2)
        30'h1711002d,  // PLL Voltage Regulator setup (ADC2)
-       30'h172c0025,  // CLK_DIV (ADC2)
+       30'h172c0022,  // CLK_DIV (ADC2)
        30'h17288880,  // SYSREF Distribution (ADC2)
        30'h172dfffc,  // HSCOM_PWR_MASK (ADC2)
        30'h17310062,  // CLOCK_DETECT_CTRL0 (ADC2)
@@ -106,7 +106,7 @@ module design_1_usp_rf_data_converter_0_0_device_rom (
        30'h17300040,  // FIFO_START (ADC2)
        30'h10020101,  // ADC20 Data Width
        30'h10100003,  // ADC20 Decimation Config
-       30'h1011000a,  // ADC20 Decimation Mode
+       30'h10110010,  // ADC20 Decimation Mode
        30'h10221015,  // ADC20 Mixer Mode
        30'h102a0001,  // ADC20 NCO Phase Mode
        30'h10270000,  // ADC20 NCO Frequency Word 0
@@ -128,7 +128,7 @@ module design_1_usp_rf_data_converter_0_0_device_rom (
        30'h10060001,  // ADC20 FABRIC_DEBUG
        30'h11020101,  // ADC21 Data Width
        30'h11100003,  // ADC21 Decimation Config
-       30'h1111000a,  // ADC21 Decimation Mode
+       30'h11110010,  // ADC21 Decimation Mode
        30'h11221015,  // ADC21 Mixer Mode
        30'h112a0002,  // ADC21 NCO Phase Mode
        30'h11270000,  // ADC21 NCO Frequency Word 0
