@@ -2,7 +2,7 @@
 // Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-// Date        : Fri Oct 24 12:55:05 2025
+// Date        : Fri Oct 24 13:08:02 2025
 // Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 // Command     : write_verilog -force -mode funcsim
 //               /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1_sim_netlist.v
@@ -102,41 +102,39 @@ module design_1_ip_framer_0_1_ip_framer
     m00_axis_tlast,
     m00_axis_tdata,
     m00_axis_tvalid,
-    s00_axis_tvalid,
-    s01_axis_tvalid,
-    m00_axis_tready,
-    s00_axis_aresetn,
     D,
     s00_axis_aclk,
     \m00_axis_tstrb_reg_reg[3]_0 ,
+    s00_axis_aresetn,
+    m00_axis_tready,
+    s01_axis_tvalid,
+    s00_axis_tvalid,
     control);
   output [3:0]m00_axis_tstrb;
   output m00_axis_tlast;
   output [31:0]m00_axis_tdata;
   output m00_axis_tvalid;
-  input s00_axis_tvalid;
-  input s01_axis_tvalid;
-  input m00_axis_tready;
-  input s00_axis_aresetn;
   input [31:0]D;
   input s00_axis_aclk;
   input [3:0]\m00_axis_tstrb_reg_reg[3]_0 ;
+  input s00_axis_aresetn;
+  input m00_axis_tready;
+  input s01_axis_tvalid;
+  input s00_axis_tvalid;
   input [3:0]control;
 
   wire [31:0]D;
   wire [3:0]control;
   wire [31:0]m00_axis_tdata;
+  wire \m00_axis_tdata[31]_INST_0_i_1_n_0 ;
   wire [31:0]m00_axis_tdata_reg;
   wire m00_axis_tdata_reg_0;
   wire m00_axis_tlast;
   wire m00_axis_tlast_reg_i_10_n_0;
   wire m00_axis_tlast_reg_i_11_n_0;
-  wire m00_axis_tlast_reg_i_12_n_0;
-  wire m00_axis_tlast_reg_i_13_n_0;
   wire m00_axis_tlast_reg_i_1_n_0;
   wire m00_axis_tlast_reg_i_2_n_0;
   wire m00_axis_tlast_reg_i_3_n_0;
-  wire m00_axis_tlast_reg_i_4_n_0;
   wire m00_axis_tlast_reg_i_5_n_0;
   wire m00_axis_tlast_reg_i_6_n_0;
   wire m00_axis_tlast_reg_i_7_n_0;
@@ -147,8 +145,9 @@ module design_1_ip_framer_0_1_ip_framer
   wire \m00_axis_tstrb_reg[3]_i_1_n_0 ;
   wire [3:0]\m00_axis_tstrb_reg_reg[3]_0 ;
   wire m00_axis_tvalid;
+  wire m00_axis_tvalid_reg02_out;
   wire m00_axis_tvalid_reg_i_1_n_0;
-  wire p_0_in;
+  wire [15:0]p_0_in;
   wire s00_axis_aclk;
   wire s00_axis_aresetn;
   wire s00_axis_tvalid;
@@ -191,384 +190,321 @@ module design_1_ip_framer_0_1_ip_framer
   wire \s_counter_reg[8]_i_1_n_8 ;
   wire \s_counter_reg[8]_i_1_n_9 ;
   wire valid_counter;
-  wire \valid_counter[0]_i_2_n_0 ;
-  wire [23:0]valid_counter_reg;
-  wire \valid_counter_reg[0]_i_1_n_0 ;
-  wire \valid_counter_reg[0]_i_1_n_1 ;
-  wire \valid_counter_reg[0]_i_1_n_10 ;
-  wire \valid_counter_reg[0]_i_1_n_11 ;
-  wire \valid_counter_reg[0]_i_1_n_12 ;
-  wire \valid_counter_reg[0]_i_1_n_13 ;
-  wire \valid_counter_reg[0]_i_1_n_14 ;
-  wire \valid_counter_reg[0]_i_1_n_15 ;
-  wire \valid_counter_reg[0]_i_1_n_2 ;
-  wire \valid_counter_reg[0]_i_1_n_3 ;
-  wire \valid_counter_reg[0]_i_1_n_4 ;
-  wire \valid_counter_reg[0]_i_1_n_5 ;
-  wire \valid_counter_reg[0]_i_1_n_6 ;
-  wire \valid_counter_reg[0]_i_1_n_7 ;
-  wire \valid_counter_reg[0]_i_1_n_8 ;
-  wire \valid_counter_reg[0]_i_1_n_9 ;
-  wire \valid_counter_reg[16]_i_1_n_1 ;
-  wire \valid_counter_reg[16]_i_1_n_10 ;
-  wire \valid_counter_reg[16]_i_1_n_11 ;
-  wire \valid_counter_reg[16]_i_1_n_12 ;
-  wire \valid_counter_reg[16]_i_1_n_13 ;
-  wire \valid_counter_reg[16]_i_1_n_14 ;
-  wire \valid_counter_reg[16]_i_1_n_15 ;
-  wire \valid_counter_reg[16]_i_1_n_2 ;
-  wire \valid_counter_reg[16]_i_1_n_3 ;
-  wire \valid_counter_reg[16]_i_1_n_4 ;
-  wire \valid_counter_reg[16]_i_1_n_5 ;
-  wire \valid_counter_reg[16]_i_1_n_6 ;
-  wire \valid_counter_reg[16]_i_1_n_7 ;
-  wire \valid_counter_reg[16]_i_1_n_8 ;
-  wire \valid_counter_reg[16]_i_1_n_9 ;
-  wire \valid_counter_reg[8]_i_1_n_0 ;
-  wire \valid_counter_reg[8]_i_1_n_1 ;
-  wire \valid_counter_reg[8]_i_1_n_10 ;
-  wire \valid_counter_reg[8]_i_1_n_11 ;
-  wire \valid_counter_reg[8]_i_1_n_12 ;
-  wire \valid_counter_reg[8]_i_1_n_13 ;
-  wire \valid_counter_reg[8]_i_1_n_14 ;
-  wire \valid_counter_reg[8]_i_1_n_15 ;
-  wire \valid_counter_reg[8]_i_1_n_2 ;
-  wire \valid_counter_reg[8]_i_1_n_3 ;
-  wire \valid_counter_reg[8]_i_1_n_4 ;
-  wire \valid_counter_reg[8]_i_1_n_5 ;
-  wire \valid_counter_reg[8]_i_1_n_6 ;
-  wire \valid_counter_reg[8]_i_1_n_7 ;
-  wire \valid_counter_reg[8]_i_1_n_8 ;
-  wire \valid_counter_reg[8]_i_1_n_9 ;
+  wire valid_counter0_carry__0_n_2;
+  wire valid_counter0_carry__0_n_3;
+  wire valid_counter0_carry__0_n_4;
+  wire valid_counter0_carry__0_n_5;
+  wire valid_counter0_carry__0_n_6;
+  wire valid_counter0_carry__0_n_7;
+  wire valid_counter0_carry_n_0;
+  wire valid_counter0_carry_n_1;
+  wire valid_counter0_carry_n_2;
+  wire valid_counter0_carry_n_3;
+  wire valid_counter0_carry_n_4;
+  wire valid_counter0_carry_n_5;
+  wire valid_counter0_carry_n_6;
+  wire valid_counter0_carry_n_7;
+  wire [15:0]valid_counter_reg;
   wire [7:1]\NLW_s_counter_reg[16]_i_1_CO_UNCONNECTED ;
   wire [7:2]\NLW_s_counter_reg[16]_i_1_O_UNCONNECTED ;
-  wire [7:7]\NLW_valid_counter_reg[16]_i_1_CO_UNCONNECTED ;
+  wire [7:6]NLW_valid_counter0_carry__0_CO_UNCONNECTED;
+  wire [7:7]NLW_valid_counter0_carry__0_O_UNCONNECTED;
 
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[0]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[0]),
-        .I2(m00_axis_tdata_reg[0]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[0]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[0]),
+        .I2(valid_counter_reg[0]),
+        .I3(m00_axis_tdata_reg[0]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[0]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[10]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[10]),
-        .I2(m00_axis_tdata_reg[10]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[10]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[10]),
+        .I2(valid_counter_reg[10]),
+        .I3(m00_axis_tdata_reg[10]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[10]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[11]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[11]),
-        .I2(m00_axis_tdata_reg[11]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[11]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[11]),
+        .I2(valid_counter_reg[11]),
+        .I3(m00_axis_tdata_reg[11]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[11]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[12]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[12]),
-        .I2(m00_axis_tdata_reg[12]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[12]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[12]),
+        .I2(valid_counter_reg[12]),
+        .I3(m00_axis_tdata_reg[12]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[12]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[13]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[13]),
-        .I2(m00_axis_tdata_reg[13]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[13]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[13]),
+        .I2(valid_counter_reg[13]),
+        .I3(m00_axis_tdata_reg[13]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[13]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[14]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[14]),
-        .I2(m00_axis_tdata_reg[14]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[14]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[14]),
+        .I2(valid_counter_reg[14]),
+        .I3(m00_axis_tdata_reg[14]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[14]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[15]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[15]),
-        .I2(m00_axis_tdata_reg[15]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[15]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[15]),
+        .I2(valid_counter_reg[15]),
+        .I3(m00_axis_tdata_reg[15]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[15]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[16]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[16]),
-        .I2(m00_axis_tdata_reg[16]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[16]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[16]),
+        .I2(valid_counter_reg[0]),
+        .I3(m00_axis_tdata_reg[16]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[16]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[17]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[17]),
-        .I2(m00_axis_tdata_reg[17]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[17]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[17]),
+        .I2(valid_counter_reg[1]),
+        .I3(m00_axis_tdata_reg[17]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[17]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[18]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[18]),
-        .I2(m00_axis_tdata_reg[18]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[0]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[0]),
+        .I2(valid_counter_reg[2]),
+        .I3(m00_axis_tdata_reg[18]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[18]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[19]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[19]),
-        .I2(m00_axis_tdata_reg[19]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[1]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[1]),
+        .I2(valid_counter_reg[3]),
+        .I3(m00_axis_tdata_reg[19]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[19]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[1]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[1]),
-        .I2(m00_axis_tdata_reg[1]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[1]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[1]),
+        .I2(valid_counter_reg[1]),
+        .I3(m00_axis_tdata_reg[1]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[1]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[20]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[20]),
-        .I2(m00_axis_tdata_reg[20]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[2]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[2]),
+        .I2(valid_counter_reg[4]),
+        .I3(m00_axis_tdata_reg[20]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[20]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[21]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[21]),
-        .I2(m00_axis_tdata_reg[21]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[3]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[3]),
+        .I2(valid_counter_reg[5]),
+        .I3(m00_axis_tdata_reg[21]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[21]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[22]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[22]),
-        .I2(m00_axis_tdata_reg[22]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[4]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[4]),
+        .I2(valid_counter_reg[6]),
+        .I3(m00_axis_tdata_reg[22]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[22]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[23]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[23]),
-        .I2(m00_axis_tdata_reg[23]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[5]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[5]),
+        .I2(valid_counter_reg[7]),
+        .I3(m00_axis_tdata_reg[23]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[23]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[24]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[0]),
-        .I2(m00_axis_tdata_reg[24]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[6]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[6]),
+        .I2(valid_counter_reg[8]),
+        .I3(m00_axis_tdata_reg[24]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[24]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[25]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[1]),
-        .I2(m00_axis_tdata_reg[25]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[7]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[7]),
+        .I2(valid_counter_reg[9]),
+        .I3(m00_axis_tdata_reg[25]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[25]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[26]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[2]),
-        .I2(m00_axis_tdata_reg[26]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[8]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[8]),
+        .I2(valid_counter_reg[10]),
+        .I3(m00_axis_tdata_reg[26]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[26]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[27]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[3]),
-        .I2(m00_axis_tdata_reg[27]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[9]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[9]),
+        .I2(valid_counter_reg[11]),
+        .I3(m00_axis_tdata_reg[27]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[27]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[28]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[4]),
-        .I2(m00_axis_tdata_reg[28]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[10]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[10]),
+        .I2(valid_counter_reg[12]),
+        .I3(m00_axis_tdata_reg[28]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[28]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[29]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[5]),
-        .I2(m00_axis_tdata_reg[29]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[11]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[11]),
+        .I2(valid_counter_reg[13]),
+        .I3(m00_axis_tdata_reg[29]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[29]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[2]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[2]),
-        .I2(m00_axis_tdata_reg[2]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[2]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[2]),
+        .I2(valid_counter_reg[2]),
+        .I3(m00_axis_tdata_reg[2]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[2]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[30]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[6]),
-        .I2(m00_axis_tdata_reg[30]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[12]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[12]),
+        .I2(valid_counter_reg[14]),
+        .I3(m00_axis_tdata_reg[30]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[30]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[31]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[7]),
-        .I2(m00_axis_tdata_reg[31]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[13]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[13]),
+        .I2(valid_counter_reg[15]),
+        .I3(m00_axis_tdata_reg[31]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[31]));
-  LUT2 #(
-    .INIT(4'hE)) 
+  LUT3 #(
+    .INIT(8'hEF)) 
     \m00_axis_tdata[31]_INST_0_i_1 
        (.I0(control[3]),
         .I1(control[2]),
-        .O(p_0_in));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+        .I2(control[0]),
+        .O(\m00_axis_tdata[31]_INST_0_i_1_n_0 ));
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[3]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[3]),
-        .I2(m00_axis_tdata_reg[3]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[3]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[3]),
+        .I2(valid_counter_reg[3]),
+        .I3(m00_axis_tdata_reg[3]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[3]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[4]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[4]),
-        .I2(m00_axis_tdata_reg[4]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[4]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[4]),
+        .I2(valid_counter_reg[4]),
+        .I3(m00_axis_tdata_reg[4]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[4]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[5]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[5]),
-        .I2(m00_axis_tdata_reg[5]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[5]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[5]),
+        .I2(valid_counter_reg[5]),
+        .I3(m00_axis_tdata_reg[5]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[5]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[6]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[6]),
-        .I2(m00_axis_tdata_reg[6]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[6]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[6]),
+        .I2(valid_counter_reg[6]),
+        .I3(m00_axis_tdata_reg[6]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[6]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[7]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[7]),
-        .I2(m00_axis_tdata_reg[7]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[7]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[7]),
+        .I2(valid_counter_reg[7]),
+        .I3(m00_axis_tdata_reg[7]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[7]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[8]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[8]),
-        .I2(m00_axis_tdata_reg[8]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[8]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[8]),
+        .I2(valid_counter_reg[8]),
+        .I3(m00_axis_tdata_reg[8]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[8]));
-  LUT6 #(
-    .INIT(64'hF5F0E4F0A0F0E4F0)) 
+  LUT5 #(
+    .INIT(32'hFF00D8D8)) 
     \m00_axis_tdata[9]_INST_0 
-       (.I0(p_0_in),
-        .I1(valid_counter_reg[9]),
-        .I2(m00_axis_tdata_reg[9]),
-        .I3(control[0]),
-        .I4(control[1]),
-        .I5(s_counter_reg[9]),
+       (.I0(control[1]),
+        .I1(s_counter_reg[9]),
+        .I2(valid_counter_reg[9]),
+        .I3(m00_axis_tdata_reg[9]),
+        .I4(\m00_axis_tdata[31]_INST_0_i_1_n_0 ),
         .O(m00_axis_tdata[9]));
   FDRE \m00_axis_tdata_reg_reg[0] 
        (.C(s00_axis_aclk),
@@ -763,121 +699,105 @@ module design_1_ip_framer_0_1_ip_framer
         .Q(m00_axis_tdata_reg[9]),
         .R(\m00_axis_tstrb_reg[3]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'h00000000EEE222E2)) 
+    .INIT(64'hA8A8AA000000AA00)) 
     m00_axis_tlast_reg_i_1
-       (.I0(m00_axis_tlast),
-        .I1(m00_axis_tready),
-        .I2(m00_axis_tlast_reg_i_2_n_0),
-        .I3(m00_axis_tlast_reg_i_3_n_0),
-        .I4(m00_axis_tlast_reg_i_4_n_0),
-        .I5(m00_axis_tlast_reg_i_5_n_0),
+       (.I0(s00_axis_aresetn),
+        .I1(m00_axis_tlast_reg_i_2_n_0),
+        .I2(m00_axis_tlast_reg_i_3_n_0),
+        .I3(m00_axis_tlast),
+        .I4(m00_axis_tready),
+        .I5(m00_axis_tvalid_reg02_out),
         .O(m00_axis_tlast_reg_i_1_n_0));
   LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+    .INIT(64'h8000000000000000)) 
     m00_axis_tlast_reg_i_10
-       (.I0(valid_counter_reg[14]),
-        .I1(valid_counter_reg[12]),
-        .I2(valid_counter_reg[13]),
-        .I3(valid_counter_reg[17]),
-        .I4(valid_counter_reg[15]),
-        .I5(valid_counter_reg[16]),
+       (.I0(s_counter_reg[2]),
+        .I1(s_counter_reg[3]),
+        .I2(s_counter_reg[0]),
+        .I3(s_counter_reg[1]),
+        .I4(s_counter_reg[5]),
+        .I5(s_counter_reg[4]),
         .O(m00_axis_tlast_reg_i_10_n_0));
   LUT6 #(
-    .INIT(64'h0000000000000001)) 
+    .INIT(64'h8000000000000000)) 
     m00_axis_tlast_reg_i_11
-       (.I0(valid_counter_reg[22]),
-        .I1(valid_counter_reg[21]),
-        .I2(valid_counter_reg[23]),
-        .I3(valid_counter_reg[18]),
-        .I4(valid_counter_reg[19]),
-        .I5(valid_counter_reg[20]),
+       (.I0(s_counter_reg[14]),
+        .I1(s_counter_reg[15]),
+        .I2(s_counter_reg[12]),
+        .I3(s_counter_reg[13]),
+        .I4(s_counter_reg[17]),
+        .I5(s_counter_reg[16]),
         .O(m00_axis_tlast_reg_i_11_n_0));
   LUT6 #(
-    .INIT(64'h0000000000000001)) 
-    m00_axis_tlast_reg_i_12
-       (.I0(valid_counter_reg[11]),
-        .I1(valid_counter_reg[9]),
-        .I2(valid_counter_reg[10]),
-        .I3(valid_counter_reg[6]),
-        .I4(valid_counter_reg[7]),
-        .I5(valid_counter_reg[8]),
-        .O(m00_axis_tlast_reg_i_12_n_0));
-  LUT6 #(
-    .INIT(64'h0000000000000001)) 
-    m00_axis_tlast_reg_i_13
-       (.I0(valid_counter_reg[5]),
-        .I1(valid_counter_reg[3]),
-        .I2(valid_counter_reg[4]),
-        .I3(valid_counter_reg[0]),
-        .I4(valid_counter_reg[1]),
-        .I5(valid_counter_reg[2]),
-        .O(m00_axis_tlast_reg_i_13_n_0));
-  LUT4 #(
-    .INIT(16'h4000)) 
+    .INIT(64'h8080888000000000)) 
     m00_axis_tlast_reg_i_2
-       (.I0(m00_axis_tlast_reg_i_6_n_0),
-        .I1(m00_axis_tlast_reg_i_7_n_0),
-        .I2(m00_axis_tlast_reg_i_8_n_0),
-        .I3(m00_axis_tlast_reg_i_9_n_0),
+       (.I0(m00_axis_tlast_reg_i_5_n_0),
+        .I1(m00_axis_tlast_reg_i_6_n_0),
+        .I2(control[3]),
+        .I3(control[2]),
+        .I4(m00_axis_tlast_reg_i_7_n_0),
+        .I5(m00_axis_tlast_reg_i_8_n_0),
         .O(m00_axis_tlast_reg_i_2_n_0));
-  LUT4 #(
-    .INIT(16'hEAAA)) 
+  LUT6 #(
+    .INIT(64'h0080008800000000)) 
     m00_axis_tlast_reg_i_3
-       (.I0(control[3]),
-        .I1(control[2]),
-        .I2(control[0]),
-        .I3(control[1]),
+       (.I0(m00_axis_tlast_reg_i_9_n_0),
+        .I1(m00_axis_tlast_reg_i_10_n_0),
+        .I2(m00_axis_tlast_reg_i_7_n_0),
+        .I3(control[3]),
+        .I4(control[2]),
+        .I5(m00_axis_tlast_reg_i_11_n_0),
         .O(m00_axis_tlast_reg_i_3_n_0));
-  LUT4 #(
-    .INIT(16'h4000)) 
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
+  LUT2 #(
+    .INIT(4'h8)) 
     m00_axis_tlast_reg_i_4
-       (.I0(m00_axis_tlast_reg_i_10_n_0),
-        .I1(m00_axis_tlast_reg_i_11_n_0),
-        .I2(m00_axis_tlast_reg_i_12_n_0),
-        .I3(m00_axis_tlast_reg_i_13_n_0),
-        .O(m00_axis_tlast_reg_i_4_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
-  LUT4 #(
-    .INIT(16'h70FF)) 
-    m00_axis_tlast_reg_i_5
        (.I0(s00_axis_tvalid),
         .I1(s01_axis_tvalid),
-        .I2(m00_axis_tready),
-        .I3(s00_axis_aresetn),
+        .O(m00_axis_tvalid_reg02_out));
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
+    m00_axis_tlast_reg_i_5
+       (.I0(valid_counter_reg[6]),
+        .I1(valid_counter_reg[7]),
+        .I2(valid_counter_reg[4]),
+        .I3(valid_counter_reg[5]),
+        .I4(valid_counter_reg[9]),
+        .I5(valid_counter_reg[8]),
         .O(m00_axis_tlast_reg_i_5_n_0));
-  LUT5 #(
-    .INIT(32'h7FFFFFFF)) 
+  LUT4 #(
+    .INIT(16'h8000)) 
     m00_axis_tlast_reg_i_6
-       (.I0(s_counter_reg[13]),
-        .I1(s_counter_reg[12]),
-        .I2(s_counter_reg[9]),
-        .I3(s_counter_reg[10]),
-        .I4(s_counter_reg[11]),
+       (.I0(valid_counter_reg[1]),
+        .I1(valid_counter_reg[0]),
+        .I2(valid_counter_reg[3]),
+        .I3(valid_counter_reg[2]),
         .O(m00_axis_tlast_reg_i_6_n_0));
-  LUT4 #(
-    .INIT(16'h8000)) 
+  LUT2 #(
+    .INIT(4'h7)) 
     m00_axis_tlast_reg_i_7
-       (.I0(s_counter_reg[15]),
-        .I1(s_counter_reg[14]),
-        .I2(s_counter_reg[16]),
-        .I3(s_counter_reg[17]),
+       (.I0(control[0]),
+        .I1(control[1]),
         .O(m00_axis_tlast_reg_i_7_n_0));
-  LUT4 #(
-    .INIT(16'h8000)) 
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
     m00_axis_tlast_reg_i_8
-       (.I0(s_counter_reg[6]),
-        .I1(s_counter_reg[5]),
-        .I2(s_counter_reg[8]),
-        .I3(s_counter_reg[7]),
+       (.I0(valid_counter_reg[12]),
+        .I1(valid_counter_reg[13]),
+        .I2(valid_counter_reg[10]),
+        .I3(valid_counter_reg[11]),
+        .I4(valid_counter_reg[15]),
+        .I5(valid_counter_reg[14]),
         .O(m00_axis_tlast_reg_i_8_n_0));
-  LUT5 #(
-    .INIT(32'h80000000)) 
+  LUT6 #(
+    .INIT(64'h8000000000000000)) 
     m00_axis_tlast_reg_i_9
-       (.I0(s_counter_reg[0]),
-        .I1(s_counter_reg[1]),
-        .I2(s_counter_reg[2]),
-        .I3(s_counter_reg[4]),
-        .I4(s_counter_reg[3]),
+       (.I0(s_counter_reg[8]),
+        .I1(s_counter_reg[9]),
+        .I2(s_counter_reg[6]),
+        .I3(s_counter_reg[7]),
+        .I4(s_counter_reg[11]),
+        .I5(s_counter_reg[10]),
         .O(m00_axis_tlast_reg_i_9_n_0));
   FDRE m00_axis_tlast_reg_reg
        (.C(s00_axis_aclk),
@@ -893,9 +813,9 @@ module design_1_ip_framer_0_1_ip_framer
   LUT3 #(
     .INIT(8'h80)) 
     \m00_axis_tstrb_reg[3]_i_2 
-       (.I0(m00_axis_tready),
-        .I1(s01_axis_tvalid),
-        .I2(s00_axis_tvalid),
+       (.I0(s01_axis_tvalid),
+        .I1(s00_axis_tvalid),
+        .I2(m00_axis_tready),
         .O(m00_axis_tdata_reg_0));
   FDRE \m00_axis_tstrb_reg_reg[0] 
        (.C(s00_axis_aclk),
@@ -921,7 +841,7 @@ module design_1_ip_framer_0_1_ip_framer
         .D(\m00_axis_tstrb_reg_reg[3]_0 [3]),
         .Q(m00_axis_tstrb[3]),
         .R(\m00_axis_tstrb_reg[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair0" *) 
+  (* SOFT_HLUTNM = "soft_lutpair1" *) 
   LUT5 #(
     .INIT(32'hE2220000)) 
     m00_axis_tvalid_reg_i_1
@@ -940,10 +860,10 @@ module design_1_ip_framer_0_1_ip_framer
   LUT4 #(
     .INIT(16'h8000)) 
     \s_counter[0]_i_1 
-       (.I0(s00_axis_aresetn),
-        .I1(s00_axis_tvalid),
+       (.I0(m00_axis_tready),
+        .I1(s00_axis_aresetn),
         .I2(s01_axis_tvalid),
-        .I3(m00_axis_tready),
+        .I3(s00_axis_tvalid),
         .O(valid_counter));
   LUT1 #(
     .INIT(2'h1)) 
@@ -1082,177 +1002,122 @@ module design_1_ip_framer_0_1_ip_framer
         .D(\s_counter_reg[8]_i_1_n_14 ),
         .Q(s_counter_reg[9]),
         .R(1'b0));
+  (* ADDER_THRESHOLD = "35" *) 
+  CARRY8 valid_counter0_carry
+       (.CI(valid_counter_reg[0]),
+        .CI_TOP(1'b0),
+        .CO({valid_counter0_carry_n_0,valid_counter0_carry_n_1,valid_counter0_carry_n_2,valid_counter0_carry_n_3,valid_counter0_carry_n_4,valid_counter0_carry_n_5,valid_counter0_carry_n_6,valid_counter0_carry_n_7}),
+        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .O(p_0_in[8:1]),
+        .S(valid_counter_reg[8:1]));
+  (* ADDER_THRESHOLD = "35" *) 
+  CARRY8 valid_counter0_carry__0
+       (.CI(valid_counter0_carry_n_0),
+        .CI_TOP(1'b0),
+        .CO({NLW_valid_counter0_carry__0_CO_UNCONNECTED[7:6],valid_counter0_carry__0_n_2,valid_counter0_carry__0_n_3,valid_counter0_carry__0_n_4,valid_counter0_carry__0_n_5,valid_counter0_carry__0_n_6,valid_counter0_carry__0_n_7}),
+        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .O({NLW_valid_counter0_carry__0_O_UNCONNECTED[7],p_0_in[15:9]}),
+        .S({1'b0,valid_counter_reg[15:9]}));
+  (* SOFT_HLUTNM = "soft_lutpair0" *) 
   LUT1 #(
     .INIT(2'h1)) 
-    \valid_counter[0]_i_2 
+    \valid_counter[0]_i_1 
        (.I0(valid_counter_reg[0]),
-        .O(\valid_counter[0]_i_2_n_0 ));
+        .O(p_0_in[0]));
   FDRE \valid_counter_reg[0] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_15 ),
+        .D(p_0_in[0]),
         .Q(valid_counter_reg[0]),
         .R(1'b0));
-  (* ADDER_THRESHOLD = "16" *) 
-  CARRY8 \valid_counter_reg[0]_i_1 
-       (.CI(1'b0),
-        .CI_TOP(1'b0),
-        .CO({\valid_counter_reg[0]_i_1_n_0 ,\valid_counter_reg[0]_i_1_n_1 ,\valid_counter_reg[0]_i_1_n_2 ,\valid_counter_reg[0]_i_1_n_3 ,\valid_counter_reg[0]_i_1_n_4 ,\valid_counter_reg[0]_i_1_n_5 ,\valid_counter_reg[0]_i_1_n_6 ,\valid_counter_reg[0]_i_1_n_7 }),
-        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b1}),
-        .O({\valid_counter_reg[0]_i_1_n_8 ,\valid_counter_reg[0]_i_1_n_9 ,\valid_counter_reg[0]_i_1_n_10 ,\valid_counter_reg[0]_i_1_n_11 ,\valid_counter_reg[0]_i_1_n_12 ,\valid_counter_reg[0]_i_1_n_13 ,\valid_counter_reg[0]_i_1_n_14 ,\valid_counter_reg[0]_i_1_n_15 }),
-        .S({valid_counter_reg[7:1],\valid_counter[0]_i_2_n_0 }));
   FDRE \valid_counter_reg[10] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_13 ),
+        .D(p_0_in[10]),
         .Q(valid_counter_reg[10]),
         .R(1'b0));
   FDRE \valid_counter_reg[11] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_12 ),
+        .D(p_0_in[11]),
         .Q(valid_counter_reg[11]),
         .R(1'b0));
   FDRE \valid_counter_reg[12] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_11 ),
+        .D(p_0_in[12]),
         .Q(valid_counter_reg[12]),
         .R(1'b0));
   FDRE \valid_counter_reg[13] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_10 ),
+        .D(p_0_in[13]),
         .Q(valid_counter_reg[13]),
         .R(1'b0));
   FDRE \valid_counter_reg[14] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_9 ),
+        .D(p_0_in[14]),
         .Q(valid_counter_reg[14]),
         .R(1'b0));
   FDRE \valid_counter_reg[15] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_8 ),
+        .D(p_0_in[15]),
         .Q(valid_counter_reg[15]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[16] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_15 ),
-        .Q(valid_counter_reg[16]),
-        .R(1'b0));
-  (* ADDER_THRESHOLD = "16" *) 
-  CARRY8 \valid_counter_reg[16]_i_1 
-       (.CI(\valid_counter_reg[8]_i_1_n_0 ),
-        .CI_TOP(1'b0),
-        .CO({\NLW_valid_counter_reg[16]_i_1_CO_UNCONNECTED [7],\valid_counter_reg[16]_i_1_n_1 ,\valid_counter_reg[16]_i_1_n_2 ,\valid_counter_reg[16]_i_1_n_3 ,\valid_counter_reg[16]_i_1_n_4 ,\valid_counter_reg[16]_i_1_n_5 ,\valid_counter_reg[16]_i_1_n_6 ,\valid_counter_reg[16]_i_1_n_7 }),
-        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .O({\valid_counter_reg[16]_i_1_n_8 ,\valid_counter_reg[16]_i_1_n_9 ,\valid_counter_reg[16]_i_1_n_10 ,\valid_counter_reg[16]_i_1_n_11 ,\valid_counter_reg[16]_i_1_n_12 ,\valid_counter_reg[16]_i_1_n_13 ,\valid_counter_reg[16]_i_1_n_14 ,\valid_counter_reg[16]_i_1_n_15 }),
-        .S(valid_counter_reg[23:16]));
-  FDRE \valid_counter_reg[17] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_14 ),
-        .Q(valid_counter_reg[17]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[18] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_13 ),
-        .Q(valid_counter_reg[18]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[19] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_12 ),
-        .Q(valid_counter_reg[19]),
         .R(1'b0));
   FDRE \valid_counter_reg[1] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_14 ),
+        .D(p_0_in[1]),
         .Q(valid_counter_reg[1]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[20] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_11 ),
-        .Q(valid_counter_reg[20]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[21] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_10 ),
-        .Q(valid_counter_reg[21]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[22] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_9 ),
-        .Q(valid_counter_reg[22]),
-        .R(1'b0));
-  FDRE \valid_counter_reg[23] 
-       (.C(s00_axis_aclk),
-        .CE(valid_counter),
-        .D(\valid_counter_reg[16]_i_1_n_8 ),
-        .Q(valid_counter_reg[23]),
         .R(1'b0));
   FDRE \valid_counter_reg[2] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_13 ),
+        .D(p_0_in[2]),
         .Q(valid_counter_reg[2]),
         .R(1'b0));
   FDRE \valid_counter_reg[3] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_12 ),
+        .D(p_0_in[3]),
         .Q(valid_counter_reg[3]),
         .R(1'b0));
   FDRE \valid_counter_reg[4] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_11 ),
+        .D(p_0_in[4]),
         .Q(valid_counter_reg[4]),
         .R(1'b0));
   FDRE \valid_counter_reg[5] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_10 ),
+        .D(p_0_in[5]),
         .Q(valid_counter_reg[5]),
         .R(1'b0));
   FDRE \valid_counter_reg[6] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_9 ),
+        .D(p_0_in[6]),
         .Q(valid_counter_reg[6]),
         .R(1'b0));
   FDRE \valid_counter_reg[7] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[0]_i_1_n_8 ),
+        .D(p_0_in[7]),
         .Q(valid_counter_reg[7]),
         .R(1'b0));
   FDRE \valid_counter_reg[8] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_15 ),
+        .D(p_0_in[8]),
         .Q(valid_counter_reg[8]),
         .R(1'b0));
-  (* ADDER_THRESHOLD = "16" *) 
-  CARRY8 \valid_counter_reg[8]_i_1 
-       (.CI(\valid_counter_reg[0]_i_1_n_0 ),
-        .CI_TOP(1'b0),
-        .CO({\valid_counter_reg[8]_i_1_n_0 ,\valid_counter_reg[8]_i_1_n_1 ,\valid_counter_reg[8]_i_1_n_2 ,\valid_counter_reg[8]_i_1_n_3 ,\valid_counter_reg[8]_i_1_n_4 ,\valid_counter_reg[8]_i_1_n_5 ,\valid_counter_reg[8]_i_1_n_6 ,\valid_counter_reg[8]_i_1_n_7 }),
-        .DI({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
-        .O({\valid_counter_reg[8]_i_1_n_8 ,\valid_counter_reg[8]_i_1_n_9 ,\valid_counter_reg[8]_i_1_n_10 ,\valid_counter_reg[8]_i_1_n_11 ,\valid_counter_reg[8]_i_1_n_12 ,\valid_counter_reg[8]_i_1_n_13 ,\valid_counter_reg[8]_i_1_n_14 ,\valid_counter_reg[8]_i_1_n_15 }),
-        .S(valid_counter_reg[15:8]));
   FDRE \valid_counter_reg[9] 
        (.C(s00_axis_aclk),
         .CE(valid_counter),
-        .D(\valid_counter_reg[8]_i_1_n_14 ),
+        .D(p_0_in[9]),
         .Q(valid_counter_reg[9]),
         .R(1'b0));
 endmodule

@@ -2,7 +2,7 @@
 -- Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
--- Date        : Fri Oct 24 12:55:05 2025
+-- Date        : Fri Oct 24 13:08:02 2025
 -- Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 -- Command     : write_vhdl -force -mode funcsim
 --               /home/twagner5/lab_06/lab_06.gen/sources_1/bd/design_1/ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1_sim_netlist.vhdl
@@ -21,13 +21,13 @@ entity design_1_ip_framer_0_1_ip_framer is
     m00_axis_tlast : out STD_LOGIC;
     m00_axis_tdata : out STD_LOGIC_VECTOR ( 31 downto 0 );
     m00_axis_tvalid : out STD_LOGIC;
-    s00_axis_tvalid : in STD_LOGIC;
-    s01_axis_tvalid : in STD_LOGIC;
-    m00_axis_tready : in STD_LOGIC;
-    s00_axis_aresetn : in STD_LOGIC;
     D : in STD_LOGIC_VECTOR ( 31 downto 0 );
     s00_axis_aclk : in STD_LOGIC;
     \m00_axis_tstrb_reg_reg[3]_0\ : in STD_LOGIC_VECTOR ( 3 downto 0 );
+    s00_axis_aresetn : in STD_LOGIC;
+    m00_axis_tready : in STD_LOGIC;
+    s01_axis_tvalid : in STD_LOGIC;
+    s00_axis_tvalid : in STD_LOGIC;
     control : in STD_LOGIC_VECTOR ( 3 downto 0 )
   );
   attribute ORIG_REF_NAME : string;
@@ -35,17 +35,15 @@ entity design_1_ip_framer_0_1_ip_framer is
 end design_1_ip_framer_0_1_ip_framer;
 
 architecture STRUCTURE of design_1_ip_framer_0_1_ip_framer is
+  signal \m00_axis_tdata[31]_INST_0_i_1_n_0\ : STD_LOGIC;
   signal m00_axis_tdata_reg : STD_LOGIC_VECTOR ( 31 downto 0 );
   signal m00_axis_tdata_reg_0 : STD_LOGIC;
   signal \^m00_axis_tlast\ : STD_LOGIC;
   signal m00_axis_tlast_reg_i_10_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_11_n_0 : STD_LOGIC;
-  signal m00_axis_tlast_reg_i_12_n_0 : STD_LOGIC;
-  signal m00_axis_tlast_reg_i_13_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_1_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_2_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_3_n_0 : STD_LOGIC;
-  signal m00_axis_tlast_reg_i_4_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_5_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_6_n_0 : STD_LOGIC;
   signal m00_axis_tlast_reg_i_7_n_0 : STD_LOGIC;
@@ -53,8 +51,9 @@ architecture STRUCTURE of design_1_ip_framer_0_1_ip_framer is
   signal m00_axis_tlast_reg_i_9_n_0 : STD_LOGIC;
   signal \m00_axis_tstrb_reg[3]_i_1_n_0\ : STD_LOGIC;
   signal \^m00_axis_tvalid\ : STD_LOGIC;
+  signal m00_axis_tvalid_reg02_out : STD_LOGIC;
   signal m00_axis_tvalid_reg_i_1_n_0 : STD_LOGIC;
-  signal p_0_in : STD_LOGIC;
+  signal p_0_in : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal \s_counter[0]_i_3_n_0\ : STD_LOGIC;
   signal s_counter_reg : STD_LOGIC_VECTOR ( 17 downto 0 );
   signal \s_counter_reg[0]_i_2_n_0\ : STD_LOGIC;
@@ -93,494 +92,431 @@ architecture STRUCTURE of design_1_ip_framer_0_1_ip_framer is
   signal \s_counter_reg[8]_i_1_n_8\ : STD_LOGIC;
   signal \s_counter_reg[8]_i_1_n_9\ : STD_LOGIC;
   signal valid_counter : STD_LOGIC;
-  signal \valid_counter[0]_i_2_n_0\ : STD_LOGIC;
-  signal valid_counter_reg : STD_LOGIC_VECTOR ( 23 downto 0 );
-  signal \valid_counter_reg[0]_i_1_n_0\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_1\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_10\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_11\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_12\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_13\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_14\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_15\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_2\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_3\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_4\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_5\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_6\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_7\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_8\ : STD_LOGIC;
-  signal \valid_counter_reg[0]_i_1_n_9\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_1\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_10\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_11\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_12\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_13\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_14\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_15\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_2\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_3\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_4\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_5\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_6\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_7\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_8\ : STD_LOGIC;
-  signal \valid_counter_reg[16]_i_1_n_9\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_0\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_1\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_10\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_11\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_12\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_13\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_14\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_15\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_2\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_3\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_4\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_5\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_6\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_7\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_8\ : STD_LOGIC;
-  signal \valid_counter_reg[8]_i_1_n_9\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_2\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_3\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_4\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_5\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_6\ : STD_LOGIC;
+  signal \valid_counter0_carry__0_n_7\ : STD_LOGIC;
+  signal valid_counter0_carry_n_0 : STD_LOGIC;
+  signal valid_counter0_carry_n_1 : STD_LOGIC;
+  signal valid_counter0_carry_n_2 : STD_LOGIC;
+  signal valid_counter0_carry_n_3 : STD_LOGIC;
+  signal valid_counter0_carry_n_4 : STD_LOGIC;
+  signal valid_counter0_carry_n_5 : STD_LOGIC;
+  signal valid_counter0_carry_n_6 : STD_LOGIC;
+  signal valid_counter0_carry_n_7 : STD_LOGIC;
+  signal valid_counter_reg : STD_LOGIC_VECTOR ( 15 downto 0 );
   signal \NLW_s_counter_reg[16]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 1 );
   signal \NLW_s_counter_reg[16]_i_1_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 2 );
-  signal \NLW_valid_counter_reg[16]_i_1_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 to 7 );
+  signal \NLW_valid_counter0_carry__0_CO_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 downto 6 );
+  signal \NLW_valid_counter0_carry__0_O_UNCONNECTED\ : STD_LOGIC_VECTOR ( 7 to 7 );
   attribute SOFT_HLUTNM : string;
-  attribute SOFT_HLUTNM of m00_axis_tlast_reg_i_5 : label is "soft_lutpair0";
-  attribute SOFT_HLUTNM of m00_axis_tvalid_reg_i_1 : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of \m00_axis_tdata[0]_INST_0\ : label is "soft_lutpair0";
+  attribute SOFT_HLUTNM of m00_axis_tlast_reg_i_4 : label is "soft_lutpair1";
+  attribute SOFT_HLUTNM of m00_axis_tvalid_reg_i_1 : label is "soft_lutpair1";
   attribute ADDER_THRESHOLD : integer;
   attribute ADDER_THRESHOLD of \s_counter_reg[0]_i_2\ : label is 16;
   attribute ADDER_THRESHOLD of \s_counter_reg[16]_i_1\ : label is 16;
   attribute ADDER_THRESHOLD of \s_counter_reg[8]_i_1\ : label is 16;
-  attribute ADDER_THRESHOLD of \valid_counter_reg[0]_i_1\ : label is 16;
-  attribute ADDER_THRESHOLD of \valid_counter_reg[16]_i_1\ : label is 16;
-  attribute ADDER_THRESHOLD of \valid_counter_reg[8]_i_1\ : label is 16;
+  attribute ADDER_THRESHOLD of valid_counter0_carry : label is 35;
+  attribute ADDER_THRESHOLD of \valid_counter0_carry__0\ : label is 35;
+  attribute SOFT_HLUTNM of \valid_counter[0]_i_1\ : label is "soft_lutpair0";
 begin
   m00_axis_tlast <= \^m00_axis_tlast\;
   m00_axis_tvalid <= \^m00_axis_tvalid\;
-\m00_axis_tdata[0]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[0]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(0),
-      I2 => m00_axis_tdata_reg(0),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(0),
+      I0 => control(1),
+      I1 => s_counter_reg(0),
+      I2 => valid_counter_reg(0),
+      I3 => m00_axis_tdata_reg(0),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(0)
     );
-\m00_axis_tdata[10]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[10]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(10),
-      I2 => m00_axis_tdata_reg(10),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(10),
+      I0 => control(1),
+      I1 => s_counter_reg(10),
+      I2 => valid_counter_reg(10),
+      I3 => m00_axis_tdata_reg(10),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(10)
     );
-\m00_axis_tdata[11]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[11]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(11),
-      I2 => m00_axis_tdata_reg(11),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(11),
+      I0 => control(1),
+      I1 => s_counter_reg(11),
+      I2 => valid_counter_reg(11),
+      I3 => m00_axis_tdata_reg(11),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(11)
     );
-\m00_axis_tdata[12]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[12]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(12),
-      I2 => m00_axis_tdata_reg(12),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(12),
+      I0 => control(1),
+      I1 => s_counter_reg(12),
+      I2 => valid_counter_reg(12),
+      I3 => m00_axis_tdata_reg(12),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(12)
     );
-\m00_axis_tdata[13]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[13]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(13),
-      I2 => m00_axis_tdata_reg(13),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(13),
+      I0 => control(1),
+      I1 => s_counter_reg(13),
+      I2 => valid_counter_reg(13),
+      I3 => m00_axis_tdata_reg(13),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(13)
     );
-\m00_axis_tdata[14]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[14]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(14),
-      I2 => m00_axis_tdata_reg(14),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(14),
+      I0 => control(1),
+      I1 => s_counter_reg(14),
+      I2 => valid_counter_reg(14),
+      I3 => m00_axis_tdata_reg(14),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(14)
     );
-\m00_axis_tdata[15]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[15]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(15),
-      I2 => m00_axis_tdata_reg(15),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(15),
+      I0 => control(1),
+      I1 => s_counter_reg(15),
+      I2 => valid_counter_reg(15),
+      I3 => m00_axis_tdata_reg(15),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(15)
     );
-\m00_axis_tdata[16]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[16]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(16),
-      I2 => m00_axis_tdata_reg(16),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(16),
+      I0 => control(1),
+      I1 => s_counter_reg(16),
+      I2 => valid_counter_reg(0),
+      I3 => m00_axis_tdata_reg(16),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(16)
     );
-\m00_axis_tdata[17]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[17]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(17),
-      I2 => m00_axis_tdata_reg(17),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(17),
+      I0 => control(1),
+      I1 => s_counter_reg(17),
+      I2 => valid_counter_reg(1),
+      I3 => m00_axis_tdata_reg(17),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(17)
     );
-\m00_axis_tdata[18]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[18]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(18),
-      I2 => m00_axis_tdata_reg(18),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(0),
+      I0 => control(1),
+      I1 => s_counter_reg(0),
+      I2 => valid_counter_reg(2),
+      I3 => m00_axis_tdata_reg(18),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(18)
     );
-\m00_axis_tdata[19]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[19]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(19),
-      I2 => m00_axis_tdata_reg(19),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(1),
+      I0 => control(1),
+      I1 => s_counter_reg(1),
+      I2 => valid_counter_reg(3),
+      I3 => m00_axis_tdata_reg(19),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(19)
     );
-\m00_axis_tdata[1]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[1]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(1),
-      I2 => m00_axis_tdata_reg(1),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(1),
+      I0 => control(1),
+      I1 => s_counter_reg(1),
+      I2 => valid_counter_reg(1),
+      I3 => m00_axis_tdata_reg(1),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(1)
     );
-\m00_axis_tdata[20]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[20]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(20),
-      I2 => m00_axis_tdata_reg(20),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(2),
+      I0 => control(1),
+      I1 => s_counter_reg(2),
+      I2 => valid_counter_reg(4),
+      I3 => m00_axis_tdata_reg(20),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(20)
     );
-\m00_axis_tdata[21]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[21]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(21),
-      I2 => m00_axis_tdata_reg(21),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(3),
+      I0 => control(1),
+      I1 => s_counter_reg(3),
+      I2 => valid_counter_reg(5),
+      I3 => m00_axis_tdata_reg(21),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(21)
     );
-\m00_axis_tdata[22]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[22]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(22),
-      I2 => m00_axis_tdata_reg(22),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(4),
+      I0 => control(1),
+      I1 => s_counter_reg(4),
+      I2 => valid_counter_reg(6),
+      I3 => m00_axis_tdata_reg(22),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(22)
     );
-\m00_axis_tdata[23]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[23]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(23),
-      I2 => m00_axis_tdata_reg(23),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(5),
+      I0 => control(1),
+      I1 => s_counter_reg(5),
+      I2 => valid_counter_reg(7),
+      I3 => m00_axis_tdata_reg(23),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(23)
     );
-\m00_axis_tdata[24]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[24]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(0),
-      I2 => m00_axis_tdata_reg(24),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(6),
+      I0 => control(1),
+      I1 => s_counter_reg(6),
+      I2 => valid_counter_reg(8),
+      I3 => m00_axis_tdata_reg(24),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(24)
     );
-\m00_axis_tdata[25]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[25]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(1),
-      I2 => m00_axis_tdata_reg(25),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(7),
+      I0 => control(1),
+      I1 => s_counter_reg(7),
+      I2 => valid_counter_reg(9),
+      I3 => m00_axis_tdata_reg(25),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(25)
     );
-\m00_axis_tdata[26]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[26]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(2),
-      I2 => m00_axis_tdata_reg(26),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(8),
+      I0 => control(1),
+      I1 => s_counter_reg(8),
+      I2 => valid_counter_reg(10),
+      I3 => m00_axis_tdata_reg(26),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(26)
     );
-\m00_axis_tdata[27]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[27]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(3),
-      I2 => m00_axis_tdata_reg(27),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(9),
+      I0 => control(1),
+      I1 => s_counter_reg(9),
+      I2 => valid_counter_reg(11),
+      I3 => m00_axis_tdata_reg(27),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(27)
     );
-\m00_axis_tdata[28]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[28]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(4),
-      I2 => m00_axis_tdata_reg(28),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(10),
+      I0 => control(1),
+      I1 => s_counter_reg(10),
+      I2 => valid_counter_reg(12),
+      I3 => m00_axis_tdata_reg(28),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(28)
     );
-\m00_axis_tdata[29]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[29]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(5),
-      I2 => m00_axis_tdata_reg(29),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(11),
+      I0 => control(1),
+      I1 => s_counter_reg(11),
+      I2 => valid_counter_reg(13),
+      I3 => m00_axis_tdata_reg(29),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(29)
     );
-\m00_axis_tdata[2]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[2]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(2),
-      I2 => m00_axis_tdata_reg(2),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(2),
+      I0 => control(1),
+      I1 => s_counter_reg(2),
+      I2 => valid_counter_reg(2),
+      I3 => m00_axis_tdata_reg(2),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(2)
     );
-\m00_axis_tdata[30]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[30]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(6),
-      I2 => m00_axis_tdata_reg(30),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(12),
+      I0 => control(1),
+      I1 => s_counter_reg(12),
+      I2 => valid_counter_reg(14),
+      I3 => m00_axis_tdata_reg(30),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(30)
     );
-\m00_axis_tdata[31]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[31]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(7),
-      I2 => m00_axis_tdata_reg(31),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(13),
+      I0 => control(1),
+      I1 => s_counter_reg(13),
+      I2 => valid_counter_reg(15),
+      I3 => m00_axis_tdata_reg(31),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(31)
     );
-\m00_axis_tdata[31]_INST_0_i_1\: unisim.vcomponents.LUT2
+\m00_axis_tdata[31]_INST_0_i_1\: unisim.vcomponents.LUT3
     generic map(
-      INIT => X"E"
+      INIT => X"EF"
     )
         port map (
       I0 => control(3),
       I1 => control(2),
-      O => p_0_in
+      I2 => control(0),
+      O => \m00_axis_tdata[31]_INST_0_i_1_n_0\
     );
-\m00_axis_tdata[3]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[3]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(3),
-      I2 => m00_axis_tdata_reg(3),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(3),
+      I0 => control(1),
+      I1 => s_counter_reg(3),
+      I2 => valid_counter_reg(3),
+      I3 => m00_axis_tdata_reg(3),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(3)
     );
-\m00_axis_tdata[4]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[4]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(4),
-      I2 => m00_axis_tdata_reg(4),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(4),
+      I0 => control(1),
+      I1 => s_counter_reg(4),
+      I2 => valid_counter_reg(4),
+      I3 => m00_axis_tdata_reg(4),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(4)
     );
-\m00_axis_tdata[5]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[5]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(5),
-      I2 => m00_axis_tdata_reg(5),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(5),
+      I0 => control(1),
+      I1 => s_counter_reg(5),
+      I2 => valid_counter_reg(5),
+      I3 => m00_axis_tdata_reg(5),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(5)
     );
-\m00_axis_tdata[6]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[6]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(6),
-      I2 => m00_axis_tdata_reg(6),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(6),
+      I0 => control(1),
+      I1 => s_counter_reg(6),
+      I2 => valid_counter_reg(6),
+      I3 => m00_axis_tdata_reg(6),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(6)
     );
-\m00_axis_tdata[7]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[7]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(7),
-      I2 => m00_axis_tdata_reg(7),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(7),
+      I0 => control(1),
+      I1 => s_counter_reg(7),
+      I2 => valid_counter_reg(7),
+      I3 => m00_axis_tdata_reg(7),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(7)
     );
-\m00_axis_tdata[8]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[8]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(8),
-      I2 => m00_axis_tdata_reg(8),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(8),
+      I0 => control(1),
+      I1 => s_counter_reg(8),
+      I2 => valid_counter_reg(8),
+      I3 => m00_axis_tdata_reg(8),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(8)
     );
-\m00_axis_tdata[9]_INST_0\: unisim.vcomponents.LUT6
+\m00_axis_tdata[9]_INST_0\: unisim.vcomponents.LUT5
     generic map(
-      INIT => X"F5F0E4F0A0F0E4F0"
+      INIT => X"FF00D8D8"
     )
         port map (
-      I0 => p_0_in,
-      I1 => valid_counter_reg(9),
-      I2 => m00_axis_tdata_reg(9),
-      I3 => control(0),
-      I4 => control(1),
-      I5 => s_counter_reg(9),
+      I0 => control(1),
+      I1 => s_counter_reg(9),
+      I2 => valid_counter_reg(9),
+      I3 => m00_axis_tdata_reg(9),
+      I4 => \m00_axis_tdata[31]_INST_0_i_1_n_0\,
       O => m00_axis_tdata(9)
     );
 \m00_axis_tdata_reg_reg[0]\: unisim.vcomponents.FDRE
@@ -841,157 +777,135 @@ begin
     );
 m00_axis_tlast_reg_i_1: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"00000000EEE222E2"
+      INIT => X"A8A8AA000000AA00"
     )
         port map (
-      I0 => \^m00_axis_tlast\,
-      I1 => m00_axis_tready,
-      I2 => m00_axis_tlast_reg_i_2_n_0,
-      I3 => m00_axis_tlast_reg_i_3_n_0,
-      I4 => m00_axis_tlast_reg_i_4_n_0,
-      I5 => m00_axis_tlast_reg_i_5_n_0,
+      I0 => s00_axis_aresetn,
+      I1 => m00_axis_tlast_reg_i_2_n_0,
+      I2 => m00_axis_tlast_reg_i_3_n_0,
+      I3 => \^m00_axis_tlast\,
+      I4 => m00_axis_tready,
+      I5 => m00_axis_tvalid_reg02_out,
       O => m00_axis_tlast_reg_i_1_n_0
     );
 m00_axis_tlast_reg_i_10: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"FFFFFFFFFFFFFFFE"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => valid_counter_reg(14),
-      I1 => valid_counter_reg(12),
-      I2 => valid_counter_reg(13),
-      I3 => valid_counter_reg(17),
-      I4 => valid_counter_reg(15),
-      I5 => valid_counter_reg(16),
+      I0 => s_counter_reg(2),
+      I1 => s_counter_reg(3),
+      I2 => s_counter_reg(0),
+      I3 => s_counter_reg(1),
+      I4 => s_counter_reg(5),
+      I5 => s_counter_reg(4),
       O => m00_axis_tlast_reg_i_10_n_0
     );
 m00_axis_tlast_reg_i_11: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000001"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => valid_counter_reg(22),
-      I1 => valid_counter_reg(21),
-      I2 => valid_counter_reg(23),
-      I3 => valid_counter_reg(18),
-      I4 => valid_counter_reg(19),
-      I5 => valid_counter_reg(20),
+      I0 => s_counter_reg(14),
+      I1 => s_counter_reg(15),
+      I2 => s_counter_reg(12),
+      I3 => s_counter_reg(13),
+      I4 => s_counter_reg(17),
+      I5 => s_counter_reg(16),
       O => m00_axis_tlast_reg_i_11_n_0
     );
-m00_axis_tlast_reg_i_12: unisim.vcomponents.LUT6
+m00_axis_tlast_reg_i_2: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"0000000000000001"
+      INIT => X"8080888000000000"
     )
         port map (
-      I0 => valid_counter_reg(11),
-      I1 => valid_counter_reg(9),
-      I2 => valid_counter_reg(10),
-      I3 => valid_counter_reg(6),
-      I4 => valid_counter_reg(7),
-      I5 => valid_counter_reg(8),
-      O => m00_axis_tlast_reg_i_12_n_0
-    );
-m00_axis_tlast_reg_i_13: unisim.vcomponents.LUT6
-    generic map(
-      INIT => X"0000000000000001"
-    )
-        port map (
-      I0 => valid_counter_reg(5),
-      I1 => valid_counter_reg(3),
-      I2 => valid_counter_reg(4),
-      I3 => valid_counter_reg(0),
-      I4 => valid_counter_reg(1),
-      I5 => valid_counter_reg(2),
-      O => m00_axis_tlast_reg_i_13_n_0
-    );
-m00_axis_tlast_reg_i_2: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"4000"
-    )
-        port map (
-      I0 => m00_axis_tlast_reg_i_6_n_0,
-      I1 => m00_axis_tlast_reg_i_7_n_0,
-      I2 => m00_axis_tlast_reg_i_8_n_0,
-      I3 => m00_axis_tlast_reg_i_9_n_0,
+      I0 => m00_axis_tlast_reg_i_5_n_0,
+      I1 => m00_axis_tlast_reg_i_6_n_0,
+      I2 => control(3),
+      I3 => control(2),
+      I4 => m00_axis_tlast_reg_i_7_n_0,
+      I5 => m00_axis_tlast_reg_i_8_n_0,
       O => m00_axis_tlast_reg_i_2_n_0
     );
-m00_axis_tlast_reg_i_3: unisim.vcomponents.LUT4
+m00_axis_tlast_reg_i_3: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"EAAA"
+      INIT => X"0080008800000000"
     )
         port map (
-      I0 => control(3),
-      I1 => control(2),
-      I2 => control(0),
-      I3 => control(1),
+      I0 => m00_axis_tlast_reg_i_9_n_0,
+      I1 => m00_axis_tlast_reg_i_10_n_0,
+      I2 => m00_axis_tlast_reg_i_7_n_0,
+      I3 => control(3),
+      I4 => control(2),
+      I5 => m00_axis_tlast_reg_i_11_n_0,
       O => m00_axis_tlast_reg_i_3_n_0
     );
-m00_axis_tlast_reg_i_4: unisim.vcomponents.LUT4
+m00_axis_tlast_reg_i_4: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"4000"
-    )
-        port map (
-      I0 => m00_axis_tlast_reg_i_10_n_0,
-      I1 => m00_axis_tlast_reg_i_11_n_0,
-      I2 => m00_axis_tlast_reg_i_12_n_0,
-      I3 => m00_axis_tlast_reg_i_13_n_0,
-      O => m00_axis_tlast_reg_i_4_n_0
-    );
-m00_axis_tlast_reg_i_5: unisim.vcomponents.LUT4
-    generic map(
-      INIT => X"70FF"
+      INIT => X"8"
     )
         port map (
       I0 => s00_axis_tvalid,
       I1 => s01_axis_tvalid,
-      I2 => m00_axis_tready,
-      I3 => s00_axis_aresetn,
+      O => m00_axis_tvalid_reg02_out
+    );
+m00_axis_tlast_reg_i_5: unisim.vcomponents.LUT6
+    generic map(
+      INIT => X"8000000000000000"
+    )
+        port map (
+      I0 => valid_counter_reg(6),
+      I1 => valid_counter_reg(7),
+      I2 => valid_counter_reg(4),
+      I3 => valid_counter_reg(5),
+      I4 => valid_counter_reg(9),
+      I5 => valid_counter_reg(8),
       O => m00_axis_tlast_reg_i_5_n_0
     );
-m00_axis_tlast_reg_i_6: unisim.vcomponents.LUT5
+m00_axis_tlast_reg_i_6: unisim.vcomponents.LUT4
     generic map(
-      INIT => X"7FFFFFFF"
+      INIT => X"8000"
     )
         port map (
-      I0 => s_counter_reg(13),
-      I1 => s_counter_reg(12),
-      I2 => s_counter_reg(9),
-      I3 => s_counter_reg(10),
-      I4 => s_counter_reg(11),
+      I0 => valid_counter_reg(1),
+      I1 => valid_counter_reg(0),
+      I2 => valid_counter_reg(3),
+      I3 => valid_counter_reg(2),
       O => m00_axis_tlast_reg_i_6_n_0
     );
-m00_axis_tlast_reg_i_7: unisim.vcomponents.LUT4
+m00_axis_tlast_reg_i_7: unisim.vcomponents.LUT2
     generic map(
-      INIT => X"8000"
+      INIT => X"7"
     )
         port map (
-      I0 => s_counter_reg(15),
-      I1 => s_counter_reg(14),
-      I2 => s_counter_reg(16),
-      I3 => s_counter_reg(17),
+      I0 => control(0),
+      I1 => control(1),
       O => m00_axis_tlast_reg_i_7_n_0
     );
-m00_axis_tlast_reg_i_8: unisim.vcomponents.LUT4
+m00_axis_tlast_reg_i_8: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"8000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s_counter_reg(6),
-      I1 => s_counter_reg(5),
-      I2 => s_counter_reg(8),
-      I3 => s_counter_reg(7),
+      I0 => valid_counter_reg(12),
+      I1 => valid_counter_reg(13),
+      I2 => valid_counter_reg(10),
+      I3 => valid_counter_reg(11),
+      I4 => valid_counter_reg(15),
+      I5 => valid_counter_reg(14),
       O => m00_axis_tlast_reg_i_8_n_0
     );
-m00_axis_tlast_reg_i_9: unisim.vcomponents.LUT5
+m00_axis_tlast_reg_i_9: unisim.vcomponents.LUT6
     generic map(
-      INIT => X"80000000"
+      INIT => X"8000000000000000"
     )
         port map (
-      I0 => s_counter_reg(0),
-      I1 => s_counter_reg(1),
-      I2 => s_counter_reg(2),
-      I3 => s_counter_reg(4),
-      I4 => s_counter_reg(3),
+      I0 => s_counter_reg(8),
+      I1 => s_counter_reg(9),
+      I2 => s_counter_reg(6),
+      I3 => s_counter_reg(7),
+      I4 => s_counter_reg(11),
+      I5 => s_counter_reg(10),
       O => m00_axis_tlast_reg_i_9_n_0
     );
 m00_axis_tlast_reg_reg: unisim.vcomponents.FDRE
@@ -1015,9 +929,9 @@ m00_axis_tlast_reg_reg: unisim.vcomponents.FDRE
       INIT => X"80"
     )
         port map (
-      I0 => m00_axis_tready,
-      I1 => s01_axis_tvalid,
-      I2 => s00_axis_tvalid,
+      I0 => s01_axis_tvalid,
+      I1 => s00_axis_tvalid,
+      I2 => m00_axis_tready,
       O => m00_axis_tdata_reg_0
     );
 \m00_axis_tstrb_reg_reg[0]\: unisim.vcomponents.FDRE
@@ -1077,10 +991,10 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
       INIT => X"8000"
     )
         port map (
-      I0 => s00_axis_aresetn,
-      I1 => s00_axis_tvalid,
+      I0 => m00_axis_tready,
+      I1 => s00_axis_aresetn,
       I2 => s01_axis_tvalid,
-      I3 => m00_axis_tready,
+      I3 => s00_axis_tvalid,
       O => valid_counter
     );
 \s_counter[0]_i_3\: unisim.vcomponents.LUT1
@@ -1295,51 +1209,60 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
       Q => s_counter_reg(9),
       R => '0'
     );
-\valid_counter[0]_i_2\: unisim.vcomponents.LUT1
+valid_counter0_carry: unisim.vcomponents.CARRY8
+     port map (
+      CI => valid_counter_reg(0),
+      CI_TOP => '0',
+      CO(7) => valid_counter0_carry_n_0,
+      CO(6) => valid_counter0_carry_n_1,
+      CO(5) => valid_counter0_carry_n_2,
+      CO(4) => valid_counter0_carry_n_3,
+      CO(3) => valid_counter0_carry_n_4,
+      CO(2) => valid_counter0_carry_n_5,
+      CO(1) => valid_counter0_carry_n_6,
+      CO(0) => valid_counter0_carry_n_7,
+      DI(7 downto 0) => B"00000000",
+      O(7 downto 0) => p_0_in(8 downto 1),
+      S(7 downto 0) => valid_counter_reg(8 downto 1)
+    );
+\valid_counter0_carry__0\: unisim.vcomponents.CARRY8
+     port map (
+      CI => valid_counter0_carry_n_0,
+      CI_TOP => '0',
+      CO(7 downto 6) => \NLW_valid_counter0_carry__0_CO_UNCONNECTED\(7 downto 6),
+      CO(5) => \valid_counter0_carry__0_n_2\,
+      CO(4) => \valid_counter0_carry__0_n_3\,
+      CO(3) => \valid_counter0_carry__0_n_4\,
+      CO(2) => \valid_counter0_carry__0_n_5\,
+      CO(1) => \valid_counter0_carry__0_n_6\,
+      CO(0) => \valid_counter0_carry__0_n_7\,
+      DI(7 downto 0) => B"00000000",
+      O(7) => \NLW_valid_counter0_carry__0_O_UNCONNECTED\(7),
+      O(6 downto 0) => p_0_in(15 downto 9),
+      S(7) => '0',
+      S(6 downto 0) => valid_counter_reg(15 downto 9)
+    );
+\valid_counter[0]_i_1\: unisim.vcomponents.LUT1
     generic map(
       INIT => X"1"
     )
         port map (
       I0 => valid_counter_reg(0),
-      O => \valid_counter[0]_i_2_n_0\
+      O => p_0_in(0)
     );
 \valid_counter_reg[0]\: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_15\,
+      D => p_0_in(0),
       Q => valid_counter_reg(0),
       R => '0'
-    );
-\valid_counter_reg[0]_i_1\: unisim.vcomponents.CARRY8
-     port map (
-      CI => '0',
-      CI_TOP => '0',
-      CO(7) => \valid_counter_reg[0]_i_1_n_0\,
-      CO(6) => \valid_counter_reg[0]_i_1_n_1\,
-      CO(5) => \valid_counter_reg[0]_i_1_n_2\,
-      CO(4) => \valid_counter_reg[0]_i_1_n_3\,
-      CO(3) => \valid_counter_reg[0]_i_1_n_4\,
-      CO(2) => \valid_counter_reg[0]_i_1_n_5\,
-      CO(1) => \valid_counter_reg[0]_i_1_n_6\,
-      CO(0) => \valid_counter_reg[0]_i_1_n_7\,
-      DI(7 downto 0) => B"00000001",
-      O(7) => \valid_counter_reg[0]_i_1_n_8\,
-      O(6) => \valid_counter_reg[0]_i_1_n_9\,
-      O(5) => \valid_counter_reg[0]_i_1_n_10\,
-      O(4) => \valid_counter_reg[0]_i_1_n_11\,
-      O(3) => \valid_counter_reg[0]_i_1_n_12\,
-      O(2) => \valid_counter_reg[0]_i_1_n_13\,
-      O(1) => \valid_counter_reg[0]_i_1_n_14\,
-      O(0) => \valid_counter_reg[0]_i_1_n_15\,
-      S(7 downto 1) => valid_counter_reg(7 downto 1),
-      S(0) => \valid_counter[0]_i_2_n_0\
     );
 \valid_counter_reg[10]\: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_13\,
+      D => p_0_in(10),
       Q => valid_counter_reg(10),
       R => '0'
     );
@@ -1347,7 +1270,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_12\,
+      D => p_0_in(11),
       Q => valid_counter_reg(11),
       R => '0'
     );
@@ -1355,7 +1278,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_11\,
+      D => p_0_in(12),
       Q => valid_counter_reg(12),
       R => '0'
     );
@@ -1363,7 +1286,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_10\,
+      D => p_0_in(13),
       Q => valid_counter_reg(13),
       R => '0'
     );
@@ -1371,7 +1294,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_9\,
+      D => p_0_in(14),
       Q => valid_counter_reg(14),
       R => '0'
     );
@@ -1379,110 +1302,23 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_8\,
+      D => p_0_in(15),
       Q => valid_counter_reg(15),
-      R => '0'
-    );
-\valid_counter_reg[16]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_15\,
-      Q => valid_counter_reg(16),
-      R => '0'
-    );
-\valid_counter_reg[16]_i_1\: unisim.vcomponents.CARRY8
-     port map (
-      CI => \valid_counter_reg[8]_i_1_n_0\,
-      CI_TOP => '0',
-      CO(7) => \NLW_valid_counter_reg[16]_i_1_CO_UNCONNECTED\(7),
-      CO(6) => \valid_counter_reg[16]_i_1_n_1\,
-      CO(5) => \valid_counter_reg[16]_i_1_n_2\,
-      CO(4) => \valid_counter_reg[16]_i_1_n_3\,
-      CO(3) => \valid_counter_reg[16]_i_1_n_4\,
-      CO(2) => \valid_counter_reg[16]_i_1_n_5\,
-      CO(1) => \valid_counter_reg[16]_i_1_n_6\,
-      CO(0) => \valid_counter_reg[16]_i_1_n_7\,
-      DI(7 downto 0) => B"00000000",
-      O(7) => \valid_counter_reg[16]_i_1_n_8\,
-      O(6) => \valid_counter_reg[16]_i_1_n_9\,
-      O(5) => \valid_counter_reg[16]_i_1_n_10\,
-      O(4) => \valid_counter_reg[16]_i_1_n_11\,
-      O(3) => \valid_counter_reg[16]_i_1_n_12\,
-      O(2) => \valid_counter_reg[16]_i_1_n_13\,
-      O(1) => \valid_counter_reg[16]_i_1_n_14\,
-      O(0) => \valid_counter_reg[16]_i_1_n_15\,
-      S(7 downto 0) => valid_counter_reg(23 downto 16)
-    );
-\valid_counter_reg[17]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_14\,
-      Q => valid_counter_reg(17),
-      R => '0'
-    );
-\valid_counter_reg[18]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_13\,
-      Q => valid_counter_reg(18),
-      R => '0'
-    );
-\valid_counter_reg[19]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_12\,
-      Q => valid_counter_reg(19),
       R => '0'
     );
 \valid_counter_reg[1]\: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_14\,
+      D => p_0_in(1),
       Q => valid_counter_reg(1),
-      R => '0'
-    );
-\valid_counter_reg[20]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_11\,
-      Q => valid_counter_reg(20),
-      R => '0'
-    );
-\valid_counter_reg[21]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_10\,
-      Q => valid_counter_reg(21),
-      R => '0'
-    );
-\valid_counter_reg[22]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_9\,
-      Q => valid_counter_reg(22),
-      R => '0'
-    );
-\valid_counter_reg[23]\: unisim.vcomponents.FDRE
-     port map (
-      C => s00_axis_aclk,
-      CE => valid_counter,
-      D => \valid_counter_reg[16]_i_1_n_8\,
-      Q => valid_counter_reg(23),
       R => '0'
     );
 \valid_counter_reg[2]\: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_13\,
+      D => p_0_in(2),
       Q => valid_counter_reg(2),
       R => '0'
     );
@@ -1490,7 +1326,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_12\,
+      D => p_0_in(3),
       Q => valid_counter_reg(3),
       R => '0'
     );
@@ -1498,7 +1334,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_11\,
+      D => p_0_in(4),
       Q => valid_counter_reg(4),
       R => '0'
     );
@@ -1506,7 +1342,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_10\,
+      D => p_0_in(5),
       Q => valid_counter_reg(5),
       R => '0'
     );
@@ -1514,7 +1350,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_9\,
+      D => p_0_in(6),
       Q => valid_counter_reg(6),
       R => '0'
     );
@@ -1522,7 +1358,7 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[0]_i_1_n_8\,
+      D => p_0_in(7),
       Q => valid_counter_reg(7),
       R => '0'
     );
@@ -1530,38 +1366,15 @@ m00_axis_tvalid_reg_reg: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_15\,
+      D => p_0_in(8),
       Q => valid_counter_reg(8),
       R => '0'
-    );
-\valid_counter_reg[8]_i_1\: unisim.vcomponents.CARRY8
-     port map (
-      CI => \valid_counter_reg[0]_i_1_n_0\,
-      CI_TOP => '0',
-      CO(7) => \valid_counter_reg[8]_i_1_n_0\,
-      CO(6) => \valid_counter_reg[8]_i_1_n_1\,
-      CO(5) => \valid_counter_reg[8]_i_1_n_2\,
-      CO(4) => \valid_counter_reg[8]_i_1_n_3\,
-      CO(3) => \valid_counter_reg[8]_i_1_n_4\,
-      CO(2) => \valid_counter_reg[8]_i_1_n_5\,
-      CO(1) => \valid_counter_reg[8]_i_1_n_6\,
-      CO(0) => \valid_counter_reg[8]_i_1_n_7\,
-      DI(7 downto 0) => B"00000000",
-      O(7) => \valid_counter_reg[8]_i_1_n_8\,
-      O(6) => \valid_counter_reg[8]_i_1_n_9\,
-      O(5) => \valid_counter_reg[8]_i_1_n_10\,
-      O(4) => \valid_counter_reg[8]_i_1_n_11\,
-      O(3) => \valid_counter_reg[8]_i_1_n_12\,
-      O(2) => \valid_counter_reg[8]_i_1_n_13\,
-      O(1) => \valid_counter_reg[8]_i_1_n_14\,
-      O(0) => \valid_counter_reg[8]_i_1_n_15\,
-      S(7 downto 0) => valid_counter_reg(15 downto 8)
     );
 \valid_counter_reg[9]\: unisim.vcomponents.FDRE
      port map (
       C => s00_axis_aclk,
       CE => valid_counter,
-      D => \valid_counter_reg[8]_i_1_n_14\,
+      D => p_0_in(9),
       Q => valid_counter_reg(9),
       R => '0'
     );

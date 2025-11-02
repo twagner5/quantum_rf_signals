@@ -2,7 +2,7 @@
 //Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-//Date        : Fri Oct 24 12:54:31 2025
+//Date        : Sun Nov  2 16:10:10 2025
 //Host        : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 //Command     : generate_target design_1.bd
 //Design      : design_1
@@ -10,7 +10,7 @@
 //--------------------------------------------------------------------------------
 `timescale 1 ps / 1 ps
 
-(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=11,numReposBlks=11,numNonXlnxBlks=1,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=4,da_zynq_ultra_ps_e_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
+(* CORE_GENERATION_INFO = "design_1,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=design_1,x_ipVersion=1.00.a,x_ipLanguage=VERILOG,numBlks=10,numReposBlks=10,numNonXlnxBlks=2,numHierBlks=0,maxHierDepth=0,numSysgenBlks=0,numHlsBlks=0,numHdlrefBlks=0,numPkgbdBlks=0,bdsource=USER,da_axi4_cnt=6,da_axi4_s2mm_cnt=1,da_clkrst_cnt=2,da_zynq_ultra_ps_e_cnt=1,synth_mode=Hierarchical}" *) (* HW_HANDOFF = "design_1.hwdef" *) 
 module design_1
    (adc2_clk_0_clk_n,
     adc2_clk_0_clk_p,
@@ -31,6 +31,11 @@ module design_1
 
   wire adc2_clk_0_clk_n;
   wire adc2_clk_0_clk_p;
+  wire [127:0]adsb_decoder_wrapper_0_m00_axis_TDATA;
+  wire adsb_decoder_wrapper_0_m00_axis_TLAST;
+  wire adsb_decoder_wrapper_0_m00_axis_TREADY;
+  wire [15:0]adsb_decoder_wrapper_0_m00_axis_TSTRB;
+  wire adsb_decoder_wrapper_0_m00_axis_TVALID;
   wire [31:0]axi_dma_0_M_AXI_S2MM_AWADDR;
   wire [1:0]axi_dma_0_M_AXI_S2MM_AWBURST;
   wire [3:0]axi_dma_0_M_AXI_S2MM_AWCACHE;
@@ -42,10 +47,10 @@ module design_1
   wire axi_dma_0_M_AXI_S2MM_BREADY;
   wire [1:0]axi_dma_0_M_AXI_S2MM_BRESP;
   wire axi_dma_0_M_AXI_S2MM_BVALID;
-  wire [31:0]axi_dma_0_M_AXI_S2MM_WDATA;
+  wire [127:0]axi_dma_0_M_AXI_S2MM_WDATA;
   wire axi_dma_0_M_AXI_S2MM_WLAST;
   wire axi_dma_0_M_AXI_S2MM_WREADY;
-  wire [3:0]axi_dma_0_M_AXI_S2MM_WSTRB;
+  wire [15:0]axi_dma_0_M_AXI_S2MM_WSTRB;
   wire axi_dma_0_M_AXI_S2MM_WVALID;
   wire [48:0]axi_smc_1_M00_AXI_AWADDR;
   wire [1:0]axi_smc_1_M00_AXI_AWBURST;
@@ -98,14 +103,10 @@ module design_1
   wire axi_smc_M01_AXI_WREADY;
   wire [3:0]axi_smc_M01_AXI_WSTRB;
   wire axi_smc_M01_AXI_WVALID;
-  wire [31:0]axis_data_fifo_0_M_AXIS_TDATA;
+  wire [127:0]axis_data_fifo_0_M_AXIS_TDATA;
   wire axis_data_fifo_0_M_AXIS_TLAST;
   wire axis_data_fifo_0_M_AXIS_TREADY;
   wire axis_data_fifo_0_M_AXIS_TVALID;
-  wire [15:0]cic_compiler_0_M_AXIS_DATA_TDATA;
-  wire cic_compiler_0_M_AXIS_DATA_TVALID;
-  wire [15:0]cic_compiler_1_M_AXIS_DATA_TDATA;
-  wire cic_compiler_1_M_AXIS_DATA_TVALID;
   wire [31:0]ip_framer_0_M00_AXIS_TDATA;
   wire ip_framer_0_M00_AXIS_TLAST;
   wire ip_framer_0_M00_AXIS_TREADY;
@@ -207,6 +208,21 @@ module design_1
   wire zynq_ultra_ps_e_0_pl_clk0;
   wire zynq_ultra_ps_e_0_pl_resetn0;
 
+  design_1_adsb_decoder_wrapper_0_2 adsb_decoder_wrapper_0
+       (.m00_axis_aclk(usp_rf_data_converter_0_clk_adc2),
+        .m00_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
+        .m00_axis_tdata(adsb_decoder_wrapper_0_m00_axis_TDATA),
+        .m00_axis_tlast(adsb_decoder_wrapper_0_m00_axis_TLAST),
+        .m00_axis_tready(adsb_decoder_wrapper_0_m00_axis_TREADY),
+        .m00_axis_tstrb(adsb_decoder_wrapper_0_m00_axis_TSTRB),
+        .m00_axis_tvalid(adsb_decoder_wrapper_0_m00_axis_TVALID),
+        .s00_axis_aclk(usp_rf_data_converter_0_clk_adc2),
+        .s00_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
+        .s00_axis_tdata(ip_framer_0_M00_AXIS_TDATA),
+        .s00_axis_tlast(ip_framer_0_M00_AXIS_TLAST),
+        .s00_axis_tready(ip_framer_0_M00_AXIS_TREADY),
+        .s00_axis_tstrb(ip_framer_0_M00_AXIS_TSTRB),
+        .s00_axis_tvalid(ip_framer_0_M00_AXIS_TVALID));
   design_1_axi_dma_0_0 axi_dma_0
        (.axi_resetn(proc_sys_reset_1_peripheral_aresetn),
         .m_axi_s2mm_aclk(zynq_ultra_ps_e_0_pl_clk0),
@@ -244,7 +260,7 @@ module design_1
         .s_axi_lite_wready(axi_smc_M00_AXI_WREADY),
         .s_axi_lite_wvalid(axi_smc_M00_AXI_WVALID),
         .s_axis_s2mm_tdata(axis_data_fifo_0_M_AXIS_TDATA),
-        .s_axis_s2mm_tkeep({1'b1,1'b1,1'b1,1'b1}),
+        .s_axis_s2mm_tkeep({1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1,1'b1}),
         .s_axis_s2mm_tlast(axis_data_fifo_0_M_AXIS_TLAST),
         .s_axis_s2mm_tready(axis_data_fifo_0_M_AXIS_TREADY),
         .s_axis_s2mm_tvalid(axis_data_fifo_0_M_AXIS_TVALID));
@@ -282,6 +298,19 @@ module design_1
         .M01_AXI_wready(axi_smc_M01_AXI_WREADY),
         .M01_AXI_wstrb(axi_smc_M01_AXI_WSTRB),
         .M01_AXI_wvalid(axi_smc_M01_AXI_WVALID),
+        .M02_AXI_arready(1'b0),
+        .M02_AXI_awready(1'b0),
+        .M02_AXI_bid(1'b0),
+        .M02_AXI_bresp({1'b0,1'b0}),
+        .M02_AXI_buser(1'b0),
+        .M02_AXI_bvalid(1'b0),
+        .M02_AXI_rdata(1'b0),
+        .M02_AXI_rid(1'b0),
+        .M02_AXI_rlast(1'b0),
+        .M02_AXI_rresp({1'b0,1'b0}),
+        .M02_AXI_ruser(1'b0),
+        .M02_AXI_rvalid(1'b0),
+        .M02_AXI_wready(1'b0),
         .S00_AXI_araddr(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARADDR),
         .S00_AXI_arburst(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARBURST),
         .S00_AXI_arcache(zynq_ultra_ps_e_0_M_AXI_HPM0_FPD_ARCACHE),
@@ -409,25 +438,11 @@ module design_1
         .m_axis_tvalid(axis_data_fifo_0_M_AXIS_TVALID),
         .s_axis_aclk(usp_rf_data_converter_0_clk_adc2),
         .s_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
-        .s_axis_tdata(ip_framer_0_M00_AXIS_TDATA),
-        .s_axis_tlast(ip_framer_0_M00_AXIS_TLAST),
-        .s_axis_tready(ip_framer_0_M00_AXIS_TREADY),
-        .s_axis_tstrb(ip_framer_0_M00_AXIS_TSTRB),
-        .s_axis_tvalid(ip_framer_0_M00_AXIS_TVALID));
-  design_1_cic_compiler_0_0 cic_compiler_0
-       (.aclk(usp_rf_data_converter_0_clk_adc2),
-        .m_axis_data_tdata(cic_compiler_0_M_AXIS_DATA_TDATA),
-        .m_axis_data_tvalid(cic_compiler_0_M_AXIS_DATA_TVALID),
-        .s_axis_data_tdata(usp_rf_data_converter_0_m20_axis_TDATA),
-        .s_axis_data_tready(usp_rf_data_converter_0_m20_axis_TREADY),
-        .s_axis_data_tvalid(usp_rf_data_converter_0_m20_axis_TVALID));
-  design_1_cic_compiler_0_1 cic_compiler_1
-       (.aclk(usp_rf_data_converter_0_clk_adc2),
-        .m_axis_data_tdata(cic_compiler_1_M_AXIS_DATA_TDATA),
-        .m_axis_data_tvalid(cic_compiler_1_M_AXIS_DATA_TVALID),
-        .s_axis_data_tdata(usp_rf_data_converter_0_m21_axis_TDATA),
-        .s_axis_data_tready(usp_rf_data_converter_0_m21_axis_TREADY),
-        .s_axis_data_tvalid(usp_rf_data_converter_0_m21_axis_TVALID));
+        .s_axis_tdata(adsb_decoder_wrapper_0_m00_axis_TDATA),
+        .s_axis_tlast(adsb_decoder_wrapper_0_m00_axis_TLAST),
+        .s_axis_tready(adsb_decoder_wrapper_0_m00_axis_TREADY),
+        .s_axis_tstrb(adsb_decoder_wrapper_0_m00_axis_TSTRB),
+        .s_axis_tvalid(adsb_decoder_wrapper_0_m00_axis_TVALID));
   design_1_ip_framer_0_1 ip_framer_0
        (.control(sw),
         .m00_axis_aclk(usp_rf_data_converter_0_clk_adc2),
@@ -440,16 +455,18 @@ module design_1
         .probe(led),
         .s00_axis_aclk(usp_rf_data_converter_0_clk_adc2),
         .s00_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
-        .s00_axis_tdata(cic_compiler_0_M_AXIS_DATA_TDATA),
+        .s00_axis_tdata(usp_rf_data_converter_0_m20_axis_TDATA),
         .s00_axis_tlast(1'b0),
+        .s00_axis_tready(usp_rf_data_converter_0_m20_axis_TREADY),
         .s00_axis_tstrb({1'b1,1'b1,1'b1,1'b1}),
-        .s00_axis_tvalid(cic_compiler_0_M_AXIS_DATA_TVALID),
+        .s00_axis_tvalid(usp_rf_data_converter_0_m20_axis_TVALID),
         .s01_axis_aclk(usp_rf_data_converter_0_clk_adc2),
         .s01_axis_aresetn(proc_sys_reset_0_peripheral_aresetn),
-        .s01_axis_tdata(cic_compiler_1_M_AXIS_DATA_TDATA),
+        .s01_axis_tdata(usp_rf_data_converter_0_m21_axis_TDATA),
         .s01_axis_tlast(1'b0),
+        .s01_axis_tready(usp_rf_data_converter_0_m21_axis_TREADY),
         .s01_axis_tstrb({1'b1,1'b1,1'b1,1'b1}),
-        .s01_axis_tvalid(cic_compiler_1_M_AXIS_DATA_TVALID));
+        .s01_axis_tvalid(usp_rf_data_converter_0_m21_axis_TVALID));
   design_1_proc_sys_reset_0_0 proc_sys_reset_0
        (.aux_reset_in(1'b1),
         .dcm_locked(1'b1),

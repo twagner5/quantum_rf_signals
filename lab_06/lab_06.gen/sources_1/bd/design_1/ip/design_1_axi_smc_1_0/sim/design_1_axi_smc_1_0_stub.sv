@@ -78,8 +78,8 @@ module design_1_axi_smc_1_0 (
   input bit [3 : 0] S00_AXI_awqos,
   input bit_as_bool S00_AXI_awvalid,
   output bit_as_bool S00_AXI_awready,
-  input bit [31 : 0] S00_AXI_wdata,
-  input bit [3 : 0] S00_AXI_wstrb,
+  input bit [127 : 0] S00_AXI_wdata,
+  input bit [15 : 0] S00_AXI_wstrb,
   input bit_as_bool S00_AXI_wlast,
   input bit_as_bool S00_AXI_wvalid,
   output bit_as_bool S00_AXI_wready,
@@ -125,8 +125,8 @@ module design_1_axi_smc_1_0 (aclk,aresetn,S00_AXI_awaddr,S00_AXI_awlen,S00_AXI_a
   input bit [3 : 0] S00_AXI_awqos;
   input bit S00_AXI_awvalid;
   output wire S00_AXI_awready;
-  input bit [31 : 0] S00_AXI_wdata;
-  input bit [3 : 0] S00_AXI_wstrb;
+  input bit [127 : 0] S00_AXI_wdata;
+  input bit [15 : 0] S00_AXI_wstrb;
   input bit S00_AXI_wlast;
   input bit S00_AXI_wvalid;
   output wire S00_AXI_wready;

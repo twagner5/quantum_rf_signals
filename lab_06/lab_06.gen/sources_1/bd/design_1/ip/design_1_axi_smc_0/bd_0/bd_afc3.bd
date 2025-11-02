@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x90636D537618001E",
+      "boundary_crc": "0xB96DAE0A3C382E2C",
       "design_src": "SBD",
       "device": "xczu48dr-ffvg1517-2-e",
       "name": "bd_afc3",
@@ -618,6 +618,138 @@
           }
         },
         "memory_map_ref": "M01_AXI"
+      },
+      "M02_AXI": {
+        "mode": "Master",
+        "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+        "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+        "parameters": {
+          "ADDR_WIDTH": {
+            "value": "32",
+            "value_src": "default"
+          },
+          "ARUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "AWUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "BUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "CLK_DOMAIN": {
+            "value": "design_1_zynq_ultra_ps_e_0_0_pl_clk0",
+            "value_src": "default"
+          },
+          "DATA_WIDTH": {
+            "value": "32",
+            "value_src": "default"
+          },
+          "FREQ_HZ": {
+            "value": "99999985",
+            "value_src": "user_prop"
+          },
+          "HAS_BRESP": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_BURST": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_CACHE": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_LOCK": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_PROT": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_QOS": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_REGION": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_RRESP": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "HAS_WSTRB": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "ID_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "INSERT_VIP": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "MAX_BURST_LENGTH": {
+            "value": "256",
+            "value_src": "default"
+          },
+          "NUM_READ_OUTSTANDING": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "NUM_READ_THREADS": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "NUM_WRITE_OUTSTANDING": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "NUM_WRITE_THREADS": {
+            "value": "1",
+            "value_src": "default"
+          },
+          "PHASE": {
+            "value": "0.0",
+            "value_src": "default"
+          },
+          "PROTOCOL": {
+            "value": "AXI4",
+            "value_src": "default"
+          },
+          "READ_WRITE_MODE": {
+            "value": "READ_WRITE",
+            "value_src": "default"
+          },
+          "RUSER_BITS_PER_BYTE": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "RUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "SUPPORTS_NARROW_BURST": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "WUSER_BITS_PER_BYTE": {
+            "value": "0",
+            "value_src": "default"
+          },
+          "WUSER_WIDTH": {
+            "value": "0",
+            "value_src": "default"
+          }
+        },
+        "memory_map_ref": "M02_AXI"
       }
     },
     "ports": {
@@ -626,7 +758,7 @@
         "direction": "I",
         "parameters": {
           "ASSOCIATED_BUSIF": {
-            "value": "M00_AXI:M01_AXI:S00_AXI:S01_AXI"
+            "value": "M00_AXI:M01_AXI:M02_AXI:S00_AXI:S01_AXI"
           },
           "ASSOCIATED_CLKEN": {
             "value": "s_sc_aclken",
@@ -711,6 +843,16 @@
             "left": "0",
             "right": "0"
           },
+          "M02_ACLK": {
+            "type": "clk",
+            "direction": "O"
+          },
+          "M02_ARESETN": {
+            "type": "rst",
+            "direction": "O",
+            "left": "0",
+            "right": "0"
+          },
           "swbd_aclk": {
             "type": "clk",
             "direction": "O"
@@ -768,6 +910,7 @@
               "S01_ACLK",
               "M00_ACLK",
               "M01_ACLK",
+              "M02_ACLK",
               "swbd_aclk",
               "psr_aclk/slowest_sync_clk"
             ]
@@ -791,6 +934,7 @@
               "S01_ARESETN",
               "M00_ARESETN",
               "M01_ARESETN",
+              "M02_ARESETN",
               "swbd_aresetn"
             ]
           }
@@ -858,12 +1002,22 @@
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
           },
+          "M02_SC_AR": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+          },
           "M00_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
           },
           "M01_SC_AW": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+          },
+          "M02_SC_AW": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
@@ -878,6 +1032,11 @@
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
           },
+          "S02_SC_B": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+          },
           "S00_SC_R": {
             "mode": "Slave",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
@@ -888,12 +1047,22 @@
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
           },
+          "S02_SC_R": {
+            "mode": "Slave",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+          },
           "M00_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
           },
           "M01_SC_W": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
+            "vlnv": "xilinx.com:interface:sc_rtl:1.0"
+          },
+          "M02_SC_W": {
             "mode": "Master",
             "vlnv_bus_definition": "xilinx.com:interface:sc:1.0",
             "vlnv": "xilinx.com:interface:sc_rtl:1.0"
@@ -933,7 +1102,7 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               }
             },
             "interface_ports": {
@@ -1051,7 +1220,7 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               }
             },
             "interface_ports": {
@@ -1114,7 +1283,7 @@
                 "value": "2"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               }
             },
             "interface_ports": {
@@ -1226,20 +1395,20 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "NUM_MI": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_SI": {
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               }
             },
             "interface_ports": {
               "S00_SC": {
                 "bd_attributes": {
                   "BRIDGES": {
-                    "value": "M00_SC:M01_SC",
+                    "value": "M00_SC:M01_SC:M02_SC",
                     "value_src": "auto"
                   },
                   "TYPE": {
@@ -1251,7 +1420,8 @@
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC",
-                  "M01_SC"
+                  "M01_SC",
+                  "M02_SC"
                 ]
               },
               "M00_SC": {
@@ -1263,6 +1433,14 @@
                 }
               },
               "M01_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
+              "M02_SC": {
                 "bd_attributes": {
                   "TYPE": {
                     "value": "interior",
@@ -1284,7 +1462,7 @@
                 "value": "1"
               },
               "NUM_SI": {
-                "value": "2"
+                "value": "3"
               },
               "PAYLD_WIDTH": {
                 "value": "153"
@@ -1332,6 +1510,23 @@
                 "bridges": [
                   "M00_SC"
                 ]
+              },
+              "S02_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
+                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+                "mode": "Slave",
+                "bridges": [
+                  "M00_SC"
+                ]
               }
             }
           },
@@ -1344,20 +1539,20 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "NUM_MI": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_SI": {
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               }
             },
             "interface_ports": {
               "S00_SC": {
                 "bd_attributes": {
                   "BRIDGES": {
-                    "value": "M00_SC:M01_SC",
+                    "value": "M00_SC:M01_SC:M02_SC",
                     "value_src": "auto"
                   },
                   "TYPE": {
@@ -1369,7 +1564,8 @@
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC",
-                  "M01_SC"
+                  "M01_SC",
+                  "M02_SC"
                 ]
               },
               "M00_SC": {
@@ -1381,6 +1577,14 @@
                 }
               },
               "M01_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
+              "M02_SC": {
                 "bd_attributes": {
                   "TYPE": {
                     "value": "interior",
@@ -1399,20 +1603,20 @@
             "has_run_ip_tcl": "true",
             "parameters": {
               "NUM_MI": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_SI": {
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               }
             },
             "interface_ports": {
               "S00_SC": {
                 "bd_attributes": {
                   "BRIDGES": {
-                    "value": "M00_SC:M01_SC",
+                    "value": "M00_SC:M01_SC:M02_SC",
                     "value_src": "auto"
                   },
                   "TYPE": {
@@ -1424,7 +1628,8 @@
                 "mode": "Slave",
                 "bridges": [
                   "M00_SC",
-                  "M01_SC"
+                  "M01_SC",
+                  "M02_SC"
                 ]
               },
               "M00_SC": {
@@ -1436,6 +1641,14 @@
                 }
               },
               "M01_SC": {
+                "bd_attributes": {
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                }
+              },
+              "M02_SC": {
                 "bd_attributes": {
                   "TYPE": {
                     "value": "interior",
@@ -1457,7 +1670,7 @@
                 "value": "1"
               },
               "NUM_SI": {
-                "value": "2"
+                "value": "3"
               },
               "PAYLD_WIDTH": {
                 "value": "11"
@@ -1490,6 +1703,23 @@
                 }
               },
               "S01_SC": {
+                "bd_attributes": {
+                  "BRIDGES": {
+                    "value": "M00_SC",
+                    "value_src": "auto"
+                  },
+                  "TYPE": {
+                    "value": "interior",
+                    "value_src": "default"
+                  }
+                },
+                "vlnv": "xilinx.com:interface:sc_rtl:1.0",
+                "mode": "Slave",
+                "bridges": [
+                  "M00_SC"
+                ]
+              },
+              "S02_SC": {
                 "bd_attributes": {
                   "BRIDGES": {
                     "value": "M00_SC",
@@ -1664,7 +1894,7 @@
                     "value": "0"
                   },
                   "NUM_MI": {
-                    "value": "2"
+                    "value": "3"
                   },
                   "NUM_OUTSTANDING": {
                     "value": "8"
@@ -1673,7 +1903,7 @@
                     "value": "2"
                   },
                   "PAYLD_WIDTH": {
-                    "value": "170"
+                    "value": "171"
                   },
                   "S00_NUM_BYTES": {
                     "value": "16"
@@ -1724,7 +1954,7 @@
                     "value": "16"
                   },
                   "SC_ROUTE_WIDTH": {
-                    "value": "4"
+                    "value": "5"
                   },
                   "USER_WIDTH": {
                     "value": "16"
@@ -1848,7 +2078,7 @@
                     "value": "8"
                   },
                   "NUM_SI": {
-                    "value": "2"
+                    "value": "3"
                   },
                   "PAYLD_WIDTH": {
                     "value": "153"
@@ -2020,7 +2250,7 @@
                     "value": "0"
                   },
                   "NUM_MI": {
-                    "value": "2"
+                    "value": "3"
                   },
                   "NUM_OUTSTANDING": {
                     "value": "8"
@@ -2029,7 +2259,7 @@
                     "value": "2"
                   },
                   "PAYLD_WIDTH": {
-                    "value": "170"
+                    "value": "171"
                   },
                   "S00_NUM_BYTES": {
                     "value": "16"
@@ -2080,7 +2310,7 @@
                     "value": "16"
                   },
                   "SC_ROUTE_WIDTH": {
-                    "value": "4"
+                    "value": "5"
                   },
                   "USER_WIDTH": {
                     "value": "16"
@@ -2198,7 +2428,7 @@
                     "value": "0"
                   },
                   "NUM_MI": {
-                    "value": "2"
+                    "value": "3"
                   },
                   "NUM_OUTSTANDING": {
                     "value": "8"
@@ -2207,7 +2437,7 @@
                     "value": "2"
                   },
                   "PAYLD_WIDTH": {
-                    "value": "163"
+                    "value": "164"
                   },
                   "S00_NUM_BYTES": {
                     "value": "16"
@@ -2258,7 +2488,7 @@
                     "value": "16"
                   },
                   "SC_ROUTE_WIDTH": {
-                    "value": "4"
+                    "value": "5"
                   },
                   "USER_BITS_PER_BYTE": {
                     "value": "0"
@@ -2382,7 +2612,7 @@
                     "value": "8"
                   },
                   "NUM_SI": {
-                    "value": "2"
+                    "value": "3"
                   },
                   "PAYLD_WIDTH": {
                     "value": "11"
@@ -2644,6 +2874,18 @@
               "w_la_in_swbd/S01_SC"
             ]
           },
+          "S02_SC_B_1": {
+            "interface_ports": [
+              "S02_SC_B",
+              "b_la_out_swbd/S02_SC"
+            ]
+          },
+          "S02_SC_R_1": {
+            "interface_ports": [
+              "S02_SC_R",
+              "r_la_out_swbd/S02_SC"
+            ]
+          },
           "ar_la_in_swbd_M00_SC": {
             "interface_ports": [
               "ar_la_in_swbd/M00_SC",
@@ -2662,6 +2904,12 @@
               "ar_la_out_swbd/M01_SC"
             ]
           },
+          "ar_la_out_swbd_M02_SC": {
+            "interface_ports": [
+              "M02_SC_AR",
+              "ar_la_out_swbd/M02_SC"
+            ]
+          },
           "aw_la_in_swbd_M00_SC": {
             "interface_ports": [
               "aw_la_in_swbd/M00_SC",
@@ -2678,6 +2926,12 @@
             "interface_ports": [
               "M01_SC_AW",
               "aw_la_out_swbd/M01_SC"
+            ]
+          },
+          "aw_la_out_swbd_M02_SC": {
+            "interface_ports": [
+              "M02_SC_AW",
+              "aw_la_out_swbd/M02_SC"
             ]
           },
           "b_la_in_swbd_M00_SC": {
@@ -2763,6 +3017,12 @@
               "M01_SC_W",
               "w_la_out_swbd/M01_SC"
             ]
+          },
+          "w_la_out_swbd_M02_SC": {
+            "interface_ports": [
+              "M02_SC_W",
+              "w_la_out_swbd/M02_SC"
+            ]
           }
         },
         "nets": {
@@ -2847,16 +3107,19 @@
                 "value": "0"
               },
               "MSC000_ROUTE": {
-                "value": "0b1011"
+                "value": "0b10011"
               },
               "MSC001_ROUTE": {
-                "value": "0b1101"
+                "value": "0b10101"
+              },
+              "MSC002_ROUTE": {
+                "value": "0b11001"
               },
               "MSC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -3010,7 +3273,7 @@
                 "value": "READ_WRITE"
               },
               "SEP_ROUTE_WIDTH": {
-                "value": "1"
+                "value": "2"
               },
               "SINGLE_ISSUING": {
                 "value": "1"
@@ -3098,7 +3361,7 @@
                 "value": "32"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -3259,7 +3522,7 @@
             "value": "128"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "5"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -3515,7 +3778,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -3566,7 +3829,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -3862,7 +4125,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -3913,7 +4176,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -4034,7 +4297,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -4085,7 +4348,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -4445,16 +4708,19 @@
                 "value": "0"
               },
               "MSC000_ROUTE": {
-                "value": "0b1011"
+                "value": "0b10011"
               },
               "MSC001_ROUTE": {
-                "value": "0b1101"
+                "value": "0b10101"
+              },
+              "MSC002_ROUTE": {
+                "value": "0b11001"
               },
               "MSC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -4660,7 +4926,7 @@
                 "value": "32"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -4803,7 +5069,7 @@
             "value": "128"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "5"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -5059,7 +5325,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -5110,7 +5376,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -5406,7 +5672,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -5457,7 +5723,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -5578,7 +5844,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               },
               "S00_NUM_BYTES": {
                 "value": "16"
@@ -5629,7 +5895,7 @@
                 "value": "16"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -5965,7 +6231,7 @@
             "value": "32"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "5"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -6220,7 +6486,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6271,7 +6537,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -6564,7 +6830,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6615,7 +6881,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -6736,7 +7002,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -6787,7 +7053,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -7153,7 +7419,7 @@
                 "value": "AXI4LITE"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -7271,7 +7537,7 @@
             "value": "32"
           },
           "MSC_ROUTE_WIDTH": {
-            "value": "4"
+            "value": "5"
           },
           "READ_WRITE_MODE": {
             "value": "READ_WRITE"
@@ -7526,7 +7792,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -7577,7 +7843,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -7870,7 +8136,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "170"
+                "value": "171"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -7921,7 +8187,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_WIDTH": {
                 "value": "16"
@@ -8042,7 +8308,7 @@
                 "value": "1"
               },
               "PAYLD_WIDTH": {
-                "value": "163"
+                "value": "164"
               },
               "S00_NUM_BYTES": {
                 "value": "4"
@@ -8093,7 +8359,7 @@
                 "value": "4"
               },
               "SC_ROUTE_WIDTH": {
-                "value": "4"
+                "value": "5"
               },
               "USER_BITS_PER_BYTE": {
                 "value": "0"
@@ -8459,7 +8725,7 @@
                 "value": "AXI4LITE"
               },
               "NUM_MSC": {
-                "value": "2"
+                "value": "3"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "8"
@@ -8972,6 +9238,16 @@
             }
           },
           "M01_AXI": {
+            "address_blocks": {
+              "Reg": {
+                "base_address": "0",
+                "range": "64K",
+                "width": "16",
+                "usage": "register"
+              }
+            }
+          },
+          "M02_AXI": {
             "address_blocks": {
               "Reg": {
                 "base_address": "0",

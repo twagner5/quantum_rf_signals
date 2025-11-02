@@ -48,7 +48,7 @@
 
 
 // IP VLNV: user.org:user:ip_framer:1.0
-// IP Revision: 8
+// IP Revision: 9
 
 `timescale 1ns/1ps
 

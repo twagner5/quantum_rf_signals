@@ -20,8 +20,7 @@
       "proc_sys_reset_1": "",
       "axi_smc": "",
       "axi_smc_1": "",
-      "cic_compiler_0": "",
-      "cic_compiler_1": ""
+      "adsb_decoder_wrapper_0": ""
     },
     "interface_ports": {
       "adc2_clk_0": {
@@ -1047,7 +1046,7 @@
             "value": "0"
           },
           "c_s2mm_burst_size": {
-            "value": "32"
+            "value": "16"
           },
           "c_sg_length_width": {
             "value": "23"
@@ -1134,7 +1133,7 @@
       },
       "ip_framer_0": {
         "vlnv": "user.org:user:ip_framer:1.0",
-        "ip_revision": "8",
+        "ip_revision": "9",
         "xci_name": "design_1_ip_framer_0_1",
         "xci_path": "ip/design_1_ip_framer_0_1/design_1_ip_framer_0_1.xci",
         "inst_hier_path": "ip_framer_0",
@@ -1158,7 +1157,7 @@
             "value": "1"
           },
           "TDATA_NUM_BYTES": {
-            "value": "4"
+            "value": "16"
           }
         },
         "interface_ports": {
@@ -1214,7 +1213,7 @@
         "has_run_ip_tcl": "true",
         "parameters": {
           "NUM_MI": {
-            "value": "2"
+            "value": "3"
           },
           "NUM_SI": {
             "value": "2"
@@ -1235,11 +1234,12 @@
             },
             "bridges": [
               "M00_AXI",
-              "M01_AXI"
+              "M01_AXI",
+              "M02_AXI"
             ],
             "bd_attributes": {
               "BRIDGES": {
-                "value": "M00_AXI:M01_AXI",
+                "value": "M00_AXI:M01_AXI:M02_AXI",
                 "value_src": "auto"
               },
               "TYPE": {
@@ -1262,11 +1262,12 @@
             },
             "bridges": [
               "M00_AXI",
-              "M01_AXI"
+              "M01_AXI",
+              "M02_AXI"
             ],
             "bd_attributes": {
               "BRIDGES": {
-                "value": "M00_AXI:M01_AXI",
+                "value": "M00_AXI:M01_AXI:M02_AXI",
                 "value_src": "auto"
               },
               "TYPE": {
@@ -1336,6 +1337,17 @@
                 "value_src": "default"
               }
             }
+          },
+          "M02_AXI": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:aximm:1.0",
+            "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
+            "bd_attributes": {
+              "TYPE": {
+                "value": "interior",
+                "value_src": "default"
+              }
+            }
           }
         }
       },
@@ -1384,7 +1396,7 @@
             "vlnv": "xilinx.com:interface:aximm_rtl:1.0",
             "parameters": {
               "MAX_BURST_LENGTH": {
-                "value": "8"
+                "value": "16"
               },
               "NUM_READ_OUTSTANDING": {
                 "value": "2"
@@ -1417,109 +1429,13 @@
           }
         }
       },
-      "cic_compiler_0": {
-        "vlnv": "xilinx.com:ip:cic_compiler:4.0",
-        "ip_revision": "21",
-        "xci_name": "design_1_cic_compiler_0_0",
-        "xci_path": "ip/design_1_cic_compiler_0_0/design_1_cic_compiler_0_0.xci",
-        "inst_hier_path": "cic_compiler_0",
-        "has_run_ip_tcl": "true",
-        "parameters": {
-          "Clock_Frequency": {
-            "value": "64.00"
-          },
-          "Filter_Type": {
-            "value": "Decimation"
-          },
-          "Fixed_Or_Initial_Rate": {
-            "value": "256"
-          },
-          "HAS_ACLKEN": {
-            "value": "false"
-          },
-          "Input_Data_Width": {
-            "value": "16"
-          },
-          "Input_Sample_Frequency": {
-            "value": "64.00"
-          },
-          "Maximum_Rate": {
-            "value": "256"
-          },
-          "Minimum_Rate": {
-            "value": "256"
-          },
-          "Number_Of_Stages": {
-            "value": "6"
-          },
-          "Output_Data_Width": {
-            "value": "16"
-          },
-          "Quantization": {
-            "value": "Truncation"
-          },
-          "RateSpecification": {
-            "value": "Frequency_Specification"
-          },
-          "SamplePeriod": {
-            "value": "1"
-          },
-          "Sample_Rate_Changes": {
-            "value": "Fixed"
-          }
-        }
-      },
-      "cic_compiler_1": {
-        "vlnv": "xilinx.com:ip:cic_compiler:4.0",
-        "ip_revision": "21",
-        "xci_name": "design_1_cic_compiler_0_1",
-        "xci_path": "ip/design_1_cic_compiler_0_1/design_1_cic_compiler_0_1.xci",
-        "inst_hier_path": "cic_compiler_1",
-        "has_run_ip_tcl": "true",
-        "parameters": {
-          "Clock_Frequency": {
-            "value": "64.00"
-          },
-          "Filter_Type": {
-            "value": "Decimation"
-          },
-          "Fixed_Or_Initial_Rate": {
-            "value": "256"
-          },
-          "HAS_ACLKEN": {
-            "value": "false"
-          },
-          "Input_Data_Width": {
-            "value": "16"
-          },
-          "Input_Sample_Frequency": {
-            "value": "64.00"
-          },
-          "Maximum_Rate": {
-            "value": "256"
-          },
-          "Minimum_Rate": {
-            "value": "256"
-          },
-          "Number_Of_Stages": {
-            "value": "6"
-          },
-          "Output_Data_Width": {
-            "value": "16"
-          },
-          "Quantization": {
-            "value": "Truncation"
-          },
-          "RateSpecification": {
-            "value": "Frequency_Specification"
-          },
-          "SamplePeriod": {
-            "value": "1"
-          },
-          "Sample_Rate_Changes": {
-            "value": "Fixed"
-          }
-        }
+      "adsb_decoder_wrapper_0": {
+        "vlnv": "user.org:user:adsb_decoder_wrapper:1.0",
+        "ip_revision": "2",
+        "xci_name": "design_1_adsb_decoder_wrapper_0_2",
+        "xci_path": "ip/design_1_adsb_decoder_wrapper_0_2/design_1_adsb_decoder_wrapper_0_2.xci",
+        "inst_hier_path": "adsb_decoder_wrapper_0",
+        "has_run_ip_tcl": "true"
       }
     },
     "interface_nets": {
@@ -1527,6 +1443,12 @@
         "interface_ports": [
           "adc2_clk_0",
           "usp_rf_data_converter_0/adc2_clk"
+        ]
+      },
+      "adsb_decoder_wrapper_0_m00_axis": {
+        "interface_ports": [
+          "adsb_decoder_wrapper_0/m00_axis",
+          "axis_data_fifo_0/S_AXIS"
         ]
       },
       "axi_dma_0_M_AXI_S2MM": {
@@ -1559,22 +1481,10 @@
           "axi_dma_0/S_AXIS_S2MM"
         ]
       },
-      "cic_compiler_0_M_AXIS_DATA": {
-        "interface_ports": [
-          "cic_compiler_0/M_AXIS_DATA",
-          "ip_framer_0/S00_AXIS"
-        ]
-      },
-      "cic_compiler_1_M_AXIS_DATA": {
-        "interface_ports": [
-          "cic_compiler_1/M_AXIS_DATA",
-          "ip_framer_0/S01_AXIS"
-        ]
-      },
       "ip_framer_0_M00_AXIS": {
         "interface_ports": [
-          "ip_framer_0/M00_AXIS",
-          "axis_data_fifo_0/S_AXIS"
+          "adsb_decoder_wrapper_0/s00_axis",
+          "ip_framer_0/M00_AXIS"
         ]
       },
       "sysref_in_0_1": {
@@ -1586,13 +1496,13 @@
       "usp_rf_data_converter_0_m20_axis": {
         "interface_ports": [
           "usp_rf_data_converter_0/m20_axis",
-          "cic_compiler_0/S_AXIS_DATA"
+          "ip_framer_0/S00_AXIS"
         ]
       },
       "usp_rf_data_converter_0_m21_axis": {
         "interface_ports": [
-          "cic_compiler_1/S_AXIS_DATA",
-          "usp_rf_data_converter_0/m21_axis"
+          "usp_rf_data_converter_0/m21_axis",
+          "ip_framer_0/S01_AXIS"
         ]
       },
       "vin2_01_0_1": {
@@ -1628,7 +1538,9 @@
           "axis_data_fifo_0/s_axis_aresetn",
           "ip_framer_0/s00_axis_aresetn",
           "ip_framer_0/s01_axis_aresetn",
-          "ip_framer_0/m00_axis_aresetn"
+          "ip_framer_0/m00_axis_aresetn",
+          "adsb_decoder_wrapper_0/m00_axis_aresetn",
+          "adsb_decoder_wrapper_0/s00_axis_aresetn"
         ]
       },
       "proc_sys_reset_1_peripheral_aresetn": {
@@ -1649,14 +1561,14 @@
       "usp_rf_data_converter_0_clk_adc2": {
         "ports": [
           "usp_rf_data_converter_0/clk_adc2",
-          "cic_compiler_0/aclk",
           "proc_sys_reset_0/slowest_sync_clk",
           "usp_rf_data_converter_0/m2_axis_aclk",
           "axis_data_fifo_0/s_axis_aclk",
-          "cic_compiler_1/aclk",
           "ip_framer_0/s00_axis_aclk",
           "ip_framer_0/s01_axis_aclk",
-          "ip_framer_0/m00_axis_aclk"
+          "ip_framer_0/m00_axis_aclk",
+          "adsb_decoder_wrapper_0/m00_axis_aclk",
+          "adsb_decoder_wrapper_0/s00_axis_aclk"
         ]
       },
       "zynq_ultra_ps_e_0_pl_clk0": {

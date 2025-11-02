@@ -56,13 +56,8 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "design_1_axi_dma_0_0_synth_1" START { ROLLUP_AUTO }
-set_param power.BramSDPPropagationFix 1
-set_param chipscope.maxJobs 4
 set_param general.usePosixSpawnForFork 1
-set_param bd.open.in_stealth_mode 2
-set_param power.enableUnconnectedCarry8PinPower 1
-set_param power.enableCarry8RouteBelPower 1
-set_param power.enableLutRouteBelPower 1
+set_param bd.open.in_stealth_mode 1
 set_msg_config -id {HDL-1065} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
@@ -80,7 +75,7 @@ set_property default_lib xil_defaultlib [current_project]
 set_property target_language Verilog [current_project]
 set_property board_part realdigital.org:rfsoc4x2:part0:1.0 [current_project]
 set_property ip_repo_paths {
-  /home/twagner5/ip_repo/ip_framer_1_0
+  /home/twagner5/Downloads/adsb_decoder_wrapper
   /home/twagner5/ip_repo/ip_framer_1_0
 } [current_project]
 update_ip_catalog

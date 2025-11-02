@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2025.1 (lin64) Build 6140274 Wed May 21 22:58:25 MDT 2025
-| Date         : Thu Oct 23 20:12:00 2025
+| Date         : Sun Nov  2 16:11:01 2025
 | Host         : eecs-digital-40 running 64-bit Ubuntu 24.04.3 LTS
 | Command      : report_utilization -file design_1_axis_data_fifo_0_0_utilization_synth.rpt -pb design_1_axis_data_fifo_0_0_utilization_synth.pb
 | Design       : design_1_axis_data_fifo_0_0
@@ -73,9 +73,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +-------------------+------+-------+------------+-----------+-------+
 |     Site Type     | Used | Fixed | Prohibited | Available | Util% |
 +-------------------+------+-------+------------+-----------+-------+
-| Block RAM Tile    |  2.5 |     0 |          0 |      1080 |  0.23 |
-|   RAMB36/FIFO*    |    2 |     0 |          0 |      1080 |  0.19 |
-|     RAMB36E2 only |    2 |       |            |           |       |
+| Block RAM Tile    |  8.5 |     0 |          0 |      1080 |  0.79 |
+|   RAMB36/FIFO*    |    8 |     0 |          0 |      1080 |  0.74 |
+|     RAMB36E2 only |    8 |       |            |           |       |
 |   RAMB18          |    1 |     0 |          0 |      2160 |  0.05 |
 |     RAMB18E2 only |    1 |       |            |           |       |
 | URAM              |    0 |     0 |          0 |        80 |  0.00 |
@@ -182,9 +182,9 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | LUT5     |   41 |                 CLB |
 | LUT4     |   30 |                 CLB |
 | LUT3     |   27 |                 CLB |
+| RAMB36E2 |    8 |            BLOCKRAM |
 | LUT1     |    7 |                 CLB |
 | FDSE     |    6 |            Register |
-| RAMB36E2 |    2 |            BLOCKRAM |
 | CARRY8   |    2 |                 CLB |
 | RAMB18E2 |    1 |            BLOCKRAM |
 +----------+------+---------------------+
