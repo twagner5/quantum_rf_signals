@@ -1,0 +1,85 @@
+{
+  "villager": {
+    "lines": [
+      {
+        "id": "v1",
+        "text": "Greetings, traveler! Will you help find my lost ring?",
+        "choices": [
+          {
+            "text": "Yes",
+            "goto": "v_yes"
+          },
+          {
+            "text": "No",
+            "goto": "v_no"
+          }
+        ]
+      },
+      {
+        "id": "v_yes",
+        "text": "Testing dialogue",
+        "choices": [
+          {
+            "text": "Next",
+            "goto": "v_yes_test"
+          },
+          {
+            "text": "No",
+            "goto": "v_no"
+          }
+        ],
+        "cutscene": "test.mp4"
+      },
+      {
+        "id": "v_yes_test",
+        "text": "Thank you! Search near the water and return when found.",
+        "give_quest": "find_ring",
+        "choices": [
+          {
+            "text": "Close",
+            "goto": "end"
+          }
+        ]
+      },
+      {
+        "id": "v_no",
+        "text": "I understand. Safe travels.",
+        "end": true
+      },
+      {
+        "id": "end",
+        "text": "I understand. Safe travels.",
+        "end": true
+      }
+    ]
+  },
+  "warden": {
+    "lines": [
+      {
+        "id": "w1",
+        "text": "Halt. Show me proof to pass into the grove.",
+        "choices": [
+          {
+            "text": "I have proof",
+            "goto": "w_have"
+          },
+          {
+            "text": "I don't",
+            "goto": "w_no"
+          }
+        ]
+      },
+      {
+        "id": "w_have",
+        "text": "You may pass. Take care.",
+        "complete_quest": "find_ring",
+        "end": true
+      },
+      {
+        "id": "w_no",
+        "text": "Then you shall not pass.",
+        "end": true
+      }
+    ]
+  }
+}
