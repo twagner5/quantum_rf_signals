@@ -1,0 +1,63 @@
+{
+   "ActiveEmotionalView":"Default View",
+   "Default View_ScaleFactor":"0.402375",
+   "Default View_TopLeft":"-122,-92",
+   "ExpandedHierarchyInLayout":"",
+   "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:21.0 TLS
+#  -string -flagsOSRD
+preplace port dac0_clk_0 -pg 1 -lvl 0 -x 0 -y 150 -defaultsOSRD
+preplace port sysref_in_0 -pg 1 -lvl 0 -x 0 -y 180 -defaultsOSRD
+preplace portBus sw -pg 1 -lvl 0 -x 0 -y 120 -defaultsOSRD
+preplace portBus led -pg 1 -lvl 8 -x 2640 -y 410 -defaultsOSRD
+preplace inst proc_sys_reset_0 -pg 1 -lvl 1 -x 340 -y 680 -defaultsOSRD
+preplace inst zynq_ultra_ps_e_0 -pg 1 -lvl 1 -x 340 -y 270 -defaultsOSRD
+preplace inst fifo_generator_0 -pg 1 -lvl 5 -x 1680 -y 730 -defaultsOSRD
+preplace inst constant_test_0 -pg 1 -lvl 6 -x 2060 -y 540 -defaultsOSRD
+preplace inst mux_0 -pg 1 -lvl 7 -x 2470 -y 410 -defaultsOSRD
+preplace inst usp_rf_data_converter_0 -pg 1 -lvl 7 -x 2470 -y 160 -defaultsOSRD
+preplace inst proc_sys_reset_1 -pg 1 -lvl 1 -x 340 -y 860 -defaultsOSRD
+preplace inst ilslice_1 -pg 1 -lvl 5 -x 1680 -y 910 -defaultsOSRD
+preplace inst signal_interface_0 -pg 1 -lvl 3 -x 1150 -y 290 -defaultsOSRD
+preplace inst axi_smc -pg 1 -lvl 2 -x 820 -y 270 -defaultsOSRD
+preplace inst ilslice_2 -pg 1 -lvl 6 -x 2060 -y 380 -defaultsOSRD
+preplace inst ilconstant_0 -pg 1 -lvl 4 -x 1390 -y 750 -defaultsOSRD
+preplace inst test_write_0 -pg 1 -lvl 6 -x 2060 -y 270 -defaultsOSRD
+preplace inst test_write_1 -pg 1 -lvl 6 -x 2060 -y 690 -defaultsOSRD
+preplace inst test_write_2 -pg 1 -lvl 6 -x 2060 -y 810 -defaultsOSRD
+preplace netloc constant_test_0_led 1 6 1 2310 460n
+preplace netloc constant_test_0_m00_axis_tdata 1 6 1 2240 100n
+preplace netloc constant_test_0_m00_axis_tvalid 1 6 1 2270 140n
+preplace netloc fifo_generator_0_dout 1 4 1 1510 730n
+preplace netloc fifo_generator_0_valid 1 5 1 1870 530n
+preplace netloc fifo_generator_0_wr_ack 1 5 1 N 700
+preplace netloc ilconstant_0_dout 1 4 1 N 750
+preplace netloc ilslice_1_Dout 1 5 1 1850 510n
+preplace netloc ilslice_2_Dout 1 6 1 N 380
+preplace netloc mux_0_leds 1 7 1 N 410
+preplace netloc proc_sys_reset_0_peripheral_aresetn 1 1 6 670 350 980 170 N 170 N 170 N 170 2320
+preplace netloc proc_sys_reset_0_peripheral_reset 1 1 4 NJ 680 NJ 680 N 680 1470
+preplace netloc proc_sys_reset_1_peripheral_aresetn 1 1 6 660 190 NJ 190 NJ 190 N 190 N 190 2290
+preplace netloc proc_sys_reset_1_peripheral_reset 1 1 5 680 570 NJ 570 N 570 N 570 N
+preplace netloc signal_interface_0_serrodyne_control 1 3 3 N 260 1500 380 N
+preplace netloc signal_interface_0_serrodyne_trigger 1 3 3 N 300 1510 280 N
+preplace netloc sw_1 1 0 7 NJ 120 NJ 120 970 440 N 440 N 440 N 440 2280
+preplace netloc test_write_0_led 1 6 1 2250 270n
+preplace netloc test_write_1_led 1 6 1 2300 420n
+preplace netloc test_write_2_led 1 6 1 2320 440n
+preplace netloc usp_rf_data_converter_0_clk_dac0 1 0 8 40 960 N 960 N 960 N 960 1490 590 1880 880 2290 520 2620
+preplace netloc usp_rf_data_converter_0_s00_axis_tready 1 6 1 2260 120n
+preplace netloc zynq_ultra_ps_e_0_pl_clk0 1 0 7 40 370 650 360 990 450 N 450 1480 450 1860 200 N
+preplace netloc zynq_ultra_ps_e_0_pl_resetn0 1 0 2 30 380 640
+preplace netloc axi_smc_M00_AXI 1 2 1 N 260
+preplace netloc axi_smc_M01_AXI 1 2 5 960 60 NJ 60 N 60 N 60 N
+preplace netloc dac0_clk_0_1 1 0 7 NJ 150 NJ 150 NJ 150 N 150 N 150 N 150 2320
+preplace netloc sysref_in_0_1 1 0 7 NJ 180 NJ 180 NJ 180 N 180 N 180 N 180 N
+preplace netloc zynq_ultra_ps_e_0_M_AXI_HPM0_LPD 1 1 1 N 250
+levelinfo -pg 1 0 340 820 1150 1390 1680 2060 2470 2640
+pagesize -pg 1 -db -bbox -sgen -130 0 2740 970
+"
+}
+{
+   "da_axi4_cnt":"2",
+   "da_zynq_ultra_ps_e_cnt":"1"
+}
