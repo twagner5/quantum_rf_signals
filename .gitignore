@@ -1,0 +1,4 @@
+# Vivado generated files
+*.dcp
+*.runs/
+*.srcs/utils_*/
